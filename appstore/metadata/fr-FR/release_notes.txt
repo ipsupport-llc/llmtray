@@ -1,3 +1,3 @@
-- Modèles Qwen4 (texte), comme Qwen4-35B-A3B.
+- Modèles Qwen4 MoE (texte), comme Qwen4-35B-A3B.
 - Modèles Inkling 2 et Inkling 2 Mini, avec leur réflexion et leurs appels d’outils.
-- Le choix de la réflexion suit les niveaux propres à chaque modèle : le niveau le plus élevé et la désactivation de la réflexion fonctionnent désormais sur des modèles comme Qwen3.8.
+- L’effort de réflexion utilise désormais les niveaux définis par le modèle de chat de chaque modèle : le niveau le plus élevé et la désactivation fonctionnent sur des modèles comme Qwen3.8.
