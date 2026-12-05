@@ -30,31 +30,41 @@ public enum ThinkingStyle: Equatable, Sendable {
 
 /// The names a template's reasoning_effort takes for the picker's levels.
 public struct EffortLevels: Equatable, Sendable {
-    /// nil: the template can't turn thinking off (gpt-oss); Off sends Low.
+    /// Off's effort name ("off", "none"); nil when the template has none.
     public var off: String?
+    /// No off name but the template reads enable_thinking (Qwen3.8): Off
+    /// is enable_thinking false. Neither (gpt-oss): Off sends Low.
+    public var offBySwitch: Bool
     public var low: String
     public var medium: String
     public var high: String
 
     /// gpt-oss, and a template whose names aren't found.
-    public static let standard = EffortLevels(off: nil, low: "low", medium: "medium", high: "high")
+    public static let standard = EffortLevels(off: nil, offBySwitch: false, low: "low", medium: "medium", high: "high")
 
-    public init(off: String?, low: String, medium: String, high: String) {
-        (self.off, self.low, self.medium, self.high) = (off, low, medium, high)
+    public init(off: String?, offBySwitch: Bool, low: String, medium: String, high: String) {
+        (self.off, self.offBySwitch, self.low, self.medium, self.high) = (off, offBySwitch, low, medium, high)
     }
 
-    /// From the names a template accepts. Without a "medium" (Qwen4: xhigh,
-    /// high, low, off) Medium is its "high", its default, and High "xhigh".
-    public init(names: [String]) {
+    static let order = ["minimal", "low", "medium", "high", "xhigh", "max"]
+
+    /// From the names a template accepts; only those are sent. nil when
+    /// none of them is an effort level.
+    public init?(names: [String], readsEnableThinking: Bool) {
         let has = Set(names)
+        let levels = Self.order.filter(has.contains)
+        guard let first = levels.first, let last = levels.last else { return nil }
         off = has.contains("off") ? "off" : has.contains("none") ? "none" : nil
-        low = has.contains("low") ? "low" : has.contains("minimal") ? "minimal" : "low"
+        offBySwitch = off == nil && readsEnableThinking
+        low = has.contains("low") ? "low" : first
         if has.contains("medium") {
+            // Inkling 2: medium, high. Qwen3.8: medium, xhigh (no high).
             medium = "medium"
-            high = has.contains("high") ? "high" : "medium"
+            high = has.contains("high") ? "high" : has.contains("xhigh") ? "xhigh" : last
         } else {
-            medium = has.contains("high") ? "high" : low
-            high = has.contains("xhigh") ? "xhigh" : medium
+            // Qwen4: low, high (its default), xhigh.
+            medium = has.contains("high") ? "high" : levels[levels.count / 2]
+            high = has.contains("xhigh") ? "xhigh" : last
         }
     }
 
@@ -90,8 +100,8 @@ public enum Thinking {
     public static func style(chatTemplate: String?) -> ThinkingStyle {
         guard let t = chatTemplate, !t.isEmpty else { return .none }
         if t.contains("reasoning_effort") {
-            let names = effortNames(inTemplate: t)
-            return .levels(names.isEmpty ? .standard : EffortLevels(names: names))
+            let levels = EffortLevels(names: effortNames(inTemplate: t), readsEnableThinking: t.contains("enable_thinking"))
+            return .levels(levels ?? .standard)
         }
         for marker in ["enable_thinking", "<think>", "<|channel>", "<|think"] where t.contains(marker) { return .budget }
         return .none
@@ -100,7 +110,9 @@ public enum Thinking {
     /// The efforts a template accepts: its effort map's keys (Inkling 2:
     /// `set effort_map = {"none": 0.0, ...}`) or the list it checks
     /// reasoning_effort against (Qwen4: `not in ('xhigh', 'high', 'low', 'off')`).
-    static func effortNames(inTemplate t: String) -> [String] {
+    static func effortNames(inTemplate template: String) -> [String] {
+        // Comments don't declare anything.
+        let t = template.replacingOccurrences(of: #"\{#[\s\S]*?#\}"#, with: "", options: .regularExpression)
         let patterns = [#"effort\w*\s*=\s*\{([^}]*)\}"#, #"reasoning_effort\s+(?:not\s+)?in\s*[(\[]([^)\]]*)[)\]]"#]
         let ns = t as NSString
         for (i, pattern) in patterns.enumerated() {
@@ -134,6 +146,8 @@ public enum Thinking {
             return fields
         case (.budget, let e):
             return budgets[e].map { ["thinking_budget": $0] } ?? [:]
+        case (.levels(let names), .off) where names.offBySwitch:
+            return ["chat_template_kwargs": ["enable_thinking": false]]
         case (.levels(let names), let e):
             var kwargs: [String: Any] = ["reasoning_effort": names.name(e)]
             // Qwen4 reads enable_thinking too, and an older runtime sends it

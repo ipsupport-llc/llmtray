@@ -53,6 +53,20 @@ final class ThinkingTests: XCTestCase {
                        "a \"none\" key that isn't an effort level")
     }
 
+    /// Qwen3.8: xhigh, medium and low (no "high"); off by enable_thinking.
+    func testQwen38Levels() {
+        let qwen38 = "{%- if enable_thinking is undefined or enable_thinking is true %}{%- set resolved_reasoning_effort = reasoning_effort|default('xhigh') %}{%- if resolved_reasoning_effort not in ('xhigh', 'medium', 'low') %}{{ raise_exception('x') }}{%- endif %}{%- endif %}"
+        guard case .levels(let names) = Thinking.style(chatTemplate: qwen38) else { return XCTFail("levels") }
+        XCTAssertEqual(ThinkingEffort.allCases.dropFirst().map { effort(names, $0) }, ["low", "medium", "xhigh"])
+        let off = Thinking.requestFields(style: .levels(names), effort: .off)["chat_template_kwargs"] as? [String: Any]
+        XCTAssertEqual(off?["enable_thinking"] as? Bool, false)
+        XCTAssertNil(off?["reasoning_effort"])
+        // Only names it lists; a list without levels is the standard.
+        XCTAssertEqual(EffortLevels(names: ["off", "high", "xhigh"], readsEnableThinking: true)?.low, "high")
+        XCTAssertNil(EffortLevels(names: ["off"], readsEnableThinking: false))
+        XCTAssertEqual(Thinking.style(chatTemplate: "{# reasoning_effort in ('a', 'b') #}{{ reasoning_effort }}"), .levels(.standard))
+    }
+
     /// Qwen4: xhigh, high, low and off, and "medium" is an error.
     func testQwen4Levels() {
         let qwen4 = "{%- if reasoning_effort is not none and reasoning_effort not in ('xhigh', 'high', 'low', 'off') -%}{{ raise_exception('x') }}{%- endif -%}{%- if enable_thinking -%}{%- endif -%}"
