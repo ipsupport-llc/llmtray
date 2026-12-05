@@ -129,11 +129,20 @@ final class MLXRuntimeInstaller {
         var names: Set<String> = []
         for dir in sitePackageDirs {
             let models = "\(dir)/mlx_lm/models"
+            // A module file, or a package's files together (qwen4_exp/).
             func source(_ module: String) -> String? {
-                try? String(contentsOfFile: "\(models)/\(module).py", encoding: .utf8)
+                if let text = try? String(contentsOfFile: "\(models)/\(module).py", encoding: .utf8) { return text }
+                let package = "\(models)/\(module)"
+                guard let files = try? FileManager.default.contentsOfDirectory(atPath: package) else { return nil }
+                let texts = files.filter { $0.hasSuffix(".py") }.sorted()
+                    .compactMap { try? String(contentsOfFile: "\(package)/\($0)", encoding: .utf8) }
+                return texts.isEmpty ? nil : texts.joined(separator: "\n")
             }
-            var modules = Set(modelTypes)
-            for type in modelTypes { modules.formUnion(source(type).map(ModelWeights.importedModules(inSource:)) ?? []) }
+            // A type mlx-lm loads with another model's module (qwen4_moe).
+            let utils = (try? String(contentsOfFile: "\(dir)/mlx_lm/utils.py", encoding: .utf8)) ?? ""
+            let types = Set(modelTypes + modelTypes.map { ModelWeights.remappedModelType($0, utilsSource: utils) })
+            var modules = types
+            for type in types { modules.formUnion(source(type).map(ModelWeights.importedModules(inSource:)) ?? []) }
             for module in modules { names.formUnion(source(module).map(ModelWeights.declaredLookupTables(inSource:)) ?? []) }
         }
         return names
