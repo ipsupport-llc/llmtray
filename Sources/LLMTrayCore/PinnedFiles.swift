@@ -424,8 +424,12 @@ public enum ModelWeights {
             let (start, end) = (offsets[0].int64Value, offsets[1].int64Value)
             guard start >= 0, end >= start, end <= dataBytes else { return 0 }
             let parts = key.split(separator: ".")
-            guard parts.count >= 2, ["weight", "scales", "biases"].contains(parts[parts.count - 1]),
-                  tables.contains(String(parts[parts.count - 2])) else { continue }
+            guard parts.count >= 2, ["weight", "scales", "biases"].contains(parts[parts.count - 1]) else { continue }
+            // A table, or an entry of a list of tables (Qwen4's
+            // `ngram_embedding.<head>`).
+            let owner = parts[parts.count - 2]
+            let listed = parts.count >= 3 && owner.allSatisfy(\.isNumber) && tables.contains(String(parts[parts.count - 3]))
+            guard tables.contains(String(owner)) || listed else { continue }
             sum += end - start  // each <= dataBytes: no overflow for real files
             if sum > dataBytes { return 0 }
         }
@@ -540,6 +544,16 @@ public enum ModelWeights {
 
     /// The sibling modules a model file imports (`from . import a, b`,
     /// `from .a import X`): where a wrapper's text model is declared.
+    /// The model module mlx-lm loads for a model type: MODEL_REMAPPING in
+    /// mlx_lm/utils.py (`"qwen4_moe": "qwen4_exp"`), else the type itself.
+    public static func remappedModelType(_ type: String, utilsSource: String) -> String {
+        let pattern = "\"" + NSRegularExpression.escapedPattern(for: type) + #""\s*:\s*"([A-Za-z0-9_]+)""#
+        guard let re = try? NSRegularExpression(pattern: pattern) else { return type }
+        let ns = utilsSource as NSString
+        guard let m = re.firstMatch(in: utilsSource, range: NSRange(location: 0, length: ns.length)) else { return type }
+        return ns.substring(with: m.range(at: 1))
+    }
+
     public static func importedModules(inSource source: String) -> Set<String> {
         var names: Set<String> = []
         guard let fromPackage = try? NSRegularExpression(pattern: #"(?m)^from \. import ([A-Za-z0-9_, ]+)"#),

@@ -7,7 +7,7 @@ final class ThinkingTests: XCTestCase {
         XCTAssertEqual(Thinking.style(chatTemplate: "{{ messages }}"), .none, "Llama, Mistral: nothing to steer")
         XCTAssertEqual(Thinking.style(chatTemplate: "{%- if enable_thinking is false %}<think>\n\n</think>{% endif %}"), .budget, "Qwen 3.5")
         XCTAssertEqual(Thinking.style(chatTemplate: "<|channel>thought"), .budget, "Gemma 4")
-        XCTAssertEqual(Thinking.style(chatTemplate: "Reasoning: {{ reasoning_effort }} <think>"), .levels, "gpt-oss: its own levels first")
+        XCTAssertEqual(Thinking.style(chatTemplate: "Reasoning: {{ reasoning_effort }} <think>"), .levels(.standard), "gpt-oss: its own levels first")
     }
 
     /// Low and Medium are told to the model as well as cut off by the server.
@@ -16,7 +16,7 @@ final class ThinkingTests: XCTestCase {
         XCTAssertEqual(Thinking.budgetToTell(style: .budget, effort: .medium), 2048)
         XCTAssertNil(Thinking.budgetToTell(style: .budget, effort: .high))
         XCTAssertNil(Thinking.budgetToTell(style: .budget, effort: .off), "the template turns it off")
-        XCTAssertNil(Thinking.budgetToTell(style: .levels, effort: .low), "gpt-oss has its own levels")
+        XCTAssertNil(Thinking.budgetToTell(style: .levels(.standard), effort: .low), "gpt-oss has its own levels")
         XCTAssertNil(Thinking.budgetToTell(style: .none, effort: .low))
         let note = Thinking.note(budget: 512)
         XCTAssertTrue(note.hasPrefix("[App note, not the user's words:") && note.contains("about 512 tokens"), note)
@@ -34,15 +34,32 @@ final class ThinkingTests: XCTestCase {
         XCTAssertEqual(Thinking.requestFields(style: .budget, effort: .low, afterToolResult: true)["thinking_budget"] as? Int, 512)
         XCTAssertEqual(Thinking.requestFields(style: .budget, effort: .low)["thinking_budget"] as? Int, 512)
         XCTAssertEqual(Thinking.requestFields(style: .budget, effort: .medium)["thinking_budget"] as? Int, 2048)
-        XCTAssertEqual((Thinking.requestFields(style: .levels, effort: .medium)["chat_template_kwargs"] as? [String: String])?["reasoning_effort"], "medium")
-        XCTAssertEqual((Thinking.requestFields(style: .levels, effort: .off)["chat_template_kwargs"] as? [String: String])?["reasoning_effort"], "low")
-        XCTAssertNil(Thinking.requestFields(style: .levels, effort: .high)["thinking_budget"])
-        // Inkling 2: "none" turns thinking off.
-        let inkling = #"{%- set effort_map = {"none": 0.0, "low": 0.2} -%}{{ reasoning_effort }}"#
-        XCTAssertEqual(Thinking.style(chatTemplate: inkling), .levelsWithNone)
-        XCTAssertEqual(Thinking.style(chatTemplate: #"{# {"none": 1} #}{% set x = {"none": 0} %}Reasoning: {{ reasoning_effort }}"#), .levels,
+        XCTAssertEqual(effort(.standard, .medium), "medium")
+        XCTAssertEqual(effort(.standard, .off), "low", "gpt-oss can't turn it off")
+        XCTAssertNil(Thinking.requestFields(style: .levels(.standard), effort: .high)["thinking_budget"])
+    }
+
+    private func effort(_ names: EffortLevels, _ e: ThinkingEffort) -> String? {
+        (Thinking.requestFields(style: .levels(names), effort: e)["chat_template_kwargs"] as? [String: Any])?["reasoning_effort"] as? String
+    }
+
+    /// Inkling 2: an effort map with "none".
+    func testInklingLevels() {
+        let inkling = #"{%- set effort_map = {"none": 0.0, "minimal": 0.1, "low": 0.2, "medium": 0.7, "high": 0.9, "xhigh": 0.99, "max": 0.99} -%}{{ reasoning_effort }}"#
+        guard case .levels(let names) = Thinking.style(chatTemplate: inkling) else { return XCTFail("levels") }
+        XCTAssertEqual(ThinkingEffort.allCases.map { effort(names, $0) }, ["none", "low", "medium", "high"])
+        XCTAssertNil((Thinking.requestFields(style: .levels(names), effort: .off)["chat_template_kwargs"] as? [String: Any])?["enable_thinking"])
+        XCTAssertEqual(Thinking.style(chatTemplate: #"{# {"none": 1} #}{% set x = {"none": 0} %}Reasoning: {{ reasoning_effort }}"#), .levels(.standard),
                        "a \"none\" key that isn't an effort level")
-        XCTAssertEqual((Thinking.requestFields(style: .levelsWithNone, effort: .off)["chat_template_kwargs"] as? [String: String])?["reasoning_effort"], "none")
-        XCTAssertEqual((Thinking.requestFields(style: .levelsWithNone, effort: .high)["chat_template_kwargs"] as? [String: String])?["reasoning_effort"], "high")
+    }
+
+    /// Qwen4: xhigh, high, low and off, and "medium" is an error.
+    func testQwen4Levels() {
+        let qwen4 = "{%- if reasoning_effort is not none and reasoning_effort not in ('xhigh', 'high', 'low', 'off') -%}{{ raise_exception('x') }}{%- endif -%}{%- if enable_thinking -%}{%- endif -%}"
+        guard case .levels(let names) = Thinking.style(chatTemplate: qwen4) else { return XCTFail("levels") }
+        XCTAssertEqual(ThinkingEffort.allCases.map { effort(names, $0) }, ["off", "low", "high", "xhigh"])
+        let off = Thinking.requestFields(style: .levels(names), effort: .off)["chat_template_kwargs"] as? [String: Any]
+        XCTAssertEqual(off?["enable_thinking"] as? Bool, false, "the template refuses enable_thinking=true with off")
+        XCTAssertNil((Thinking.requestFields(style: .levels(names), effort: .low)["chat_template_kwargs"] as? [String: Any])?["enable_thinking"])
     }
 }
