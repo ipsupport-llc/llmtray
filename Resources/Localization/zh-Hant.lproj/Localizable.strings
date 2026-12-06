@@ -32,7 +32,7 @@
 "%@ didn't download: %@" = "%@ 未下載：%@";
 "%@ from cache" = "%@（來自快取）";
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ 是一個指向目前無法使用之資料夾的連結：請連接其磁碟，或移除該連結。";
-"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ 已受限制：請在 huggingface.co/%@ 接受其授權，然後在「設定 → Models」新增 Hugging Face 代幣。";
+"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ 受限存取：請先在 huggingface.co/%@ 接受其授權，然後在「設定」→「模型」中加入 Hugging Face 代幣。";
 "%@ is on in this chat: you'll be asked before each call." = "%@ 已在此聊天中開啟：每次呼叫前都會先詢問你。";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ 不是 LLMTray 的連結，已保留原樣。";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ 尚未下載 — 請在「設定」中重新啟用影像生成功能。";
@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta：包含仍在測試中的功能的預先發行版本，以及來自 mlx-lm 的 Beta 分支的執行階段更新。切換回 Stable 不會將已安裝的 Beta 降級；下一個 Stable 發行版本會取代它。";
 "Beta: pre-release builds with features still being tested." = "Beta：預覽版本，功能仍在測試中。";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "比建議的更大：回答更佳但較慢，且留給其他應用的記憶體較少。";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "會從 ipsupport.us 的版本帶入對話、專案、個人檔案、圖片、音樂、語音與 embedding 模型，以及設定（請先將該版本退出）。此處的對話與模型會保留；其設定會取代這裡的設定。這些模型不會佔用額外磁碟空間。聊天模型仍會放在您的 models 資料夾：可於「設定 › Models」中選擇。";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "匯入來自 ipsupport.us 版本的對話、專案、描述檔、影像、音樂、語音與嵌入模型，以及設定（請先結束該版本）。此處的對話和模型會保留；其設定會取代這裡的設定。模型不會額外占用磁碟空間。聊天模型會保留在你的模型檔案夾中：請在「設定」›「模型」中選取。";
 "Browse Hugging Face…" = "瀏覽 Hugging Face…";
 "Browse Models…" = "瀏覽模型⋯";
 "Built into macOS · LLMTray's chat only" = "macOS 內建 · 僅限 LLMTray 的聊天";
@@ -574,8 +574,8 @@
 "GPU memory limit" = "GPU 記憶體上限";
 "GPU memory the model server leaves alone beside the weights, for activations and macOS. The shares below split what's left after it." = "模型伺服端除權重外為啟動與 macOS 保留的 GPU 記憶體。下列比例將把剩餘部分分配。";
 "Gated: accept its license on Hugging Face and save a token in Settings › Models first." = "受限制：請先在 Hugging Face 接受其授權並於 設定 › 模型 中儲存 token。";
-"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "受限制：請在該模型的 Hugging Face 頁面接受授權，並在「設定 → Models」新增代幣。";
-"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "受限制：請在該模型的 Hugging Face 頁面申請存取（由作者審核），並在「設定 → Models」新增代幣。";
+"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "受限存取：請在其 Hugging Face 頁面接受授權，並在「設定」→「模型」中加入代幣。";
+"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "受限存取：請在其 Hugging Face 頁面申請存取權（由作者審核），並在「設定」→「模型」中加入代幣。";
 "General" = "一般";
 "Generate" = "生成";
 "Generate an image: a lighthouse at dawn, in watercolor" = "產生影像：黎明的燈塔，水彩風格";
@@ -629,7 +629,7 @@
 "How?" = "如何做？";
 "Hugging Face answered HTTP %d for %@." = "Hugging Face 對 %2$@ 回應 HTTP %1$d。";
 "Hugging Face can't be reached from this network, and %@ has no copy on Kaggle to download instead." = "此網路無法連線到 Hugging Face，而 %@ 在 Kaggle 上也沒有可供改從那裡下載的副本。";
-"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face 拒絕 %@（HTTP %d）：可能受限制、私人或不存在。若為受限制，請在 huggingface.co/%@ 接受授權，並在「設定 → Models」檢查代幣。";
+"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face 拒絕了 %@（HTTP %d）：它可能受限存取、設為私人，或不存在。如果它受限存取，請先在 huggingface.co/%@ 接受其授權，並檢查「設定」→「模型」中的代幣。";
 "Hugging Face stopped answering during the download. %@ has a copy on Kaggle: choose Kaggle first in Settings → Models to take it from there." = "Hugging Face 在下載期間停止回應。%@ 在 Kaggle 上有副本：請在「設定」→「模型」中先選擇 Kaggle，改從那裡下載。";
 "Hugging Face token" = "Hugging Face 代幣";
 "Hugging Face, Kaggle if it can't be reached" = "Hugging Face，無法連線時改用 Kaggle";
@@ -951,7 +951,7 @@
 "Only for gated or private Kaggle models: accept the model's terms on its Kaggle page, then paste an API token (or username:key from kaggle.json) here. Public models, LLMTray's own among them, need none. Kept in your Keychain, sent only to kaggle.com." = "僅適用於受限或私人 Kaggle 模型：請先在該模型的 Kaggle 頁面接受條款，然後在此貼上 API token（或 kaggle.json 中的 username:key）。公開模型不需要，LLMTray 自有模型也不需要。會儲存在你的鑰匙圈中，且只會傳送到 kaggle.com。";
 "Only if you want: chats get it first, it never expires, and learning never changes it. It stays on this computer." = "僅在你想要時填寫：聊天會優先取得此內容，它永不過期，且學習永遠不會變更它。它會留在這部電腦上。";
 "Only in the packaged app (not when run from a build folder)." = "僅限封裝後的 App（在建置資料夾執行時不適用）。";
-"Only the tab's title and address: for its text, turn on View › Developer › Allow JavaScript from Apple Events in %@." = "只有分頁的標題和位址：若要取得其文字，請在 %@ 中開啟「顯示」›「開發」›「Allow JavaScript from Apple Events」。";
+"Only the tab's title and address: for its text, turn on View › Developer › Allow JavaScript from Apple Events in %@." = "只能取得分頁標題和位址；若要取得其文字內容，請在 %@ 中開啟「顯示」›「開發者」›「允許來自 Apple Events 的 JavaScript」。";
 "Only this Mac can connect now (local network access is off), so no client is asked for the key." = "目前只有這台 Mac 可以連線（區域網路取用已關閉），因此不會要求任何用戶端提供金鑰。";
 "Only this Mac can use the server" = "僅此 Mac 可使用伺服器";
 "Only turbo has this knob: sft has no song planner to vary." = "僅 turbo 有此旋鈕：sft 無歌曲規劃器可變化。";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "讀取它們的該模型";
 "The model's license, from its card." = "模型的授權，來自其說明卡。";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "該模型、其語音 tokenizer 與俄文重音字典：位於模型檔案夾中的 %@。Chatterbox（Resemble AI）與 ruaccent 採用 MIT 授權；來自 CosyVoice2 的語音 tokenizer 採用 Apache-2.0 授權。";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "models 資料夾目前無法使用 — 磁碟是否已連接？請於「設定 → Models」中重新選擇。";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "模型檔案夾無法使用——它所在的磁碟有連接嗎？請在「設定」→「模型」中重新選取。";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "先前提示快取最多可佔的空間（設定檔的「Prompt cache」大小也會作為上限）。快取越大可讓長對話與 agents 更流暢；太大則會留不到空間給正在讀取的提示。";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "附註在聊天提示中最多可使用的量。已釘選的附註和你明確表示的偏好會優先，其他則依最近程度排列。";
 "The music draft above is open: Generate or Skip it to keep chatting." = "上方的音樂草稿已開啟：請生成或略過以繼續聊天。";
@@ -1576,7 +1576,7 @@
 "Used by image generation, music and voice, which download them. They're kept in the models folder too, under their Hugging Face names." = "影像生成、音樂和語音會使用並下載它們。它們也會以各自在 Hugging Face 上的名稱保留在模型檔案夾中。";
 "Uses the internet" = "會使用網際網路";
 "Verbose server logging" = "詳細伺服器記錄";
-"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "因為已啟用詳細伺服器記錄，日誌中包含您的對話，因此不會自動附上。若要附上，請在「設定 › Server」關閉詳細記錄，重新啟動伺服器並重現問題。";
+"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "詳細伺服器記錄先前已開啟，因此記錄中包含你的聊天內容：不會附上。若要包含該記錄，請在「設定」›「伺服器」中關閉詳細記錄，重新啟動伺服器後再重現問題。";
 "Version" = "版本";
 "Version %@" = "版本 %@";
 "View model card" = "檢視模型卡。";

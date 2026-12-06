@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta: versões de pré-lançamento com recursos ainda em teste e atualizações de runtime do ramo beta do mlx-lm. Voltar para Stable não rebaixa uma beta instalada; a próxima versão estável a substitui.";
 "Beta: pre-release builds with features still being tested." = "Beta: builds pré‑lançamento com recursos em teste.";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "Maior que o recomendado: respostas melhores, porém mais lento e com menos memória disponível para outros apps.";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Importa as conversas, projetos, perfis, os modelos de imagem, música, voz e embedding e as configurações da versão de ipsupport.us (feche-a primeiro). As conversas e modelos daqui permanecem; as configurações dela substituem estas. Os modelos não ocupam espaço adicional. Modelos de conversa ficam na sua pasta de modelos: escolha-a em Ajustes › Models.";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Importa as conversas, os projetos, os perfis, os modelos de imagem, música, voz e embedding e os ajustes da versão de ipsupport.us (feche-a primeiro). As conversas e os modelos daqui permanecem; os ajustes dela substituem os daqui. Os modelos não ocupam espaço extra em disco. Os modelos de chat ficam na sua pasta de modelos: escolha-a em Ajustes › Modelos.";
 "Browse Hugging Face…" = "Explorar Hugging Face…";
 "Browse Models…" = "Explorar Modelos…";
 "Built into macOS · LLMTray's chat only" = "Integrado ao macOS · apenas no Chat do LLMTray";
@@ -573,7 +573,7 @@
 "Full" = "Completo";
 "GPU memory limit" = "Limite de memória da GPU";
 "GPU memory the model server leaves alone beside the weights, for activations and macOS. The shares below split what's left after it." = "Memória GPU que o servidor de modelo deixa livre além dos pesos, para ativações e macOS. As parcelas abaixo dividem o que sobra depois disso.";
-"Gated: accept its license on Hugging Face and save a token in Settings › Models first." = "Gated: aceite a licença no Hugging Face e salve um token em Ajustes › Models primeiro.";
+"Gated: accept its license on Hugging Face and save a token in Settings › Models first." = "Restrito: primeiro, aceite a licença dele no Hugging Face e salve um token em Ajustes › Modelos.";
 "Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "Restrito: aceite a licença na página do modelo no Hugging Face e adicione um token em Ajustes → Modelos.";
 "Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "Restrito: solicite acesso na página do modelo no Hugging Face (os autores fazem a revisão) e adicione um token em Ajustes → Modelos.";
 "General" = "Geral";
@@ -681,10 +681,10 @@
 "It had no settings of its own to bring; the ones here were kept." = "Não havia configurações próprias para importar; as daqui foram mantidas.";
 "It is being set up or updated. Try again once that's done." = "Está sendo configurado ou atualizado. Tente novamente quando terminar.";
 "Items go to the Trash, not deleted. To put them back, use Undo here or in Settings: Finder's Put Back doesn't know their folder." = "Os itens vão para a Lixeira, não são apagados. Para restaurá‑los, use Desfazer aqui ou em Ajustes: o Colocar de Volta do Finder não conhece a pasta deles.";
-"Its Default profile is in Settings › Profiles as “Default (ipsupport.us)”: yours here was changed, so it was kept." = "O perfil Default está em Ajustes › Profiles como “Default (ipsupport.us)”: o seu aqui foi alterado, então foi preservado.";
+"Its Default profile is in Settings › Profiles as “Default (ipsupport.us)”: yours here was changed, so it was kept." = "O perfil Default dele está em Ajustes › Perfis como “Default (ipsupport.us)”: o seu aqui foi alterado, então foi mantido.";
 "Its chats stay, back among the recents; the project's instructions and files are deleted." = "As conversas permanecem, de volta entre as recentes; as instruções e arquivos do projeto são excluídos.";
 "Its memory, in GB." = "Memória instalada, em GB.";
-"Its settings came too; a Hugging Face token has to be entered again in Settings › Models." = "Também vieram as configurações dela; é preciso inserir novamente um token Hugging Face em Ajustes › Models.";
+"Its settings came too; a Hugging Face token has to be entered again in Settings › Models." = "Os ajustes dela também foram importados; o token do Hugging Face precisa ser inserido novamente em Ajustes › Modelos.";
 "Its settings were the same as these already." = "As configurações dela já eram iguais a estas.";
 "Its settings weren't imported: that isn't %@ in ~/Library/Preferences." = "As configurações dela não foram importadas: %@ não está em ~/Library/Preferences.";
 "KGAT_… / username:key" = "KGAT_… / username:key";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "O modelo que as lê";
 "The model's license, from its card." = "A licença do modelo, conforme o cartão do modelo.";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "O modelo, seu tokenizador de fala e o dicionário de acentos do russo: %@ na Pasta de modelos. Chatterbox (Resemble AI) e ruaccent usam a licença MIT; o tokenizador de fala, do CosyVoice2, usa Apache-2.0.";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "A pasta models não está disponível — o disco está conectado? Escolha-a novamente em Ajustes → Models.";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "A pasta de modelos não está disponível — o disco dela está conectado? Escolha-a novamente em Ajustes → Modelos.";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "O máximo que o cache de prompts anteriores pode ocupar (o tamanho do Cache de prompt do perfil também é um limite). Mais espaço acelera conversas longas e agentes; espaço demais não deixa margem para o prompt que está sendo lido.";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "O máximo que as notas ocupam no prompt de um chat. Notas fixadas e suas preferências declaradas vão primeiro; depois, o restante por ordem de recência.";
 "The music draft above is open: Generate or Skip it to keep chatting." = "O rascunho de música acima está aberto: gere ou pule para continuar no chat.";
@@ -1576,7 +1576,7 @@
 "Used by image generation, music and voice, which download them. They're kept in the models folder too, under their Hugging Face names." = "Usado pela geração de imagens, música e voz, que fazem o download deles. Eles também são mantidos na pasta de modelos, com seus nomes do Hugging Face.";
 "Uses the internet" = "Usa a internet";
 "Verbose server logging" = "Registro detalhado do servidor";
-"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "O registro detalhado do servidor estava ativado, então o log contém suas conversas: ele não está anexado. Para incluí‑lo, desative o registro detalhado em Ajustes › Server, reinicie o servidor e reproduza o problema.";
+"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "O registro detalhado do servidor estava ativado, então o log contém suas conversas: ele não foi anexado. Para incluí-lo, desative o registro detalhado em Ajustes › Servidor, reinicie o servidor e reproduza o problema.";
 "Version" = "Versão";
 "Version %@" = "Versão %@";
 "View model card" = "Veja o cartão do modelo.";

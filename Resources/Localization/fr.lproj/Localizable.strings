@@ -32,7 +32,7 @@
 "%@ didn't download: %@" = "%@ n’a pas été téléchargé : %@";
 "%@ from cache" = "%@ depuis le cache";
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ est un alias vers un dossier qui n’est pas disponible : connectez son disque ou supprimez l’alias.";
-"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ est restreint : acceptez sa licence sur huggingface.co/%@, puis ajoutez un token Hugging Face dans Réglages → Models.";
+"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ est soumis à restriction : acceptez sa licence sur huggingface.co/%@, puis ajoutez un token Hugging Face dans Réglages › Modèles.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ est activé dans ce chat : confirmation vous sera demandée avant chaque appel.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ n’est pas le lien de LLMTray, il a donc été laissé tel quel.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ n’est pas encore téléchargé — réactivez la génération d’images dans Réglages.";
@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta : versions préliminaires avec des fonctionnalités encore en test, et mises à jour du runtime depuis la branche beta de mlx-lm. Revenir à Stable ne rétrograde pas une version beta installée ; la prochaine version stable la remplacera.";
 "Beta: pre-release builds with features still being tested." = "Beta : versions préliminaires avec fonctionnalités encore testées.";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "Plus grand que la taille recommandée : meilleures réponses, mais plus lent et laisse moins de mémoire aux autres apps.";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Importe les conversations, projets, profils, ainsi que les modèles image, musique, voix et embedding et les réglages de la version depuis ipsupport.us (quittez-la d’abord). Les conversations et modèles présents restent ; ses réglages remplacent ceux-ci. Les modèles n’occupent pas d’espace disque supplémentaire. Les modèles de conversation restent dans votre dossier de modèles : choisissez-le dans Réglages › Models.";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Importe les conversations, projets, profils, les modèles d’image, de musique, de voix et d’embedding, ainsi que les réglages de la version de ipsupport.us (quittez-la d’abord). Les conversations et modèles d’ici restent en place ; ses réglages remplacent ceux-ci. Les modèles n’occupent pas d’espace disque supplémentaire. Les modèles de chat restent dans votre dossier des modèles : choisissez-le dans Réglages › Modèles.";
 "Browse Hugging Face…" = "Parcourir Hugging Face…";
 "Browse Models…" = "Parcourir les modèles…";
 "Built into macOS · LLMTray's chat only" = "Intégré à macOS · Chat de LLMTray uniquement";
@@ -574,8 +574,8 @@
 "GPU memory limit" = "Limite de mémoire GPU";
 "GPU memory the model server leaves alone beside the weights, for activations and macOS. The shares below split what's left after it." = "Mémoire GPU que le serveur de modèle laisse libre en dehors des poids, pour les activations et macOS. Les parts ci‑dessous partagent ce qui reste.";
 "Gated: accept its license on Hugging Face and save a token in Settings › Models first." = "Accès restreint : acceptez d’abord sa licence sur Hugging Face et enregistrez un token dans Réglages › Modèles.";
-"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "Restreint : acceptez sa licence sur sa page Hugging Face, puis ajoutez un token dans Réglages → Models.";
-"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "Restreint : demandez l’accès sur sa page Hugging Face (les auteurs l’examinent), puis ajoutez un token dans Réglages → Models.";
+"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "Soumis à restriction : acceptez sa licence sur sa page Hugging Face, puis ajoutez un token dans Réglages › Modèles.";
+"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "Soumis à restriction : demandez l’accès sur sa page Hugging Face (les auteurs l’examinent), puis ajoutez un token dans Réglages › Modèles.";
 "General" = "Général";
 "Generate" = "Générer";
 "Generate an image: a lighthouse at dawn, in watercolor" = "Générer une image : un phare à l’aube, en aquarelle";
@@ -629,7 +629,7 @@
 "How?" = "Comment ?";
 "Hugging Face answered HTTP %d for %@." = "Hugging Face a répondu HTTP %d pour %@.";
 "Hugging Face can't be reached from this network, and %@ has no copy on Kaggle to download instead." = "Hugging Face est inaccessible sur ce réseau, et %@ n’a pas de copie sur Kaggle à télécharger à la place.";
-"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face a refusé %@ (HTTP %d) : il est restreint, privé ou n’existe pas. Si c’est restreint, acceptez sa licence sur huggingface.co/%@ et vérifiez le token dans Réglages → Models.";
+"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face a refusé %@ (HTTP %d) : il est soumis à restriction ou privé, ou il n’existe pas. S’il est soumis à restriction, acceptez sa licence sur huggingface.co/%@ et vérifiez le token dans Réglages › Modèles.";
 "Hugging Face stopped answering during the download. %@ has a copy on Kaggle: choose Kaggle first in Settings → Models to take it from there." = "Hugging Face a cessé de répondre pendant le téléchargement. %@ a une copie sur Kaggle : choisissez d’abord Kaggle dans Réglages → Modèles pour le télécharger depuis Kaggle.";
 "Hugging Face token" = "Token Hugging Face";
 "Hugging Face, Kaggle if it can't be reached" = "Hugging Face, Kaggle s’il est inaccessible";
@@ -681,7 +681,7 @@
 "It had no settings of its own to bring; the ones here were kept." = "Elle n’avait pas de réglages à importer ; ceux présents ont été conservés.";
 "It is being set up or updated. Try again once that's done." = "Il est en cours d’installation ou de mise à jour. Réessayez une fois terminé.";
 "Items go to the Trash, not deleted. To put them back, use Undo here or in Settings: Finder's Put Back doesn't know their folder." = "Les éléments vont à la Corbeille, ils ne sont pas supprimés. Pour les remettre, utilisez Annuler ici ou dans Réglages : Put Back de Finder ne connaît pas leur dossier.";
-"Its Default profile is in Settings › Profiles as “Default (ipsupport.us)”: yours here was changed, so it was kept." = "Son profil Default se trouve dans Réglages › Profiles sous « Default (ipsupport.us) » : le vôtre ici avait été modifié, il a donc été conservé.";
+"Its Default profile is in Settings › Profiles as “Default (ipsupport.us)”: yours here was changed, so it was kept." = "Son profil Default se trouve dans Réglages › Profils sous le nom « Default (ipsupport.us) » : le vôtre ici a été modifié, il a donc été conservé.";
 "Its chats stay, back among the recents; the project's instructions and files are deleted." = "Ses conversations restent, de retour parmi les récents ; les instructions et fichiers du projet sont supprimés.";
 "Its memory, in GB." = "Mémoire disponible, en Go.";
 "Its settings came too; a Hugging Face token has to be entered again in Settings › Models." = "Ses réglages ont aussi été importés ; un token Hugging Face doit être saisi à nouveau dans Réglages › Modèles.";
@@ -951,7 +951,7 @@
 "Only for gated or private Kaggle models: accept the model's terms on its Kaggle page, then paste an API token (or username:key from kaggle.json) here. Public models, LLMTray's own among them, need none. Kept in your Keychain, sent only to kaggle.com." = "Seulement pour les modèles Kaggle soumis à des restrictions d’accès ou privés : acceptez les conditions du modèle sur sa page Kaggle, puis collez ici un jeton API (ou username:key depuis kaggle.json). Les modèles publics, y compris ceux de LLMTray, n’en ont pas besoin. Conservé dans votre Trousseau, envoyé uniquement à kaggle.com.";
 "Only if you want: chats get it first, it never expires, and learning never changes it. It stays on this computer." = "Seulement si vous le souhaitez : les chats le reçoivent en premier, il n’expire jamais et l’apprentissage ne le modifie jamais. Il reste sur cet ordinateur.";
 "Only in the packaged app (not when run from a build folder)." = "Uniquement dans l’appli empaquetée (pas lorsque lancée depuis un dossier de build).";
-"Only the tab's title and address: for its text, turn on View › Developer › Allow JavaScript from Apple Events in %@." = "Seulement le titre et l’adresse de l’onglet : pour son texte, activez Présentation › Développeur › Allow JavaScript from Apple Events dans %@.";
+"Only the tab's title and address: for its text, turn on View › Developer › Allow JavaScript from Apple Events in %@." = "Seulement le titre et l’adresse de l’onglet : pour son texte, activez Présentation › Développement › Autoriser JavaScript à partir d’événements Apple dans %@.";
 "Only this Mac can connect now (local network access is off), so no client is asked for the key." = "Seul Ce Mac peut se connecter pour le moment (l’accès au réseau local est désactivé), donc aucune clé n’est demandée aux clients.";
 "Only this Mac can use the server" = "Seul ce Mac peut utiliser le serveur";
 "Only turbo has this knob: sft has no song planner to vary." = "Seul turbo possède ce réglage : sft n’a pas de planificateur de chanson.";
@@ -1334,7 +1334,7 @@
 "The + menu can show the model a window or the whole screen -- you pick it in the system's picker, and one picture is taken, nothing more -- or the page open in your browser (its title, address and text; macOS asks once per browser). A model that can't see images gets the text, read on this Mac." = "Le menu + peut montrer au modèle une fenêtre ou l’écran entier — vous le choisissez dans le sélecteur du système, et une seule image est prise, rien de plus — ou la page ouverte dans votre navigateur (son titre, son adresse et son texte ; macOS le demande une fois par navigateur). Un modèle qui ne peut pas voir les images reçoit le texte, lu sur Ce Mac.";
 "The + menu can show the model a window or the whole screen: you pick it in the system's picker, and one picture is taken, nothing more. A model that can't see images gets the text in it, read on this Mac." = "Le menu + peut montrer au modèle une fenêtre ou l’écran entier : vous le choisissez dans le sélecteur du système, et une seule image est prise, rien de plus. Un modèle qui ne peut pas voir les images reçoit le texte qu’il contient, lu sur Ce Mac.";
 "The App Store couldn't confirm the purchase." = "L’App Store n’a pas pu confirmer l’achat.";
-"The App Store version of LLMTray is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "La version App Store de LLMTray est ouverte. Quittez-la d’abord (icône de la barre des menus › Quit), puis rouvrez celle-ci : les deux utiliseraient le même port et chargeraient les modèles deux fois.";
+"The App Store version of LLMTray is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "La version App Store de LLMTray est ouverte. Quittez-la d’abord (son icône dans la barre des menus › Quitter), puis rouvrez celle-ci : les deux utiliseraient le même port et chargeraient les modèles deux fois.";
 "The JSON a server's README gives, with \"mcpServers\". Each server is added switched off, to review before it runs." = "Le JSON fourni par le README d’un serveur, avec « mcpServers ». Chaque serveur est ajouté désactivé, pour vérification avant exécution.";
 "The Keychain refused to remove the token." = "Le trousseau a refusé de supprimer le token.";
 "The Keychain refused to save the token." = "Le trousseau a refusé d’enregistrer le token.";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "Le modèle qui les lit";
 "The model's license, from its card." = "La licence du modèle, depuis sa fiche.";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "Le modèle, son tokeniseur de parole et le dictionnaire d’accentuation russe : %@ dans le Dossier des modèles. Chatterbox (Resemble AI) et ruaccent sont sous licence MIT ; le tokeniseur de parole, issu de CosyVoice2, est sous licence Apache-2.0.";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "Le dossier Models n’est pas disponible — le disque est‑il connecté ? Choisissez‑le à nouveau dans Réglages → Models.";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "Le dossier des modèles n’est pas disponible — son disque est-il connecté ? Sélectionnez-le à nouveau dans Réglages › Modèles.";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "Maximum que peut prendre le cache des prompts antérieurs (la taille de cache de prompt du profil est aussi un plafond). Plus améliore la vitesse des longues conversations et des agents ; trop empêche de laisser de la place pour le prompt en cours de lecture.";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "Le maximum que les notes peuvent prendre dans le prompt d’un chat. Les notes épinglées et vos préférences déclarées passent d’abord, puis le reste selon leur récence.";
 "The music draft above is open: Generate or Skip it to keep chatting." = "Le brouillon de musique ci-dessus est ouvert : générez-le ou passez-le pour continuer à discuter.";
@@ -1446,7 +1446,7 @@
 "The speech recognizer stopped: %@" = "Le système de reconnaissance vocale s’est arrêté : %@";
 "The suggestions for this Mac are already here. Browse Hugging Face for another model." = "Les suggestions pour ce Mac sont déjà ici. Parcourez Hugging Face pour un autre modèle.";
 "The tips aren't available right now." = "Les pourboires ne sont pas disponibles pour le moment.";
-"The version of LLMTray from ipsupport.us is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "La version de LLMTray depuis ipsupport.us est ouverte. Quittez-la d’abord (icône de la barre des menus › Quit), puis rouvrez celle-ci : les deux utiliseraient le même port et chargeraient les modèles deux fois.";
+"The version of LLMTray from ipsupport.us is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "La version de LLMTray provenant de ipsupport.us est ouverte. Quittez-la d’abord (son icône dans la barre des menus › Quitter), puis rouvrez celle-ci : les deux utiliseraient le même port et chargeraient les modèles deux fois.";
 "The voice couldn't open the audio output." = "La voix n’a pas pu ouvrir la sortie audio.";
 "The voice couldn't open the audio output: %@" = "La voix n’a pas pu ouvrir la sortie audio : %@";
 "The voice failed: %@" = "La voix a échoué : %@";
@@ -1576,7 +1576,7 @@
 "Used by image generation, music and voice, which download them. They're kept in the models folder too, under their Hugging Face names." = "Utilisé par la Génération d’images, la musique et la voix, qui les téléchargent. Ils sont aussi conservés dans le Dossier des modèles, sous leurs noms Hugging Face.";
 "Uses the internet" = "Utilise Internet";
 "Verbose server logging" = "Journalisation détaillée du serveur";
-"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "La journalisation détaillée du serveur était activée, donc le journal contient vos conversations : il n’est pas joint. Pour l’inclure, désactivez la journalisation détaillée dans Réglages › Server, redémarrez le serveur et reproduisez le problème.";
+"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "La journalisation détaillée du serveur était activée ; le journal contient donc vos conversations : il n’est pas joint. Pour l’inclure, désactivez la journalisation détaillée dans Réglages › Serveur, redémarrez le serveur et reproduisez le problème.";
 "Version" = "Version";
 "Version %@" = "Version %@";
 "View model card" = "Afficher la fiche du modèle.";

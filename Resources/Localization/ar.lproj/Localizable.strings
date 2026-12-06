@@ -32,7 +32,7 @@
 "%@ didn't download: %@" = "لم يتم تنزيل %@: %@";
 "%@ from cache" = "%@ من الذاكرة المؤقتة";
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "‏%@ رابط لمجلد غير متاح: صِل القرص الخاص به، أو أزل الرابط.";
-"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ مُقيَّد: اقبل ترخيصه على huggingface.co/%@، ثم أضف رمز Hugging Face في الإعدادات → Models.";
+"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ مقيّد: اقبل ترخيصه على huggingface.co/%@، ثم أضف رمز Hugging Face في «الإعدادات ← النماذج».";
 "%@ is on in this chat: you'll be asked before each call." = "%@ قيد التشغيل في هذه الدردشة: سيُطلب منك التأكيد قبل كل استدعاء.";
 "%@ isn't LLMTray's link, so it was left as it is." = "الرمز %@ ليس رابطًا لـ LLMTray، لذا تُرك كما هو.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "لم يتم تنزيل %@ بعد — أعد تمكين توليد الصور في الإعدادات.";
@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta: إصدارات ما قبل الطرح تتضمن ميزات لا تزال قيد الاختبار، وتحديثات وقت التشغيل من فرع Beta في mlx-lm. لا يؤدي الرجوع إلى Stable إلى خفض إصدار Beta مثبّت؛ سيستبدله الإصدار Stable التالي.";
 "Beta: pre-release builds with features still being tested." = "Beta: إصدارات ما قبل النشر مع ميزات لا تزال قيد الاختبار.";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "أكبر من الموصى به: إجابات أفضل، لكن أبطأ ويترك ذاكرة أقل للتطبيقات الأخرى.";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "ينقل المحادثات والمشاريع والملفات الشخصية ونماذج الصورة والموسيقى والصوت والتضمين وإعدادات النسخة من ipsupport.us (أغلقها أولاً). تبقى المحادثات والنماذج الموجودة هنا؛ إعداداته هي التي سيتم استبدالها. النماذج لا تتطلب مساحة قرص إضافية. تظل نماذج المحادثة في مجلد النماذج الخاص بك: اختره في الإعدادات › Models.";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "ينقل الدردشات والمشاريع والملفات الشخصية ونماذج الصور والموسيقى والصوت والتضمين وإعدادات الإصدار من ipsupport.us ‏(أغلقه أولًا). تبقى الدردشات والنماذج الموجودة هنا كما هي؛ وتستبدل إعداداته الإعدادات الحالية. لا تشغل النماذج أي مساحة إضافية على القرص. تبقى نماذج الدردشة في مجلد النماذج: اختره في «الإعدادات › النماذج».";
 "Browse Hugging Face…" = "تصفّح Hugging Face…";
 "Browse Models…" = "تصفح النماذج…";
 "Built into macOS · LLMTray's chat only" = "مضمّن في macOS · للدردشة في LLMTray فقط";
@@ -574,8 +574,8 @@
 "GPU memory limit" = "حد ذاكرة GPU";
 "GPU memory the model server leaves alone beside the weights, for activations and macOS. The shares below split what's left after it." = "ذاكرة GPU التي يتركها خادم النموذج دون مساس بجانب الأوزان، للاشتغالات ونظام macOS. الحصص أدناه تقسم ما تبقى بعد ذلك.";
 "Gated: accept its license on Hugging Face and save a token in Settings › Models first." = "مقيّد: اقبل ترخيصه على Hugging Face واحفظ رمزًا في الإعدادات › النماذج أولًا.";
-"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "مقيَّد: اقبل ترخيصه في صفحته على Hugging Face، ثم أضف رمزًا في الإعدادات → Models.";
-"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "مقيَّد: اطلب الوصول من صفحته على Hugging Face (يقوم المؤلفون بمراجعته)، ثم أضف رمزًا في الإعدادات → Models.";
+"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "مقيّد: اقبل ترخيصه في صفحته على Hugging Face، وأضف رمزًا في «الإعدادات ← النماذج».";
+"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "مقيّد: اطلب الوصول في صفحته على Hugging Face ‏(يراجعه المؤلفون)، وأضف رمزًا في «الإعدادات ← النماذج».";
 "General" = "عام";
 "Generate" = "إنشاء";
 "Generate an image: a lighthouse at dawn, in watercolor" = "توليد صورة: منارة عند الفجر، بالألوان المائية";
@@ -629,7 +629,7 @@
 "How?" = "كيف؟";
 "Hugging Face answered HTTP %d for %@." = "أجاب Hugging Face برمز HTTP %d بالنسبة إلى %@.";
 "Hugging Face can't be reached from this network, and %@ has no copy on Kaggle to download instead." = "يتعذر الوصول إلى Hugging Face من هذه الشبكة، ولا توجد نسخة من %@ على Kaggle للتنزيل منها بدلًا من ذلك.";
-"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "رفض Hugging Face %@ (HTTP %d): قد يكون مقيَّدًا أو خاصًا أو غير موجود. إذا كان مقيَّدًا، اقبل ترخيصه على huggingface.co/%@ وتحقق من الرمز في الإعدادات → Models.";
+"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "رفض Hugging Face ‏%@ ‏(HTTP %d): إما أنه مقيّد أو خاص، أو غير موجود. إذا كان مقيّدًا، فاقبل ترخيصه على huggingface.co/%@ وتحقق من الرمز في «الإعدادات ← النماذج».";
 "Hugging Face stopped answering during the download. %@ has a copy on Kaggle: choose Kaggle first in Settings → Models to take it from there." = "توقف Hugging Face عن الاستجابة أثناء التنزيل. لدى %@ نسخة على Kaggle: اختر Kaggle أولاً في الإعدادات ← النماذج لأخذها من هناك.";
 "Hugging Face token" = "رمز Hugging Face";
 "Hugging Face, Kaggle if it can't be reached" = "Hugging Face، وKaggle إذا تعذر الوصول إليه";
@@ -717,9 +717,9 @@
 "LLMTray events" = "أحداث LLMTray";
 "LLMTray fetches it with the model it speeds up: download that model." = "يجلبه LLMTray مع النموذج الذي يسرّعه: نزّل ذلك النموذج.";
 "LLMTray is free: no subscriptions, no locked features. If it's useful to you, you can support its development." = "LLMTray مجاني: بلا اشتراكات ولا ميزات مقفلة. وإذا كان مفيدًا لك، فيمكنك دعم تطويره.";
-"LLMTray isn't allowed to read %@'s tab: turn it on in System Settings › Privacy & Security › Automation." = "لا يُسمح لـ LLMTray بقراءة علامة التبويب في %@: شغِّل ذلك في إعدادات النظام › الخصوصية والأمن › الأتمتة.";
-"LLMTray isn't allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone." = "لا يُسمح لـ LLMTray باستخدام الميكروفون. اسمح له من إعدادات النظام › الخصوصية والأمان › الميكروفون.";
-"LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone." = "غير مسموح لـ LLMTray باستخدام الميكروفون: إعدادات النظام > الخصوصية والأمن > الميكروفون.";
+"LLMTray isn't allowed to read %@'s tab: turn it on in System Settings › Privacy & Security › Automation." = "غير مسموح لـ LLMTray بقراءة علامة التبويب في %@: شغّل ذلك في «إعدادات النظام › الخصوصية والأمن › الأتمتة».";
+"LLMTray isn't allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone." = "غير مسموح لـ LLMTray باستخدام الميكروفون. اسمح له بذلك في «إعدادات النظام › الخصوصية والأمن › الميكروفون».";
+"LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone." = "غير مسموح لـ LLMTray باستخدام الميكروفون: «إعدادات النظام > الخصوصية والأمن > الميكروفون».";
 "LLMTray restarts now to load them." = "يعيد LLMTray التشغيل الآن لتحميلها.";
 "LLMTray status, indexing project files" = "حالة LLMTray، جارٍ فهرسة ملفات المشروع";
 "LLMTray — Chat" = "LLMTray — دردشة";
@@ -874,7 +874,7 @@
 "No chat model yet." = "لا يوجد نموذج دردشة بعد.";
 "No chats found" = "لم تُعثر على دردشات";
 "No details for this answer." = "لا توجد تفاصيل لهذه الإجابة.";
-"No embedding model: files are searched by their words. Download it in Settings > Files for search by meaning." = "لا يوجد نموذج تضمين: تُبحث الملفات بالكلمات. نزِّلَه من الإعدادات > Files للبحث بالمعنى.";
+"No embedding model: files are searched by their words. Download it in Settings > Files for search by meaning." = "لا يوجد نموذج تضمين: يُبحث في الملفات بحسب كلماتها. نزّله في «الإعدادات > الملفات» للبحث حسب المعنى.";
 "No files found in %@ on Kaggle." = "لم يتم العثور على ملفات في %@ على Kaggle.";
 "No files yet" = "لا توجد ملفات بعد";
 "No folder changes yet." = "لا توجد تغييرات في المجلد حتى الآن.";
@@ -951,7 +951,7 @@
 "Only for gated or private Kaggle models: accept the model's terms on its Kaggle page, then paste an API token (or username:key from kaggle.json) here. Public models, LLMTray's own among them, need none. Kept in your Keychain, sent only to kaggle.com." = "لنماذج Kaggle المقيّدة أو الخاصة فقط: اقبل شروط النموذج في صفحة Kaggle الخاصة به، ثم الصق هنا رمز API (أو username:key من kaggle.json). النماذج العامة، بما فيها نماذج LLMTray نفسها، لا تحتاج إلى ذلك. يُحفَظ في سلسلة المفاتيح لديك، ولا يُرسل إلا إلى kaggle.com.";
 "Only if you want: chats get it first, it never expires, and learning never changes it. It stays on this computer." = "اختياري فقط: تحصل عليه الدردشات أولًا، ولا تنتهي صلاحيته أبدًا، ولا يغيّره التعلم أبدًا. يبقى على هذا الكمبيوتر.";
 "Only in the packaged app (not when run from a build folder)." = "متاح فقط في التطبيق المعبأ (ليس عند التشغيل من مجلد build).";
-"Only the tab's title and address: for its text, turn on View › Developer › Allow JavaScript from Apple Events in %@." = "عنوان علامة التبويب وعنوانها فقط: للحصول على نصها، شغِّل «عرض › المطور › Allow JavaScript from Apple Events» في %@.";
+"Only the tab's title and address: for its text, turn on View › Developer › Allow JavaScript from Apple Events in %@." = "عنوان علامة التبويب وعنوانها فقط: للنص، شغّل «عرض › المطوّر › Allow JavaScript from Apple Events» في %@.";
 "Only this Mac can connect now (local network access is off), so no client is asked for the key." = "يمكن لهذا الـ Mac فقط الاتصال الآن (تم إيقاف الوصول إلى الشبكة المحلية)، لذلك لا يُطلب المفتاح من أي عميل.";
 "Only this Mac can use the server" = "هذا الـ Mac فقط يمكنه استخدام الخادم";
 "Only turbo has this knob: sft has no song planner to vary." = "هذا الضابط متاح فقط في turbo: sft لا يحتوي على مخطط أغاني للتغيير.";
@@ -1259,7 +1259,7 @@
 "Speaking" = "أتحدث";
 "Speculative decoding (MTP)" = "فك الترميز التخميني (MTP)";
 "Speech recognition" = "التعرّف على الكلام";
-"Speech recognition isn't allowed, or Siri and Dictation are off: System Settings > Keyboard > Dictation." = "التعرّف على الكلام غير مسموح به، أو أن Siri والإملاء متوقفان: إعدادات النظام > لوحة المفاتيح > الإملاء.";
+"Speech recognition isn't allowed, or Siri and Dictation are off: System Settings > Keyboard > Dictation." = "التعرّف على الكلام غير مسموح به، أو أن Siri والإملاء متوقفان: «إعدادات النظام > لوحة المفاتيح > الإملاء».";
 "Speed" = "السرعة";
 "Speeds up %@: fetched where LLMTray loads it from." = "يسرّع %@: يُجلب من المكان الذي يحمّله منه LLMTray.";
 "Spoken answers" = "الإجابات المنطوقة";
@@ -1311,7 +1311,7 @@
 "System" = "النظام";
 "System and private places (the home folder itself, Library, Applications, keys) are never shared." = "الأماكن النظامية والخاصة (مجلد المنزل نفسه، Library، Applications، keys) لا تُشارك أبداً.";
 "System prompt" = "موجه النظام";
-"System: the macOS voice for the answer's language, nothing to download (more voices in System Settings > Accessibility > Spoken Content). Chatterbox: a natural neural voice in 23 languages, Russian among them, that can imitate a voice from a short clip; runs on this Mac." = "النظام: صوت macOS للغة الإجابة، ولا حاجة إلى تنزيل أي شيء (يمكن العثور على مزيد من الأصوات في «إعدادات النظام» > «تسهيلات الاستخدام» > «المحتوى المنطوق»). Chatterbox: صوت عصبي طبيعي يدعم 23 لغة، منها الروسية، ويمكنه محاكاة صوت من مقطع قصير؛ ويعمل على هذا الـ Mac.";
+"System: the macOS voice for the answer's language, nothing to download (more voices in System Settings > Accessibility > Spoken Content). Chatterbox: a natural neural voice in 23 languages, Russian among them, that can imitate a voice from a short clip; runs on this Mac." = "النظام: صوت macOS للغة الإجابة، ولا حاجة إلى تنزيل أي شيء (المزيد من الأصوات في «إعدادات النظام > تسهيلات الاستخدام > المحتوى المنطوق»). Chatterbox: صوت عصبي طبيعي بـ23 لغة، منها الروسية، ويمكنه تقليد صوت من مقطع قصير؛ ويعمل على هذا الـ Mac.";
 "Tab %lld" = "التبويب %lld";
 "Talk with the model, hands free" = "تحدّث مع النموذج من دون استخدام اليدين";
 "Talk with the model: a voice conversation (Esc ends it)" = "تكلم مع النموذج: محادثة صوتية (ينهيها Esc)";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "النموذج الذي يقرؤها";
 "The model's license, from its card." = "ترخيص النموذج، من بطاقته.";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "النموذج، وspeech tokenizer الخاص به، وقاموس النبر الروسي: %@ في مجلد النماذج. Chatterbox ‏(Resemble AI) وruaccent مرخّصان بموجب MIT؛ أما speech tokenizer، من CosyVoice2، فمرخّص بموجب Apache-2.0.";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "مجلد النماذج غير متاح — هل تم توصيل قرصه؟ حدده مجدداً في الإعدادات → Models.";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "مجلد النماذج غير متاح — هل القرص المتصل به موصول؟ اختره مرة أخرى في «الإعدادات ← النماذج».";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "الحد الأقصى الذي قد تشغله ذاكرة التخزين المؤقت للمطالبات السابقة (حجم ذاكرة التخزين المؤقت للمطالبة في الملف الشخصي هو أيضاً حد أعلى). المزيد يجعل المحادثات الطويلة والوكيلات أسرع؛ الكثير يترك دون مساحة للمطالبة الجاري قراءتها.";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "أقصى مساحة تشغلها الملاحظات في مطالبة الدردشة. تأتي الملاحظات المثبّتة وتفضيلاتك المعلنة أولًا، ثم الباقي حسب حداثتها.";
 "The music draft above is open: Generate or Skip it to keep chatting." = "مسودة الموسيقى أعلاه مفتوحة: اضغط «إنشاء» أو «تخطى» لمتابعة الدردشة.";
@@ -1576,7 +1576,7 @@
 "Used by image generation, music and voice, which download them. They're kept in the models folder too, under their Hugging Face names." = "تستخدمها ميزة إنشاء الصور والموسيقى والصوت، وهي التي تنزّلها. وتُحفَظ أيضًا في مجلد النماذج، بأسمائها على Hugging Face.";
 "Uses the internet" = "يستخدم الإنترنت";
 "Verbose server logging" = "تسجيل مفصّل للخادم";
-"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "كان تسجيل الخادم التفصيلي مفعلًا، لذا السجل يحتوي محادثاتك: لم يُرفق. لإدراجه، أوقف التسجيل التفصيلي في الإعدادات › Server، أعد تشغيل الخادم وأعد إنتاج المشكلة.";
+"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "كان تسجيل مفصّل للخادم قيد التشغيل، لذا يحتوي السجل على دردشاتك، ولذلك لم يُرفق. لتضمينه، أوقف تسجيل مفصّل للخادم في «الإعدادات › الخادم»، ثم أعد تشغيل الخادم وأعِد حدوث المشكلة.";
 "Version" = "الإصدار";
 "Version %@" = "الإصدار %@";
 "View model card" = "اعرض بطاقة النموذج.";

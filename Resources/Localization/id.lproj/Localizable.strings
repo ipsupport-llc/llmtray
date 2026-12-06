@@ -32,7 +32,7 @@
 "%@ didn't download: %@" = "%@ tidak diunduh: %@";
 "%@ from cache" = "%@ dari cache";
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ adalah tautan ke folder yang tidak tersedia: sambungkan disknya, atau hapus tautan tersebut.";
-"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ dibatasi: terima lisensinya di huggingface.co/%@, lalu tambahkan token Hugging Face di Pengaturan → Models.";
+"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ dibatasi: terima lisensinya di huggingface.co/%@, lalu tambahkan Token Hugging Face di Pengaturan → Model.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ aktif di obrolan ini: Anda akan ditanya sebelum setiap panggilan.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ bukan tautan milik LLMTray, jadi tidak diubah.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ belum diunduh — aktifkan ulang pembuatan gambar di Pengaturan.";
@@ -62,7 +62,7 @@
 "%d overridden, rest from Default · %@" = "%d ditimpa, sisanya dari Default · %@";
 "%d parts of chats wait to be read." = "%d bagian chat menunggu untuk dibaca.";
 "%lld MB" = "%lld MB";
-"%lld can still be undone from Settings > Files." = "%lld masih dapat dibatalkan dari Pengaturan > Files.";
+"%lld can still be undone from Settings > Files." = "%lld masih dapat dibatalkan di Pengaturan > File.";
 "%lld downloads" = "%lld unduhan";
 "%lld failed" = "%lld gagal";
 "%lld files" = "%lld file";
@@ -191,7 +191,7 @@
 "An expired note isn't sent any more; you can bring it back until it's deleted." = "Catatan kedaluwarsa tidak dikirim lagi; Anda dapat mengembalikannya hingga catatan dihapus.";
 "An item needs the new folder it goes into: tick that folder too." = "Sebuah item membutuhkan folder baru tempatnya dipindahkan: centang folder itu juga.";
 "An optional tip: no subscriptions, no feature locks. Supporters can choose to be listed by a name they type." = "Sumbangan opsional: tanpa langganan, tanpa fitur terkunci. Penyokong dapat memilih untuk dicantumkan dengan nama yang mereka ketikkan.";
-"An unsure item may or may not have changed: look at it in Finder. Settings > Files keeps the journal." = "Item yang tidak pasti mungkin berubah atau tidak: periksa di Finder. Pengaturan > Files menyimpan jurnal.";
+"An unsure item may or may not have changed: look at it in Finder. Settings > Files keeps the journal." = "Item yang meragukan mungkin berubah atau tidak: lihat di Finder. Pengaturan > File menyimpan jurnalnya.";
 "Another LLMTray is running" = "Instansi LLMTray lain sedang berjalan";
 "Another chat is picking a window: finish that first." = "Obrolan lain sedang memilih jendela: selesaikan itu dulu.";
 "Another folder change is running: try again when it's done." = "Perubahan folder lain sedang berjalan: coba lagi setelah selesai.";
@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta: build prarilis dengan fitur yang masih diuji, serta pembaruan runtime dari cabang beta mlx-lm. Beralih kembali ke Stable tidak menurunkan versi beta yang terinstal; rilis stabil berikutnya akan menggantikannya.";
 "Beta: pre-release builds with features still being tested." = "Beta: build pra-rilis dengan fitur yang masih diuji.";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "Lebih besar dari yang disarankan: jawaban lebih baik, tetapi lebih lambat dan menyisakan lebih sedikit memori untuk aplikasi lain.";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Mentransfer obrolan, proyek, profil, serta model gambar, musik, suara, dan embedding beserta pengaturan dari versi di ipsupport.us (tutup terlebih dahulu). Obrolan dan model di sini tetap ada; pengaturannya yang akan menggantikan. Model tidak memerlukan ruang disk tambahan. Model obrolan tetap berada di folder model Anda: pilih di Pengaturan › Models.";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Memindahkan chat, proyek, profil, model gambar, musik, suara, dan embedding, serta pengaturan dari versi ipsupport.us (keluar dari aplikasi itu terlebih dahulu). Chat dan model di sini tetap ada; pengaturannya akan menggantikan yang ada di sini. Model tidak memakai ruang disk tambahan. Model chat tetap berada di folder model Anda: pilih di Pengaturan › Model.";
 "Browse Hugging Face…" = "Telusuri Hugging Face…";
 "Browse Models…" = "Telusuri Model…";
 "Built into macOS · LLMTray's chat only" = "Bawaan macOS · hanya Obrolan LLMTray";
@@ -573,9 +573,9 @@
 "Full" = "Penuh";
 "GPU memory limit" = "Batas memori GPU";
 "GPU memory the model server leaves alone beside the weights, for activations and macOS. The shares below split what's left after it." = "Memori GPU yang disisihkan oleh server model selain untuk bobot, untuk aktivasi dan macOS. Bagian di bawah membagi sisa setelah itu.";
-"Gated: accept its license on Hugging Face and save a token in Settings › Models first." = "Terkunci: terima lisensinya di Hugging Face dan simpan token di Pengaturan › Models terlebih dahulu.";
-"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "Dibatasi: terima lisensinya di halaman Hugging Face model ini, lalu tambahkan token di Pengaturan → Models.";
-"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "Dibatasi: minta akses di halaman Hugging Face model ini (penulis meninjau), lalu tambahkan token di Pengaturan → Models.";
+"Gated: accept its license on Hugging Face and save a token in Settings › Models first." = "Dibatasi: terima lisensinya di Hugging Face lalu simpan token di Pengaturan › Model terlebih dahulu.";
+"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "Dibatasi: terima lisensinya di halaman Hugging Face-nya, lalu tambahkan token di Pengaturan → Model.";
+"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "Dibatasi: minta akses di halaman Hugging Face-nya (akan ditinjau oleh pembuatnya), lalu tambahkan token di Pengaturan → Model.";
 "General" = "Umum";
 "Generate" = "Jalankan";
 "Generate an image: a lighthouse at dawn, in watercolor" = "Buat gambar: mercusuar saat fajar, dengan cat air";
@@ -629,7 +629,7 @@
 "How?" = "Bagaimana?";
 "Hugging Face answered HTTP %d for %@." = "Hugging Face merespons HTTP %d untuk %@.";
 "Hugging Face can't be reached from this network, and %@ has no copy on Kaggle to download instead." = "Hugging Face tidak dapat dijangkau dari jaringan ini, dan %@ tidak memiliki salinan di Kaggle untuk diunduh sebagai gantinya.";
-"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face menolak %@ (HTTP %d): model dibatasi, privat, atau tidak ada. Jika dibatasi, terima lisensinya di huggingface.co/%@ dan periksa token di Pengaturan → Models.";
+"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face menolak %@ (HTTP %d): dibatasi, privat, atau tidak ada. Jika dibatasi, terima lisensinya di huggingface.co/%@ dan periksa token di Pengaturan → Model.";
 "Hugging Face stopped answering during the download. %@ has a copy on Kaggle: choose Kaggle first in Settings → Models to take it from there." = "Hugging Face berhenti merespons saat pengunduhan. %@ memiliki salinan di Kaggle: pilih Kaggle first di Pengaturan → Model untuk mengambilnya dari sana.";
 "Hugging Face token" = "Token Hugging Face";
 "Hugging Face, Kaggle if it can't be reached" = "Hugging Face, Kaggle jika tidak dapat dijangkau";
@@ -681,10 +681,10 @@
 "It had no settings of its own to bring; the ones here were kept." = "Tidak ada pengaturan yang dibawa; pengaturan di sini dipertahankan.";
 "It is being set up or updated. Try again once that's done." = "Sedang disiapkan atau diperbarui. Coba lagi setelah selesai.";
 "Items go to the Trash, not deleted. To put them back, use Undo here or in Settings: Finder's Put Back doesn't know their folder." = "Item dipindahkan ke Trash, bukan dihapus. Untuk mengembalikannya, gunakan Undo di sini atau di Settings: Finder's Put Back tidak mengetahui foldernya.";
-"Its Default profile is in Settings › Profiles as “Default (ipsupport.us)”: yours here was changed, so it was kept." = "Profil Default-nya ada di Pengaturan › Profiles sebagai “Default (ipsupport.us)”: profil Anda di sini diubah, jadi disimpan.";
+"Its Default profile is in Settings › Profiles as “Default (ipsupport.us)”: yours here was changed, so it was kept." = "Profil Default-nya ada di Pengaturan › Profil sebagai “Default (ipsupport.us)”: profil Anda di sini sudah diubah, jadi tetap dipertahankan.";
 "Its chats stay, back among the recents; the project's instructions and files are deleted." = "Chat-nya tetap ada, kembali ke daftar baru-baru ini; instruksi dan file proyek dihapus.";
 "Its memory, in GB." = "Memori, dalam GB.";
-"Its settings came too; a Hugging Face token has to be entered again in Settings › Models." = "Pengaturannya ikut dibawa; token Hugging Face harus dimasukkan lagi di Pengaturan › Models.";
+"Its settings came too; a Hugging Face token has to be entered again in Settings › Models." = "Pengaturannya juga ikut dipindahkan; Token Hugging Face harus dimasukkan lagi di Pengaturan › Model.";
 "Its settings were the same as these already." = "Pengaturannya sudah sama dengan yang ada di sini.";
 "Its settings weren't imported: that isn't %@ in ~/Library/Preferences." = "Pengaturannya tidak diimpor: itu bukan %@ di ~/Library/Preferences.";
 "KGAT_… / username:key" = "KGAT_… / username:key";
@@ -874,7 +874,7 @@
 "No chat model yet." = "Belum ada model obrolan.";
 "No chats found" = "Tidak ada chat ditemukan";
 "No details for this answer." = "Tidak ada detail untuk jawaban ini.";
-"No embedding model: files are searched by their words. Download it in Settings > Files for search by meaning." = "Tidak ada model embedding: file dicari berdasarkan kata-katanya. Unduh di Pengaturan > Files untuk pencarian berdasarkan makna.";
+"No embedding model: files are searched by their words. Download it in Settings > Files for search by meaning." = "Tidak ada model embedding: file dicari berdasarkan kata-katanya. Unduh di Pengaturan > File untuk pencarian berdasarkan makna.";
 "No files found in %@ on Kaggle." = "Tidak ada file yang ditemukan di %@ pada Kaggle.";
 "No files yet" = "Belum ada berkas";
 "No folder changes yet." = "Belum ada perubahan folder.";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "Model yang membacanya";
 "The model's license, from its card." = "Lisensi model, dari model card.";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "model, speech tokenizer-nya, dan kamus penekanan bahasa Rusia: %@ di Folder model. Chatterbox (Resemble AI) dan ruaccent berlisensi MIT; speech tokenizer, dari CosyVoice2, berlisensi Apache-2.0.";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "Folder models tidak tersedia — apakah disknya terhubung? Pilih kembali di Pengaturan → Models.";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "Folder model tidak tersedia — apakah disknya terhubung? Pilih lagi di Pengaturan → Model.";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "Maksimum yang boleh digunakan cache prompt sebelumnya (ukuran Prompt cache pada profil juga menjadi batas). Lebih besar mempercepat percakapan panjang dan agen; terlalu besar membuat tidak ada ruang untuk prompt yang sedang dibaca.";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "Batas maksimum ruang catatan dalam prompt obrolan. Catatan Tersemat dan preferensi yang Anda nyatakan didahulukan, lalu sisanya menurut kebaruan.";
 "The music draft above is open: Generate or Skip it to keep chatting." = "Draf musik di atas masih terbuka: Jalankan atau Lewati untuk tetap mengobrol.";
