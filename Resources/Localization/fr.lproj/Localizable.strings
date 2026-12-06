@@ -32,7 +32,7 @@
 "%@ didn't download: %@" = "%@ n’a pas été téléchargé : %@";
 "%@ from cache" = "%@ depuis le cache";
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ est un alias vers un dossier qui n’est pas disponible : connectez son disque ou supprimez l’alias.";
-"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ est soumis à restriction : acceptez sa licence sur huggingface.co/%@, puis ajoutez un Token Hugging Face dans Réglages › Modèles.";
+"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ est soumis à restriction : acceptez sa licence sur huggingface.co/%@, puis ajoutez un token Hugging Face dans Réglages › Modèles.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ est activé dans ce chat : confirmation vous sera demandée avant chaque appel.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ n’est pas le lien de LLMTray, il a donc été laissé tel quel.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ n’est pas encore téléchargé — réactivez la génération d’images dans Réglages.";

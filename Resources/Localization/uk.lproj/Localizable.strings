@@ -32,7 +32,7 @@
 "%@ didn't download: %@" = "%@ не завантажено: %@";
 "%@ from cache" = "%@ з кешу";
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ — посилання на папку, яка недоступна: підключіть диск або видаліть посилання.";
-"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ має обмежений доступ: прийміть ліцензію на huggingface.co/%@, а потім додайте токен Hugging Face у розділі «Налаштування › Моделі».";
+"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "Доступ до %@ обмежено: прийміть ліцензію на huggingface.co/%@, а потім додайте токен Hugging Face у розділі «Налаштування › Моделі».";
 "%@ is on in this chat: you'll be asked before each call." = "%@ увімкнено в цьому чаті: перед кожним викликом у вас питатимуть підтвердження.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ не є посиланням LLMTray, тож його залишили без змін.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ ще не завантажено — знову ввімкніть генерацію зображень у Налаштуваннях.";
@@ -1311,7 +1311,7 @@
 "System" = "Системна";
 "System and private places (the home folder itself, Library, Applications, keys) are never shared." = "Системні та приватні місця (сам домашній каталог, Library, Applications, keys) ніколи не передаються.";
 "System prompt" = "Системний промпт";
-"System: the macOS voice for the answer's language, nothing to download (more voices in System Settings > Accessibility > Spoken Content). Chatterbox: a natural neural voice in 23 languages, Russian among them, that can imitate a voice from a short clip; runs on this Mac." = "Системна: голос macOS для мови відповіді, нічого завантажувати не потрібно (більше голосів у «Системні параметри › Універсальний доступ › Промовляння вмісту»). Chatterbox: природний нейронний голос 23 мовами, зокрема російською, який може імітувати голос із короткого фрагмента; працює на цьому Mac.";
+"System: the macOS voice for the answer's language, nothing to download (more voices in System Settings > Accessibility > Spoken Content). Chatterbox: a natural neural voice in 23 languages, Russian among them, that can imitate a voice from a short clip; runs on this Mac." = "Системна: голос macOS для мови відповіді, нічого завантажувати не потрібно (більше голосів у «Системні параметри › Доступність › Читання і мовлення»). Chatterbox: природний нейронний голос 23 мовами, зокрема російською, який може імітувати голос із короткого фрагмента; працює на цьому Mac.";
 "Tab %lld" = "Вкладка %lld";
 "Talk with the model, hands free" = "Спілкуйтеся з моделлю без рук";
 "Talk with the model: a voice conversation (Esc ends it)" = "Говорити з моделлю: голосова розмова (Esc завершує її)";

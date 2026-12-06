@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta: テスト中の機能を含むプレリリースビルドと、mlx-lmのBetaブランチからのランタイムアップデートです。Stableに戻しても、インストール済みのBetaはダウングレードされません。次のStableリリースで置き換えられます。";
 "Beta: pre-release builds with features still being tested." = "Beta：機能がテスト中のプレリリースビルドです。";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "推奨より大きい：より良い応答だが遅く、他のアプリに使えるメモリが少なくなります。";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "ipsupport.us 版から、チャット、プロジェクト、プロファイル、画像・音楽・音声・埋め込みモデル、および設定を引き継ぎます（先に終了してください）。このアプリのチャットとモデルはそのまま残り、設定は相手のもので置き換えられます。モデルで追加のディスク容量は使いません。チャットモデルはモデルフォルダに残ります。「設定 › モデル」で選択してください。";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "ipsupport.us 版から、チャット、プロジェクト、プロファイル、画像・音楽・音声・埋め込みモデル、および設定を引き継ぎます（先に終了してください）。このアプリのチャットとモデルはそのまま残り、設定は相手のもので置き換えられます。モデルで追加のディスク容量は使いません。チャットモデルはモデルフォルダに残ります。「設定 › モデル」でモデルフォルダを選択してください。";
 "Browse Hugging Face…" = "Hugging Faceをブラウズ…";
 "Browse Models…" = "モデルを表示…";
 "Built into macOS · LLMTray's chat only" = "macOSに内蔵 · LLMTrayのチャットのみ";

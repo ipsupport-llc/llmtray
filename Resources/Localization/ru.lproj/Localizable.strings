@@ -723,7 +723,7 @@
 "LLMTray restarts now to load them." = "LLMTray сейчас перезапустится, чтобы загрузить их.";
 "LLMTray status, indexing project files" = "Состояние LLMTray: индексация файлов проекта";
 "LLMTray — Chat" = "LLMTray — Чат";
-"LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them." = "У собственных моделей LLMTray есть копии на Kaggle с теми же файлами. Если Hugging Face недоступен, например из-за блокировки сети, они загружаются с Kaggle; при выборе «Сначала Kaggle» они всегда загружаются оттуда. Другие модели загружаются оттуда, где вы их нашли.";
+"LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them." = "У собственных моделей LLMTray есть копии на Kaggle с теми же файлами. Если Hugging Face недоступен (например, сеть его блокирует), они загружаются с Kaggle; при выборе «Сначала Kaggle» они всегда загружаются оттуда. Другие модели загружаются оттуда, где вы их нашли.";
 "LLMTray's version." = "Версия LLMTray.";
 "Language" = "Язык";
 "Larger than this Mac's RAM -- unlikely to load" = "Больше оперативной памяти этого Mac — вряд ли загрузится";

@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta: versiones preliminares con funciones aún en pruebas, y actualizaciones del runtime desde la rama beta de mlx-lm. Volver a Estable no revierte una beta instalada; la siguiente versión estable la reemplaza.";
 "Beta: pre-release builds with features still being tested." = "Beta: compilaciones previas al lanzamiento con funciones aún en prueba.";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "Más grande que la recomendada: mejores respuestas, pero más lento y con menos memoria disponible para otras apps.";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Trae los chats, proyectos, perfiles, los modelos de imagen, música, voz y embeddings, y los ajustes de la versión de ipsupport.us (ciérrala primero). Los chats y modelos de aquí se conservan; sus ajustes sustituyen a estos. Los modelos no ocupan espacio adicional en disco. Los modelos de chat permanecen en tu carpeta de modelos: elígela en Ajustes › Modelos.";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Trae los chats, proyectos, perfiles, los modelos de imagen, música, voz y embeddings, y los ajustes de la versión de ipsupport.us (ciérrala primero). Los chats y modelos de aquí se conservan; sus ajustes sustituyen a los de aquí. Los modelos no ocupan espacio adicional en disco. Los modelos de chat permanecen en tu carpeta de modelos: elígela en Ajustes › Modelos.";
 "Browse Hugging Face…" = "Explorar Hugging Face…";
 "Browse Models…" = "Explorar modelos…";
 "Built into macOS · LLMTray's chat only" = "Integrado en macOS · Solo para el Chat de LLMTray";
@@ -380,7 +380,7 @@
 "Couldn't move “%@” to the Trash: %@" = "No se pudo mover «%@» a la Papelera: %@";
 "Couldn't reach ipsupport.us. Your review is kept: try again later." = "No se pudo contactar con ipsupport.us. Tu valoración se ha guardado: inténtalo de nuevo más tarde.";
 "Couldn't reach the server -- please try again later." = "No se pudo conectar con el servidor; inténtalo de nuevo más tarde.";
-"Couldn't read some parts of chats; tries again at %@ (why: Settings › Server › Log)." = "No se pudieron leer algunas partes de los chats; se reintenta en %@ (motivo: Ajustes › Servidor › Registro).";
+"Couldn't read some parts of chats; tries again at %@ (why: Settings › Server › Log)." = "No se pudieron leer algunas partes de los chats; se reintenta a las %@ (motivo: Ajustes › Servidor › Registro).";
 "Couldn't start the voice: %@" = "No se pudo iniciar la voz: %@";
 "Count requests and tokens per model, client and day, and how fast they ran. Kept only on this Mac, never sent anywhere." = "Cuenta las solicitudes y los tokens por modelo, cliente y día, y la velocidad a la que se ejecutaron. Se guarda solo en este Mac; no se envía nunca a ningún sitio.";
 "Countdown" = "Cuenta atrás";

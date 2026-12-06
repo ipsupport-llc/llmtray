@@ -684,7 +684,7 @@
 "Its Default profile is in Settings › Profiles as “Default (ipsupport.us)”: yours here was changed, so it was kept." = "O perfil Default dele está em Ajustes › Perfis como “Default (ipsupport.us)”: o seu aqui foi alterado, então foi mantido.";
 "Its chats stay, back among the recents; the project's instructions and files are deleted." = "As conversas permanecem, de volta entre as recentes; as instruções e arquivos do projeto são excluídos.";
 "Its memory, in GB." = "Memória instalada, em GB.";
-"Its settings came too; a Hugging Face token has to be entered again in Settings › Models." = "Os ajustes dela também foram importados; o Token do Hugging Face precisa ser inserido novamente em Ajustes › Modelos.";
+"Its settings came too; a Hugging Face token has to be entered again in Settings › Models." = "Os ajustes dela também foram importados; o token do Hugging Face precisa ser inserido novamente em Ajustes › Modelos.";
 "Its settings were the same as these already." = "As configurações dela já eram iguais a estas.";
 "Its settings weren't imported: that isn't %@ in ~/Library/Preferences." = "As configurações dela não foram importadas: %@ não está em ~/Library/Preferences.";
 "KGAT_… / username:key" = "KGAT_… / username:key";
@@ -1576,7 +1576,7 @@
 "Used by image generation, music and voice, which download them. They're kept in the models folder too, under their Hugging Face names." = "Usado pela geração de imagens, música e voz, que fazem o download deles. Eles também são mantidos na pasta de modelos, com seus nomes do Hugging Face.";
 "Uses the internet" = "Usa a internet";
 "Verbose server logging" = "Registro detalhado do servidor";
-"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "O Registro detalhado do servidor estava ativado, então o log contém suas conversas: ele não foi anexado. Para incluí-lo, desative o registro detalhado em Ajustes › Servidor, reinicie o servidor e reproduza o problema.";
+"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "O registro detalhado do servidor estava ativado, então o log contém suas conversas: ele não foi anexado. Para incluí-lo, desative o registro detalhado em Ajustes › Servidor, reinicie o servidor e reproduza o problema.";
 "Version" = "Versão";
 "Version %@" = "Versão %@";
 "View model card" = "Veja o cartão do modelo.";
