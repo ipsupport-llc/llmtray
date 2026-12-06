@@ -226,6 +226,11 @@ struct ModelsPane: View {
     @State private var hfTokenSaved = HFToken.value != nil
 
     @State private var hfTokenError: String?
+    /// The same for Kaggle's token (KaggleToken).
+    @State private var kaggleToken = ""
+    @State private var kaggleTokenSaved = KaggleToken.value != nil
+    @State private var kaggleTokenError: String?
+    @AppStorage(Pref.modelDownloadSource.name) private var downloadSource = Pref.modelDownloadSource.defaultValue
     /// The model the Delete confirmation is for, and why the last removal failed.
     @State private var toRemove: LocalModel?
     @State private var mediaToRemove: MediaModels.Entry?
@@ -243,6 +248,18 @@ struct ModelsPane: View {
         hfTokenError = nil
         hfTokenSaved = HFToken.value != nil
         hfToken = ""
+    }
+
+    private func saveKaggleToken() {
+        let token = kaggleToken.trimmingCharacters(in: .whitespaces)
+        guard !token.isEmpty else { return }
+        guard KaggleToken.set(token) else {
+            kaggleTokenError = NSLocalizedString("The Keychain refused to save the token.", comment: "")
+            return
+        }
+        kaggleTokenError = nil
+        kaggleTokenSaved = KaggleToken.value != nil
+        kaggleToken = ""
     }
 
     var body: some View {
@@ -275,7 +292,8 @@ struct ModelsPane: View {
                                 hfTokenSaved = HFToken.value != nil
                             }
                         } else {
-                            SecureField("hf_…", text: $hfToken)
+                            SecureField("Hugging Face token", text: $hfToken, prompt: Text(verbatim: "hf_…"))
+                                .labelsHidden()
                                 .textFieldStyle(.roundedBorder)
                                 .frame(width: 220)
                                 .onSubmit(saveToken)
@@ -290,6 +308,41 @@ struct ModelsPane: View {
                 } label: {
                     SettingLabel(title: "Hugging Face token", help: "Only for gated models (Llama, some Gemma and FLUX repos): accept the model's license on its Hugging Face page, then paste a read token here. Kept in your Keychain, sent only to huggingface.co.")
                 }
+                LabeledContent {
+                    Picker("", selection: $downloadSource) {
+                        Text("Hugging Face, Kaggle if it can't be reached").tag(ModelDownloadSource.automatic.rawValue)
+                        Text("Kaggle first").tag(ModelDownloadSource.kaggle.rawValue)
+                    }
+                    .labelsHidden()
+                    .fixedSize()
+                } label: {
+                    SettingLabel(title: "Download from", help: "LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; \u{201C}Kaggle first\u{201D} always takes them from there. Other models come from where you found them.")
+                }
+                LabeledContent {
+                    HStack {
+                        if kaggleTokenSaved {
+                            Text("Saved in your Keychain").foregroundStyle(.secondary)
+                            Button("Remove") {
+                                kaggleTokenError = KaggleToken.set(nil) ? nil : NSLocalizedString("The Keychain refused to remove the token.", comment: "")
+                                kaggleTokenSaved = KaggleToken.value != nil
+                            }
+                        } else {
+                            SecureField("Kaggle token", text: $kaggleToken, prompt: Text(verbatim: "KGAT_… / username:key"))
+                                .labelsHidden()
+                                .textFieldStyle(.roundedBorder)
+                                .frame(width: 220)
+                                .onSubmit(saveKaggleToken)
+                            Button("Save", action: saveKaggleToken)
+                                .disabled(kaggleToken.trimmingCharacters(in: .whitespaces).isEmpty)
+                            Link(destination: URL(string: "https://www.kaggle.com/settings/api")!) { Text("Get one") }
+                        }
+                        if let kaggleTokenError {
+                            Text(kaggleTokenError).font(.caption).foregroundStyle(.red)
+                        }
+                    }
+                } label: {
+                    SettingLabel(title: "Kaggle token", help: "Only for gated or private Kaggle models: accept the model's terms on its Kaggle page, then paste an API token (or username:key from kaggle.json) here. Public models, LLMTray's own among them, need none. Kept in your Keychain, sent only to kaggle.com.")
+                }
                 HStack {
                     #if !APP_STORE
                     // A toggle: one click back from LM Studio's folder to ours.
@@ -302,7 +355,7 @@ struct ModelsPane: View {
                     #endif
                     Button("Rescan", action: rescan)
                     Spacer()
-                    Button("Browse Hugging Face…") { NotificationCenter.default.post(name: .showHFBrowser, object: nil) }
+                    Button("Browse Models…") { NotificationCenter.default.post(name: .showHFBrowser, object: nil) }
                 }
             }
             Section {
@@ -328,7 +381,7 @@ struct ModelsPane: View {
                 } header: {
                     HStack(spacing: 4) {
                         Text("Image, music and voice models")
-                        SettingHelp(text: "Used by image generation, music and Voice Lab, which download them. They're kept in the models folder too, under their Hugging Face names.")
+                        SettingHelp(text: "Used by image generation, music and voice, which download them. They're kept in the models folder too, under their Hugging Face names.")
                     }
                 }
             }
@@ -413,6 +466,7 @@ struct ModelsPane: View {
                 HStack(spacing: 6) {
                     Text(e.kind.title)
                     if let size = catalog.mediaSizes[e.repo] { Text(ModelCatalog.format(size)).monospacedDigit() }
+                    if e.retired { Text("No longer used by LLMTray -- safe to remove") }
                     if let added = ModelRemoval.addedDate(modelPath: MediaModels.path(e)) {
                         Text(String(format: NSLocalizedString("Added %@", comment: "model list: when the model arrived"),
                                     added.formatted(date: .abbreviated, time: .omitted)))
@@ -459,6 +513,11 @@ struct ModelsPane: View {
         let taken = catalog.isAliasTaken(catalog.alias(for: m.id), excluding: m.id)
         return LabeledContent {
             HStack {
+                if m.isAppleSystem {
+                    // Apple's model (adr/0025): part of macOS -- no alias (its
+                    // name is fixed), nothing to delete; LLMTray's chat only.
+                    Text("Built into macOS · LLMTray's chat only").font(.caption).foregroundStyle(.secondary)
+                } else {
                 TextField("alias", text: Binding(
                     get: { catalog.alias(for: m.id) },
                     set: { catalog.setAlias($0, for: m.id) }
@@ -486,6 +545,7 @@ struct ModelsPane: View {
                     .disabled(!canRemove)
                     .help(Text(canRemove ? "Move this model to the Trash…" : "The server is using this model or busy with a request: stop it (or pick another model), or wait until it's idle."))
                     .accessibilityLabel(Text("Delete model"))
+                }
             }
         } label: {
             VStack(alignment: .leading) {
@@ -702,11 +762,15 @@ struct ProfilesPane: View {
     @EnvironmentObject var benchmark: BenchmarkRunner
     @EnvironmentObject var navigation: SettingsNavigation
     @ObservedObject private var profiles = ProfileManager.shared
+    @AppStorage(Pref.documentsEnabled.name) private var documentsEnabled = Pref.documentsEnabled.defaultValue
     @State private var renaming: String?
     @State private var nameDraft = ""
     @State private var onlyOverrides = false
     @State private var imageModelDownloadError: String?
     @State private var musicDownloadError: String?
+    /// What the download started here is getting: its progress row.
+    @State private var downloadingImage: ImageGenModel?
+    @State private var downloadingMusic: MusicModel?
 
     private var selectedID: String { profiles.profile(id: navigation.profileID) != nil ? navigation.profileID : Profile.defaultID }
     private var selected: Profile { profiles.profile(id: selectedID) ?? profiles.defaultProfile }
@@ -906,19 +970,36 @@ struct ProfilesPane: View {
                     }
                 }
                 row(\.tools.toolLoading, "Documents tools", "When make_document is declared, once Documents are on (Settings > Files). When needed: the model loads it with load_tools, or you from the + menu, once per chat -- fewer tokens in every request. Always: in every saved chat.") {
-                    Picker("", selection: Binding(
-                        get: { profiles.resolved(profileID: selectedID).toolLoading[ToolGroups.documents] ?? .onDemand },
-                        set: { value in
-                            var groups = profiles.profile(id: selectedID)?.tools.toolLoading?.groups ?? [:]
-                            groups[ToolGroups.documents] = value
-                            profiles.set(\.tools.toolLoading, ToolLoadingMap(groups), profileID: selectedID)
+                    VStack(alignment: .trailing, spacing: 4) {
+                        Picker("", selection: Binding(
+                            get: { profiles.resolved(profileID: selectedID).toolLoading[ToolGroups.documents] ?? .onDemand },
+                            set: { value in
+                                var groups = profiles.profile(id: selectedID)?.tools.toolLoading?.groups ?? [:]
+                                groups[ToolGroups.documents] = value
+                                profiles.set(\.tools.toolLoading, ToolLoadingMap(groups), profileID: selectedID)
+                            }
+                        )) {
+                            Text("When needed").tag(ToolLoading.onDemand)
+                            Text("Always").tag(ToolLoading.always)
                         }
-                    )) {
-                        Text("When needed").tag(ToolLoading.onDemand)
-                        Text("Always").tag(ToolLoading.always)
+                        .labelsHidden()
+                        .fixedSize()
+                        // This only says when the tool is declared: without
+                        // the opt-in in Settings > Files no chat gets it.
+                        if !documentsEnabled {
+                            HStack(spacing: 6) {
+                                Text("Documents are off (Settings › Files).")
+                                    .font(.caption).foregroundStyle(.secondary)
+                                Button("Turn On") { documentsEnabled = true }
+                                    .controlSize(.small)
+                            }
+                        }
                     }
-                    .labelsHidden()
-                    .fixedSize()
+                }
+                row(\.tools.toolRounds, "Tool rounds per message", "How many rounds of tool calls the model may make for one message before it has to answer (a server's tools often take several: find, read, then act). The same call twice in one message never runs twice.") {
+                    Stepper(value: b(\.tools.toolRounds), in: 1...30) {
+                        Text(verbatim: "\(profiles.value(\.tools.toolRounds, profileID: selectedID))")
+                    }
                 }
                 row(\.tools.toolUsePolicy, "Tool-use rule", "Added to the system prompt whenever tools are offered. The model's own tool template only says how to call a tool, never when not to. Empty disables it.") {
                     TextEditor(text: b(\.tools.toolUsePolicy)).frame(minHeight: 50)
@@ -959,7 +1040,12 @@ struct ProfilesPane: View {
                     Toggle("", isOn: b(\.tools.unloadModelDuringImageGen)).labelsHidden()
                 }
                 if chat.isDownloadingModel, !chat.mfluxStatusText.isEmpty {
-                    HStack { ProgressView().controlSize(.small); Text(chat.mfluxStatusText).font(.caption).foregroundStyle(.secondary) }
+                    if let model = downloadingImage ?? Self.named(in: chat.mfluxStatusText, ImageGenModel.allCases, \.displayName) {
+                        MediaDownloadProgress(status: chat.mfluxStatusText, entries: [MediaModels.entry(model)],
+                                              total: FeatureSetup.downloadBytes(model))
+                    } else {
+                        HStack { ProgressView().controlSize(.small); Text(chat.mfluxStatusText).font(.caption).foregroundStyle(.secondary) }
+                    }
                 }
                 if let imageModelDownloadError {
                     Text(imageModelDownloadError).font(.caption).foregroundStyle(.red)
@@ -1011,7 +1097,14 @@ struct ProfilesPane: View {
                     .fixedSize()
                 }
                 if chat.isDownloadingModel, !chat.musicStatusText.isEmpty {
-                    HStack { ProgressView().controlSize(.small); Text(chat.musicStatusText).font(.caption).foregroundStyle(.secondary) }
+                    if let model = downloadingMusic ?? Self.named(in: chat.musicStatusText, MusicModel.allCases, \.displayName)
+                        ?? (chat.musicStatusText.contains(MusicManager.plannerName) ? .turbo : nil) {
+                        MediaDownloadProgress(status: chat.musicStatusText,
+                                              entries: [MediaModels.entry(model)] + (model.usesPlanner ? [MediaModels.musicPlanner] : []),
+                                              total: FeatureSetup.downloadBytes(model))
+                    } else {
+                        HStack { ProgressView().controlSize(.small); Text(chat.musicStatusText).font(.caption).foregroundStyle(.secondary) }
+                    }
                 }
                 if let musicDownloadError {
                     Text(musicDownloadError).font(.caption).foregroundStyle(.red)
@@ -1054,6 +1147,13 @@ struct ProfilesPane: View {
                 }
                 row(\.launch.lowMemoryWeights, "Save memory", "A per-layer embedding table (Gemma 4 E2B, E4B) is read from disk as needed, and image and audio parts (Gemma 4, Qwen 3.5) load the first time they're used. Up to about 2 GB less memory, for Macs with 8 GB; with the table on disk, generation is about 10% slower. Same answers.") {
                     Toggle("", isOn: b(\.launch.lowMemoryWeights)).labelsHidden()
+                }
+                row(\.launch.recurrentLoops, "Loops", "For looped models (NVIDIA Dory): how many times the model runs its middle layers for every word. More loops, better answers, slower; each loop also keeps its own context in memory. Model's own: 2 for Dory. With 1, Dory often thinks without ever getting to the answer. Other models ignore it.") {
+                    Picker("", selection: b(\.launch.recurrentLoops)) {
+                        Text("Model's own").tag(0)
+                        ForEach(1...4, id: \.self) { Text(verbatim: "\($0)").tag($0) }
+                    }
+                    .labelsHidden().fixedSize()
                 }
             }
             Section("Advanced") {
@@ -1226,10 +1326,12 @@ struct ProfilesPane: View {
         guard !setup.isDownloadingModel else { return }
         guard confirmDownload(title: title, model: model.displayName, size: model.approximateDownloadDescription) else { return }
         musicDownloadError = nil
+        downloadingMusic = model
         Task {
             if let error = await download(id) {
                 musicDownloadError = error.localizedDescription
             }
+            if downloadingMusic == model { downloadingMusic = nil }
         }
     }
 
@@ -1258,12 +1360,20 @@ struct ProfilesPane: View {
         guard !setup.isDownloadingModel else { return }
         guard confirmDownload(title: title, model: model.displayName, size: model.approximateDownloadDescription) else { return }
         imageModelDownloadError = nil
+        downloadingImage = model
         let id = selectedID
         Task {
             if let error = await download(id) {
                 imageModelDownloadError = error.localizedDescription
             }
+            if downloadingImage == model { downloadingImage = nil }
         }
+    }
+
+    /// The model a status line names ("Downloading <name>…"), the longest
+    /// name that fits: Settings reopened during a download it didn't start.
+    private static func named<M>(in status: String, _ models: [M], _ name: (M) -> String) -> M? {
+        models.filter { status.contains(name($0)) }.max { name($0).count < name($1).count }
     }
 
     private func confirmDownload(title: String, model: String, size: String) -> Bool {
@@ -1273,6 +1383,41 @@ struct ProfilesPane: View {
         alert.addButton(withTitle: NSLocalizedString("Download and Enable", comment: ""))
         alert.addButton(withTitle: NSLocalizedString("Cancel", comment: ""))
         return alert.runModal() == .alertFirstButtonReturn
+    }
+}
+
+/// An image or music model's download in Settings: its status, and a bar
+/// from what its download folders hold against its size, once a second
+/// (snapshot_download reports nothing; never quite 100% before it's
+/// done). Until bytes arrive (pip still installing), a moving bar.
+struct MediaDownloadProgress: View {
+    let status: String
+    let entries: [MediaModels.Entry]
+    let total: Int64
+    @State private var fraction: Double?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(verbatim: status).font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+            HStack(spacing: 8) {
+                if let fraction {
+                    ProgressView(value: fraction).controlSize(.small)
+                    Text(verbatim: DownloadQueueRow.progressText(fraction, of: total))
+                        .font(.caption).monospacedDigit().foregroundStyle(.secondary).fixedSize()
+                } else {
+                    ProgressView().progressViewStyle(.linear).controlSize(.small)
+                }
+            }
+        }
+        .task(id: entries.map(\.repo)) {
+            // Another model's download in the same row starts from nothing.
+            fraction = nil
+            while !Task.isCancelled {
+                let bytes = await Task.detached(priority: .utility) { MediaModels.bytesDownloading(entries) }.value
+                if !Task.isCancelled, bytes > 0, total > 0 { fraction = min(0.99, Double(bytes) / Double(total)) }
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+            }
+        }
     }
 }
 
@@ -1301,6 +1446,11 @@ struct ServerPane: View {
     @EnvironmentObject var benchmark: BenchmarkRunner
     @AppStorage(Pref.port) private var port
     @AppStorage(Pref.allowLAN) private var allowLAN
+    @AppStorage(Pref.apiKeyRequired) private var apiKeyRequired
+    @AppStorage(Pref.apiKeyNetworkOnly) private var apiKeyNetworkOnly
+    @State private var apiKey: String?
+    @State private var showsKey = false
+    @State private var keyError: String?
     @AppStorage(Pref.modelSwitchPolicy) private var modelSwitchPolicy
     @AppStorage(Pref.stallThresholdSeconds) private var stallThresholdSeconds
     @AppStorage(Pref.memoryMarginMB) private var memoryMarginMB
@@ -1308,6 +1458,8 @@ struct ServerPane: View {
     @AppStorage(Pref.prefillSharePercent) private var prefillSharePercent
     @AppStorage(Pref.autoRestartStallThreshold) private var autoRestartStallThreshold
     @AppStorage(Pref.verboseServerLogging) private var verboseLogging
+    @AppStorage(Pref.usageStatsEnabled) private var usageStatsEnabled
+    @AppStorage(Pref.expertsOnDisk) private var expertsOnDisk
 
     /// Idle-unloaded counts as running: the listener still holds the port.
     private var isStopped: Bool {
@@ -1328,6 +1480,7 @@ struct ServerPane: View {
                     }
                     .disabled(!isStopped)
                 }
+                apiKeySection
                 Section("Model switching") {
                     Picker(selection: $modelSwitchPolicy) {
                         Text("Switch at once").tag(ModelSwitchPolicy.auto.rawValue)
@@ -1364,16 +1517,108 @@ struct ServerPane: View {
                     Toggle(isOn: $verboseLogging) {
                         SettingLabel(title: "Verbose server logging", help: "Logs every generated token (DEBUG). Only for troubleshooting the model process -- it slows things down. Takes effect on the next server start.")
                     }
+                    Toggle(isOn: $usageStatsEnabled) {
+                        SettingLabel(title: "Keep usage statistics", help: "Counts requests and tokens per model, client (the chat, Codex, Claude Code, curl…) and day, and how fast they ran: the Server window's Usage tab. Kept only on this Mac.")
+                    }
                     LabeledContent {
-                        Button("Open Server Log…") { NotificationCenter.default.post(name: .showServerLog, object: nil) }
+                        Button("Open Server Log…") {
+                            // The log, not whichever tab was last.
+                            UserDefaults.standard.set("log", forKey: "llmtray.serverWindow.tab")
+                            NotificationCenter.default.post(name: .showServerLog, object: nil)
+                        }
                     } label: {
                         SettingLabel(title: "Server log", help: "Live output of the model process: loading, errors, requests.")
+                    }
+                }
+                Section("Experimental") {
+                    Toggle(isOn: $expertsOnDisk) {
+                        SettingLabel(title: "Run big MoE models with experts on disk", help: "A mixture-of-experts model (Gemma 4 26B-A4B, Nemotron 30B-A3B, Qwen MoE…) that doesn't fit the GPU memory keeps only part of its experts in memory and reads the others from the SSD as it needs them. Several times slower than a model that fits, but it runs. Takes effect on the next start of such a model.")
                     }
                 }
                 ToolCallsSection()
             }
             .formStyle(.grouped)
             RestartBanner().padding(8)
+        }
+    }
+}
+
+extension ServerPane {
+    /// An optional key clients must send (APIKeyCheck); the app's own chat
+    /// never needs it.
+    var apiKeySection: some View {
+        Section("API key") {
+            Toggle(isOn: Binding(get: { apiKeyRequired }, set: { on in
+                if on {
+                    guard let key = APIKey.ensure() else {
+                        keyError = APIKey.unreadable
+                            ? NSLocalizedString("The key in the Keychain can't be read now (is the Keychain locked?). Try again, or make a new key.", comment: "settings: API key")
+                            : NSLocalizedString("The key couldn't be saved in the Keychain.", comment: "settings: API key")
+                        return
+                    }
+                    apiKey = key
+                }
+                keyError = nil
+                apiKeyRequired = on
+            })) {
+                SettingLabel(title: "Require an API key", help: "Clients must send this key (Authorization: Bearer <key>, or x-api-key) or get 401. LLMTray's own chat never needs it.")
+            }
+            if apiKeyRequired {
+                LabeledContent {
+                    HStack(spacing: 6) {
+                        Text(verbatim: apiKey == nil ? NSLocalizedString("Can't be read", comment: "settings: the API key isn't readable") : showsKey ? (apiKey ?? "") : String(repeating: "•", count: 16))
+                            .font(.system(.callout, design: .monospaced))
+                            .textSelection(.enabled)
+                            .lineLimit(1)
+                        Button { showsKey.toggle() } label: { Image(systemName: showsKey ? "eye.slash" : "eye") }
+                            .buttonStyle(.borderless)
+                            .help(showsKey ? "Hide" : "Show")
+                        Button("Copy") {
+                            guard let apiKey else { return }
+                            NSPasteboard.general.clearContents()
+                            NSPasteboard.general.setString(apiKey, forType: .string)
+                        }
+                        .disabled(apiKey == nil)
+                        Button("New Key…") { regenerateKey() }
+                    }
+                } label: {
+                    SettingLabel(title: "Key", help: "Paste it into the client as its API key (OPENAI_API_KEY, ANTHROPIC_API_KEY…). Kept in your Keychain.")
+                }
+                Toggle(isOn: $apiKeyNetworkOnly) {
+                    SettingLabel(title: "Only for connections from other devices", help: "Apps on this Mac go without the key; devices on your network need it. Off: every client of LLMTray's port needs it, this Mac's too.")
+                }
+                if apiKeyNetworkOnly && !allowLAN {
+                    Text("Only this Mac can connect now (local network access is off), so no client is asked for the key.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            } else if allowLAN {
+                Text("Anyone on your network can use the server: a key keeps it to the clients you give it to.")
+                    .font(.caption).foregroundStyle(.orange)
+            }
+            if let keyError { Text(keyError).font(.caption).foregroundStyle(.red) }
+        }
+        .onAppear {
+            guard apiKeyRequired else { return }
+            APIKey.refresh()
+            apiKey = APIKey.value
+            keyError = apiKey == nil
+                ? NSLocalizedString("The key in the Keychain can't be read now, so every outside client is refused. Make a new key, or reopen Settings once the Keychain is unlocked.", comment: "settings: API key")
+                : nil
+        }
+    }
+
+    private func regenerateKey() {
+        let alert = NSAlert()
+        alert.messageText = NSLocalizedString("Make a new key?", comment: "settings: API key")
+        alert.informativeText = NSLocalizedString("Clients using the current key get 401 until they're given the new one.", comment: "settings: API key")
+        alert.addButton(withTitle: NSLocalizedString("New Key", comment: "settings: API key"))
+        alert.addButton(withTitle: NSLocalizedString("Cancel", comment: ""))
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        if let key = APIKey.regenerate() {
+            apiKey = key
+            keyError = nil
+        } else {
+            keyError = NSLocalizedString("The key couldn't be saved in the Keychain.", comment: "settings: API key")
         }
     }
 }
@@ -1468,10 +1713,10 @@ struct UpdatesPane: View {
     @AppStorage(Pref.automaticUpdateChecks) private var autoCheck
     @AppStorage(Pref.checkUpdatesAtLaunch) private var checkAtLaunch
     @AppStorage(Pref.betaUpdates) private var beta
-    @AppStorage(Pref.voiceLabEnabled) private var voiceLab
     @ObservedObject private var audioRuntime = AudioRuntime.shared
-    @ObservedObject private var voiceSession = VoiceLabSession.shared
-    @ObservedObject private var voiceStore = VoiceModelStore.shared
+    @ObservedObject private var voiceConversation = VoiceConversation.shared
+    @ObservedObject private var voiceInput = VoiceInputStore.shared
+    @ObservedObject private var spokenVoice = SpokenVoiceStore.shared
 
     /// Anything that could start the model process mid-update: running,
     /// starting, or idle-unloaded (the next request reloads it).
@@ -1486,7 +1731,13 @@ struct UpdatesPane: View {
     var body: some View {
         Form {
             Section("LLMTray") {
-                LabeledContent("Version", value: version)
+                LabeledContent("Version") {
+                    HStack {
+                        Text(verbatim: version)
+                        // Was in the tray menu's Help.
+                        Button("What's New…") { NotificationCenter.default.post(name: .showWhatsNew, object: nil) }
+                    }
+                }
                 #if !APP_STORE
                 Toggle(isOn: $autoCheck) {
                     SettingLabel(title: "Check for updates automatically", help: "Checks about once a day in the background and offers new versions.")
@@ -1518,16 +1769,16 @@ struct UpdatesPane: View {
                     Text("Stop the server to update the runtime.").font(.caption).foregroundStyle(.secondary)
                 }
             }
-            if voiceLab || audioRuntime.hasVenv {
+            if audioRuntime.hasVenv {
                 Section("mlx-audio runtime") {
                     LabeledContent {
                         Text(shortRef(AudioRuntime.mlxAudioCommit)).font(.system(.body, design: .monospaced))
                     } label: {
-                        SettingLabel(title: "Pinned", help: "The mlx-audio version (a commit of LLMTray's own fork) that runs Voice Lab and music generation. Installed at the next voice or music start when it changes; offline, the installed one keeps working.")
+                        SettingLabel(title: "Pinned", help: "The mlx-audio version (a commit of LLMTray's own fork) that runs music generation, spoken answers and the voice conversation. Installed at the next voice or music start when it changes; offline, the installed one keeps working.")
                     }
                     audioRuntimeStatus
                     if audioBusy {
-                        Text("Stop Voice Lab and music generation to update it.").font(.caption).foregroundStyle(.secondary)
+                        Text("End the voice conversation and stop music generation to update it.").font(.caption).foregroundStyle(.secondary)
                     }
                 }
             }
@@ -1566,7 +1817,7 @@ struct UpdatesPane: View {
 
     /// Something running on the audio venv (or installing into it).
     private var audioBusy: Bool {
-        voiceSession.isActive || chatTabs.music.isBusy || audioRuntime.isInstalling || voiceStore.isBusy
+        voiceConversation.isActive || chatTabs.music.isBusy || audioRuntime.isInstalling || voiceInput.isBusy || spokenVoice.isBusy
     }
 
     @ViewBuilder

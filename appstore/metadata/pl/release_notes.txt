@@ -1,0 +1,3 @@
+- Modele Qwen4 MoE (tekst), np. Qwen4-35B-A3B.
+- Modele Inkling 2 i Inkling 2 Mini — z rozumowaniem i wywołaniami narzędzi.
+- Nakład myślenia korzysta teraz z poziomów określonych w szablonie modelu, więc najwyższy poziom i „Wył.” działają w modelach takich jak Qwen3.8.

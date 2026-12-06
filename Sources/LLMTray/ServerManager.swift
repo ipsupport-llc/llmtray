@@ -70,7 +70,7 @@ final class ServerManager: ObservableObject {
     // in beginRequest(): checkIdleStop already skips while
     // activeRequestCount > 0, so a long-running request can never be
     // judged idle regardless of how stale this timestamp gets meanwhile.
-    private var lastActivityAt = Date()
+    private(set) var lastActivityAt = Date()
     private var idleStopTimer: Timer?
 
     // Remembered from the initial start() call so switchModel() (driven by
@@ -94,10 +94,6 @@ final class ServerManager: ObservableObject {
     /// Unloaded for image generation (ChatClient): requests wait for
     /// ensureModelLoaded() instead of reloading the model next to mflux.
     @Published private(set) var suspendedForImageGeneration = false
-    /// That suspension is Voice Lab's (adr/0016), for the header's wording:
-    /// `suspendedForImageGeneration` is set too, so everything that waits
-    /// for an image waits for voice the same way.
-    @Published private(set) var suspendedForVoice = false
 
     // Consecutive endRequestStalled() calls with no successful endRequest()
     // in between -- reset to 0 by any request that actually completes.
@@ -151,6 +147,10 @@ final class ServerManager: ObservableObject {
     /// Restarts after a dead generation thread: a model that runs out of
     /// memory again right away ends up failed, not in a restart loop.
     private var threadDeathRestarts = RestartBudget()
+    /// The running process logged that its model loaded. A generation
+    /// thread that dies before that failed to load the model, and a fresh
+    /// process would fail the same way.
+    private var modelLoaded = false
 
     /// mlx_lm.server actually binds here, not to the port the user
     /// configured -- that public port is instead served by `proxy`, which
@@ -167,6 +167,10 @@ final class ServerManager: ObservableObject {
     /// Bumped by stop(): a transition queued before an explicit Stop must
     /// not bring the server back up after it.
     private var stopEpoch = 0
+    /// Raised by every process launch (a switch, a restart, a reload after
+    /// an unload): background work binds to the process it was let in on
+    /// (adr/0024).
+    private(set) var processGeneration = 0
     /// Tail of the transition queue (start / switch / reload / restart):
     /// transitions run strictly one after another, never interleaved.
     private var transitionTail: Task<Void, Never>?
@@ -232,7 +236,8 @@ final class ServerManager: ObservableObject {
                     self.currentAlias = alias
                     self.threadDeathRestarts = RestartBudget()
                     self.state = .starting
-                    try await self.installer.ensureReady()
+                    // Apple's model needs no runtime (adr/0025).
+                    if modelPath != AppleSystemModel.id { try await self.installer.ensureReady() }
                     try self.checkNotStopped(epoch)
                     try await self.launchAndWaitReady(modelPath: modelPath, alias: alias, epoch: epoch)
                 }
@@ -267,7 +272,10 @@ final class ServerManager: ObservableObject {
     /// than switching back.
     static let switchDeclinedCode = 8
 
-    func acquireModel(modelPath target: String?, alias: String, loadIfUnloaded: Bool = true, mayReplaceLoaded: Bool = true) async throws {
+    /// `onlyIf`: checked inside the serialized transition, before anything
+    /// is unloaded -- false refuses it (`switchDeclinedCode`).
+    func acquireModel(modelPath target: String?, alias: String, loadIfUnloaded: Bool = true, mayReplaceLoaded: Bool = true,
+                      onlyIf: (@MainActor () -> Bool)? = nil) async throws {
         // The model unloaded for an image or a song: the request waits for it
         // to come back instead of failing. Outside the serialized transition
         // (the reload itself goes through it), and again if it was unloaded
@@ -283,7 +291,7 @@ final class ServerManager: ObservableObject {
             }
             do {
                 try await acquireModelNow(modelPath: target, alias: alias, loadIfUnloaded: loadIfUnloaded,
-                                          mayReplaceLoaded: mayReplaceLoaded, epoch: epoch)
+                                          mayReplaceLoaded: mayReplaceLoaded, epoch: epoch, onlyIf: onlyIf)
                 return
             } catch let error as NSError where error.domain == "ServerManager" && error.code == 7
                 && loadIfUnloaded && epoch == stopEpoch && Date() < deadline {
@@ -293,8 +301,12 @@ final class ServerManager: ObservableObject {
     }
 
     private func acquireModelNow(modelPath target: String?, alias: String, loadIfUnloaded: Bool, mayReplaceLoaded: Bool,
-                                 epoch: Int) async throws {
+                                 epoch: Int, onlyIf: (@MainActor () -> Bool)? = nil) async throws {
         try await serialized(epoch: epoch) {
+            if let onlyIf, !onlyIf() {
+                throw NSError(domain: "ServerManager", code: Self.switchDeclinedCode,
+                              userInfo: [NSLocalizedDescriptionKey: "no longer wanted"])
+            }
             if !mayReplaceLoaded, let target, target != self.currentModelPath, case .running = self.state {
                 throw NSError(domain: "ServerManager", code: Self.switchDeclinedCode,
                               userInfo: [NSLocalizedDescriptionKey: "another model is loaded"])
@@ -308,8 +320,25 @@ final class ServerManager: ObservableObject {
             }
             try self.checkAutoLoadAllowed()
             if let target, target != self.currentModelPath {
+                // A picture or song holds the GPU (Apple's model answering
+                // meanwhile): no MLX model loads next to it -- this waits.
+                if self.suspendedForImageGeneration, target != AppleSystemModel.id {
+                    throw NSError(domain: "ServerManager", code: 7, userInfo: [NSLocalizedDescriptionKey: "a picture or song is being made -- the model loads after it"])
+                }
+                // From Apple's model the runtime may never have been set up
+                // (a first run that started with it): before anything changes,
+                // so a failed setup leaves Apple's model answering.
+                if target != AppleSystemModel.id {
+                    try await self.installer.ensureReady()
+                    try self.checkNotStopped(epoch)
+                }
                 await self.waitForForwardsToDrain()
                 try self.checkNotStopped(epoch)
+                // Again after those waits: a picture or song may
+                // have started meanwhile (Apple's model let it go ahead).
+                if self.suspendedForImageGeneration, target != AppleSystemModel.id {
+                    throw NSError(domain: "ServerManager", code: 7, userInfo: [NSLocalizedDescriptionKey: "a picture or song is being made -- the model loads after it"])
+                }
                 await self.terminateAndWaitForExit()
                 try self.checkNotStopped(epoch)
                 self.currentModelPath = target
@@ -338,6 +367,25 @@ final class ServerManager: ObservableObject {
         endRequest(forwarded: true)
     }
 
+    /// Memory's model, loaded by memory (adr/0024, "Load it itself"): only
+    /// if, when its turn comes among the transitions, nothing else is at the
+    /// model (this switch aside), no picture or voice holds it unloaded, and
+    /// `stillWanted` holds. Not use: it doesn't keep the model from
+    /// idle-unloading.
+    func switchLoadedModelInBackground(to modelPath: String, alias: String, stillWanted: @escaping @MainActor () -> Bool) async throws {
+        beginRequest(activity: false)
+        do {
+            try await acquireModel(modelPath: modelPath, alias: alias, onlyIf: { [weak self] in
+                guard let self else { return false }
+                return self.activeRequestCount == 1 && !self.suspendedForImageGeneration && stillWanted()
+            })
+        } catch {
+            endRequest(forwarded: false, activity: false)
+            throw error
+        }
+        endRequest(forwarded: true, activity: false)
+    }
+
     /// The name the running mlx_lm.server knows its own model by -- what
     /// the proxy puts in every forwarded body (see ProxyRequestBody).
     /// "default_model" is always mapped to the launch model, adapter and
@@ -360,7 +408,6 @@ final class ServerManager: ObservableObject {
     func ensureModelLoaded() async throws {
         let epoch = stopEpoch
         suspendedForImageGeneration = false
-        suspendedForVoice = false
         try await serialized(epoch: epoch) {
             try await self.loadIfNeeded(epoch: epoch)
         }
@@ -370,7 +417,7 @@ final class ServerManager: ObservableObject {
         if case .running = state { return }
         try checkAutoLoadAllowed()
         guard let modelPath = currentModelPath else { return }
-        try await installer.ensureReady()
+        if modelPath != AppleSystemModel.id { try await installer.ensureReady() }
         try checkNotStopped(epoch)
         try await launchAndWaitReady(modelPath: modelPath, alias: currentAlias, epoch: epoch)
     }
@@ -463,6 +510,11 @@ final class ServerManager: ObservableObject {
     /// internal port.
     private func launchAndWaitReady(modelPath: String, alias: String, epoch: Int) async throws {
         if let old = process { await old.waitForExit() }
+        if modelPath == AppleSystemModel.id {
+            try checkNotStopped(epoch)
+            try await startAppleListener()
+            return
+        }
         try checkNotStopped(epoch)
         await reapOrphans()
         try checkNotStopped(epoch)
@@ -480,6 +532,11 @@ final class ServerManager: ObservableObject {
             drainWaiters.append(continuation)
         }
     }
+
+    /// An Apple request arrives (adr/0025): counted like a forward from then
+    /// on -- queued ones too -- so a switch waits for every one of them.
+    /// Paired with endRequest(forwarded: true).
+    func beginServingApple() { forwardingCount += 1 }
 
     private func forwardEnded() {
         forwardingCount = max(0, forwardingCount - 1)
@@ -647,7 +704,9 @@ final class ServerManager: ObservableObject {
             gpuHeadroomBytes: memory.gpuHeadroomBytes,
             memoryShares: Self.memoryShares,
             supportsLowMemoryWeights: memory.supportsLowMemoryWeights,
-            mtpHead: head && memory.supportsMTPHead && ModelDiscovery.declaresMTPHead(forModelPath: modelPath)
+            mtpHead: head && memory.supportsMTPHead && ModelDiscovery.declaresMTPHead(forModelPath: modelPath),
+            expertsOnDiskShare: memory.expertsOnDiskShare,
+            modelLoops: MLXRuntimeInstaller.serverSupportsFlag("--recurrent-loops") ? ModelDiscovery.recurrentLoops(modelPath: modelPath) : nil
         )
     }
 
@@ -658,6 +717,8 @@ final class ServerManager: ObservableObject {
         var gpuHeadroomBytes: Int64?
         var supportsLowMemoryWeights = false
         var supportsMTPHead = false
+        /// Experts on disk (experimental): the share kept in memory.
+        var expertsOnDiskShare: Double?
     }
 
     /// Read once per model folder, installed runtime (a runtime update
@@ -683,7 +744,7 @@ final class ServerManager: ObservableObject {
         let key = modelPath + "|" + String(runtime?.timeIntervalSince1970 ?? 0) + "|" + server + "|" + String(HardwareProbe.wiredLimitMB ?? -1)
             + "|\(shares.marginMB)/\(shares.promptCachePercent)/\(shares.prefillPercent)|\(lowMemoryWeights)"
             // A downloaded MTP head adds to the weights.
-            + "|\(withMTPHead)"
+            + "|\(withMTPHead)|\(UserDefaults.standard[Pref.expertsOnDisk])"
         if let known = memoryFactsCache[key] { return known }
         let limit = HardwareProbe.current().gpuLimitBytes
         let supportsLowMemory = MLXRuntimeInstaller.serverSupportsFlag("--mmap-lookup-tables")
@@ -699,13 +760,24 @@ final class ServerManager: ObservableObject {
             let tables = MLXRuntimeInstaller.declaredLookupTables(modelTypes: ModelWeights.modelTypes(inFolder: modelPath))
             weights = max(0, weights - ModelWeights.lookupTableBytes(inFolder: modelPath, tables: tables))
         }
+        // Experimental: a MoE model that doesn't fit keeps only a share of
+        // its routed experts in memory; the rest is sized by what stays.
+        var expertsShare: Double?
+        if UserDefaults.standard[Pref.expertsOnDisk], MLXRuntimeInstaller.serverSupportsFlag("--experts-on-disk") {
+            let experts = ModelWeights.routedExpertBytes(inFolder: modelPath)
+            if let share = ServerLaunch.expertsOnDiskShare(gpuLimitBytes: limit, weightsBytes: weights, expertBytes: experts, shares: shares) {
+                expertsShare = share
+                weights -= Int64(Double(experts) * (1 - share))
+            }
+        }
         let scratchMB = ServerLaunch.prefillMemoryMB(gpuLimitBytes: limit, weightsBytes: weights, shares: shares)
         let facts = MemoryFacts(
             prefillMemoryMB: MLXRuntimeInstaller.serverSupportsFlag("--prefill-memory-mb") ? scratchMB : nil,
             bufferCacheMB: MLXRuntimeInstaller.serverSupportsFlag("--buffer-cache-mb") ? scratchMB : nil,
             gpuHeadroomBytes: ServerLaunch.gpuHeadroomBytes(gpuLimitBytes: limit, weightsBytes: weights),
             supportsLowMemoryWeights: supportsLowMemory,
-            supportsMTPHead: MLXRuntimeInstaller.supportsMTPHead
+            supportsMTPHead: MLXRuntimeInstaller.supportsMTPHead,
+            expertsOnDiskShare: expertsShare
         )
         memoryFactsCache[key] = facts
         return facts
@@ -740,7 +812,8 @@ final class ServerManager: ObservableObject {
     /// Whether a restart would change the launch; drafterOnly: the only
     /// change is a drafter that has been downloaded since.
     private func computePendingLaunchChange() -> (changed: Bool, drafterOnly: Bool) {
-        guard case .running = state, let modelPath = currentModelPath, let last = lastRestartKey else { return (false, false) }
+        guard case .running = state, let modelPath = currentModelPath, modelPath != AppleSystemModel.id,
+              let last = lastRestartKey else { return (false, false) }
         let profile = withLaunchTrial(ProfileManager.shared.resolved(for: modelPath), modelPath: modelPath)
         var context = launchContext(
             modelPath: modelPath, alias: currentAlias,
@@ -774,6 +847,7 @@ final class ServerManager: ObservableObject {
     }
 
     private func launchServerProcess(modelPath: String, alias: String) {
+        processGeneration += 1
         isIdleUnloaded = false
         lastActivityAt = Date()
         if idleStopTimer == nil { startIdleStopTimer() }
@@ -805,6 +879,9 @@ final class ServerManager: ObservableObject {
         let serverProcess = ServerProcess(executable: MLXRuntimeInstaller.venvPython, arguments: args,
                                           environment: ServerLaunch.extraArgsSetDrafter(profile) ? [:] : ServerLaunch.offlineEnvironment)
         logWatch = ServerLogWatch()
+        // INFO hidden by the user's own --log-level: no "Model loaded" line
+        // will come, so every thread death counts as after a load.
+        modelLoaded = ServerLogWatch.hidesInfo(args)
         lastPrefillProgressAt = nil
         lastResponseBytesAt = nil
         readyLine = ""
@@ -819,6 +896,8 @@ final class ServerManager: ObservableObject {
                     self.generationThreadDied(reason: reason, outOfMemory: outOfMemory)
                 case .prefillProgress:
                     self.lastPrefillProgressAt = Date()
+                case .modelLoaded:
+                    self.modelLoaded = true
                 case let .requestStats(stats):
                     BenchmarkRunner.serverReported(stats, modelPath: modelPath, arguments: self.launchedArguments)
                 }
@@ -878,11 +957,17 @@ final class ServerManager: ObservableObject {
         stopEpoch += 1
         isIdleUnloaded = false
         suspendedForImageGeneration = false
-        suspendedForVoice = false
         proxy.stop()
         proxyStartPending = false
         state = .stopped
         process?.terminate()
+        // A start waiting for the listener (Apple's model has no process
+        // whose exit would end it) ends now, or every later transition waits.
+        if let pending = startContinuation {
+            startContinuation = nil
+            pending.resume(throwing: NSError(domain: "ServerManager", code: 4, userInfo: [NSLocalizedDescriptionKey: "the server was stopped"]))
+        }
+        AppleModelResponder.shared.cancelAll()
         // Its request dies with the proxy: no Switch left to press.
         ModelSwitchPrompter.shared.cancel()
     }
@@ -904,6 +989,10 @@ final class ServerManager: ObservableObject {
         case .starting:
             // It never served anything; loading it again would fail the same way.
             failAndStop("failed to start: \(why)\(hint)")
+        case .running where !modelLoaded:
+            // mlx_lm.server loads the model after its httpd is up: this is a
+            // failed load, not a wedged process.
+            failAndStop("failed to load the model: \(why)\(hint)")
         case .running:
             let autoRestart = UserDefaults.standard[Pref.autoRestartStallThreshold] > 0
             if autoRestart, threadDeathRestarts.take() {
@@ -957,7 +1046,8 @@ final class ServerManager: ObservableObject {
             case .imageRunner: what = "image-generation runner"
             case .musicRunner: what = "music-generation runner"
             case .embedRunner: what = "embed runner"
-            case .voiceRunner: what = "Voice Lab runner"
+            case .speechRunner: what = "spoken answers runner"
+            case .listenRunner: what = "voice conversation listen runner"
             }
             let model = orphan.model.map { ", \($0)" } ?? ""
             let memory = ByteCountFormatter.string(fromByteCount: orphan.residentBytes, countStyle: .memory)
@@ -1038,7 +1128,7 @@ final class ServerManager: ObservableObject {
     func removeExternalRuntime() {
         stop()
         let dir = RuntimePaths.externalRuntimeDir
-        let keep: Set<String> = ["sessions", "profiles", SpeedJournalStore.fileName]
+        let keep: Set<String> = ["sessions", "profiles", SpeedJournalStore.fileName, UsageStore.fileName]
         for item in (try? FileManager.default.contentsOfDirectory(atPath: dir)) ?? [] where !keep.contains(item) {
             try? FileManager.default.removeItem(atPath: dir + "/" + item)
         }
@@ -1048,12 +1138,27 @@ final class ServerManager: ObservableObject {
     // same log (see ProxyForwardDelegate) so a stalled/reset request shows
     // up right alongside the server's own output instead of vanishing
     // silently.
+    /// The number of the log's first line: lines dropped from the front
+    /// (the cap, Clear) are counted, so a line keeps its number.
+    private(set) var logFirstLine = 0
+
+    /// The log window's Clear: what's shown so far, not what comes next.
+    func clearLog() {
+        logFirstLine += log.reduce(0) { $1 == "\n" ? $0 + 1 : $0 } + (log.isEmpty || log.hasSuffix("\n") ? 0 : 1)
+        log = ""
+    }
+
     func appendLog(_ text: String) {
-        log += text
-        // Cap the retained log so a long-running server doesn't grow this unbounded.
-        if log.count > 200_000 {
-            log = String(log.suffix(150_000))
+        // Cap the retained log so a long-running server doesn't grow this
+        // unbounded: whole lines dropped from the front.
+        var next = log + text
+        if next.count > 200_000 {
+            var kept = Substring(next.suffix(150_000))
+            if let newline = kept.firstIndex(of: "\n") { kept = kept[kept.index(after: newline)...] }
+            logFirstLine += next.dropLast(kept.count).reduce(0) { $1 == "\n" ? $0 + 1 : $0 }
+            next = String(kept)
         }
+        log = next
     }
 
     private func checkForReadySignal(_ chunk: String, modelPath: String) {
@@ -1094,6 +1199,42 @@ final class ServerManager: ObservableObject {
             }
         }
     }
+
+    /// Apple's on-device model (adr/0025): no process to launch -- the proxy
+    /// answers its requests itself, so "running" is the public listener
+    /// listening (bind failure: failed, as for a model).
+    private func startAppleListener() async throws {
+        if case .unavailable(let why) = AppleSystemModel.availability {
+            throw NSError(domain: "ServerManager", code: 10, userInfo: [NSLocalizedDescriptionKey: why])
+        }
+        // Background work binds to what answers now (adr/0024).
+        processGeneration += 1
+        let publicPort = currentPublicPort ?? 8765
+        let name = AppleSystemModel.displayName
+        if proxy.publicPort != nil {
+            markRunning(port: publicPort, model: name)
+            return
+        }
+        state = .starting
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+            startContinuation = continuation
+            proxyStartPending = true
+            proxy.start(publicPort: publicPort, internalPort: internalPort) { [weak self] result in
+                guard let self else { return }
+                switch result {
+                case .success:
+                    guard self.proxyStartPending, self.currentModelPath == AppleSystemModel.id else { return }
+                    self.proxyStartPending = false
+                    self.markRunning(port: publicPort, model: name)
+                case .failure(let error):
+                    self.proxyFailed(port: publicPort, error: error)
+                }
+            }
+        }
+    }
+
+    /// Apple's model is the one answering (no process: nothing to unload).
+    var servesAppleModel: Bool { currentModelPath == AppleSystemModel.id }
 
     private func markRunning(port: Int, model: String) {
         state = .running(port: port, model: model)
@@ -1148,7 +1289,8 @@ final class ServerManager: ObservableObject {
     /// leaving a big model loaded and forgotten doesn't just sit there
     /// holding memory/battery indefinitely.
     private func checkIdleStop() {
-        guard case .running = state, activeRequestCount == 0 else { return }
+        // Apple's model holds no memory of LLMTray's to free.
+        guard case .running = state, activeRequestCount == 0, !servesAppleModel else { return }
         let minutes = UserDefaults.standard[Pref.autoStopIdleMinutes]
         guard minutes > 0, Date().timeIntervalSince(lastActivityAt) >= TimeInterval(minutes * 60) else { return }
         appendLog("--- unloading model after \(minutes) min idle (reloads automatically on the next request) ---\n")
@@ -1177,6 +1319,13 @@ final class ServerManager: ObservableObject {
         let epoch = stopEpoch
         try? await serialized(epoch: epoch) {
             guard case .running = self.state else { return }
+            // Apple's model runs on the Neural Engine, in the system: it
+            // isn't in a picture's or a song's way, and stays answerable --
+            // but no MLX model may load meanwhile (a switch waits).
+            guard !self.servesAppleModel else {
+                if !onlyIfIdle { self.suspendedForImageGeneration = true }
+                return
+            }
             // A request that arrived since the idle check is already
             // counted -- don't unload the model out from under it.
             guard !onlyIfIdle || self.activeRequestCount == 0 else { return }
@@ -1190,52 +1339,6 @@ final class ServerManager: ObservableObject {
             self.isIdleUnloaded = true
             self.state = .stopped
             await self.terminateAndWaitForExit()
-        }
-    }
-
-    /// Voice Lab starts (adr/0016): the chat model is unloaded as for an
-    /// image, and -- unlike an image, which takes seconds -- held away even
-    /// when it wasn't loaded, so no request loads it next to the voice
-    /// model meanwhile. One still loading is waited for first; if it is
-    /// still loading after two minutes, or still up after the unload, this
-    /// throws (the suspension undone): the two never run together. Returns
-    /// whether a model was running: `endVoiceSuspension` reloads it then.
-    func suspendForVoice() async throws -> Bool {
-        suspendedForVoice = true
-        suspendedForImageGeneration = true
-        func giveUp(_ why: String) -> Error {
-            suspendedForVoice = false
-            suspendedForImageGeneration = false
-            return NSError(domain: "ServerManager", code: 9, userInfo: [NSLocalizedDescriptionKey: why])
-        }
-        let deadline = Date().addingTimeInterval(120)
-        while case .starting = state, Date() < deadline {
-            try? await Task.sleep(nanoseconds: 250_000_000)
-        }
-        if case .starting = state {
-            throw giveUp(NSLocalizedString("The chat model is still loading -- try Voice Lab again once it's up.", comment: ""))
-        }
-        guard case .running = state else { return false }
-        await unloadModel()
-        // A Stop meanwhile ended the suspension: nothing to reload after.
-        guard suspendedForVoice else { return false }
-        switch state {
-        case .running, .starting:
-            throw giveUp(NSLocalizedString("The chat model couldn't be unloaded for Voice Lab.", comment: ""))
-        default:
-            return true
-        }
-    }
-
-    /// Voice Lab stopped: the model reloads when it was running before
-    /// (`reload`), else requests may load it again as usual.
-    func endVoiceSuspension(reload: Bool) async throws {
-        guard suspendedForVoice else { return }
-        if reload {
-            try await ensureModelLoaded()
-        } else {
-            suspendedForVoice = false
-            suspendedForImageGeneration = false
         }
     }
 

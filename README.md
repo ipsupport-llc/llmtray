@@ -18,9 +18,13 @@ The models run on your Mac. Only the optional web tools reach the internet.
   &nbsp;
   <a href="https://github.com/ipsupport-llc/llmtray/releases/latest/download/LLMTray-Full.dmg"><img src="https://img.shields.io/badge/Download-LLMTray--Full.dmg-2f7d4f?style=for-the-badge&logo=apple&logoColor=white" alt="Download LLMTray-Full.dmg"></a>
   <br>
-  <sub>Light — ~8MB, needs Python 3.10+ already on the machine &nbsp;·&nbsp; Full — ~270MB, self-contained</sub>
+  <sub>Light — ~17MB, needs Python 3.10+ already on the machine &nbsp;·&nbsp; Full — ~320MB, self-contained</sub>
   <br><br>
-  <a href="https://ipsupport-llc.github.io/llmtray/">ipsupport-llc.github.io/llmtray</a>
+  <a href="https://ipsupport.us/llmtray/">ipsupport.us/llmtray</a>
+  <br>
+  <sub>A separate Mac App Store edition is also available: sandboxed, updated through the App Store, no command-line tool. <a href="https://apps.apple.com/app/id6817598741">Mac App Store</a></sub>
+  <br>
+  <sub>The same App Store listing has LLMTray for iPhone and iPad. For Windows there is a separate port on llama.cpp (GGUF models, x64 and ARM64): <a href="https://github.com/ipsupport-llc/llmtray-windows">LLMTray for Windows</a>, also in the <a href="https://apps.microsoft.com/detail/9NPT1456KS29">Microsoft Store</a>.</sub>
 </p>
 
 ## What it does
@@ -32,7 +36,7 @@ The models run on your Mac. Only the optional web tools reach the internet.
 - **Chat** with tabs, projects and their instructions, and tools (web search, news, Wikipedia, weather, calculator, …).
 
 - **Start/stop `mlx_lm.server`** from the menu bar, against any model in your models folder (`~/.llmtray/models` by default, configurable in Settings — point it at `~/.lmstudio/models` to share models already downloaded via LM Studio).
-- **Browse and download models from Hugging Face** right from the app — search, see file sizes, download with a real progress bar (speed, ETA, pause/resume), and a size check on every file so a truncated download doesn't quietly pass as "done."
+- **Browse and download models from Hugging Face or Kaggle** right from the app — search, see file sizes, download with a real progress bar (speed, ETA, pause/resume), and a size check on every file so a truncated download doesn't quietly pass as "done." Our own models also have copies on Kaggle, used automatically on networks that block Hugging Face ([adr/0032](adr/0032-kaggle-models.md)).
 - **Chat** against the running server (OpenAI-compatible `/v1/chat/completions`), with streamed `<think>` reasoning shown separately from the final answer, tok/s, and per-chat sampling settings (temperature/top-p/max tokens).
 - **Menu bar icon reflects real state**: green + pulsing while anything is generating (this app's own chat *or* an external tool hitting the server directly), orange/red on real thermal pressure (`ProcessInfo.thermalState`), pulled independently so one signal never hides the other.
 - **Live server log** in its own window, and a quick right-click menu (start/stop, quit) for when you don't need the full chat window.
@@ -60,21 +64,19 @@ What each model takes while it runs, measured on an M5 MacBook with 24 GiB of RA
 | Image edit, one 1024² reference | FLUX.2 klein 4B | 6.45 | 70 s |
 | Music 30 s / 120 s | ACE-Step turbo 4-bit + 1.7B planner | 7.24 / 8.42 | 33 / 97 s |
 | Music 30 s | ACE-Step sft GPTQ 4-bit | 7.15 | 32 s |
-| Voice, 20 s listening | VoiceChat 11B GPTQ 3-bit | 9.71 | 70 s |
-| Voice, 20 s listening | VoiceChat 11B GPTQ 3-bit + 8-bit speech | 8.73 | 62 s |
 
 The image runner caps MLX's buffer cache at 256 MB (by default MLX keeps freed buffers up to its memory limit: Z-Image peaked at 19.7 GiB that way, klein editing at 17.8) and drops each model once it's done: the text encoder after the prompt; for Z-Image also the transformer -- and the compiled denoising step that holds its weights -- before the VAE decode, which is its peak. Previews decode from half-size latents. Same images, byte for byte. A run's peak can differ by up to ~0.9 GiB between days (the system's memory state); the table keeps the higher.
 
-Not measured yet, so estimated in the JSON from a measured sibling plus the difference in files: Z-Image GPTQ 8-bit and 4-bit, ACE-Step sft 8-bit and full precision. Image, music and voice run alone (the chat model is unloaded for them). Peaks near the GPU limit may be held down by it (MLX frees its cache under memory pressure), so on a bigger Mac they can be higher.
+Not measured yet, so estimated in the JSON from a measured sibling plus the difference in files: Z-Image GPTQ 8-bit and 4-bit, ACE-Step sft 8-bit and full precision. Image and music run alone (the chat model is unloaded for them). Peaks near the GPU limit may be held down by it (MLX frees its cache under memory pressure), so on a bigger Mac they can be higher.
 
-The wizard and Settings gate image generation, image editing and music by these peaks: under the GPU limit a model fits; over it but within the RAM less 4 GiB for macOS (as far as the limit can be raised) it's offered with a warning; beyond that it can't be enabled, and says how much it needs. Voice Lab sets its peak against the GPU limit with its own check (a 1.5 GB margin, the chat model beside it) and offers no download of a model that can't run even with a raised limit.
+The wizard and Settings gate image generation, image editing and music by these peaks: under the GPU limit a model fits; over it but within the RAM less 4 GiB for macOS (as far as the limit can be raised) it's offered with a warning; beyond that it can't be enabled, and says how much it needs.
 
 ## Quick start
 
 Two DMGs are attached to every [release](https://github.com/ipsupport-llc/llmtray/releases/latest):
 
-- **[LLMTray.dmg](https://github.com/ipsupport-llc/llmtray/releases/latest/download/LLMTray.dmg)** (~8MB) — sets up the `mlx-lm` venv on first launch (needs a Python 3.10+ already on the machine; see [Requirements](#requirements)).
-- **[LLMTray-Full.dmg](https://github.com/ipsupport-llc/llmtray/releases/latest/download/LLMTray-Full.dmg)** (~270MB) — ships its own Python + `mlx-lm` already installed, so first launch needs nothing else on the machine and starts serving immediately.
+- **[LLMTray.dmg](https://github.com/ipsupport-llc/llmtray/releases/latest/download/LLMTray.dmg)** (~17MB) — sets up the `mlx-lm` venv on first launch (needs a Python 3.10+ already on the machine; see [Requirements](#requirements)).
+- **[LLMTray-Full.dmg](https://github.com/ipsupport-llc/llmtray/releases/latest/download/LLMTray-Full.dmg)** (~320MB) — ships its own Python + `mlx-lm` already installed, so first launch needs nothing else on the machine and starts serving immediately.
 
 Or install with [Homebrew](https://github.com/ipsupport-llc/homebrew-tap):
 

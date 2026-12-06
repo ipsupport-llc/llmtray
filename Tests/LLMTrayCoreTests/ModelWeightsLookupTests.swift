@@ -34,6 +34,24 @@ final class ModelWeightsLookupTests: XCTestCase {
         XCTAssertEqual(ModelWeights.modelTypes(inFolder: dir.path), ["ok_1"])
     }
 
+    func testListedTablesAndRemappedTypes() {
+        // Qwen4's n-gram tables: one per head under the list's name.
+        let header: [String: Any] = [
+            "model.layers.2.ple.ple_embedding.ngram_embedding.0.weight": ["data_offsets": [0, 40]],
+            "model.layers.2.ple.ple_embedding.ngram_embedding.15.scales": ["data_offsets": [40, 50]],
+            "model.layers.2.ple.key_proj.weight": ["data_offsets": [50, 100]],
+        ]
+        XCTAssertEqual(ModelWeights.lookupTableBytes(header: header, dataBytes: 100, tables: ["ngram_embedding"]), 50)
+        let utils = """
+        MODEL_REMAPPING = {
+            "inkling2_loop": "inkling2",
+            "qwen4_moe": "qwen4_exp",
+        }
+        """
+        XCTAssertEqual(ModelWeights.remappedModelType("qwen4_moe", utilsSource: utils), "qwen4_exp")
+        XCTAssertEqual(ModelWeights.remappedModelType("gemma4", utilsSource: utils), "gemma4")
+    }
+
     func testOffsetsOutsideTheFileCountNothing() {
         let table = "m.embed_tokens_per_layer.weight"
         XCTAssertEqual(ModelWeights.lookupTableBytes(header: [table: ["data_offsets": [0, 100]]], dataBytes: 100, tables: ["embed_tokens_per_layer"]), 100)

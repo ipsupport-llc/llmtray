@@ -7,8 +7,23 @@ struct HFBrowserView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            Picker("", selection: $browser.source) {
+                ForEach(BrowseSource.allCases) { Text(verbatim: $0.label).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .fixedSize()
+            .padding(.top, 12)
+            .help(Text("Where to search. Kaggle also has copies of LLMTray's own models, for networks that block Hugging Face."))
+            .onChange(of: browser.source) {
+                browser.results = []
+                browser.searchError = nil
+                // An empty query searches nothing, but still drops a search
+                // in flight from the other source.
+                browser.search()
+            }
             HStack {
-                TextField("Search Hugging Face (mlx models)…", text: $browser.query)
+                TextField(browser.source == .kaggle ? "Search Kaggle (MLX models)…" : "Search Hugging Face (mlx models)…", text: $browser.query)
                     .textFieldStyle(.roundedBorder)
                     .onSubmit { browser.search() }
                 Button("Search") {
@@ -20,14 +35,23 @@ struct HFBrowserView: View {
 
             HStack(spacing: 6) {
                 Text("Sort by").font(.subheadline).foregroundColor(.secondary)
-                Picker("", selection: $browser.sortOption) {
-                    ForEach(HFSortOption.allCases) { option in
-                        Text(option.label).tag(option)
+                if browser.source == .kaggle {
+                    Picker("", selection: $browser.kaggleSort) {
+                        ForEach(Kaggle.Sort.allCases, id: \.self) { Text(Self.label($0)).tag($0) }
                     }
+                    .pickerStyle(.menu)
+                    .labelsHidden()
+                    .onChange(of: browser.kaggleSort) { browser.search() }
+                } else {
+                    Picker("", selection: $browser.sortOption) {
+                        ForEach(HFSortOption.allCases) { option in
+                            Text(option.label).tag(option)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .labelsHidden()
+                    .onChange(of: browser.sortOption) { browser.search() }
                 }
-                .pickerStyle(.menu)
-                .labelsHidden()
-                .onChange(of: browser.sortOption) { browser.search() }
                 Spacer()
                 fitLegend
             }
@@ -71,7 +95,7 @@ struct HFBrowserView: View {
                             if let size = browser.sizesByID[model.id] {
                                 fitDot(for: size)
                             }
-                            Text(model.id)
+                            Text(verbatim: browser.kaggleByID[model.id].map { Self.kaggleName($0) } ?? model.id)
                                 .font(.callout.weight(.medium))
                             if case .gated(let manual)? = browser.infoByID[model.id]?.access {
                                 Image(systemName: "lock.fill")
@@ -82,6 +106,17 @@ struct HFBrowserView: View {
                                         : "Gated: accept its license on its Hugging Face page, and add a token in Settings → Models."))
                             }
                         }
+                        if let family = ModelDiscovery.mtpDrafters[model.id] {
+                            // Not a chat model: a drafter LLMTray pairs with
+                            // its model by itself (speculative decoding).
+                            Label(String(format: NSLocalizedString("MTP drafter: speeds up %@, same answers", comment: "HF browser: a drafter model's role"), family),
+                                  systemImage: "bolt.fill")
+                                .font(.caption)
+                                .foregroundColor(.accentColor)
+                        }
+                        if let result = browser.kaggleByID[model.id] {
+                            kaggleDetails(result, id: model.id)
+                        } else {
                         HStack(spacing: 4) {
                             if let downloads = model.downloads {
                                 Text("\(downloads) downloads")
@@ -103,6 +138,7 @@ struct HFBrowserView: View {
                         }
                         .font(.caption)
                         .foregroundColor(.secondary)
+                        }
                     }
                     Spacer()
                     downloadControl(for: model)
@@ -123,6 +159,43 @@ struct HFBrowserView: View {
             set: { if !$0 { browser.dismissModelCard() } }
         )) {
             ModelCardView(browser: browser)
+        }
+    }
+
+    /// A Kaggle row's name: the variation of the model, and -- our mirror --
+    /// the Hugging Face repo it copies.
+    private static func kaggleName(_ result: Kaggle.Result) -> String {
+        "\(result.handle.owner)/\(result.handle.model) · \(result.handle.variation)"
+    }
+
+    private func kaggleDetails(_ result: Kaggle.Result, id: String) -> some View {
+        HStack(spacing: 4) {
+            if let hub = Kaggle.Mirror.hubRepo(for: result.handle) {
+                Text(String(format: NSLocalizedString("Same files as %@", comment: "Kaggle row: our mirror of a Hugging Face repo"), hub))
+                Text("·")
+            }
+            if let size = browser.sizesByID[id] {
+                Text(Self.byteFormatter.string(fromByteCount: size))
+            }
+            if let license = result.license, !license.isEmpty {
+                Text("·")
+                Text(verbatim: license)
+            }
+            if let page = result.handle.pageURL {
+                Text("·")
+                Link("Kaggle page", destination: page)
+            }
+        }
+        .font(.caption)
+        .foregroundColor(.secondary)
+    }
+
+    private static func label(_ sort: Kaggle.Sort) -> String {
+        switch sort {
+        case .hotness: return NSLocalizedString("Trending", comment: "Kaggle sort")
+        case .downloadCount: return NSLocalizedString("Downloads", comment: "")
+        case .voteCount: return NSLocalizedString("Votes", comment: "Kaggle sort")
+        case .publishTime: return NSLocalizedString("Recently published", comment: "Kaggle sort")
         }
     }
 
@@ -149,7 +222,9 @@ struct HFBrowserView: View {
 
     @ViewBuilder
     private func downloadControl(for model: HFModelSummary) -> some View {
-        if let media = MediaModels.entry(repo: model.id) {
+        if let family = ModelDiscovery.mtpDrafters[model.id] {
+            DrafterControl(repo: model.id, family: family)
+        } else if let media = MediaModels.entry(repo: model.id) {
             // An image, music or voice model: its own manager downloads it,
             // into the models folder, with what it needs to run.
             MediaDownloadControl(entry: media)
@@ -237,7 +312,7 @@ private struct MediaDownloadControl: View {
     let entry: MediaModels.Entry
     @ObservedObject private var mflux = ChatTabs.shared.mflux
     @ObservedObject private var music = ChatTabs.shared.music
-    @ObservedObject private var voice = VoiceModelStore.shared
+    @ObservedObject private var spoken = SpokenVoiceStore.shared
     @State private var running = false
     @State private var error: String?
 
@@ -245,7 +320,7 @@ private struct MediaDownloadControl: View {
         switch entry.kind {
         case .image: return mflux.isBusy
         case .music: return music.isBusy
-        case .voice: return voice.isBusy
+        case .voice: return spoken.isBusy
         }
     }
 
@@ -253,7 +328,7 @@ private struct MediaDownloadControl: View {
         switch entry.kind {
         case .image: return mflux.statusText
         case .music: return music.statusText
-        case .voice: return voice.statusText
+        case .voice: return spoken.statusText
         }
     }
 
@@ -265,6 +340,11 @@ private struct MediaDownloadControl: View {
                     Text(status.isEmpty ? NSLocalizedString("Downloading…", comment: "") : status)
                         .font(.caption).foregroundColor(.secondary).lineLimit(1)
                 }
+            } else if entry.retired {
+                // Installed or not: remove a copy in Settings › Models.
+                Text("No longer used by LLMTray")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
             } else if MediaModels.isReady(entry) {
                 Label(String(format: NSLocalizedString("Installed · %@", comment: "HF browser: a media model installed, its kind"), entry.kind.title),
                       systemImage: "checkmark.circle.fill")
@@ -296,12 +376,78 @@ private struct MediaDownloadControl: View {
                     guard let m = MusicModel.allCases.first(where: { MediaModels.entry($0) == entry }) else { return }
                     try await music.download(m)
                 case .voice:
-                    guard let m = VoiceLabModel.all.first(where: { MediaModels.entry($0) == entry }) else { return }
-                    try await voice.download(m)
+                    // Chatterbox's parts come together (adr/0016); the
+                    // voice conversation's models from Settings > Voice.
+                    guard SpokenVoiceFile.folders.contains(where: { $0.repo == entry.repo }) else { return }
+                    try await spoken.download()
                 }
             } catch {
                 self.error = error.localizedDescription
             }
         }
+    }
+}
+
+/// A drafter's row (ModelDiscovery.mtpDrafters): installed in the Hugging
+/// Face cache, where the runtime takes it from -- not the models folder --
+/// with the installed models it speeds up; fetched there when one of them
+/// is installed and it isn't yet.
+private struct DrafterControl: View {
+    let repo: String
+    let family: String
+    @ObservedObject private var catalog = ModelCatalog.shared
+    @State private var fetching = false
+    @State private var error: String?
+    @State private var installed = false
+
+    private var users: [LocalModel] {
+        catalog.models.filter { !$0.isAppleSystem && ModelDiscovery.mtpDrafterRepo(forModelPath: $0.path) == repo }
+    }
+
+    var body: some View {
+        VStack(alignment: .trailing, spacing: 2) {
+            if installed {
+                Label("Installed", systemImage: "bolt.circle.fill")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+                    .help(Text(users.isEmpty
+                        ? String(format: NSLocalizedString("In the Hugging Face cache; used once a %@ model is installed.", comment: ""), family)
+                        : String(format: NSLocalizedString("Used by %@.", comment: "HF browser: models a drafter speeds up"),
+                                 users.map(\.displayName).joined(separator: ", "))))
+            } else if users.isEmpty {
+                Text(String(format: NSLocalizedString("Comes with %@", comment: "HF browser: a drafter without its model"), family))
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    .help(Text("LLMTray fetches it with the model it speeds up: download that model."))
+            } else {
+                Button(fetching ? "Getting…" : "Get") {
+                    fetching = true
+                    error = nil
+                    Task {
+                        error = await MTPDrafterDownload.fetch(repo)
+                        fetching = false
+                        refresh()
+                    }
+                }
+                .disabled(fetching)
+                .help(Text(String(format: NSLocalizedString("Speeds up %@: fetched where LLMTray loads it from.", comment: ""),
+                                  users.map(\.displayName).joined(separator: ", "))))
+            }
+            if let error {
+                Text(error).font(.caption).foregroundColor(.red).lineLimit(2)
+            }
+        }
+        .onAppear(perform: refresh)
+        // Its model added or removed (the catalog), or the drafter fetched
+        // elsewhere meanwhile (a server start, the download queue -- only
+        // the cache shows that, looked at every few seconds).
+        .onChange(of: catalog.models) { _, _ in refresh() }
+        .onReceive(Timer.publish(every: 5, on: .main, in: .common).autoconnect()) { _ in refresh() }
+    }
+
+    private func refresh() {
+        let now = HFHubCache.localSnapshot(repo: repo) != nil
+        if now != installed { installed = now }
+        if now { error = nil }
     }
 }

@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 /// selected model, the draft (ComposerModel) -- and sends turns to ChatClient
 /// with the selected model's profile.
 struct ContentView: View {
+    @ObservedObject private var voice = VoiceConversation.shared
     @EnvironmentObject var server: ServerManager
     @EnvironmentObject var chat: ChatClient
     @EnvironmentObject var benchmark: BenchmarkRunner
@@ -105,7 +106,7 @@ struct ContentView: View {
             ReviewPromptRow()
             if let id = chat.currentSessionID { ProjectChatFilesRow(sessionID: id) }
             conversation
-            openInWindowRow
+            openInWindowTip
         }
         .frame(width: 420)
         // The popover is as tall as its content, and an empty chat is short:
@@ -187,13 +188,12 @@ struct ContentView: View {
         .padding(.vertical, 8)
     }
 
-    /// The popover's way to the full chat window, in words: a small icon in
-    /// the header was all there was, and people took LLMTray for a menu-bar
-    /// widget. After a few messages here, once, a line says why.
-    private var openInWindowRow: some View {
-        VStack(spacing: 6) {
-            Divider()
-            if !chatWindowTipShown, chat.messages.filter({ $0.role == "user" }).count >= 3 {
+    /// After a few messages in the popover, once: a line saying why the
+    /// window (its button is at the top) is better for longer chats.
+    @ViewBuilder private var openInWindowTip: some View {
+        if !chatWindowTipShown, chat.messages.filter({ $0.role == "user" }).count >= 3 {
+            VStack(spacing: 6) {
+                Divider()
                 HStack(spacing: 6) {
                     Image(systemName: "lightbulb").foregroundStyle(.yellow)
                     Text("Longer chats are easier in the window: projects, files and every chat in a sidebar.")
@@ -205,18 +205,8 @@ struct ContentView: View {
                         .help("Don't show again")
                 }
                 .padding(.horizontal, 12)
+                .padding(.bottom, 8)
             }
-            Button {
-                chatWindowTipShown = true
-                NotificationCenter.default.post(name: .detachChat, object: nil)
-            } label: {
-                Label("Open in Window", systemImage: "macwindow.on.rectangle")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderless)
-            .keyboardShortcut("o", modifiers: [.command, .shift])
-            .help("The full chat window, with projects and every chat (⌘⇧O)")
-            .padding(.bottom, 8)
         }
     }
 
@@ -228,6 +218,16 @@ struct ContentView: View {
                     if chatDropTargeted, let text = chatDropText {
                         ChatDropOverlay(title: text.title, detail: text.detail)
                     }
+                }
+                .overlay {
+                    // A voice conversation takes over the chat area (adr/0031).
+                    if voice.chat === chat, voice.phase != .off {
+                        VoiceConversationView(voice: voice, modelName: requestModelName)
+                    }
+                }
+                .onReceive(NotificationCenter.default.publisher(for: .startVoiceConversation)) { note in
+                    guard (note.object as AnyObject?) === chat, canChat else { return }
+                    voice.start(chat: chat) { text, audio in voiceSend(text, audio) }
                 }
                 .onDrop(of: [.fileURL, .image], delegate: ChatAreaDrop(
                     targeted: $chatDropTargeted, carriesFiles: $chatDropCarriesFiles, perform: handleChatDrop))
@@ -256,6 +256,11 @@ struct ContentView: View {
     private func modelDidChange(_ modelID: String?) {
         modelMaxContext = ChatSettings.maxContext(forModel: modelID)
         composer.acceptsImages = modelID.map(ModelDiscovery.supportsVision(forModelPath:)) ?? false
+        composer.thinkingStyle = modelID.map(ModelDiscovery.thinkingStyle(forModelPath:)) ?? .none
+        composer.looped = modelID.flatMap { ModelDiscovery.pickableLoops(modelPath: $0) } != nil
+        let hears = modelID.map(ModelDiscovery.supportsAudio(forModelPath:)) ?? false
+        composer.acceptsAudio = hears
+        presentation.modelHearsAudio(hears)
     }
 
     /// The `model` name requests use -- read from the catalog at send time,
@@ -266,7 +271,8 @@ struct ContentView: View {
     }
 
     private var chatSettings: ChatSettings {
-        ChatSettings.forModel(selectedModelID, supportsVision: composer.acceptsImages, maxContext: modelMaxContext)
+        ChatSettings.forModel(selectedModelID, supportsVision: composer.acceptsImages, maxContext: modelMaxContext,
+                              thinkingStyle: composer.thinkingStyle, supportsAudio: composer.acceptsAudio)
     }
 
     // MARK: - Chat
@@ -391,7 +397,10 @@ struct ContentView: View {
                     // until its first turn: where it will be.
                     if let id = chat.currentSessionID { EmptyChatProjectNote(sessionID: id).foregroundColor(.secondary) }
                     EmptyChatIntro(sessionID: chat.currentSessionID, selectedModelID: selectedModelID, port: port,
-                                   insertPrompt: insertPrompt, dropTargeted: chatDropTargeted)
+                                   insertPrompt: insertPrompt,
+                                   startVoice: canChat ? { NotificationCenter.default.post(name: .startVoiceConversation, object: chat) } : nil,
+                                   dropTargeted: chatDropTargeted,
+                                   compact: !presentation.isDetached)
                 }
             } else {
                 VStack(spacing: 2) {
@@ -433,6 +442,9 @@ struct ContentView: View {
         }
         if let prompt = chat.folderPrompt {
             FolderPromptCard(prompt: prompt).id(prompt.id)
+        }
+        if let prompt = chat.mcpPrompt {
+            MCPCallCard(prompt: prompt).id(prompt.id)
         }
         if chat.isGeneratingMedia {
             if chat.generatingKind == .music {
@@ -610,6 +622,10 @@ struct ContentView: View {
                 guard let id else { return }
                 DispatchQueue.main.async { withAnimation { proxy.scrollTo(id, anchor: .bottom) } }
             }
+            .onChange(of: chat.mcpPrompt?.id) { _, id in
+                guard let id else { return }
+                DispatchQueue.main.async { withAnimation { proxy.scrollTo(id, anchor: .bottom) } }
+            }
             .onChange(of: chat.folderPlan?.id) { _, id in
                 guard let id else { return }
                 DispatchQueue.main.async { withAnimation { proxy.scrollTo(id, anchor: .bottom) } }
@@ -631,7 +647,7 @@ struct ContentView: View {
     /// the showcase, or a project's drop zone.
     private var showsEmptyIntro: Bool {
         chat.messages.isEmpty && chat.draft == nil && !chat.isBusy && !chat.isGeneratingMedia
-            && chat.errorText == nil && chat.folderPlan == nil && chat.folderPrompt == nil
+            && chat.errorText == nil && chat.folderPlan == nil && chat.folderPrompt == nil && chat.mcpPrompt == nil
     }
 
     /// The top of an empty chat's intro (scrolled to when it shows).
@@ -743,8 +759,9 @@ struct ContentView: View {
 
     // Only once a reply has finished -- mid-stream there's nothing to redo.
     private var canRegenerate: Bool {
-        // After an error the last message is the user's: retry it.
-        canChat && !chat.isBusy && (chat.messages.last?.role == "assistant" || chat.messages.last?.role == "user")
+        // After an error the last message is the user's: retry it. A turn
+        // that ended at the tool-round limit ends on a tool's answer.
+        canChat && !chat.isBusy && ["assistant", "user", "tool"].contains(chat.messages.last?.role ?? "")
     }
 
     // Only with a meaningful middle to replace -- compactSession's own guard.
@@ -763,14 +780,30 @@ struct ContentView: View {
         }
     }
 
+    /// A voice conversation's turn: sent like a typed message, with the
+    /// recording for a model that hears.
+    @discardableResult
+    private func voiceSend(_ text: String, _ audio: [Data]) -> Bool {
+        guard canChat, !chat.isBusy else { return false }
+        startModelIfStopped()
+        chat.send(prompt: text, audios: composer.acceptsAudio ? audio : [], port: port, modelAlias: requestModelName,
+                  settings: chatSettings, server: server)
+        return true
+    }
+
     private func send() {
         // The field stays enabled (and focused) while streaming; this is
         // what stops Return from sending a second message mid-stream.
         // Return in an empty field mustn't start loading a model.
-        guard canChat, !chat.isBusy, !composer.isEmpty else { return }
+        guard canChat, !chat.isBusy, !composer.isEmpty, !composer.isSharing else { return }
+        // Taken first: a recording too short to keep leaves nothing to send,
+        // and nothing must start the model then.
+        let (text, images, audios, shared) = composer.take()
+        guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !images.isEmpty || !audios.isEmpty
+            || !shared.isEmpty else { return }
         startModelIfStopped()
-        let (text, images) = composer.take()
-        chat.send(prompt: text, images: images, port: port, modelAlias: requestModelName, settings: chatSettings, server: server)
+        chat.send(prompt: text, images: images, audios: audios, shared: shared, port: port, modelAlias: requestModelName,
+                  settings: chatSettings, server: server)
         isInputFocused = true
     }
 
@@ -886,8 +919,9 @@ final class UserScrollWatch: ObservableObject {
     }
 }
 
-/// Reports the NSScrollView around the view it's the background of.
-private struct ChatScrollViewFinder: NSViewRepresentable {
+/// Reports the NSScrollView around the view it's the background of (the
+/// chat, the server log).
+struct ChatScrollViewFinder: NSViewRepresentable {
     let found: (NSScrollView) -> Void
 
     init(_ found: @escaping (NSScrollView) -> Void) { self.found = found }
@@ -913,6 +947,34 @@ private struct ChatScrollViewFinder: NSViewRepresentable {
         }
 
         override func hitTest(_ point: NSPoint) -> NSView? { nil }
+    }
+}
+
+extension ChatScrollViewFinder {
+    /// Reports the window the view it's the background of is in.
+    struct WindowReader: NSViewRepresentable {
+        let found: (NSWindow) -> Void
+
+        init(_ found: @escaping (NSWindow) -> Void) { self.found = found }
+
+        func makeNSView(context: Context) -> ReaderView {
+            let v = ReaderView()
+            v.found = found
+            return v
+        }
+
+        func updateNSView(_ view: ReaderView, context: Context) { view.found = found }
+
+        final class ReaderView: NSView {
+            var found: ((NSWindow) -> Void)?
+
+            override func viewDidMoveToWindow() {
+                super.viewDidMoveToWindow()
+                if let window { found?(window) }
+            }
+
+            override func hitTest(_ point: NSPoint) -> NSView? { nil }
+        }
     }
 }
 

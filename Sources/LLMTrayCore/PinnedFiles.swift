@@ -424,12 +424,75 @@ public enum ModelWeights {
             let (start, end) = (offsets[0].int64Value, offsets[1].int64Value)
             guard start >= 0, end >= start, end <= dataBytes else { return 0 }
             let parts = key.split(separator: ".")
-            guard parts.count >= 2, ["weight", "scales", "biases"].contains(parts[parts.count - 1]),
-                  tables.contains(String(parts[parts.count - 2])) else { continue }
+            guard parts.count >= 2, ["weight", "scales", "biases"].contains(parts[parts.count - 1]) else { continue }
+            // A table, or an entry of a list of tables (Qwen4's
+            // `ngram_embedding.<head>`).
+            let owner = parts[parts.count - 2]
+            let listed = parts.count >= 3 && owner.allSatisfy(\.isNumber) && tables.contains(String(parts[parts.count - 3]))
+            guard tables.contains(String(owner)) || listed else { continue }
             sum += end - start  // each <= dataBytes: no overflow for real files
             if sum > dataBytes { return 0 }
         }
         return sum
+    }
+
+    /// Bytes of a MoE model's routed experts, stacked one array per
+    /// projection (`...switch_mlp.gate_proj.weight` [experts, ...]): what
+    /// the runtime's --experts-on-disk can leave on disk. 0 for a dense
+    /// model, or experts kept another way.
+    public static func routedExpertBytes(inFolder path: String) -> Int64 {
+        guard let data = FileManager.default.contents(atPath: path + "/config.json"),
+              let config = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return 0 }
+        let text = config["text_config"] as? [String: Any] ?? [:]
+        let keys = ["num_experts", "num_local_experts", "n_routed_experts"]
+        guard let experts = keys.lazy.compactMap({ (text[$0] ?? config[$0]) as? Int }).first, experts > 1,
+              let names = try? FileManager.default.contentsOfDirectory(atPath: path) else { return 0 }
+        // A module's tensors can be in different files: gathered first.
+        var modules: [String: ExpertModule] = [:]
+        for name in names where name.hasSuffix(".safetensors") {
+            let file = URL(fileURLWithPath: path).appendingPathComponent(name).resolvingSymlinksInPath()
+            let (header, dataBytes) = safetensorsHeader(file)
+            guard gatherExperts(header: header, dataBytes: dataBytes, experts: experts, into: &modules) else { return 0 }
+        }
+        return offloadable(modules)
+    }
+
+    struct ExpertModule {
+        var bytes: Int64 = 0
+        var scales = false
+        var bias = false
+    }
+
+    /// Only what the runtime leaves on disk: quantized gate/up/down
+    /// projections of a stacked SwitchGLU (scales present, no linear
+    /// bias). Other experts (Nemotron's fc1/fc2, unquantized, biased) load.
+    static func routedExpertBytes(header: [String: Any], dataBytes: Int64, experts: Int) -> Int64 {
+        var modules: [String: ExpertModule] = [:]
+        guard gatherExperts(header: header, dataBytes: dataBytes, experts: experts, into: &modules) else { return 0 }
+        return offloadable(modules)
+    }
+
+    static func offloadable(_ modules: [String: ExpertModule]) -> Int64 {
+        modules.values.filter { $0.scales && !$0.bias }.reduce(0) { $0 + $1.bytes }
+    }
+
+    /// False when the header's offsets aren't to be trusted.
+    static func gatherExperts(header: [String: Any], dataBytes: Int64, experts: Int, into modules: inout [String: ExpertModule]) -> Bool {
+        for (key, value) in header where key != "__metadata__" {
+            guard key.contains(".switch_mlp.") || key.contains(".switch_glu."),
+                  let projection = ["gate_proj", "up_proj", "down_proj"].first(where: { key.contains(".\($0).") }),
+                  let info = value as? [String: Any], let shape = info["shape"] as? [NSNumber], shape.first?.intValue == experts,
+                  let offsets = info["data_offsets"] as? [NSNumber], offsets.count == 2 else { continue }
+            let (start, end) = (offsets[0].int64Value, offsets[1].int64Value)
+            guard start >= 0, end >= start, end <= dataBytes else { return false }
+            let module = String(key[..<key.range(of: ".\(projection).")!.lowerBound])
+            var m = modules[module] ?? ExpertModule()
+            m.bytes += end - start
+            if key.hasSuffix(".gate_proj.scales") { m.scales = true }
+            if key.hasSuffix(".bias") { m.bias = true }
+            modules[module] = m
+        }
+        return true
     }
 
     /// A safetensors file's JSON header and the size of the data after it
@@ -481,6 +544,16 @@ public enum ModelWeights {
 
     /// The sibling modules a model file imports (`from . import a, b`,
     /// `from .a import X`): where a wrapper's text model is declared.
+    /// The model module mlx-lm loads for a model type: MODEL_REMAPPING in
+    /// mlx_lm/utils.py (`"qwen4_moe": "qwen4_exp"`), else the type itself.
+    public static func remappedModelType(_ type: String, utilsSource: String) -> String {
+        let pattern = "\"" + NSRegularExpression.escapedPattern(for: type) + #""\s*:\s*"([A-Za-z0-9_]+)""#
+        guard let re = try? NSRegularExpression(pattern: pattern) else { return type }
+        let ns = utilsSource as NSString
+        guard let m = re.firstMatch(in: utilsSource, range: NSRange(location: 0, length: ns.length)) else { return type }
+        return ns.substring(with: m.range(at: 1))
+    }
+
     public static func importedModules(inSource source: String) -> Set<String> {
         var names: Set<String> = []
         guard let fromPackage = try? NSRegularExpression(pattern: #"(?m)^from \. import ([A-Za-z0-9_, ]+)"#),

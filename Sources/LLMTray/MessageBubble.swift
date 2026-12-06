@@ -115,7 +115,10 @@ struct MessageBubble: View {
                     .help(Text("The model is reasoning before it answers (Settings shows the reasoning itself)"))
             }
 
-            if !message.content.isEmpty || message.reasoning.isEmpty {
+            // A spoken message with nothing typed: the recording is the
+            // message, no empty "…" bubble beside it.
+            let voiceOnly = isUser && message.content.isEmpty && !message.audios.isEmpty
+            if !voiceOnly && (!message.content.isEmpty || message.reasoning.isEmpty) {
                 // Assistant output is markdown (see ChatMarkdown); the
                 // user's own text is shown exactly as typed.
                 Group {
@@ -154,6 +157,29 @@ struct MessageBubble: View {
                 }
             }
 
+            if isUser, !message.projectFilesAdded.isEmpty {
+                // What the model was told came with this message.
+                Label(String(format: NSLocalizedString("Told the model about new project files: %@", comment: "under a user's message: the files added to the project since the last one (the model is told how many, not their names)"),
+                             ListFormatter.localizedString(byJoining: message.projectFilesAdded.prefix(ProjectFilesNote.shownNames).map(ProjectFilesNote.clean))
+                                + (message.projectFilesAdded.count > ProjectFilesNote.shownNames ? "…" : "")),
+                      systemImage: "doc.badge.plus")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+            }
+
+            if isUser {
+                // What the user showed the model with it (adr/0030).
+                ForEach(message.shared) { c in
+                    Label(SharedChip.title(c) + " · " + SharedChip.detail(c, image: c.hasPicture),
+                          systemImage: SharedChip.symbol(c.kind))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .help(Text(verbatim: c.kind == .browserTab ? c.source : c.heading))
+                }
+            }
+
             ForEach(Array(message.images.enumerated()), id: \.offset) { i, data in
                 image(data, index: i)
                 tweakDraft(.image, i)
@@ -164,8 +190,12 @@ struct MessageBubble: View {
                               generationSeconds: message.audioDurations[safe: i],
                               source: message.audioSources.count == message.audios.count ? message.audioSources[safe: i] : nil,
                               canRegenerate: canRegenerate(.music, i),
-                              action: regenerateMedia.map { act in { act(.music, i, $0) } })
-                    .frame(maxWidth: .infinity, alignment: .center)
+                              // A spoken message is the user's: nothing to make again.
+                              action: isUser ? nil : regenerateMedia.map { act in { act(.music, i, $0) } },
+                              isMade: !isUser)
+                    // The user's recording sits with their message, on their
+                    // side; a made song in the middle, as before.
+                    .frame(maxWidth: .infinity, alignment: isUser ? .trailing : .center)
                     .padding(.vertical, 4)
                 tweakDraft(.music, i)
             }
@@ -175,6 +205,10 @@ struct MessageBubble: View {
                     DocumentCard(document: document, folder: documentFolder, project: documentProject,
                                  remake: remakeDocument.map { remake in { remake(i) } })
                 }
+            }
+
+            if !message.mcpCalls.isEmpty {
+                MCPCallLines(records: message.mcpCalls)
             }
 
             ForEach(sources, id: \.self) { source in
@@ -224,6 +258,9 @@ struct MessageBubble: View {
                 Label("Share…", systemImage: "square.and.arrow.up").font(.caption)
             }
             .buttonStyle(.plain)
+            if !isUser {
+                SpeakButton(messageID: message.id, text: message.content)
+            }
             // How the answer was made: an LLM text answer's, when known.
             if !isUser, let stats = message.answerStats {
                 AnswerInfoButton(id: message.id, stats: stats)
@@ -441,5 +478,21 @@ private struct ToolCallRow: View {
             }
             return "\(key): \(value)"
         }.joined(separator: ", ")
+    }
+}
+
+/// Speak on an answer (adr/0016): reads it aloud, Stop while it reads.
+private struct SpeakButton: View {
+    let messageID: UUID
+    let text: String
+    @ObservedObject private var spoken = SpokenAnswers.shared
+
+    var body: some View {
+        let speaking = spoken.speakingMessage == messageID
+        Button { spoken.toggle(messageID: messageID, markdown: text) } label: {
+            Label(speaking ? "Stop" : "Speak", systemImage: speaking ? "stop.circle" : "speaker.wave.2").font(.caption)
+        }
+        .buttonStyle(.plain)
+        .help(Text(speaking ? "Stop reading the answer" : "Read the answer aloud"))
     }
 }

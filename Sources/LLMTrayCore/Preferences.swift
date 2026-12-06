@@ -18,6 +18,16 @@ public enum Pref {
     // Server
     public static let port = PrefKey("llmtray.port", default: 8765)
     public static let allowLAN = PrefKey("llmtray.allowLAN", default: false)
+    /// Clients must send the API key (APIKeyCheck): off until turned on.
+    public static let apiKeyRequired = PrefKey("llmtray.apiKey.required", default: false)
+    /// ...but only those connecting from another device: this Mac's apps
+    /// go without it.
+    public static let apiKeyNetworkOnly = PrefKey("llmtray.apiKey.networkOnly", default: true)
+    /// Usage statistics (UsageLedger) are kept: off until turned on.
+    public static let usageStatsEnabled = PrefKey("llmtray.usageStats.enabled", default: false)
+    /// Experimental: a MoE model that doesn't fit runs with its routed
+    /// experts read from disk as needed (runtime --experts-on-disk).
+    public static let expertsOnDisk = PrefKey("llmtray.expertsOnDisk.enabled", default: false)
     /// `ModelSwitchPolicy` raw value: an outside client asking for another model.
     public static let modelSwitchPolicy = PrefKey("llmtray.modelSwitchPolicy", default: ModelSwitchPolicy.auto.rawValue)
     public static let verboseServerLogging = PrefKey("llmtray.verboseServerLogging", default: false)
@@ -34,6 +44,12 @@ public enum Pref {
 
     // Chat
     public static let showReasoning = PrefKey("llmtray.showReasoning", default: true)
+    /// The composer's thinking effort (ThinkingEffort's raw value), for every
+    /// model that thinks: High, as long as it takes, until changed.
+    public static let thinkingEffort = PrefKey("llmtray.thinkingEffort", default: ThinkingEffort.high.rawValue)
+    /// The composer's loop count for a looped model (NVIDIA Dory), every
+    /// chat: 0 = the profile's (Settings > Profiles > Loops), else 1-4.
+    public static let recurrentLoops = PrefKey("llmtray.recurrentLoops", default: 0)
     /// Debug: show each tool call (name, arguments) under the answer, with
     /// its result when expanded.
     public static let showToolCalls = PrefKey("llmtray.showToolCalls", default: false)
@@ -58,6 +74,10 @@ public enum Pref {
     /// wizard chose that is still to download or failed, kept across a
     /// relaunch.
     public static let downloadQueue = PrefKey<String?>("llmtray.downloadQueue", default: nil)
+    /// Where model downloads come from (ModelDownloadSource's raw value):
+    /// Hugging Face with our Kaggle mirror when it can't be reached, or
+    /// Kaggle first (adr/0032).
+    public static let modelDownloadSource = PrefKey("llmtray.modelDownloadSource", default: ModelDownloadSource.automatic.rawValue)
 
     // First-run wizard (adr/0013)
     /// The SetupWizard.version finished, skipped or closed; unset on a
@@ -108,28 +128,73 @@ public enum Pref {
     public static let projectIndexStopped = PrefKey<[String]>("llmtray.projectFiles.stopped", default: [])
 
     // Voice (adr/0016)
-    /// Voice Lab, the experimental speech-to-speech toy: off until turned on
-    /// in Settings > Voice; nothing is downloaded or started before.
-    public static let voiceLabEnabled = PrefKey("llmtray.voiceLab.enabled", default: false)
-    /// `VoiceLabMode` raw value: full duplex, walkie-talkie, or picked by speed.
-    public static let voiceLabMode = PrefKey("llmtray.voiceLab.mode", default: VoiceLabMode.auto.rawValue)
-    /// `VoiceLabModel.id` picked in Settings > Voice; empty: not picked yet
-    /// (`VoiceLabModel.resolve` then keeps a model already on disk).
-    public static let voiceLabModel = PrefKey("llmtray.voiceLab.model", default: "")
-    /// Voice Processing I/O on Voice Lab's audio: macOS takes the model's
-    /// own voice out of the microphone, so speakers work without headphones.
-    public static let voiceLabEchoCancellation = PrefKey("llmtray.voiceLab.echoCancellation", default: true)
-    /// While the model's speech plays, a microphone chunk below this RMS
-    /// goes to the model as silence: what echo cancellation leaves of the
-    /// model's own voice (~0.001) stays out, a voice over it (0.03+) still
-    /// interrupts. 0: off.
-    public static let voiceLabEchoGateRMS = PrefKey("llmtray.voiceLab.echoGateRMS", default: 0.01)
+    /// Voice conversation's recognizer (`VoiceRecognizer` raw value, adr/0031).
+    public static let voiceRecognizer = PrefKey("llmtray.voiceConversation.recognizer", default: "parakeet")
+    /// Voice conversation's fillers ("хм…", "сейчас гляну") on silences.
+    public static let voiceFillers = PrefKey("llmtray.voiceConversation.fillers", default: true)
+    /// Models that hear get the turn's audio too (adr/0031).
+    public static let voiceSendAudio = PrefKey("llmtray.voiceConversation.sendAudio", default: false)
+    /// Spoken answers: each new answer is read aloud as it streams (the
+    /// chat's turn actions); Speak on an answer works either way.
+    public static let spokenAnswersAuto = PrefKey("llmtray.spokenAnswers.auto", default: false)
+    /// `SpokenVoiceKind` raw value: "system" (macOS voices) or "chatterbox".
+    public static let spokenAnswersVoice = PrefKey("llmtray.spokenAnswers.voice", default: "system")
+    /// The voice clip Chatterbox imitates, copied into the support folder;
+    /// empty: its built-in voice.
+    public static let spokenAnswersClip = PrefKey("llmtray.spokenAnswers.clip", default: "")
 
     // Folder access (adr/0014)
     /// Off until turned on in Settings: no folder tool is declared before.
     public static let folderToolsEnabled = PrefKey("llmtray.folderTools.enabled", default: false)
     /// Chats may make PDF documents (make_document, adr/0020): off until turned on.
     public static let documentsEnabled = PrefKey("llmtray.documents.enabled", default: false)
+    /// The + menu may show the model a window, the screen or a browser tab
+    /// (adr/0030): off until turned on.
+    public static let screenSharingEnabled = PrefKey("llmtray.screenSharing.enabled", default: false)
+
+    // Memory between chats (adr/0024): off until turned on.
+    public static let memoryEnabled = PrefKey("llmtray.memory.enabled", default: false)
+    /// The kinds learned and sent: MemoryKind raw values, comma-separated.
+    public static let memoryKinds = PrefKey("llmtray.memory.kinds", default: "fact,preference,correction,observation")
+    /// The memory block's room in a chat request, in tokens.
+    public static let memoryBudgetTokens = PrefKey("llmtray.memory.budgetTokens", default: 300)
+    public static let memoryMaxActive = PrefKey("llmtray.memory.maxActive", default: 300)
+    /// Half-lives in days, per kind.
+    public static let memoryHalfLifeFact = PrefKey("llmtray.memory.halfLife.fact", default: 90)
+    public static let memoryHalfLifePreference = PrefKey("llmtray.memory.halfLife.preference", default: 180)
+    public static let memoryHalfLifeCorrection = PrefKey("llmtray.memory.halfLife.correction", default: 180)
+    public static let memoryHalfLifeObservation = PrefKey("llmtray.memory.halfLife.observation", default: 30)
+    public static let memoryDeleteExpiredAfterDays = PrefKey("llmtray.memory.deleteExpiredAfterDays", default: 30)
+    public static let memoryProjects = PrefKey("llmtray.memory.projects", default: true)
+    /// The model memory reads chats with: a model's path, or "" (each
+    /// chat's own: the model that answered in it).
+    public static let memoryModel = PrefKey("llmtray.memory.model", default: "")
+    /// What sorts a chat's messages before they're read (adr/0025): "" the
+    /// reading model, or Apple's on-device model ("apple-system"), which
+    /// sorts on the Neural Engine before the reading model is needed.
+    public static let memorySorter = PrefKey("llmtray.memory.sorter", default: "")
+    /// Minutes LLMTray is idle before memory may load its model itself; 0: never.
+    public static let memorySwitchIdleMinutes = PrefKey("llmtray.memory.switchIdleMinutes", default: 0)
+    /// What's learned is seen in every chat (off: each project keeps its own).
+    public static let memoryShareLearned = PrefKey("llmtray.memory.shareLearned", default: false)
+    /// A learned fact or observation reaches chats once this many chats
+    /// showed it (or the user approved it); preferences and corrections at once.
+    public static let memoryFactChats = PrefKey("llmtray.memory.factChats", default: 2)
+    /// Hours the user's mood, read from their last messages, reaches new
+    /// chats; 0: not read at all.
+    public static let memoryMoodHours = PrefKey("llmtray.memory.moodHours", default: 3)
+    /// Models memory found can't read chats (their replies unreadable again
+    /// and again), one path a line: their chats are read by another model.
+    public static let memoryUnfitReaders = PrefKey("llmtray.memory.unfitReaders", default: "")
+    /// The notes' language: a language code, or "auto" (the app's).
+    public static let memoryLanguage = PrefKey("llmtray.memory.language", default: "auto")
+    /// A chat is read for memory after this many quiet minutes.
+    public static let memoryIdleMinutes = PrefKey("llmtray.memory.idleMinutes", default: 10)
+    /// Read a chat a few seconds after each answer instead of after the
+    /// quiet minutes (any request still stops a reading at once).
+    public static let memoryReadRightAway = PrefKey("llmtray.memory.readRightAway", default: false)
+    /// Deleting a chat forgets notes learned only from it.
+    public static let memoryForgetDeletedChats = PrefKey("llmtray.memory.forgetDeletedChats", default: true)
 
     // Updates
     public static let betaUpdates = PrefKey("llmtray.betaUpdates", default: false)

@@ -19,6 +19,18 @@ final class ModelProxyServer {
     /// buffered in memory.
     static let maxBodyBytes = 256 * 1024 * 1024
 
+    // Background work (adr/0024, BackgroundRequest): one at a time, only
+    // while no foreground request is at the model, cancelled by the next
+    // one. Main actor only.
+    private var admission = BackgroundAdmission()
+    /// The running background request's forward, to cancel it.
+    private var backgroundForward: ProxyForwardDelegate?
+    /// A foreground request came while the background one was still
+    /// getting its turn at the model: it ends there.
+    private var backgroundPreempted = false
+    /// Foreground requests waiting for the background one to end.
+    private var backgroundEndWaiters: [CheckedContinuation<Void, Never>] = []
+
     init(server: ServerManager) {
         self.server = server
     }
@@ -152,6 +164,18 @@ final class ModelProxyServer {
     }
 
     private func startBody(_ head: HTTPRequestHead, bodySoFar: Data, connection: NWConnection, internalPort: Int) {
+        // The API key, when one is required: checked on the headers, before
+        // a body is read. A browser's CORS preflight carries no key.
+        let defaults = UserDefaults.standard
+        if defaults[Pref.apiKeyRequired], !APIKeyCheck.isPreflight(method: head.method, headers: head.headers),
+           !APIKeyCheck.allows(headers: head.headers, key: APIKey.value, required: true,
+                               networkOnly: defaults[Pref.apiKeyNetworkOnly], fromLoopback: APIKey.isThisMac(connection.endpoint),
+                               fromApp: head.headers[AppRequestToken.header.lowercased()] == AppRequestToken.value) {
+            readingConnections.remove(ObjectIdentifier(connection))
+            let route = head.path.split(separator: "?", maxSplits: 1).first.map(String.init) ?? head.path
+            sendJSON(connection: connection, status: "401 Unauthorized", APIKeyCheck.unauthorizedBody(route: route))
+            return
+        }
         if bodySoFar.count >= head.contentLength {
             route(method: head.method, path: head.path, headers: head.headers, body: bodySoFar.prefix(head.contentLength), connection: connection, internalPort: internalPort)
         } else {
@@ -251,6 +275,55 @@ final class ModelProxyServer {
         // An outside client asking for another model than the one loaded:
         // the user's Settings → Server → Model switching decides.
         let fromApp = headers[AppRequestToken.header.lowercased()] == AppRequestToken.value
+        // Apple's on-device model (adr/0025): named, or the one answering
+        // when the request names none. Answered here, before any switch or
+        // load moves -- and only for the app (Apple's terms make LLMTray
+        // answerable for what others would do with it).
+        let answering: String? = { if case .running = server.state { return server.loadedModelPath } else { return nil } }()
+        if targetPath == AppleSystemModel.id || (modelName == nil && answering == AppleSystemModel.id && !bodyData.isEmpty) {
+            guard fromApp else {
+                sendJSON(connection: connection, status: "403 Forbidden", ["error": [
+                    "message": "Apple's on-device model is only for LLMTray's own chat.",
+                    "type": "model_not_available", "code": "model_not_available",
+                ] as [String: Any]])
+                return
+            }
+            // Background work reads with Apple's model in-process (memory),
+            // never through here: it doesn't take a foreground turn.
+            guard headers[BackgroundRequest.header.lowercased()] != BackgroundRequest.value else {
+                sendJSON(connection: connection, status: "409 Conflict", ["error": [
+                    "message": "background work doesn't run on Apple's model through the proxy",
+                    "type": BackgroundRequest.notLoadedCode, "code": BackgroundRequest.notLoadedCode,
+                ] as [String: Any]])
+                return
+            }
+            guard route == "/v1/chat/completions", !bodyData.isEmpty else {
+                sendError(connection: connection, status: "404 Not Found", message: "Apple's model answers /v1/chat/completions only")
+                return
+            }
+            guard answering == AppleSystemModel.id else {
+                // Selected but the server is on another model: switch first,
+                // the way a request for any model does (the chat's own path).
+                Task {
+                    do {
+                        try await self.server.switchLoadedModel(to: AppleSystemModel.id, alias: "")
+                        AppleModelResponder.shared.serve(body: bodyData, connection: connection, server: self.server)
+                    } catch {
+                        self.sendError(connection: connection, status: "503 Service Unavailable",
+                                       message: "Apple's model couldn't be selected: \(error.localizedDescription)")
+                    }
+                }
+                return
+            }
+            AppleModelResponder.shared.serve(body: bodyData, connection: connection, server: server)
+            return
+        }
+        // The app's background work: only with the app's token.
+        if fromApp, headers[BackgroundRequest.header.lowercased()] == BackgroundRequest.value, !bodyData.isEmpty {
+            routeBackground(method: method, path: path, headers: headers, body: bodyData, modelName: modelName,
+                            targetPath: targetPath, connection: connection, internalPort: internalPort)
+            return
+        }
         let loaded: String? = { if case .running = server.state { return server.loadedModelPath } else { return nil } }()
         let policy = ModelSwitchPolicy(rawValue: UserDefaults.standard.string(forKey: Pref.modelSwitchPolicy.name) ?? "") ?? .auto
         let prompter = ModelSwitchPrompter.shared
@@ -333,7 +406,11 @@ final class ModelProxyServer {
         // model from idle-unloading.
         let activity = !bodyData.isEmpty
         server.beginRequest(activity: activity)
+        // A request for the model: background work gives way to it, and
+        // none starts until it ends (adr/0024). A probe doesn't count.
+        let foreground = ForegroundTurn(proxy: activity ? self : nil)
         Task {
+            await foreground.yieldBackground()
             do {
                 // Switches to the requested model (or reloads the last one
                 // if it was idle-unloaded), serialized with every other
@@ -344,10 +421,12 @@ final class ModelProxyServer {
             } catch let error as NSError where error.domain == "ServerManager" && error.code == ServerManager.switchDeclinedCode {
                 // Another model got loaded while this one waited its turn.
                 self.server.endRequest(forwarded: false, activity: activity)
+                await foreground.end()
                 self.sendSwitchDeclined(connection: connection, loaded: self.server.loadedModelPath, requested: modelName)
                 return
             } catch {
                 self.server.endRequest(forwarded: false, activity: activity)
+                await foreground.end()
                 self.sendError(connection: connection, message: "model load failed: \(error.localizedDescription)")
                 return
             }
@@ -363,8 +442,154 @@ final class ModelProxyServer {
             // Settings → Models' "last used" (the app's own chats too).
             if activity { await MainActor.run { ModelCatalog.shared.recordUse(self.server.loadedModelPath) } }
             let body = ProxyRequestBody.rewrite(bodyData, backendModel: self.server.backendModelName, defaults: self.server.requestDefaults())
-            self.forward(method: method, path: path, headers: headers, body: body, connection: connection, internalPort: internalPort, activity: activity)
+            self.forward(method: method, path: path, headers: headers, body: body, connection: connection, internalPort: internalPort,
+                         activity: activity, onFinish: { MainActor.assumeIsolated { foreground.endNow() } })
         }
+    }
+
+    /// One foreground request's hold on the model, ended exactly once.
+    @MainActor private final class ForegroundTurn {
+        private weak var proxy: ModelProxyServer?
+        private var ended = false
+
+        nonisolated init(proxy: ModelProxyServer?) {
+            self.proxy = proxy
+            // Counted at once (route runs on the main queue): a background
+            // request arriving from now on is refused.
+            if let proxy { MainActor.assumeIsolated { proxy.foregroundBegan() } }
+            else { MainActor.assumeIsolated { ended = true } }
+        }
+
+        func yieldBackground() async {
+            guard !ended, let proxy else { return }
+            await proxy.yieldBackground()
+        }
+
+        func end() { endNow() }
+
+        func endNow() {
+            guard !ended else { return }
+            ended = true
+            proxy?.admission.foregroundEnded()
+        }
+    }
+
+    // MARK: - Background work (adr/0024)
+
+    @MainActor private func foregroundBegan() {
+        _ = admission.foregroundBegan()
+    }
+
+    /// The background request, if one runs, is cancelled; this returns once
+    /// it has ended. Cancelled is at the transport: the model server stops
+    /// it at its next step, so a foreground request may share a batch with
+    /// it for that moment (adr/0021) -- background prompts are kept short
+    /// for that. One not ended 30 s later is given up on: written off as
+    /// ended, so nobody waits on it for ever (its own end, if it comes, is
+    /// then a no-op).
+    @MainActor private func yieldBackground() async {
+        guard let id = admission.background else { return }
+        backgroundPreempted = true
+        backgroundForward?.preempt()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 30) { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, self.admission.background == id else { return }
+                self.server.appendLog("--- proxy: background work didn't end 30 s after it was cancelled -- going on without it ---\n")
+                // Ended here, server counts and all (its own late end is
+                // then a no-op); one still waiting for its turn holds none.
+                self.backgroundForward?.abandon()
+                self.endBackground(id)
+            }
+        }
+        await withCheckedContinuation { continuation in
+            if admission.background == nil {
+                continuation.resume()
+            } else {
+                backgroundEndWaiters.append(continuation)
+            }
+        }
+    }
+
+    @MainActor private func resumeBackgroundWaiters() {
+        let waiters = backgroundEndWaiters
+        backgroundEndWaiters = []
+        waiters.forEach { $0.resume() }
+    }
+
+    @MainActor private func endBackground(_ id: Int) {
+        admission.backgroundEnded(id)
+        guard admission.background == nil else { return }
+        backgroundForward = nil
+        backgroundPreempted = false
+        resumeBackgroundWaiters()
+    }
+
+    /// Background work: let in only with no foreground request at the
+    /// model and its model already loaded (never loaded or switched for
+    /// it); cancelled by the next foreground request.
+    private func routeBackground(method: String, path: String, headers: [String: String], body bodyData: Data, modelName: String?,
+                                 targetPath: String?, connection: NWConnection, internalPort: Int) {
+        MainActor.assumeIsolated {
+            guard let id = admission.admitBackground() else {
+                sendBackgroundRefusal(connection: connection, status: "503 Service Unavailable", code: BackgroundRequest.busyCode,
+                                      message: "the model is busy with other requests")
+                return
+            }
+            backgroundPreempted = false
+            let loaded: String? = { if case .running = server.state { return server.loadedModelPath } else { return nil } }()
+            guard let loaded, targetPath == nil || targetPath == loaded else {
+                endBackground(id)
+                sendBackgroundRefusal(connection: connection, status: "409 Conflict", code: BackgroundRequest.notLoadedCode,
+                                      message: "the model isn't loaded")
+                return
+            }
+            // Not use: background work doesn't keep a model from idle-unloading.
+            server.beginRequest(activity: false)
+            // Bound to this process: a restart or switch queued ahead of it
+            // (the same model, launched again) is not where it was let in.
+            let generation = server.processGeneration
+            Task { @MainActor in
+                do {
+                    try await self.server.acquireModel(modelPath: loaded, alias: modelName ?? "", loadIfUnloaded: false,
+                                                       mayReplaceLoaded: false)
+                } catch {
+                    self.server.endRequest(forwarded: false, activity: false)
+                    let preempted = self.backgroundPreempted
+                    self.endBackground(id)
+                    if preempted {
+                        self.sendBackgroundRefusal(connection: connection, status: "503 Service Unavailable",
+                                                   code: BackgroundRequest.preemptedCode, message: "a foreground request came")
+                    } else {
+                        self.sendBackgroundRefusal(connection: connection, status: "409 Conflict", code: BackgroundRequest.notLoadedCode,
+                                                   message: "the model isn't loaded")
+                    }
+                    return
+                }
+                guard self.server.processGeneration == generation else {
+                    self.server.endRequest(forwarded: true, activity: false)
+                    self.endBackground(id)
+                    self.sendBackgroundRefusal(connection: connection, status: "409 Conflict", code: BackgroundRequest.notLoadedCode,
+                                               message: "the model was reloaded")
+                    return
+                }
+                guard !self.backgroundPreempted else {
+                    self.server.endRequest(forwarded: true, activity: false)
+                    self.endBackground(id)
+                    self.sendBackgroundRefusal(connection: connection, status: "503 Service Unavailable",
+                                               code: BackgroundRequest.preemptedCode, message: "a foreground request came")
+                    return
+                }
+                let body = ProxyRequestBody.rewrite(bodyData, backendModel: self.server.backendModelName, defaults: self.server.requestDefaults())
+                self.forward(method: method, path: path, headers: headers, body: body, connection: connection, internalPort: internalPort,
+                             activity: false, background: true, onFinish: { MainActor.assumeIsolated { self.endBackground(id) } })
+            }
+        }
+    }
+
+    private func sendBackgroundRefusal(connection: NWConnection, status: String, code: String, message: String) {
+        sendJSON(connection: connection, status: status, ["error": [
+            "message": message, "type": "background_refused", "code": code,
+        ] as [String: Any]])
     }
 
     /// GET /v1/models (and /v1/models/<id>, LM Studio's /api/v0/models)
@@ -384,7 +609,8 @@ final class ModelProxyServer {
             sendJSON(connection: connection, status: "405 Method Not Allowed", ["error": ["message": "use GET", "type": "invalid_request_error"] as [String: Any]])
             return
         }
-        let names = ModelCatalog.shared.servedNames
+        // Apple's model is the app's own (adr/0025): not listed to others.
+        let names = ModelCatalog.shared.servedNames(app: headers[AppRequestToken.header.lowercased()] == AppRequestToken.value)
         let prefix = route.hasPrefix("/v1/models") ? "/v1/models" : "/api/v0/models"
         let id = String(route.dropFirst(prefix.count)).trimmingCharacters(in: CharacterSet(charactersIn: "/")).removingPercentEncoding ?? ""
         if id.isEmpty {
@@ -411,18 +637,31 @@ final class ModelProxyServer {
 
     // MARK: - Forwarding
 
-    private func forward(method: String, path: String, headers: [String: String], body: Data, connection: NWConnection, internalPort: Int, activity: Bool = true) {
+    /// `onFinish`: once, when the request ends (with endRequest), however.
+    /// `background`: the app's background work, which preempt() cancels.
+    private func forward(method: String, path: String, headers: [String: String], body: Data, connection: NWConnection, internalPort: Int,
+                         activity: Bool = true, background: Bool = false, onFinish: (() -> Void)? = nil) {
         guard let url = URL(string: "http://127.0.0.1:\(internalPort)\(path)") else {
             server.endRequest()
+            onFinish?()
             connection.cancel()
             return
         }
         var request = URLRequest(url: url)
         request.httpMethod = method
         // The app's token stays here: the model server has no use for it.
-        for (key, value) in headers where key != "host" && key != "content-length" && key != AppRequestToken.header.lowercased() {
+        for (key, value) in headers where key != "host" && key != "content-length" && key != AppRequestToken.header.lowercased()
+            && key != BackgroundRequest.header.lowercased() && key != UsageClient.header.lowercased() {
             request.setValue(value, forHTTPHeaderField: key)
         }
+        // Who sent it, for the usage statistics: the runtime names it in its
+        // stats line. Set here only, never taken from the client.
+        request.setValue(UsageClient.name(
+            userAgent: headers["user-agent"],
+            fromApp: headers[AppRequestToken.header.lowercased()] == AppRequestToken.value,
+            background: headers[BackgroundRequest.header.lowercased()] == BackgroundRequest.value,
+            route: path
+        ), forHTTPHeaderField: UsageClient.header)
         if !body.isEmpty {
             request.httpBody = body
         }
@@ -437,7 +676,8 @@ final class ModelProxyServer {
         // *or* the stall watchdog below gives up on it, not when the last
         // byte reaches the downstream client afterward (that's just local
         // I/O, not model activity).
-        let delegate = ProxyForwardDelegate(connection: connection, server: server, activity: activity)
+        let delegate = ProxyForwardDelegate(connection: connection, server: server, activity: activity, onFinish: onFinish)
+        if background { MainActor.assumeIsolated { backgroundForward = delegate } }
         let queue = OperationQueue()
         queue.underlyingQueue = .main
         let session = URLSession(configuration: .default, delegate: delegate, delegateQueue: queue)
@@ -493,11 +733,16 @@ private final class ProxyForwardDelegate: NSObject, URLSessionDataDelegate {
 
     /// Counts toward idle (see ServerManager.beginRequest).
     private let activity: Bool
+    /// Called once, with endRequest.
+    private let onFinish: (() -> Void)?
+    /// Cancelled for a foreground request (background work, adr/0024).
+    private var preempted = false
 
-    init(connection: NWConnection, server: ServerManager, activity: Bool = true) {
+    init(connection: NWConnection, server: ServerManager, activity: Bool = true, onFinish: (() -> Void)? = nil) {
         self.connection = connection
         self.server = server
         self.activity = activity
+        self.onFinish = onFinish
         let configured = UserDefaults.standard[Pref.stallThresholdSeconds]
         self.stallThreshold = TimeInterval(configured)
         super.init()
@@ -535,6 +780,40 @@ private final class ProxyForwardDelegate: NSObject, URLSessionDataDelegate {
                 }
             }
         }
+    }
+
+    /// Background work making way for a foreground request: cancelled
+    /// upstream (the model stops generating it), and the app told so.
+    func preempt() {
+        MainActor.assumeIsolated {
+            guard !finished else { return }
+            preempted = true
+        }
+        cancelUpstream()
+    }
+
+    /// Given up on (cancelled, yet not ended): ended now as if completed
+    /// -- the server's counts released, the connection closed. Whatever
+    /// URLSession reports later finds it finished.
+    func abandon() {
+        guard finish(stalled: false) else { return }
+        MainActor.assumeIsolated {
+            session?.invalidateAndCancel()
+            if headersSent {
+                connection.cancel()
+            } else {
+                sendPreempted()
+            }
+        }
+    }
+
+    /// 503 background_preempted: the app tries it again later.
+    private func sendPreempted() {
+        let body = "{\"error\":{\"message\":\"a foreground request came\",\"type\":\"background_refused\",\"code\":\"\(BackgroundRequest.preemptedCode)\"}}"
+        let response = "HTTP/1.1 503 Service Unavailable\r\nContent-Type: application/json\r\nContent-Length: \(body.utf8.count)\r\nConnection: close\r\n\r\n\(body)"
+        connection.send(content: response.data(using: .utf8), completion: .contentProcessed { [connection] _ in
+            connection.cancel()
+        })
     }
 
     private func cancelUpstream() {
@@ -602,6 +881,7 @@ private final class ProxyForwardDelegate: NSObject, URLSessionDataDelegate {
             } else {
                 server?.endRequest(activity: activity)
             }
+            onFinish?()
             guard stalled else { return }
             session?.invalidateAndCancel()
             if headersSent {
@@ -676,6 +956,10 @@ private final class ProxyForwardDelegate: NSObject, URLSessionDataDelegate {
         // Done either way: a URLSession keeps its delegate (and this
         // connection) until it's invalidated.
         defer { session.finishTasksAndInvalidate() }
+        if preempted, !headersSent {
+            sendPreempted()
+            return
+        }
         if error != nil, headersSent {
             // Cut off mid-response (the process died or was switched): no
             // clean terminator, or the client takes a truncated answer for

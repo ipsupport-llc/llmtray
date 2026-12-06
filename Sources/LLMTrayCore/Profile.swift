@@ -92,6 +92,8 @@ public struct Profile: Codable, Identifiable, Equatable, Sendable {
         /// Per tool group (ToolGroups): declared always, or loaded on demand
         /// (adr/0020). Merged per group across layers.
         public var toolLoading: ToolLoadingMap?
+        /// Rounds of tool calls one message may take before the answer.
+        public var toolRounds: Int?
         public init() {}
     }
 
@@ -110,6 +112,10 @@ public struct Profile: Codable, Identifiable, Equatable, Sendable {
         /// from the file as needed, and image and audio towers loaded on
         /// first use: up to ~2 GB less memory, decoding ~10% slower.
         public var lowMemoryWeights: Bool?
+        /// Looped models (Dory): how many times the recurrent block runs per
+        /// token, 1-4; 0 = the model's own (Dory: 2). More, better answers
+        /// and slower.
+        public var recurrentLoops: Int?
         public var extraServerArgs: String?
         // Verbose (DEBUG) server logging is a global diagnostics setting
         // (Settings > Server), not a per-profile one. An older profile file
@@ -218,6 +224,7 @@ extension Profile {
         p.tools.imageQuality = "balanced"
         p.tools.unloadModelDuringImageGen = true
         p.tools.toolUsePolicy = defaultToolUsePolicy
+        p.tools.toolRounds = 10
         p.tools.toolLoading = ToolLoadingMap(ToolGroups.builtIn)
         p.launch.kvBits = KVSettings.defaultBits
         p.launch.kvGroupSize = KVSettings.defaultGroupSize
@@ -227,6 +234,7 @@ extension Profile {
         p.launch.promptCacheMB = 1024
         p.launch.mtpDrafter = true
         p.launch.lowMemoryWeights = false
+        p.launch.recurrentLoops = 0
         p.launch.extraServerArgs = ""
         return p
     }()
@@ -285,6 +293,7 @@ public enum ProfileResolver {
             imageQuality: v(\.tools.imageQuality),
             unloadModelDuringImageGen: v(\.tools.unloadModelDuringImageGen),
             toolUsePolicy: v(\.tools.toolUsePolicy),
+            toolRounds: min(max(v(\.tools.toolRounds), 1), 30),
             kvBits: KVSettings.validBits(v(\.launch.kvBits)),
             kvGroupSize: KVSettings.validGroupSize(v(\.launch.kvGroupSize)),
             quantizedKVStart: max(0, v(\.launch.quantizedKVStart)),
@@ -293,6 +302,7 @@ public enum ProfileResolver {
             promptCacheMB: max(0, v(\.launch.promptCacheMB)),
             mtpDrafter: v(\.launch.mtpDrafter),
             lowMemoryWeights: v(\.launch.lowMemoryWeights),
+            recurrentLoops: min(max(v(\.launch.recurrentLoops), 0), 4),
             extraServerArgs: v(\.launch.extraServerArgs)
         )
         resolved.toolLoading = ToolGroups.merged(overlay: overlay?.tools.toolLoading, base: base.tools.toolLoading)
@@ -325,6 +335,7 @@ public struct ResolvedProfile: Equatable, Sendable {
     public var imageQuality: String
     public var unloadModelDuringImageGen: Bool
     public var toolUsePolicy: String
+    public var toolRounds: Int
     public var kvBits: Int
     public var kvGroupSize: Int
     public var quantizedKVStart: Int
@@ -333,6 +344,8 @@ public struct ResolvedProfile: Equatable, Sendable {
     public var promptCacheMB: Int
     public var mtpDrafter: Bool
     public var lowMemoryWeights: Bool
+    /// 0 = the model's own.
+    public var recurrentLoops: Int
     public var extraServerArgs: String
     /// Per tool group, merged per group (ToolGroups.merged).
     public var toolLoading: [String: ToolLoading] = ToolGroups.builtIn
@@ -380,6 +393,7 @@ extension Profile {
         ProfileField("unloadModelDuringImageGen", \.tools.unloadModelDuringImageGen),
         ProfileField("toolUsePolicy", \.tools.toolUsePolicy),
         ProfileField("toolLoading", \.tools.toolLoading),
+        ProfileField("toolRounds", \.tools.toolRounds),
         ProfileField("kvBits", \.launch.kvBits),
         ProfileField("kvGroupSize", \.launch.kvGroupSize),
         ProfileField("quantizedKVStart", \.launch.quantizedKVStart),
@@ -388,6 +402,7 @@ extension Profile {
         ProfileField("promptCacheMB", \.launch.promptCacheMB),
         ProfileField("mtpDrafter", \.launch.mtpDrafter),
         ProfileField("lowMemoryWeights", \.launch.lowMemoryWeights),
+        ProfileField("recurrentLoops", \.launch.recurrentLoops),
         ProfileField("extraServerArgs", \.launch.extraServerArgs),
     ]
 }

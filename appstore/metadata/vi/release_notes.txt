@@ -1,0 +1,3 @@
+- Các mô hình Qwen4 MoE (văn bản), như Qwen4-35B-A3B.
+- Các mô hình Inkling 2 và Inkling 2 Mini, kèm suy luận và gọi công cụ.
+- Mức suy nghĩ giờ dùng các mức do mẫu của mô hình quy định, nên mức cao nhất và “Tắt” hoạt động trên các mô hình như Qwen3.8.

@@ -44,9 +44,17 @@ model through the API (below); the chat takes images.
 
 ### Downloading and removing models
 
-- **Download:** Settings › Models › Browse Hugging Face… (in the version
-  from our website also from the terminal: `llmtray pull org/name`). Models
-  are MLX models (one folder per model, `org/name`).
+- **Download:** Settings › Models › Browse Models…, from Hugging Face or
+  Kaggle (in the version from our website also from the terminal:
+  `llmtray pull org/name`). Models are MLX models (one folder per model,
+  `org/name`).
+- **When Hugging Face is blocked** (some company networks): LLMTray's own
+  models also live on Kaggle with the same files. If Hugging Face can't be
+  reached, they come from Kaggle by themselves, and so do the models voice
+  conversation, spoken answers, music and project search use; Settings › Models › Download
+  from › Kaggle first always takes them from there. Public Kaggle models need
+  no account; a gated one needs its terms accepted on kaggle.com and a Kaggle
+  token in Settings › Models.
 - **Remove:** the trash button next to a model in Settings › Models. It goes
   to the Trash, so you can still restore it.
 - **Models folder:** Settings › Models › Models folder. Image, music and voice
@@ -128,8 +136,13 @@ in the chat and can be saved or shared.
 
 ## Voice
 
-Voice Lab (Settings › Voice) lets you talk with a voice model in real time.
-It uses the microphone only while you use it; the audio stays on your Mac.
+Settings › Voice has two things. Spoken answers read the model's answers
+aloud, in a macOS voice or a neural one. The voice conversation lets you
+talk with the chat model hands free: press the waveform button next to the
+message box, speak, and it answers aloud; you can cut in while it talks.
+Speech recognition runs on your Mac (Parakeet, Whisper or macOS's own). The
+microphone is used only during a conversation or a voice message, and the
+audio stays on your Mac.
 
 ## Connect your coding agents and apps
 

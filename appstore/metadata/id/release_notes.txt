@@ -1,0 +1,3 @@
+- Model Qwen4 MoE (teks), seperti Qwen4-35B-A3B.
+- Model Inkling 2 dan Inkling 2 Mini, dengan penalaran dan panggilan alatnya.
+- Upaya berpikir kini memakai level yang ditetapkan templat model, sehingga level tertinggi dan “Mati” berfungsi pada model seperti Qwen3.8.

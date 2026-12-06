@@ -1,0 +1,3 @@
+- Qwen4 MoE models (text), such as Qwen4-35B-A3B.
+- Inkling 2 and Inkling 2 Mini models, with their thinking and tool calls.
+- Thinking effort now uses the levels a model's template defines, so the highest level and Off work on models such as Qwen3.8.

@@ -152,6 +152,12 @@ final class MfluxManager: ObservableObject {
     /// §4. Keep the two versions equal.)
     static let mfluxVersion = "0.21.0"
     static var mfluxRequirement: String { "mflux==\(mfluxVersion)" }
+    /// Pillow 13's PIL._typing imports numbers._IntegralLike, which exists
+    /// only on Python 3.15; mflux 0.21.0 imports PIL._typing, so with Pillow
+    /// 13 on 3.14 image generation fails to start. runtime/mflux_runtime.json
+    /// pins the same for the App Store build. Lift with a newer mflux.
+    static let pillowRequirement = "pillow<13"
+    static let pillowMajorLimit = 13
 
     #if APP_STORE
     private var venvPython: String { BundledRuntime.python }
@@ -189,12 +195,12 @@ final class MfluxManager: ObservableObject {
             try await runProcess(venvPython, ["-m", "pip", "install", "--quiet", "--upgrade", "pip"])
         }
         // Also when an install from before the pin has another version.
-        if !FileManager.default.fileExists(atPath: saveBinary) || installedMfluxVersion() != Self.mfluxVersion {
+        if !FileManager.default.fileExists(atPath: saveBinary) || !isAtPin {
             let installing = NSLocalizedString("Installing mflux…", comment: "")
             statusText = installing
             do {
                 // Minutes on a first run: which package it's on, not a bare "Installing…".
-                try await PipProgress.install(venvPython, [Self.mfluxRequirement, "huggingface_hub"]) { [weak self] detail in
+                try await PipProgress.install(venvPython, [Self.mfluxRequirement, Self.pillowRequirement, "huggingface_hub"]) { [weak self] detail in
                     self?.statusText = installing + " " + detail
                 }
             } catch let failure as ProcessRunner.Failure {
@@ -204,23 +210,42 @@ final class MfluxManager: ObservableObject {
         #endif
     }
 
-    /// Set up for this model: the venv at the pinned mflux, the checkpoint
-    /// in place -- what generate() will otherwise refuse.
+    /// Set up for this model: the venv and the checkpoint in place -- what
+    /// generate() will otherwise refuse. An mflux older than the pin is
+    /// still set up: generate() brings it to the pin first.
     func isReady(_ model: ImageGenModel) -> Bool {
-        FileManager.default.fileExists(atPath: venvPython) && model.isDownloaded && installedMfluxVersion() == Self.mfluxVersion
+        FileManager.default.fileExists(atPath: venvPython) && model.isDownloaded
+    }
+
+    /// Set up, but mflux isn't at the pin: generate() updates it first.
+    var needsUpdate: Bool {
+        FileManager.default.fileExists(atPath: venvPython) && !isAtPin
+    }
+
+    /// mflux at the pin, and a Pillow it runs with (one from before the
+    /// Pillow pin may be 13).
+    private var isAtPin: Bool {
+        guard installedMfluxVersion() == Self.mfluxVersion else { return false }
+        guard let pillow = installedVersion(of: "pillow"), let major = Int(pillow.prefix { $0.isNumber }) else { return true }
+        return major < Self.pillowMajorLimit
     }
 
     /// The mflux version in the venv, from its dist-info folder's name
     /// (mflux-0.21.0.dist-info) -- no Python started for it.
-    private func installedMfluxVersion() -> String? {
+    private func installedMfluxVersion() -> String? { installedVersion(of: "mflux") }
+
+    /// A package's version in the venv, from its dist-info folder's name;
+    /// the name in any case (Pillow-10.0.0 or pillow-12.3.0).
+    private func installedVersion(of package: String) -> String? {
         #if APP_STORE
         let site = URL(fileURLWithPath: BundledRuntime.packages)
         #else
         guard let site = PythonPackageLicenses.sitePackages(venv: URL(fileURLWithPath: venvDir)) else { return nil }
         #endif
         guard let items = try? FileManager.default.contentsOfDirectory(atPath: site.path) else { return nil }
-        return items.first { $0.hasPrefix("mflux-") && $0.hasSuffix(".dist-info") }
-            .map { String($0.dropFirst("mflux-".count).dropLast(".dist-info".count)) }
+        let prefix = package.lowercased() + "-"
+        return items.first { $0.lowercased().hasPrefix(prefix) && $0.hasSuffix(".dist-info") }
+            .map { String($0.dropFirst(prefix.count).dropLast(".dist-info".count)) }
     }
 
     /// Explicit, user-initiated warm-up: installs mflux if needed, then
@@ -257,13 +282,22 @@ final class MfluxManager: ObservableObject {
         // would wrongly treat as "already done."
         let tempDir = target + ".partial-\(UUID().uuidString)"
         do {
-            try await runProcess(venvPython, [
-                "-c",
-                """
-                from huggingface_hub import snapshot_download
-                snapshot_download("\(model.hfRepo)", local_dir="\(tempDir)")
-                """,
-            ], cancellable: true)   // Cancel in the download queue: the temp folder goes
+            if let handle = await ModelSource.kaggleCopy(of: model.hfRepo) {
+                // Our Kaggle mirror (adr/0032); a cancel stops it too.
+                try await KaggleFetch.download(handle, into: tempDir)
+            } else {
+                do {
+                    try await runProcess(venvPython, [
+                        "-c",
+                        """
+                        from huggingface_hub import snapshot_download
+                        snapshot_download("\(model.hfRepo)", local_dir="\(tempDir)")
+                        """,
+                    ], cancellable: true)   // Cancel in the download queue: the temp folder goes
+                } catch {
+                    throw await ModelSource.explain(error, repo: model.hfRepo)
+                }
+            }
             try MediaModels.clearIncompleteTarget(MediaModels.entry(model))
             try FileManager.default.moveItem(atPath: tempDir, toPath: target)
             MediaModels.didDownload()
@@ -277,37 +311,31 @@ final class MfluxManager: ObservableObject {
     /// runtime/llmtray_mflux_runner.py drives mflux's Python API and streams
     /// progress, step previews and the result over stdout, so nothing (not
     /// even a temporary file) touches the disk. Matters for temporary chats,
-    /// which must leave no trace.
+    /// which must leave no trace. (An mflux older than the pin is updated in
+    /// the app's venv first: the runtime, nothing of the chat or its image.)
     /// `images`: the image(s) to edit (a model that supportsEditing).
     func generate(prompt: String, width: Int, height: Int, model: ImageGenModel, images: [Data] = []) async throws -> Data {
-        // Set up by the download in Settings; never installed mid-chat (a
-        // temporary chat must not cause files to be written).
+        // Set up by the download in Settings; never set up mid-chat (a
+        // temporary chat must not cause files to be written -- bringing an
+        // existing venv's mflux to the pin, below, writes only the app's
+        // own runtime, nothing of the chat).
         guard FileManager.default.fileExists(atPath: venvPython) else {
             throw MfluxError.processFailed(NSLocalizedString("Image generation isn't set up -- enable it again in Settings.", comment: ""))
         }
-        // Installed before the pin, or by an older app: its internals may
-        // not match the runner's.
-        guard installedMfluxVersion() == Self.mfluxVersion else {
-            throw MfluxError.processFailed(NSLocalizedString("Image generation needs an update -- disable it and enable it again in Settings.", comment: ""))
-        }
-
-        let savedDir = savedModelDir(for: model)
         guard model.isDownloaded else {
             // The Settings toggle only turns on after downloadModel() has
             // succeeded; fail clearly rather than silently do something else.
             throw MfluxError.processFailed(String(format: NSLocalizedString("%@ isn't downloaded yet -- re-enable image generation in Settings.", comment: ""), model.displayName))
         }
+        let savedDir = savedModelDir(for: model)
 
         // Claimed before any suspension: two chat tabs (or a download) can't
-        // both run it -- each run can take most of this Mac's memory.
+        // both run it -- each run can take most of this Mac's memory -- nor
+        // both install into the venv.
         guard !isBusy else {
             throw MfluxError.processFailed(NSLocalizedString("The image generator is busy with another chat -- try again once it's done.", comment: ""))
         }
         isBusy = true
-        isGenerating = true
-        statusText = NSLocalizedString("Generating image…", comment: "")
-        stepProgress = (step: 0, total: Int(model.stepCount) ?? 9)
-        previewImage = nil
         defer {
             isBusy = false
             isGenerating = false
@@ -315,6 +343,33 @@ final class MfluxManager: ObservableObject {
             stepProgress = nil
             previewImage = nil
         }
+        // Installed before the pin, or by an older app (a new app moved the
+        // pin): brought to the pin now, as the audio runtime is before a run
+        // -- its internals may not match the runner's otherwise. Only the
+        // package, into the app's own venv; nothing about the chat is
+        // written. One that can't be updated (offline) says so.
+        if !isAtPin {
+            do {
+                // In a task of its own: Stop (or another chat) cancels the
+                // run, but pip is never cut off halfway through replacing
+                // packages -- it finishes, then the run ends.
+                try await Task { try await self.ensurePackageInstalled() }.value
+                try Task.checkCancellation()
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                throw MfluxError.processFailed(String(format: NSLocalizedString("Image generation couldn't be updated to mflux %@: %@", comment: ""),
+                                                      Self.mfluxVersion, error.localizedDescription))
+            }
+            guard isAtPin else {
+                throw MfluxError.processFailed(String(format: NSLocalizedString("Image generation couldn't be updated to mflux %@: %@", comment: ""),
+                                                      Self.mfluxVersion, NSLocalizedString("the installed version didn't change", comment: "")))
+            }
+        }
+        isGenerating = true
+        statusText = NSLocalizedString("Generating image…", comment: "")
+        stepProgress = (step: 0, total: Int(model.stepCount) ?? 9)
+        previewImage = nil
 
         // width/height must be multiples of 16 for the model's patch size;
         // round rather than reject an odd model-supplied value.

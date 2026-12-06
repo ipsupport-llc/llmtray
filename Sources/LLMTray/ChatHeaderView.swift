@@ -220,13 +220,17 @@ struct ChatHeaderView: View {
                 Button { ChatTabs.shared.newTemporaryChat() } label: { Image(systemName: "eye.slash") }
                     .buttonStyle(.plain)
                     .help("New temporary chat (⌘⇧N) -- nothing about it is ever saved")
-                Button { NotificationCenter.default.post(name: .detachChat, object: nil) } label: {
-                    Image(systemName: "macwindow.on.rectangle")
-                }
-                .buttonStyle(.plain)
-                .help("Open in Window -- closing the window puts the chat back in the menu bar")
-                .accessibilityLabel("Open in Window")
                 settingsButton
+                // At the top, in words: the full window is one click from
+                // opening the tray, not under the whole chat.
+                Button { NotificationCenter.default.post(name: .detachChat, object: nil) } label: {
+                    Label("Open in Window", systemImage: "macwindow.on.rectangle")
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+                .fixedSize()
+                .keyboardShortcut("o", modifiers: [.command, .shift])
+                .help("The full chat window, with projects and every chat (⌘⇧O) -- closing it puts the chat back in the menu bar")
             }
         } else {
             HStack {
@@ -261,8 +265,7 @@ struct ChatHeaderView: View {
                 Button(action: startServer) { Image(systemName: "play.fill") }
                     // Not beside a generator: it reloads by itself after.
                     .disabled(selectedModelID == nil || server.suspendedForImageGeneration)
-                    .help(server.suspendedForVoice ? Text("The model reloads when Voice Lab stops")
-                          : server.suspendedForImageGeneration ? Text("The model reloads when the image or song is done") : Text("Start server"))
+                    .help(server.suspendedForImageGeneration ? Text("The model reloads when the image or song is done") : Text("Start server"))
             case .starting:
                 ProgressView().controlSize(.small).help("Starting…")
             case .running:
@@ -402,28 +405,30 @@ struct ServerStatusLabel: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            Circle().fill(statusColor).frame(width: 8, height: 8)
-            Text(statusText).font(.callout.weight(.medium)).lineLimit(1).truncationMode(.middle)
+            Circle().fill(Color(nsColor: ServerStatusText.color(server))).frame(width: 8, height: 8)
+            Text(ServerStatusText.text(server)).font(.callout.weight(.medium)).lineLimit(1).truncationMode(.middle)
         }
     }
+}
 
-    private var statusColor: Color {
+/// The server's state in a word and a color: the popover's status line and
+/// the tray menu's first line.
+@MainActor
+enum ServerStatusText {
+    static func color(_ server: ServerManager) -> NSColor {
         switch server.state {
-        case .stopped: return server.suspendedForImageGeneration ? .blue : .gray
-        case .starting: return .yellow
-        case .running: return .green
-        case .failed: return .red
+        case .stopped: return server.suspendedForImageGeneration ? .systemBlue : .systemGray
+        case .starting: return .systemYellow
+        case .running: return .systemGreen
+        case .failed: return .systemRed
         }
     }
 
-    private var statusText: String {
+    static func text(_ server: ServerManager) -> String {
         switch server.state {
         case .stopped:
             // Unloaded for an image or a song (ChatClient): not idle, and
             // it comes back by itself when that's done.
-            if server.suspendedForVoice {
-                return NSLocalizedString("Paused while Voice Lab is on -- the model reloads after", comment: "server status")
-            }
             if server.suspendedForImageGeneration {
                 return NSLocalizedString("Paused while an image or song is made -- the model reloads after", comment: "server status")
             }

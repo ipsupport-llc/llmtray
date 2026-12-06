@@ -88,6 +88,8 @@ final class ChatTabs: ObservableObject {
 
     /// A new tab with a new chat, selected.
     func newTab() {
+        // Switched away from: what it said goes to memory (adr/0024).
+        if tabs.indices.contains(selectedIndex) { tabs[selectedIndex].queueForMemory() }
         tabs.append(makeClient())
         selectedIndex = tabs.count - 1
         tabsChanged()
@@ -96,6 +98,8 @@ final class ChatTabs: ObservableObject {
 
     func select(_ index: Int) {
         guard tabs.indices.contains(index), index != selectedIndex else { return }
+        // Switched away from: what it said goes to memory (adr/0024).
+        if tabs.indices.contains(selectedIndex) { tabs[selectedIndex].queueForMemory() }
         selectedIndex = index
     }
 
@@ -110,6 +114,8 @@ final class ChatTabs: ObservableObject {
         guard tabs.indices.contains(index) else { return }
         guard tabs.count > 1 else {
             tabs[index].cancel()
+            // The same tab, a new chat: its microphone and recordings go.
+            NotificationCenter.default.post(name: .chatTabReset, object: tabs[index])
             tabs[index].newSession()
             tabsChanged()
             intoDefaultProject()
@@ -145,6 +151,8 @@ final class ChatTabs: ObservableObject {
         if inNewTab || selected.isBusy {
             let client = makeClient()
             client.loadSession(file)
+            // Switched away from: what it said goes to memory (adr/0024).
+            if tabs.indices.contains(selectedIndex) { tabs[selectedIndex].queueForMemory() }
             tabs.append(client)
             selectedIndex = tabs.count - 1
             tabsChanged()
@@ -329,4 +337,9 @@ struct ChatTabStrip: View {
             return chat.currentSessionTitle.isEmpty ? NSLocalizedString("New chat", comment: "") : chat.currentSessionTitle
         }
     }
+}
+
+extension Notification.Name {
+    /// The last tab closed became a new chat (ChatTabs.close): object, its ChatClient.
+    static let chatTabReset = Notification.Name("LLMTray.chatTabReset")
 }

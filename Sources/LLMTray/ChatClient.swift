@@ -37,8 +37,14 @@ final class ChatClient: ObservableObject {
     /// request is current (a tool round sends the next one).
     private var answerStarted = false
     private var streamNumber = 0
-    @Published var isStreaming: Bool = false
+    @Published var isStreaming: Bool = false {
+        // A stream's end: the rest of a spoken answer is read (adr/0016).
+        didSet { if oldValue, !isStreaming { SpokenAnswers.shared.streamEnded(client: ObjectIdentifier(self)) } }
+    }
     @Published var lastTokensPerSecond: Double?
+    /// A voice conversation runs in this chat (adr/0031): requests carry
+    /// the voice-mode prompt.
+    var voiceMode = false
     @Published var errorText: String?
     // True while a generate_image tool call is actually running (mflux
     // bootstrap + generation) -- distinct from isStreaming since this
@@ -66,6 +72,11 @@ final class ChatClient: ObservableObject {
     /// A folder grant prompt on screen (adr/0014): a folder tool's call
     /// waits for it, or the user opened it (Allow Folder…).
     @Published var folderPrompt: FolderAccessPrompt?
+    /// An MCP call waiting for the user (adr/0027).
+    @Published var mcpPrompt: MCPCallPrompt?
+    /// "Allow for This Chat": approval key → the definition hash it was
+    /// given for, per server; ends with the chat on screen.
+    private var mcpChatAllowances: [UUID: [String: String]] = [:]
     /// The chat's pending folder plan, or the last one's result.
     @Published var folderPlan: FolderPlanModel?
     /// The chat as the folder grants know it, per visit: a saved chat's
@@ -103,11 +114,15 @@ final class ChatClient: ObservableObject {
     /// The tool groups this chat has loaded (adr/0020): declared from the
     /// request after the load on, for the rest of the chat.
     @Published private(set) var loadedToolGroups: Set<String> = []
+    /// The project's file names as of the last message (ProjectFilesNote).
+    private var projectFilesSeen: [String]?
     /// Loaded by a call made after outside text in its turn: loaded at the
     /// start of the user's next message.
     private var pendingToolGroups: Set<String> = []
     @Published private(set) var currentSessionTitle: String = ""
     private var sessionCreatedAt: Date?
+    /// When the chat was last written (its file's updatedAt).
+    private var sessionUpdatedAt: Date?
     /// The title is the user's or the model's already: no auto-title.
     private var titleIsFinal = false
     /// Bumped by a rename: a title request still running then drops its
@@ -143,6 +158,7 @@ final class ChatClient: ObservableObject {
     private var mfluxStatusCancellable: AnyCancellable?
     private var mfluxProgressCancellable: AnyCancellable?
     private var mfluxPreviewCancellable: AnyCancellable?
+    private var memoryRemovedCancellable: AnyCancellable?
     private var musicTool: MusicToolRunner { toolbox.musicGeneration }
     private var musicManager: MusicManager { musicTool.music }
     private var musicStatusCancellable: AnyCancellable?
@@ -166,6 +182,13 @@ final class ChatClient: ObservableObject {
     /// This chat's prompt-token estimate (adr/0012), calibrated by each
     /// response's usage against the request it answered.
     private var tokenEstimator = PromptTokenEstimator()
+    /// The memory block this chat got (adr/0024), kept with it so its
+    /// system prompt stays the same while the notes in it don't change.
+    @Published private(set) var memorySnapshot: MemorySnapshot?
+    /// The last seq a user message of this chat got (ChatMessage.seq).
+    private var lastSeq = 0
+    /// Queues the chat for memory once it's been quiet a while.
+    private var memoryIdleWork: DispatchWorkItem?
     /// A request's shape for the estimate: its size, how many messages of
     /// the history it sent, and the rest serialized -- the system prompt
     /// and parameters, and each tool declaration by name; and its model
@@ -217,7 +240,9 @@ final class ChatClient: ObservableObject {
     /// arguments: the same call again (a small model looping on a result it
     /// didn't follow) gets that answer back, not a second run.
     private var turnCallResults: [String: String] = [:]
-    private let maxToolRoundsPerTurn = 4
+    /// The turn's limit on tool rounds: the profile's (Settings › Profiles),
+    /// read as the turn starts.
+    private var maxToolRoundsPerTurn = 10
 
     init(mflux: MfluxManager? = nil, music: MusicManager? = nil) {
         toolbox = ChatToolbox(mflux: mflux, music: music)
@@ -236,6 +261,13 @@ final class ChatClient: ObservableObject {
         mfluxPreviewCancellable = mfluxManager.$previewImage
             .receive(on: DispatchQueue.main)
             .sink { [weak self] in self?.mfluxPreviewImage = $0 }
+        // Synchronous, on the main thread MemoryManager posts on: the block
+        // goes before anything saves this chat again.
+        memoryRemovedCancellable = NotificationCenter.default.publisher(for: .memoryNotesRemoved)
+            .sink { [weak self] note in
+                guard let ids = note.userInfo?["ids"] as? Set<String> else { return }
+                MainActor.assumeIsolated { self?.memoryNotesRemoved(ids) }
+            }
         // Every launch starts a fresh persistent session by default (see
         // ChatSessionStore) -- picking up an older one is an explicit
         // History action (ContentView), and newTemporaryChat() is the
@@ -277,6 +309,10 @@ final class ChatClient: ObservableObject {
     /// landing in the new chat (adr/0003), and cancelling the transport
     /// drops the abandoned stream's late callbacks.
     private func resetConversationState() {
+        // Left: what it said goes to memory now (adr/0024).
+        queueForMemory()
+        memoryIdleWork?.cancel()
+        memoryIdleWork = nil
         AudioPlayback.shared.stop(ifAnyOf: messages)   // this chat's song leaves the screen
         cancel()
         titleTask?.cancel()
@@ -289,6 +325,8 @@ final class ChatClient: ObservableObject {
         errorText = nil
         lastTokensPerSecond = nil
         toolbox.startTurn()
+        // A new message: the answer being read stops.
+        SpokenAnswers.shared.stop()
         toolRoundsThisTurn = 0
         turnCallResults = [:]
         turnStats = nil
@@ -297,6 +335,9 @@ final class ChatClient: ObservableObject {
         countedRequest = nil
         loadedToolGroups = []
         pendingToolGroups = []
+        projectFilesSeen = nil
+        memorySnapshot = nil
+        lastSeq = 0
     }
 
     /// The user loads a tool group from the + menu (adr/0020): declared
@@ -324,6 +365,12 @@ final class ChatClient: ObservableObject {
             message.imageFilenames = images.count == pm.imageFilenames.count ? pm.imageFilenames : []
             message.citations = pm.citations ?? []
             message.answerStats = pm.answerStats
+            message.projectFilesAdded = pm.projectFilesAdded ?? []
+            message.shared = pm.shared ?? []
+            message.mcpCalls = pm.mcpCalls ?? []
+            message.seq = pm.seq
+            message.sentAt = pm.sentAt
+            message.modelPath = pm.model
             if pm.imageSources.count == images.count { message.imageSources = pm.imageSources }
             let audios = pm.audioFilenames.compactMap { FileManager.default.contents(atPath: imagesDir + "/" + $0) }
             if audios.count == pm.audioFilenames.count {
@@ -338,10 +385,22 @@ final class ChatClient: ObservableObject {
         }
         currentSessionID = file.id
         loadedToolGroups = Set((file.loadedToolGroups ?? []).filter { ToolGroups.named($0) != nil })
+        projectFilesSeen = file.projectFilesSeen
+        memorySnapshot = file.memorySnapshot
+        // Numbers for user messages from before seqs, after any saved --
+        // and after memory's watermark: a chat file older than the queue (a
+        // crash at quit) mustn't hand out a number memory already read.
+        lastSeq = max(file.lastSeq ?? 0, messages.compactMap(\.seq).max() ?? 0,
+                      MemoryManager.shared.file.watermark(file.id) ?? 0)
+        for i in messages.indices where messages[i].role == "user" && messages[i].seq == nil {
+            lastSeq += 1
+            messages[i].seq = lastSeq
+        }
         pendingToolGroups = Set((file.pendingToolGroups ?? []).filter { ToolGroups.named($0) != nil }).subtracting(loadedToolGroups)
         folderChatID = Self.folderChatID(file.id)
         currentSessionTitle = file.title
         sessionCreatedAt = file.createdAt
+        sessionUpdatedAt = file.updatedAt
         // An untitled one (an empty chat kept on disk, e.g. Getting
         // Started's) still gets its title from its first exchange.
         titleIsFinal = !file.title.isEmpty
@@ -398,8 +457,13 @@ final class ChatClient: ObservableObject {
     /// content-less assistant message is only dropped if it also carries
     /// no image (an image-only tool-call-carrier message is real content
     /// now that images are persisted, not plumbing to discard).
-    private func persistCurrentSession() {
-        guard let sessionID = currentSessionID, hasUnsavedChanges else { return }
+    /// `touch`: the chat counts as changed now (false: written for
+    /// bookkeeping, it keeps its place in the list). False when it
+    /// couldn't be written.
+    @discardableResult
+    private func persistCurrentSession(touch: Bool = true) -> Bool {
+        scheduleMemoryIdle()
+        guard let sessionID = currentSessionID, hasUnsavedChanges else { return true }
         let imagesDir = ChatSessionStore.imagesDir(for: sessionID)
         var pendingImageWrites: [(path: String, data: Data)] = []
         // Documents' files are written when they're made: only kept.
@@ -410,7 +474,7 @@ final class ChatClient: ObservableObject {
         let citations = ChatMessage.citationsByAnswer(messages)
         var persisted = messages.compactMap { msg -> PersistedMessage? in
             guard msg.role != "tool", !msg.isToolContext else { return nil }
-            if msg.role == "assistant", msg.content.isEmpty, msg.reasoning.isEmpty, !msg.hasMedia { return nil }
+            if msg.role == "assistant", msg.content.isEmpty, msg.reasoning.isEmpty, !msg.hasMedia, msg.mcpCalls.isEmpty { return nil }
             // Keyed by this message's own (stable for its lifetime) id, so
             // re-persisting the same session after a later turn doesn't
             // re-derive different filenames for images already on disk.
@@ -440,13 +504,19 @@ final class ChatClient: ObservableObject {
             persisted.citations = citations[msg.id]
             persisted.answerStats = msg.answerStats
             persisted.documents = msg.documents.isEmpty ? nil : msg.documents
+            persisted.projectFilesAdded = msg.projectFilesAdded.isEmpty ? nil : msg.projectFilesAdded
+            persisted.shared = msg.shared.isEmpty ? nil : msg.shared
+            persisted.mcpCalls = msg.mcpCalls.isEmpty ? nil : msg.mcpCalls
+            persisted.seq = msg.seq
+            persisted.sentAt = msg.sentAt
+            persisted.model = msg.modelPath
             for document in msg.documents {
                 documentFiles.insert(document.filename)
                 if let thumbnail = document.thumbnail { documentFiles.insert(thumbnail) }
             }
             return persisted
         }
-        guard !persisted.isEmpty else { return }
+        guard !persisted.isEmpty else { return true }
 
         var mediaMissing = false
         if !pendingImageWrites.isEmpty {
@@ -474,20 +544,25 @@ final class ChatClient: ObservableObject {
             id: sessionID,
             title: title,
             createdAt: sessionCreatedAt ?? Date(),
-            updatedAt: Date(),
+            updatedAt: touch ? Date() : (sessionUpdatedAt ?? Date()),
             messages: persisted,
             loadedToolGroups: loadedToolGroups.isEmpty ? nil : loadedToolGroups.sorted(),
-            pendingToolGroups: pendingToolGroups.isEmpty ? nil : pendingToolGroups.sorted()
+            pendingToolGroups: pendingToolGroups.isEmpty ? nil : pendingToolGroups.sorted(),
+            projectFilesSeen: projectFilesSeen,
+            memorySnapshot: memorySnapshot,
+            lastSeq: lastSeq > 0 ? lastSeq : nil
         )
         // Images no message refers to any more (compacted, regenerated):
         // only once the chat that no longer lists them is on disk.
-        guard ChatSessionStore.save(file) else { return }
+        guard ChatSessionStore.save(file) else { return false }
+        sessionUpdatedAt = file.updatedAt
         // Still to write: the next save (a later turn, leaving the chat)
         // tries the media again.
         hasUnsavedChanges = mediaMissing
         for name in (try? FileManager.default.contentsOfDirectory(atPath: imagesDir)) ?? [] where !referenced.contains(name) {
             try? FileManager.default.removeItem(atPath: imagesDir + "/" + name)
         }
+        return true
     }
 
     private static let compactionSystemPrompt = """
@@ -565,7 +640,15 @@ final class ChatClient: ObservableObject {
             // it into the new one would inject (and persist) the old
             // conversation's summary there.
             guard epoch == conversationEpoch, !Task.isCancelled, middleRange.upperBound <= messages.count else { return }
+            // What memory hasn't read of it goes to the queue first: the
+            // summary is never evidence. Not written: the originals stay.
+            guard queueForMemory() else {
+                errorText = NSLocalizedString("Compaction stopped: memory couldn't save what this chat said.", comment: "")
+                return
+            }
             messages.replaceSubrange(middleRange, with: [ChatMessage(role: "assistant", content: summary, isSummary: true)])
+            // Chosen again for what the chat is now (adr/0024).
+            memorySnapshot = nil
             persistCurrentSession()
         } catch {
             guard epoch == conversationEpoch, !Task.isCancelled else { return }
@@ -574,10 +657,11 @@ final class ChatClient: ObservableObject {
     }
 
     func send(
-        prompt: String, images: [Data] = [], port: Int, modelAlias: String, settings: ChatSettings,
-        server: ServerManager
+        prompt: String, images: [Data] = [], audios: [Data] = [], shared: [SharedContext] = [], port: Int, modelAlias: String,
+        settings: ChatSettings, server: ServerManager
     ) {
-        guard !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !images.isEmpty else { return }
+        guard !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !images.isEmpty || !audios.isEmpty
+            || !shared.isEmpty else { return }
         // Groups loaded after outside text in an earlier turn: from this
         // message on (adr/0020).
         if !pendingToolGroups.isEmpty {
@@ -586,12 +670,54 @@ final class ChatClient: ObservableObject {
             hasUnsavedChanges = true
         }
         toolbox.startTurn()
+        // A new message: the answer being read stops (adr/0016).
+        SpokenAnswers.shared.stop()
         toolRoundsThisTurn = 0
         turnCallResults = [:]
         turnStats = nil
-        messages.append(ChatMessage(role: "user", content: prompt, images: images))
+        var message = ChatMessage(role: "user", content: prompt, images: images)
+        // Recordings (adr/0023): played back in the bubble, sent as audio.
+        message.audios = audios
+        message.audioPrompts = audios.map { _ in NSLocalizedString("Recording", comment: "a spoken message's caption") }
+        message.projectFilesAdded = projectFilesSinceLastMessage()
+        message.shared = shared
+        // Memory meets the chat (from its start when new, from now when
+        // opened again) and numbers the message (adr/0024).
+        if let session = currentSessionID, MemoryManager.shared.isEnabled {
+            let from = lastSeq
+            MemoryManager.shared.change { $0.meet(session, from: from) }
+        }
+        lastSeq += 1
+        message.seq = lastSeq
+        message.sentAt = Date()
+        message.modelPath = settings.modelPath
+        messages.append(message)
         GettingStarted.noteMessage(inProject: currentSessionID.flatMap { ChatLibraryStore.shared.library.projectContext(forChat: $0)?.id })
         startTurn(port: port, modelAlias: modelAlias, settings: settings, server: server)
+    }
+
+    /// The project's documents added since this chat's last message (a file
+    /// dropped on it, the + menu, the Files window, another chat), and the
+    /// names recorded for the next one. A temporary chat has no project;
+    /// a project whose documents aren't loaded yet changes nothing.
+    private func projectFilesSinceLastMessage() -> [String] {
+        guard let session = currentSessionID else { return [] }
+        guard let project = ChatLibraryStore.shared.library.projectContext(forChat: session) else {
+            // Not in one: whatever a project brings later is new.
+            if projectFilesSeen != [] { projectFilesSeen = []; hasUnsavedChanges = true }
+            return []
+        }
+        // Project files off: no project_files to point at.
+        guard ProjectIndexer.shared.isEnabled else { return [] }
+        // No index yet is no files (a project made empty); an index not
+        // opened yet is unknown: nothing recorded.
+        let hasIndex = FileManager.default.fileExists(
+            atPath: ChatLibraryStore.projectStorage.directory(for: project.id) + "/" + ProjectIndex.databaseName)
+        guard let documents = ProjectIndexer.shared.documents[project.id] ?? (hasIndex ? nil : []) else { return [] }
+        let names = documents.map(\.name)
+        let added = projectFilesSeen.map { ProjectFilesNote.added(current: names, seen: $0) } ?? []
+        if projectFilesSeen != names { projectFilesSeen = names; hasUnsavedChanges = true }
+        return added
     }
 
     /// The chat's project as the library has it now (adr/0012): read as a
@@ -602,8 +728,91 @@ final class ChatClient: ObservableObject {
         settings.project = currentSessionID.flatMap { ChatLibraryStore.shared.library.projectContext(forChat: $0) }
         settings.folders = folderChat
         settings.documentsSession = UserDefaults.standard[Pref.documentsEnabled] ? currentSessionID : nil
+        settings.mcpChat = currentSessionID != nil
         settings.loadedToolGroups = loadedToolGroups
+        settings.memoryBlock = memoryBlock(project: settings.project?.id, contextTokens: settings.maxTokensCap)
         return settings
+    }
+
+    /// The chat's memory block (adr/0024): the one it has while its notes
+    /// stand, else chosen anew. None in a temporary chat.
+    private func memoryBlock(project: UUID?, contextTokens: Int) -> String? {
+        guard currentSessionID != nil else { return nil }
+        let estimator = tokenEstimator
+        let next = MemoryManager.shared.snapshot(current: memorySnapshot, project: project, contextTokens: contextTokens) {
+            estimator.estimate(PromptTokenEstimator.Measure(bytes: $0.utf8.count))
+        }
+        if next != memorySnapshot {
+            memorySnapshot = next
+            hasUnsavedChanges = true
+        }
+        return next.flatMap { $0.text.isEmpty ? nil : $0.text }
+    }
+
+    /// The chat's new user messages to memory's queue (adr/0024): when it
+    /// goes quiet, is left, compacted, or the app quits. Not a temporary
+    /// chat; nothing with memory off or the chat opted out (the store
+    /// decides). Each with the start of the answer before it, for context.
+    /// False only when there was something to queue and it couldn't be
+    /// saved.
+    @discardableResult
+    func queueForMemory() -> Bool {
+        guard let session = currentSessionID, MemoryManager.shared.isEnabled else { return true }
+        // The answer to a message memory never read (before it met the
+        // chat: opted out, memory off) isn't context either.
+        let items = memoryReading(readFrom: MemoryManager.shared.file.met(session) ?? .max, date: Date())
+        guard let mark = MemoryManager.shared.file.watermark(session), items.contains(where: { $0.seq > mark }) else { return true }
+        let project = ChatLibraryStore.shared.library.projectContext(forChat: session)?.id
+        return MemoryManager.shared.change { $0.enqueue(chat: session, project: project, messages: items, now: Date()) }
+    }
+
+    /// "Learn from past chats now": what this chat said before memory met
+    /// it is queued too, then what's new. True when anything was queued.
+    @discardableResult
+    func queuePastForMemory() -> Bool {
+        guard let session = currentSessionID, MemoryManager.shared.isEnabled, !messages.isEmpty, !isBusy else { return false }
+        // The numbers loadSession gave messages from before seqs are written
+        // first: read now, they mustn't be numbered anew when it's opened again.
+        hasUnsavedChanges = true
+        guard persistCurrentSession(touch: false) else { return false }
+        let items = memoryReading(readFrom: 0, date: sessionCreatedAt ?? Date())
+        let project = ChatLibraryStore.shared.library.projectContext(forChat: session)?.id
+        var queued = false
+        MemoryManager.shared.change { queued = $0.enqueuePast(chat: session, project: project, messages: items, now: Date()) }
+        let before = MemoryManager.shared.file.queue.count
+        queueForMemory()
+        return queued || MemoryManager.shared.file.queue.count > before
+    }
+
+    private func memoryReading(readFrom: Int, date: Date) -> [MemoryBatchMessage] {
+        MemoryBatchMessage.reading(messages.filter { !$0.isToolContext }.map {
+            MemoryBatchMessage.Turn(role: $0.role, text: $0.content, isSummary: $0.isSummary, seq: $0.seq, date: $0.sentAt, model: $0.modelPath)
+        }, readFrom: readFrom, date: date)
+    }
+
+    /// Quiet for the settings' minutes after its last change: queued.
+    private func scheduleMemoryIdle() {
+        memoryIdleWork?.cancel()
+        guard currentSessionID != nil, MemoryManager.shared.isEnabled else { return }
+        let work = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, !self.isBusy else { return }
+                self.queueForMemory()
+            }
+        }
+        memoryIdleWork = work
+        // Right after the answer (the setting): a few seconds, so a quick
+        // follow-up comes first; any request stops a reading anyway.
+        let seconds = UserDefaults.standard[Pref.memoryReadRightAway] ? 8 : max(1, UserDefaults.standard[Pref.memoryIdleMinutes]) * 60
+        DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(seconds), execute: work)
+    }
+
+    /// Notes were forgotten: a block holding one goes now, before this
+    /// chat saves it again; the next turn chooses anew.
+    private func memoryNotesRemoved(_ ids: Set<String>) {
+        guard let snapshot = memorySnapshot, !ids.isDisjoint(with: snapshot.noteIDs) else { return }
+        memorySnapshot = nil
+        hasUnsavedChanges = true
     }
 
     // MARK: - Folder access (adr/0014)
@@ -616,6 +825,9 @@ final class ChatClient: ObservableObject {
     /// The chat is left (another one, a closed tab): its folder grants for
     /// the chat, denies and pending plan end, and their cards go.
     private func endFolderChat() {
+        mcpPrompt?.resolve(nil)
+        mcpPrompt = nil
+        mcpChatAllowances = [:]
         folderPrompt?.resolve(nil)
         folderPrompt = nil
         folderPlan = nil
@@ -634,6 +846,32 @@ final class ChatClient: ObservableObject {
         let answer = await prompt.decide()
         if folderPrompt === prompt { folderPrompt = nil }
         FolderAccessManager.shared.refresh()
+        return answer
+    }
+
+    /// An MCP call asks the user (adr/0027): "Allow for This Chat" given
+    /// earlier for this definition answers at once -- unless the turn has
+    /// outside text; else the card shows and the call waits (nil: Stop,
+    /// another chat).
+    func askMCP(_ request: MCPCallRequest, chatID: String, token: Int) async -> MCPCallChoice? {
+        guard folderChatID == chatID, token == turnToken else { return nil }
+        let key = MCPApproval.key(tool: request.tool.name, action: request.action)
+        if request.allowancesHold, request.chatAllowanceUsable,
+           mcpChatAllowances[request.server.id]?[key] == request.tool.definitionHash { return .allowOnce }
+        let prompt = MCPCallPrompt(request: request)
+        mcpPrompt?.resolve(nil)
+        mcpPrompt = prompt
+        let answer = await prompt.decide()
+        if mcpPrompt === prompt { mcpPrompt = nil }
+        if answer == .allowForChat || answer == .allowAlways || answer == .allowServerAlways, request.allowancesHold {
+            mcpChatAllowances[request.server.id, default: [:]][key] = request.tool.definitionHash
+        }
+        if answer == .allowAlways, request.allowancesHold {
+            MCPHub.shared.setRunWithoutAsking(request.server.id, tool: request.tool, action: request.action, true)
+        }
+        if answer == .allowServerAlways, request.allowancesHold, let server = MCPHub.shared.server(request.server.id) {
+            MCPHub.shared.setRunWithoutAsking(server.id, tools: server.visibleTools, true)
+        }
         return answer
     }
 
@@ -711,6 +949,12 @@ final class ChatClient: ObservableObject {
     /// -- read first, off the main thread, while the turn already shows as
     /// busy. A Stop or another chat meanwhile drops it.
     private func startTurn(port: Int, modelAlias: String, settings: ChatSettings, server: ServerManager) {
+        // A window, the screen or a page shown in this chat (adr/0030) --
+        // its text, or a page's title and address -- goes with every
+        // request after: outside text from each turn's start.
+        if messages.contains(where: { $0.role == "user" && !$0.shared.isEmpty }) {
+            toolbox.noteSharedText()
+        }
         let base = withProject(settings)
         guard let project = base.project, ProjectIndexer.shared.isEnabled else {
             return startAssistantResponse(port: port, modelAlias: modelAlias, settings: base, server: server)
@@ -787,6 +1031,8 @@ final class ChatClient: ObservableObject {
     /// still running -- a title request, a tool round's tail -- may write
     /// this chat again (the chat may be open in another tab by then).
     func close() {
+        // Closed: what it said goes to memory now (adr/0024).
+        queueForMemory()
         cancel()
         titleTask?.cancel()
         titleTask = nil
@@ -1063,7 +1309,9 @@ final class ChatClient: ObservableObject {
               let j = messages.firstIndex(where: { $0.id == messageID }), messages[j].documents.indices.contains(index),
               let source = messages[j].documents[index].source else { return }
         let parsed = ToolArgumentParser.parse(source.arguments, schema: DocumentSpec.schema)
-        guard case .success(let spec) = DocumentSpec.read(parsed.values) else { return }
+        // Its own content as the earlier one: a document made before a
+        // check came in is made again as it was.
+        guard case .success(let spec) = DocumentSpec.read(parsed.values, earlier: parsed.values["content"] as? String) else { return }
         isRemakingDocument = true
         defer { isRemakingDocument = false }
         let folder = URL(fileURLWithPath: ChatSessionStore.imagesDir(for: session), isDirectory: true)
@@ -1122,6 +1370,8 @@ final class ChatClient: ObservableObject {
 
     /// `offerTools: false` for the answer after the last allowed tool round.
     private func startAssistantResponse(port: Int, modelAlias: String, settings: ChatSettings, server: ServerManager, offerTools: Bool = true) {
+        // The turn's first request: its limit on tool rounds, from the profile.
+        if toolRoundsThisTurn == 0 { maxToolRoundsPerTurn = max(1, settings.toolRounds) }
         // The groups as loaded now: one loaded from the + menu while the
         // turn's start awaited the project's files counts in (adr/0020).
         var settings = settings
@@ -1131,6 +1381,7 @@ final class ChatClient: ObservableObject {
         messages.append(ChatMessage(role: "assistant"))
         assistantMessageIndex = messages.count - 1
 
+        settings.voiceMode = voiceMode
         let body = ChatRequestBuilder.streamingBody(
             modelAlias: modelAlias, settings: settings,
             history: Array(messages.dropLast(1)),
@@ -1179,7 +1430,10 @@ final class ChatClient: ObservableObject {
             settings.modelPath.map(DownloadQueue.isFetching(modelPath:)) == true && !server.canAnswer
         }
         func modelAway() -> Bool {
-            server.suspendedForImageGeneration || isAnotherChatUnloadingModel() || server.isStarting || downloading()
+            // Apple's model stays answerable while a picture, song or voice
+            // holds the GPU (adr/0025).
+            let apple = settings.modelPath == AppleSystemModel.id && server.servesAppleModel
+            return !apple && (server.suspendedForImageGeneration || isAnotherChatUnloadingModel()) || server.isStarting || downloading()
         }
         guard modelAway() else { return startStreamIfModelUp(request, server: server) }
         let token = turnToken, epoch = conversationEpoch
@@ -1249,6 +1503,9 @@ final class ChatClient: ObservableObject {
     }
 
     func cancel() {
+        // Stop means quiet too: the rest isn't read (before isStreaming
+        // drops, which would read it).
+        SpokenAnswers.shared.stop()
         isWaitingForModelLoad = false
         isWaitingForModelDownload = false
         waitingBehind = nil
@@ -1294,13 +1551,22 @@ final class ChatClient: ObservableObject {
         var now = ChatSettings(profile: ProfileManager.shared.resolved(for: modelPath), maxTokensCap: start.maxTokensCap)
         now.modelPath = modelPath
         now.modelSupportsVision = start.modelSupportsVision
+        now.modelSupportsAudio = start.modelSupportsAudio
+        now.thinkingStyle = start.thinkingStyle
+        now.thinkingEffort = start.thinkingEffort
+        now.modelLoops = start.modelLoops
+        now.recurrentLoops = start.recurrentLoops
         now.project = start.project
+        // The block the turn started with, through its tool rounds -- not
+        // once a note of it was forgotten or memory turned off.
+        now.memoryBlock = memorySnapshot != nil && MemoryManager.shared.isEnabled ? start.memoryBlock : nil
         // Turned off mid-turn: stops at once.
         now.folders = FolderAccessManager.shared.isEnabled ? start.folders : nil
         // Turned off mid-turn: stops at once; a temporary chat never has one.
         now.documentsSession = UserDefaults.standard[Pref.documentsEnabled] ? start.documentsSession : nil
         // As loaded now: a group load_tools just loaded applies.
         now.loadedToolGroups = loadedToolGroups
+        now.mcpChat = start.mcpChat
         return now
     }
 
@@ -1443,6 +1709,12 @@ final class ChatClient: ObservableObject {
         messages.filter { ($0.role == "assistant" || $0.role == "user") && !$0.isToolContext }.flatMap { msg in
             msg.images.enumerated().map { (data: $1, prompt: msg.role == "user" ? "attached by the user" : msg.imagePrompts[safe: $0] ?? "") }
         }
+    }
+
+    /// The documents made in this conversation with their calls, oldest
+    /// first (make_document's changes).
+    private var chatDocuments: [(title: String, arguments: String)] {
+        messages.flatMap { msg in msg.documents.compactMap { d in d.source.map { (title: d.title, arguments: $0.arguments) } } }
     }
 
     /// A call's name and arguments, the keys sorted (the same request
@@ -1639,8 +1911,10 @@ final class ChatClient: ObservableObject {
             let source = MediaSource(tool: call.name, arguments: Self.pinnedArguments(call, chatImageCount: chatImages.count),
                                      model: drafts[call.id]?.modelID, madeWith: MediaSource.generatorModel(call.name, settings))
             var toolContext = ToolContext(settings: settings, generatedImages: generatedImages, chatImages: chatImages, chat: currentSessionID)
+            toolContext.chatDocuments = chatDocuments
             let chatID = folderChatID
             toolContext.askFolderAccess = { [weak self] request in await self?.askFolderAccess(request, chatID: chatID, token: token) }
+            toolContext.askMCP = { [weak self] request in await self?.askMCP(request, chatID: chatID, token: token) }
             if toolbox.budgetedToolNames.contains(call.name) {
                 // What the next request has room for now, the results before
                 // this one counted: the tool sizes its answer to it.
@@ -1649,7 +1923,16 @@ final class ChatClient: ObservableObject {
                     maxTokens: settings.maxTokens).map(ProjectTextBudget.bytes(forTokens:)) ?? 0
             }
             let result = await toolbox.run(call, context: toolContext)
-            guard stillCurrent() else { break }
+            // Stopped while an MCP call ran: its line stays, outcome and all
+            // (a send may have happened: adr/0027) -- in this chat only.
+            if !stillCurrent() {
+                if case .mcp(let record, _, _) = result, epoch == conversationEpoch, sourceIndex < messages.count {
+                    messages[sourceIndex].mcpCalls.append(record)
+                    hasUnsavedChanges = true
+                    persistCurrentSession()
+                }
+                break
+            }
             // A proposal went to the chat's plan: its card shows it.
             if call.name == FolderTools.changeName { refreshFolderPlan() }
             recordToolUsage(call, result, settings: settings, chatModel: context.settings.modelPath, asToolCall: true)
@@ -1668,6 +1951,13 @@ final class ChatClient: ObservableObject {
             case .imageForModel(let data, let text):
                 messages.append(ChatMessage(role: "tool", content: text, toolCallID: call.id))
                 pendingModelImages.append(data)
+            case .mcp(let record, let text, let refused):
+                // Its line under the answer, saved with it (adr/0027).
+                if sourceIndex < messages.count { messages[sourceIndex].mcpCalls.append(record) }
+                turnCallResults[repeatKey] = text
+                var answer = ChatMessage(role: "tool", content: text, toolCallID: call.id)
+                answer.isRefusal = refused
+                messages.append(answer)
             case .projectText(let output):
                 // Fitted into what the next request has room for, measured
                 // with the results before it.
@@ -1770,6 +2060,8 @@ final class ChatClient: ObservableObject {
     /// rest, at the estimator's conservative ratio.
     private func requestTokenEstimate(_ context: RequestContext, _ settings: ChatSettings) -> Int {
         if let counted = countedTokenEstimate(context, settings) { return counted }
+        var settings = settings
+        settings.voiceMode = voiceMode
         let body = ChatRequestBuilder.streamingBody(modelAlias: context.modelAlias, settings: settings, history: messages,
                                                     tools: toolbox.definitions(for: settings), projectTools: toolbox.projectToolNames)
         return tokenEstimator.estimate(ChatRequestBuilder.measure(body))
@@ -1785,7 +2077,7 @@ final class ChatClient: ObservableObject {
         guard let counted = countedRequest, counted.historyCount <= messages.count else { return nil }
         let framing = framing(modelAlias: context.modelAlias, settings: settings, tools: toolbox.definitions(for: settings))
         guard framing.isCovered(by: unpinned ? counted.unpinnedFraming : counted.framing) else { return nil }
-        let added = ChatRequestBuilder.measure(["messages": messages[counted.historyCount...].map(ChatRequestBuilder.serialize)])
+        let added = ChatRequestBuilder.measure(["messages": messages[counted.historyCount...].map { ChatRequestBuilder.serialize(message: $0) }])
         return tokenEstimator.estimate(countedPlus: added)
     }
 
@@ -1808,6 +2100,8 @@ final class ChatClient: ObservableObject {
     /// prompt as with tools declared (the tool-use rule then joins it).
     private func framing(modelAlias: String, settings: ChatSettings, tools: [[String: Any]]) -> Framing {
         func data(_ value: Any) -> Data { (try? JSONSerialization.data(withJSONObject: value, options: [.sortedKeys])) ?? Data() }
+        var settings = settings
+        settings.voiceMode = voiceMode
         var base = ChatRequestBuilder.streamingBody(modelAlias: modelAlias, settings: settings, history: [], tools: tools)
         base["tools"] = nil
         var byName: [String: Data] = [:]
@@ -1847,6 +2141,9 @@ final class ChatClient: ObservableObject {
                 appendToAssistant(image: data)
             case .toolCall(let id, let name, let argumentsJSON):
                 appendToAssistant(toolCall: ToolCall(id: id, name: name, argumentsJSON: argumentsJSON))
+            case .error(let message):
+                // Failed mid-answer: shown, not taken for a finished answer.
+                errorText = message
             case .usage(let completionTokens, let promptTokens, let cachedTokens, let reasoningTokens):
                 usageCompletionTokens = completionTokens
                 requestStats.completionTokens = completionTokens
@@ -1869,9 +2166,55 @@ final class ChatClient: ObservableObject {
         max(1, text.split(whereSeparator: { $0.isWhitespace }).count)
     }
 
+    /// Voice conversation barge-in (adr/0031): the last answer keeps only
+    /// the sentences the user heard, marked as cut, so the model never
+    /// "remembers" saying what nobody heard.
+    /// What `takeBackUnansweredTurn` took out, to put back if the turn
+    /// it was merged into can't be sent.
+    struct TakenBack {
+        let text: String
+        fileprivate let index: Int
+        fileprivate let removed: [ChatMessage]
+    }
+
+    /// A voice turn the user went on with before any of the answer was
+    /// heard (adr/0031): the answer so far (no tool calls, no media) and the
+    /// user's message come out, and the message's text comes back to be
+    /// sent again together with what they added (a recording of it is
+    /// dropped). Nil when the last turn isn't like that; nothing changes then.
+    func takeBackUnansweredTurn() -> TakenBack? {
+        guard !isBusy, var idx = messages.indices.last else { return nil }
+        if messages[idx].role == "assistant" {
+            let a = messages[idx]
+            guard a.toolCalls.isEmpty, !a.hasMedia, idx > 0 else { return nil }
+            idx -= 1
+        }
+        let user = messages[idx]
+        guard user.role == "user", user.images.isEmpty, user.documents.isEmpty, user.shared.isEmpty,
+              !user.content.isEmpty else { return nil }
+        let removed = Array(messages[idx...])
+        messages.removeSubrange(idx...)
+        assistantMessageIndex = nil
+        persistCurrentSession()
+        return TakenBack(text: user.content, index: idx, removed: removed)
+    }
+
+    func restore(_ back: TakenBack) {
+        guard !isBusy, back.index == messages.count else { return }
+        messages.append(contentsOf: back.removed)
+        persistCurrentSession()
+    }
+
+    func cutLastAnswer(toSpoken heard: [String]) {
+        guard let idx = messages.lastIndex(where: { $0.role == "assistant" && $0.toolCalls.isEmpty }) else { return }
+        let kept = heard.joined(separator: " ").trimmingCharacters(in: .whitespaces)
+        messages[idx].content = kept.isEmpty ? "…" : kept + " …"
+    }
+
     private func appendToAssistant(content: String) {
         guard let idx = assistantMessageIndex, idx < messages.count else { return }
         messages[idx].content += content
+        SpokenAnswers.shared.streamed(client: ObjectIdentifier(self), messageID: messages[idx].id, delta: content)
     }
 
     private func appendToAssistant(reasoning: String) {

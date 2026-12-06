@@ -26,7 +26,7 @@
   stay per data source, but one tool serves several as modes
   (`SelectableTool.entries`), and only the modes switched on are
   declared, each with only its own fields:
-  `get_current_time(city?)` (date/time here — local — or in a city),
+  `get_current_time(city?, date?)` (date/time here — local — or in a city; with a date, that day's weekday and days from today),
   `calculate`, `web_search(query, source: web|news|wikipedia|hackernews,
   lang?)`, `get_country_info(country, about: facts|holidays, year?)`,
   `convert_currency(amount, from, to)`, `get_weather(city?, kind:
@@ -39,6 +39,13 @@
   city's lookup doesn't. Descriptions are short and imperative; a field
   gets a description only where its name doesn't say it; allowed values
   are enums; no examples unless one fixes a known confusion.
+- **A link in the user's message.** When the page mode (`web_search`
+  with `url`) is declared, each user message with an http(s) link
+  carries a one-line app note: to read it, call web_search with
+  source=page and the link (`LinkNote`). Small models (Nemotron Bolt
+  E4B) answered "I can't open this link" without trying the tool. Only
+  the in-app chat adds it, never API clients, and nothing is added when
+  the page mode is off.
 - **Schemas as data.** Each tool's `ToolSchema` (fields, types, enums,
   aliases, value aliases) builds its OpenAI function JSON and reads its
   calls. The selectable utility and web tools answer compact JSON,

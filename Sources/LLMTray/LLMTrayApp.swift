@@ -94,6 +94,8 @@ struct LLMTrayApp: App {
             }
             CommandGroup(replacing: .help) {
                 Button("Report a Bug…") { NotificationCenter.default.post(name: .showBugReport, object: nil) }
+                Divider()
+                Button("Support LLMTray…") { NotificationCenter.default.post(name: .showSupport, object: nil) }
             }
             // No File menu (the only scene is Settings), so no Close ⌘W:
             // the chat window, Settings and the logs close with it here. A
@@ -200,10 +202,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var hfWindow: NSWindow?
     private var aboutWindow: NSWindow?
     private var bugReportWindow: NSWindow?
-    private lazy var voiceLabWindow = VoiceLabWindowController()
     private var cancellables: Set<AnyCancellable> = []
     private var sigtermSource: DispatchSourceSignal?
     private var pulseTimer: Timer?
+    /// When the work behind the pulse ended (nil: still going).
+    private var pulseStopAsked: Date?
+    /// How long the pulse lingers once the icon is no longer busy (iconBusy
+    /// lingers already); it still ends at the top of a cycle.
+    private static let pulseLinger: TimeInterval = 0
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         #if APP_STORE
@@ -269,6 +275,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self, selector: #selector(detachChatSoon), name: .detachChat, object: nil
         )
         NotificationCenter.default.addObserver(
+            self, selector: #selector(sharingWillPick), name: .sharingWillPick, object: nil
+        )
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(sharingDidPick), name: .sharingDidPick, object: nil
+        )
+        // Which browser "Attach Tab" means: the last one in front (adr/0030).
+        ScreenShare.shared.startWatchingApps()
+        NotificationCenter.default.addObserver(
             self, selector: #selector(showAboutPanel), name: .showAbout, object: nil
         )
         NotificationCenter.default.addObserver(
@@ -286,21 +300,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NotificationCenter.default.addObserver(
             self, selector: #selector(showWhatsNew), name: .showWhatsNew, object: nil
         )
-        NotificationCenter.default.addObserver(
-            self, selector: #selector(showVoiceLab), name: .showVoiceLab, object: nil
-        )
-        // Voice Lab (adr/0016) unloads and reloads the chat model.
-        VoiceLabSession.shared.attach(server: server)
         // The wizard's chat model starts the server once it's in place.
         downloadQueue.onFinished = { [weak self] in self?.downloadFinished($0) }
         ReviewPrompter.shared.recordLaunch()
         // Project files (adr/0012): nothing unless turned on in Settings.
         ProjectIndexer.shared.start(server: server)
+        // Memory's reflection pass: reads the queue while the model is free.
+        MemoryReflector.shared.attach(server)
         // Project files already on: the Getting Started guide, if it's still to add.
         GettingStarted.addGuideIfPending()
         // Folder access (adr/0014): interrupted plans put right, when it's on.
         FolderAccessManager.shared.start()
         UsageTelemetry.shared.start()   // nothing unless the user opted in
+        // The notification delegate first: a click on one delivered before a
+        // relaunch lands here too.
+        ModelSwitchPrompter.shared.setUpNotifications()
+        MCPInstaller.shared.startChecking()   // MCP servers' updates: a notification (adr/0027)
         NotificationCenter.default.addObserver(
             self, selector: #selector(showSettingsFromNotification(_:)), name: .showSettings, object: nil
         )
@@ -383,10 +398,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        // What open chats said since memory last read them: queued now,
+        // learned from at the next launch (adr/0024).
+        tabs.tabs.forEach { $0.queueForMemory() }
         tabs.saveAll()
         ProjectIndexer.shared.shutdown()
         ProfileManager.shared.flushPendingWrites()
         SpeedJournalStore.shared.flush()
+        UsageStore.shared.flush()
+        MCPHub.shared.killAllNow()
         killServerNow()
     }
 
@@ -473,6 +493,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.activate(ignoringOtherApps: true)
     }
 
+    /// Where the chat was while a window or the screen is picked
+    /// (adr/0030): it steps aside, so the picker shows what's under it,
+    /// and comes back after.
+    private enum ChatBeforePick { case none, popover, window }
+    private var chatBeforePick = ChatBeforePick.none
+
+    @objc private func sharingWillPick() {
+        if chatPresentation.isDetached, chatWindow.window?.isVisible == true {
+            chatBeforePick = .window
+            chatWindow.window?.orderOut(nil)
+        } else if popover.isShown {
+            chatBeforePick = .popover
+            popover.performClose(nil)
+        } else {
+            chatBeforePick = .none
+        }
+    }
+
+    @objc private func sharingDidPick() {
+        switch chatBeforePick {
+        case .window: showChatWindow()
+        case .popover:
+            if let button = statusItem.button, !popover.isShown {
+                popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+                NSApp.activate(ignoringOtherApps: true)
+            }
+        case .none: break
+        }
+        chatBeforePick = .none
+    }
+
     /// The chat window was closed: the chat goes back into the popover.
     private func attachChat() {
         guard chatPresentation.isDetached else { return }
@@ -496,9 +547,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.setActivationPolicy(visible ? .regular : .accessory)
     }
 
-    /// Clicking the Dock icon (it only exists while detached) raises the chat.
+    /// Clicking the Dock icon, or its Open: the chat in its own window --
+    /// raised while detached, opened from the popover otherwise (an icon
+    /// kept in the Dock, or launching the app again from Finder, did
+    /// nothing while the chat lived in the popover).
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if chatPresentation.isDetached { showChatWindow() }
+        // Setting up: the wizard to the front, not a chat over it.
+        if setupWizard.isOpen {
+            setupWizard.show(automatic: false, queue: downloadQueue, server: server) { [weak self] in self?.startSelectedModel() }
+            return true
+        }
+        detachChat()
         return true
     }
 
@@ -528,85 +587,86 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// from ever opening via the button's own action.
     private func showQuickMenu() {
         let menu = NSMenu()
+        menu.autoenablesItems = false
+        func item(_ title: String, _ action: Selector?, key: String = "", in m: NSMenu? = nil, target: AnyObject? = nil) {
+            let item = NSMenuItem(title: title, action: action, keyEquivalent: key)
+            item.target = target ?? self
+            (m ?? menu).addItem(item)
+        }
+
+        // What the server is doing, first: a failure opens the log.
+        menu.addItem(statusMenuItem())
+        menu.addItem(.separator())
 
         // The chat and its model, without opening the popover first.
         let openItem = NSMenuItem(title: NSLocalizedString("Open Chat", comment: "tray menu"), action: #selector(quickOpenChat), keyEquivalent: "o")
         openItem.keyEquivalentModifierMask = [.command, .shift]
         openItem.target = self
         menu.addItem(openItem)
-        let newItem = NSMenuItem(title: NSLocalizedString("New Chat", comment: "tray menu"), action: #selector(quickNewChat), keyEquivalent: "n")
-        newItem.target = self
-        menu.addItem(newItem)
         menu.addItem(modelMenuItem())
-        menu.addItem(profileMenuItem())
 
         menu.addItem(.separator())
 
-        let toggleItem: NSMenuItem
         if isServerRunning {
-            toggleItem = NSMenuItem(title: NSLocalizedString("Stop Server", comment: ""), action: #selector(quickStop), keyEquivalent: "")
+            item(NSLocalizedString("Stop Server", comment: ""), #selector(quickStop))
         } else {
-            toggleItem = NSMenuItem(title: NSLocalizedString("Start Server", comment: ""), action: #selector(quickStart), keyEquivalent: "")
+            item(NSLocalizedString("Start Server", comment: ""), #selector(quickStart))
         }
-        toggleItem.target = self
-        menu.addItem(toggleItem)
+        item(NSLocalizedString("Server…", comment: "tray menu: the Server window (usage and log)"), #selector(showServerLogWindow))
 
         menu.addItem(.separator())
 
-        let settingsItem = NSMenuItem(title: NSLocalizedString("Settings…", comment: ""), action: #selector(showSettingsWindow), keyEquivalent: ",")
-        settingsItem.target = self
-        menu.addItem(settingsItem)
-        // Only once it's turned on and its model is here (Settings > Voice).
-        if VoiceModelStore.shared.isEnabled, VoiceModelStore.shared.isDownloaded(VoiceModelStore.shared.selected) {
-            let voiceItem = NSMenuItem(title: NSLocalizedString("Voice Lab…", comment: ""), action: #selector(showVoiceLab), keyEquivalent: "")
-            voiceItem.target = self
-            menu.addItem(voiceItem)
-        }
-        let logItem = NSMenuItem(title: NSLocalizedString("Server Log", comment: ""), action: #selector(showServerLogWindow), keyEquivalent: "")
-        logItem.target = self
-        menu.addItem(logItem)
-
-        menu.addItem(.separator())
-
-        // What's used now and then goes one level down.
+        item(NSLocalizedString("Settings…", comment: ""), #selector(showSettingsWindow), key: ",")
+        // Set Up, What's New and Voice Lab are in Settings, Rate and
+        // Support in About: the menu keeps what's used every day.
+        // Validated by AppKit: Sparkle greys out Check for Updates while
+        // one is running.
         let help = NSMenu()
-        func add(_ title: String, _ action: Selector, target: AnyObject? = nil) {
-            let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
-            item.target = target ?? self
-            help.addItem(item)
-        }
-        add(NSLocalizedString("Set Up LLMTray…", comment: ""), #selector(showSetupWizard))
-        add(NSLocalizedString("What's New…", comment: ""), #selector(showWhatsNew))
-        add(NSLocalizedString("LLMTray Guide", comment: "tray menu: opens the guide on the website"), #selector(showGuide))
+        item(NSLocalizedString("LLMTray Guide", comment: "tray menu: opens the guide on the website"), #selector(showGuide), in: help)
         // Sparkle needs a real .app bundle's Info.plist (SUFeedURL etc.):
         // the bare `.build/debug/LLMTray` binary has none, and the item
         // would only fail with "updater failed to start".
         #if !APP_STORE
         if Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") != nil {
-            add(NSLocalizedString("Check for Updates…", comment: ""), #selector(SPUStandardUpdaterController.checkForUpdates(_:)), target: updaterController)
+            item(NSLocalizedString("Check for Updates…", comment: ""), #selector(SPUStandardUpdaterController.checkForUpdates(_:)),
+                 in: help, target: updaterController)
         }
         #endif
+        item(NSLocalizedString("Report a Bug…", comment: ""), #selector(showBugReport), in: help)
+        // Where people look for it, never in their way (adr/0017: nothing nags).
         help.addItem(.separator())
-        add(NSLocalizedString("Report a Bug…", comment: ""), #selector(showBugReport))
-        add(NSLocalizedString("Rate LLMTray…", comment: ""), #selector(showReview))
-        add(NSLocalizedString("Support LLMTray…", comment: ""), #selector(showSupport))
+        item(NSLocalizedString("Support LLMTray…", comment: ""), #selector(showSupport), in: help)
         let helpItem = NSMenuItem(title: NSLocalizedString("Help", comment: "tray menu: submenu"), action: nil, keyEquivalent: "")
         helpItem.submenu = help
         menu.addItem(helpItem)
-
-        let aboutItem = NSMenuItem(title: NSLocalizedString("About LLMTray", comment: ""), action: #selector(showAboutPanel), keyEquivalent: "")
-        aboutItem.target = self
-        menu.addItem(aboutItem)
+        item(NSLocalizedString("About LLMTray", comment: ""), #selector(showAboutPanel))
 
         menu.addItem(.separator())
 
-        let quitItem = NSMenuItem(title: NSLocalizedString("Quit LLMTray", comment: ""), action: #selector(quitApp), keyEquivalent: "q")
-        quitItem.target = self
-        menu.addItem(quitItem)
+        item(NSLocalizedString("Quit LLMTray", comment: ""), #selector(quitApp), key: "q")
 
         statusItem.menu = menu
         statusItem.button?.performClick(nil)
         statusItem.menu = nil
+    }
+
+    /// "● Running — model on :port": the popover's status line. Only a
+    /// failure is clickable -- it opens the log, where the reason is.
+    private func statusMenuItem() -> NSMenuItem {
+        let title = NSMutableAttributedString(string: "● ", attributes: [
+            .foregroundColor: ServerStatusText.color(server), .font: NSFont.menuFont(ofSize: 0),
+        ])
+        title.append(NSAttributedString(string: ServerStatusText.text(server), attributes: [
+            .foregroundColor: NSColor.secondaryLabelColor, .font: NSFont.menuFont(ofSize: 0),
+        ]))
+        let failed: Bool
+        if case .failed = server.state { failed = true } else { failed = false }
+        let item = NSMenuItem(title: "", action: failed ? #selector(showServerLogWindow) : nil, keyEquivalent: "")
+        item.attributedTitle = title
+        item.target = self
+        item.isEnabled = failed
+        if failed { item.toolTip = NSLocalizedString("Open the server log", comment: "tray menu: the failed status line") }
+        return item
     }
 
     /// Select Model ▸ -- what the popover's picker lists, the selected one
@@ -634,37 +694,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return item
     }
 
-    /// Profiles ▸ -- the selected model's, checked; picking one assigns it
-    /// as the popover's profile picker does.
-    private func profileMenuItem() -> NSMenuItem {
-        let profiles = ProfileManager.shared
-        let modelID = UserDefaults.standard[Pref.selectedModelID]
-        let current = profiles.profileID(for: modelID)
-        let canAssign = ModelSelection.canAssignProfile(to: modelID, server: server, benchmark: benchmark)
-        let submenu = NSMenu()
-        submenu.autoenablesItems = false
-        for profile in profiles.profiles {
-            let item = NSMenuItem(title: profile.name, action: #selector(quickAssignProfile(_:)), keyEquivalent: "")
-            item.target = self
-            item.representedObject = profile.id
-            item.state = profile.id == current ? .on : .off
-            item.isEnabled = canAssign
-            submenu.addItem(item)
-        }
-        let item = NSMenuItem(title: NSLocalizedString("Profiles", comment: "tray menu: submenu"), action: nil, keyEquivalent: "")
-        item.submenu = submenu
-        return item
-    }
-
     /// The full chat window -- the menu's way of saying LLMTray is more than
     /// its popover (a left click already opens that). Raised if it's open.
     @objc private func quickOpenChat() {
-        detachChatSoon()
-    }
-
-    /// A new chat, in the chat window.
-    @objc private func quickNewChat() {
-        tabs.newChat()
         detachChatSoon()
     }
 
@@ -676,11 +708,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let model = ModelSelection.modelToLoad(afterPicking: id, server: server, benchmark: benchmark) else { return }
         let server = self.server
         Task { try? await server.switchLoadedModel(to: model.path, alias: ModelCatalog.shared.alias(for: model.id)) }
-    }
-
-    @objc private func quickAssignProfile(_ sender: NSMenuItem) {
-        guard let id = sender.representedObject as? String else { return }
-        ModelSelection.assignProfile(id, to: UserDefaults.standard[Pref.selectedModelID], server: server, benchmark: benchmark)
     }
 
     @objc private func quickStart() {
@@ -835,11 +862,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSWorkspace.shared.open(URL(string: "https://ipsupport-llc.github.io/llmtray/guide.html")!)
     }
 
-    @objc private func showVoiceLab() {
-        popover.performClose(nil)
-        voiceLabWindow.show()
-    }
-
     /// Also after a review was sent: another one is welcome.
     @objc private func showReview() {
         popover.performClose(nil)
@@ -899,16 +921,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func showServerLogWindow() {
         if logWindow == nil {
             let window = NSWindow(
-                contentRect: NSRect(x: 0, y: 0, width: 620, height: 400),
+                contentRect: NSRect(x: 0, y: 0, width: 900, height: 560),
                 styleMask: [.titled, .closable, .resizable, .miniaturizable],
                 backing: .buffered,
                 defer: false
             )
-            window.title = "LLMTray — Server Log"
+            window.title = "LLMTray — Server"
             // Keep the window instance alive across closes so reopening it
             // is instant and doesn't lose scroll position mid-session.
             window.isReleasedWhenClosed = false
-            window.contentView = NSHostingView(rootView: ServerLogView(server: server))
+            window.contentView = NSHostingView(rootView: ServerWindowView(server: server))
             window.center()
             logWindow = window
         }
@@ -926,7 +948,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 backing: .buffered,
                 defer: false
             )
-            window.title = "LLMTray — Browse Hugging Face Models"
+            window.title = "LLMTray — Browse Models"
             window.isReleasedWhenClosed = false
             window.contentView = NSHostingView(rootView: HFBrowserView(browser: hfBrowser))
             window.center()
@@ -963,12 +985,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { [weak self] combined, isGeneratingMedia in
                 let (_, isStreaming, _, isBusy) = combined
                 guard let self else { return }
-                self.statusItem.button?.image = self.coloredStatusImage
                 // isStreaming is immediate but only fires for this app's own
                 // chat UI; isBusy is a ~1s-latency CPU-poll fallback that
                 // also catches an external tool hitting the OpenAI-compatible
                 // endpoint directly, which never touches ChatClient at all.
-                self.updatePulse(isStreaming: isStreaming || isBusy || isGeneratingMedia)
+                self.setIconBusy(isStreaming || isBusy || isGeneratingMedia)
+                self.statusItem.button?.image = self.coloredStatusImage
             }
             .store(in: &cancellables)
         // A project indexing (adr/0012): a small dot on the icon.
@@ -987,17 +1009,54 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Any project indexing: the icon carries a dot.
     private var isIndexingProjects = false
 
+    /// What the icon shows as busy (green, pulsing): on at once, off only
+    /// once nothing has been at work for `iconBusyLinger` -- short requests
+    /// one after another (memory's, an agent's) flickered it green and back.
+    private var iconBusy = false
+    private var iconIdleWork: DispatchWorkItem?
+    private static let iconBusyLinger: TimeInterval = 2
+
+    private func setIconBusy(_ busy: Bool) {
+        if busy {
+            iconIdleWork?.cancel()
+            iconIdleWork = nil
+            guard !iconBusy else { return }
+            iconBusy = true
+            updatePulse(isStreaming: true)
+            return
+        }
+        guard iconBusy, iconIdleWork == nil else { return }
+        let work = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.iconIdleWork = nil
+                self.iconBusy = false
+                self.statusItem.button?.image = self.coloredStatusImage
+                self.updatePulse(isStreaming: false)
+            }
+        }
+        iconIdleWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.iconBusyLinger, execute: work)
+    }
+
     /// Color alone can't carry both signals once thermal state (orange/red)
     /// outranks "is generating" (green) -- so activity is layered on as a
     /// breathing alpha animation on the button itself, visible under any
     /// color the icon currently has.
     private func updatePulse(isStreaming: Bool) {
         guard isStreaming else {
-            pulseTimer?.invalidate()
-            pulseTimer = nil
-            statusItem.button?.alphaValue = 1.0
+            // Not cut off: short requests one after another (memory's, an
+            // agent's) restarted it mid-cycle and the icon flickered. It
+            // keeps going a moment in case another comes, then ends at the
+            // top of a cycle.
+            if pulseTimer == nil {
+                statusItem.button?.alphaValue = 1.0
+            } else if pulseStopAsked == nil {
+                pulseStopAsked = Date()
+            }
             return
         }
+        pulseStopAsked = nil
         guard pulseTimer == nil else { return }
         let start = Date()
         let timer = Timer(timeInterval: 1.0 / 30.0, repeats: true) { [weak self] _ in
@@ -1007,8 +1066,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             MainActor.assumeIsolated {
                 guard let self, let button = self.statusItem.button else { return }
                 let period = 1.2
+                // From full brightness (cos), so starting and stopping at the
+                // top of a cycle don't jump.
                 let phase = (2 * Double.pi / period) * Date().timeIntervalSince(start)
-                button.alphaValue = 0.55 + 0.45 * (0.5 + 0.5 * sin(phase))
+                let alpha = 0.55 + 0.45 * (0.5 + 0.5 * cos(phase))
+                if let asked = self.pulseStopAsked, Date().timeIntervalSince(asked) >= Self.pulseLinger, alpha > 0.985 {
+                    self.pulseTimer?.invalidate()
+                    self.pulseTimer = nil
+                    self.pulseStopAsked = nil
+                    button.alphaValue = 1.0
+                    return
+                }
+                button.alphaValue = alpha
             }
         }
         // .common so the pulse keeps animating even while a menu/popover is
@@ -1047,7 +1116,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusColor: Color {
         if systemMonitor.isThrottling { return .red }
         if systemMonitor.isWarm { return .orange }
-        if tabs.isAnyStreaming || server.isBusy || tabs.isAnyGeneratingMedia { return .green }
+        if iconBusy { return .green }
         return .primary
     }
 
@@ -1117,6 +1186,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             MainActor.assumeIsolated {
                 ProfileManager.shared.flushPendingWrites()
                 SpeedJournalStore.shared.flush()
+                UsageStore.shared.flush()
                 self?.killServerNow()
                 exit(0)
             }
@@ -1129,7 +1199,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #if !APP_STORE
         controlServer.stop()
         #endif
-        VoiceLabSession.shared.terminateNow()
         server.terminateImmediately()
     }
 }

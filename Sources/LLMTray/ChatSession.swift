@@ -47,11 +47,21 @@ struct PersistedMessage: Codable {
     var answerStats: AnswerStats?
     // See ChatMessage.documents; nil, and not written, when it has none.
     var documents: [DocumentRef]?
+    // See ChatMessage.projectFilesAdded; nil, and not written, when none.
+    var projectFilesAdded: [String]?
+    // See ChatMessage.shared; nil, and not written, when none.
+    var shared: [SharedContext]?
+    // See ChatMessage.mcpCalls; nil, and not written, when none.
+    var mcpCalls: [MCPCallRecord]?
+    // See ChatMessage.seq and .sentAt; nil, and not written, when none.
+    var seq: Int?
+    var sentAt: Date?
+    var model: String?
 
     enum CodingKeys: String, CodingKey {
         case role, content, reasoning, isSummary, imageFilenames, imageDurations, imagePrompts, sources
         case audioFilenames, audioPrompts, audioDurations, imageSources, audioSources, citations
-        case answerStats, documents
+        case answerStats, documents, projectFilesAdded, seq, sentAt, model, mcpCalls, shared
     }
 
     init(
@@ -90,6 +100,12 @@ struct PersistedMessage: Codable {
         citations = try c.decodeIfPresent([Citation].self, forKey: .citations)
         answerStats = try c.decodeIfPresent(AnswerStats.self, forKey: .answerStats)
         documents = try c.decodeIfPresent([DocumentRef].self, forKey: .documents)
+        projectFilesAdded = try c.decodeIfPresent([String].self, forKey: .projectFilesAdded)
+        shared = try c.decodeIfPresent([SharedContext].self, forKey: .shared)
+        mcpCalls = try c.decodeIfPresent([MCPCallRecord].self, forKey: .mcpCalls)
+        seq = try c.decodeIfPresent(Int.self, forKey: .seq)
+        sentAt = try c.decodeIfPresent(Date.self, forKey: .sentAt)
+        model = try c.decodeIfPresent(String.self, forKey: .model)
     }
 }
 
@@ -125,6 +141,16 @@ struct ChatSessionFile: Codable, Identifiable {
     /// Loaded after outside text: they load at the user's next message,
     /// also after the chat is opened again.
     var pendingToolGroups: [String]? = nil
+    /// The project's file names as of the chat's last message: the next
+    /// one tells the model what was added since (ProjectFilesNote). Nil in
+    /// chats from before: the next message only records them.
+    var projectFilesSeen: [String]? = nil
+    /// The memory block the chat got (adr/0024). Nil, and not written,
+    /// when none.
+    var memorySnapshot: MemorySnapshot? = nil
+    /// The last seq a user message got (ChatMessage.seq): numbers aren't
+    /// reused after compaction drops messages. Nil in chats from before.
+    var lastSeq: Int? = nil
 }
 
 /// One JSON file per session under Application Support/LLMTray/sessions/ --
@@ -219,6 +245,21 @@ enum ChatSessionStore {
         guard var file = load(id: id) else { return }
         file.title = title
         save(file)
+    }
+
+    /// Saved chats whose memory block holds any of `ids` lose it (adr/0024:
+    /// a forgotten note mustn't stay in a chat file). Only files that have
+    /// a block are decoded.
+    static func dropMemorySnapshots(holdingAnyOf ids: Set<String>) {
+        guard let names = try? FileManager.default.contentsOfDirectory(atPath: sessionsDir) else { return }
+        let key = Data("\"memorySnapshot\"".utf8)
+        for name in names where name.hasSuffix(".json") {
+            guard let data = FileManager.default.contents(atPath: sessionsDir + "/" + name), data.range(of: key) != nil,
+                  var file = try? decoder.decode(ChatSessionFile.self, from: data),
+                  let snapshot = file.memorySnapshot, !ids.isDisjoint(with: snapshot.noteIDs) else { continue }
+            file.memorySnapshot = nil
+            save(file)
+        }
     }
 
     static func delete(id: UUID) {

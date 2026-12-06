@@ -1,0 +1,3 @@
+- Modelos Qwen4 MoE (texto), como Qwen4-35B-A3B.
+- Modelos Inkling 2 e Inkling 2 Mini, con su razonamiento y sus llamadas a herramientas.
+- El esfuerzo de razonamiento usa ahora los niveles que define la plantilla de cada modelo, así que el nivel más alto y «No» funcionan en modelos como Qwen3.8.

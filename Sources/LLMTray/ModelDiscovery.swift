@@ -2,15 +2,21 @@ import Foundation
 import LLMTrayCore
 
 struct LocalModel: Identifiable, Hashable {
-    let id: String        // full path, unique
+    let id: String        // full path, unique; AppleSystemModel.id for Apple's model
     let displayName: String  // "publisher/model-name"
     let path: String
+
+    /// Apple's on-device model (adr/0025): no folder -- nothing on disk to
+    /// size, read, alias or delete.
+    var isAppleSystem: Bool { path == AppleSystemModel.id }
 
     init(path: String) {
         self.path = path
         self.id = path
         let comps = path.split(separator: "/")
-        if comps.count >= 2 {
+        if path == AppleSystemModel.id {
+            self.displayName = AppleSystemModel.displayName
+        } else if comps.count >= 2 {
             self.displayName = comps.suffix(2).joined(separator: "/")
         } else {
             self.displayName = path
@@ -120,6 +126,22 @@ enum ModelDiscovery {
         return false
     }
 
+    /// What the model's chat template offers for thinking (adr/0022): its
+    /// chat_template.jinja, else tokenizer_config.json's chat_template (a
+    /// string, or named templates).
+    static func thinkingStyle(forModelPath path: String) -> ThinkingStyle {
+        if let jinja = try? String(contentsOfFile: path + "/chat_template.jinja", encoding: .utf8) {
+            return Thinking.style(chatTemplate: jinja)
+        }
+        guard let data = FileManager.default.contents(atPath: path + "/tokenizer_config.json"),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return .none }
+        if let template = obj["chat_template"] as? String { return Thinking.style(chatTemplate: template) }
+        if let named = obj["chat_template"] as? [[String: Any]] {
+            return Thinking.style(chatTemplate: named.compactMap { $0["template"] as? String }.joined(separator: "\n"))
+        }
+        return .none
+    }
+
     /// The model hears audio: its config describes an audio part
     /// (an audio_config object) and the checkpoint has the weights it runs
     /// on -- a text-only conversion can keep audio_config without them. A
@@ -160,6 +182,13 @@ enum ModelDiscovery {
     /// rather than by folder name, so any MLX quant of the same base model
     /// gets it; the drafter only shares the tokenizer and hidden size with
     /// the main model, not its weights.
+    /// Our MTP drafters on Hugging Face, and the model family each speeds
+    /// up: not chat models (the browser shows them as what they are).
+    static let mtpDrafters: [String: String] = [
+        gemma426BDrafter: "Gemma 4 26B-A4B",
+    ]
+    static let gemma426BDrafter = "roman220220/gemma-4-26B-A4B-it-assistant-mlx-8bit"
+
     static func mtpDrafterRepo(forModelPath path: String) -> String? {
         guard let data = FileManager.default.contents(atPath: path + "/config.json"),
               let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
@@ -170,7 +199,7 @@ enum ModelDiscovery {
         if text["hidden_size"] as? Int == 2816,
            text["num_hidden_layers"] as? Int == 30,
            text["enable_moe_block"] as? Bool == true {
-            return "roman220220/gemma-4-26B-A4B-it-assistant-mlx-8bit"
+            return gemma426BDrafter
         }
         return nil
     }
@@ -238,6 +267,22 @@ enum ModelDiscovery {
     /// Real crash observed with LLMTray's default `--quantized-kv-start`.
     /// Detected structurally (config field), not by architecture name, so
     /// it also covers future models with the same sharing pattern.
+    /// A looped model's (NVIDIA Dory's) own loop count from its config, nil
+    /// for any other model (Settings > Profiles > Loops).
+    /// The loop count when the chat can pick it: a looped model on a
+    /// runtime that takes recurrent_loops per request.
+    @MainActor
+    static func pickableLoops(modelPath path: String) -> Int? {
+        guard let loops = recurrentLoops(modelPath: path), MLXRuntimeInstaller.supportsRequestLoops else { return nil }
+        return loops
+    }
+
+    static func recurrentLoops(modelPath path: String) -> Int? {
+        guard let data = FileManager.default.contents(atPath: path + "/config.json"),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
+        return obj["n_recurrent_loops"] as? Int
+    }
+
     static func disallowsQuantizedKV(forModelPath path: String) -> Bool {
         guard let data = FileManager.default.contents(atPath: path + "/config.json"),
               let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return false }

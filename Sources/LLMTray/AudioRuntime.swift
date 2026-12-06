@@ -2,8 +2,8 @@ import Foundation
 import LLMTrayCore
 
 /// The one audio runtime (adr/0016): a venv with mlx-audio from our fork,
-/// shared by the music generator (ACE-Step, adr/0010) and Voice Lab
-/// (VoiceChat). It's still called music_venv on disk: the name predates
+/// shared by the music generator (ACE-Step, adr/0010), spoken answers and
+/// the voice conversation (adr/0031). It's still called music_venv on disk: the name predates
 /// voice, and renaming it would reinstall every existing setup.
 ///
 /// One install at a time, whoever asks: a second caller waits for the
@@ -72,10 +72,21 @@ final class AudioRuntime: ObservableObject {
         [
             "mlx-audio @ https://github.com/ipsupport-llc/mlx-audio/archive/\(mlxAudioCommit).tar.gz",
             "mlx==0.32.2", "mlx-lm==0.31.1", "transformers==5.17.0", "pyyaml", "huggingface_hub",
-            // sts extras (VoiceChat's tokenizers)
+            // sts extras (first for Voice Lab's VoiceChat, removed; kept so
+            // existing installs aren't redone)
             "sentencepiece>=0.2.0",
+            // Spoken answers' Russian stress (adr/0016): ruaccent's ONNX
+            // models and its sentence splitter. ruaccent itself is
+            // `noDepsRequirements`.
+            "onnxruntime==1.31.1", "razdel==0.5.0",
         ]
     }
+
+    /// Installed with `--no-deps` after the rest: ruaccent's declared
+    /// dependencies pull in what only its full mode uses, and that mode
+    /// imports rupostagger (GPL-3.0). LLMTray uses its tiny mode only
+    /// (runtime/llmtray_ru_stress.py).
+    static let noDepsRequirements = ["ruaccent==1.5.8.3"]
 
     static var venvDir: String { RuntimePaths.externalRuntimeDir + "/music_venv" }
     #if APP_STORE
@@ -103,7 +114,9 @@ final class AudioRuntime: ObservableObject {
     /// mlx-audio was force-reinstalled don't match, so those venvs (still
     /// on an older fork commit, pip having kept it) install once more.
     private static let stampHeader = "# llmtray audio runtime v2: mlx-audio force-reinstalled and checked"
-    private static var wantedStamp: String { ([stampHeader] + requirements).joined(separator: "\n") }
+    private static var wantedStamp: String {
+        ([stampHeader] + requirements + noDepsRequirements.map { "--no-deps " + $0 }).joined(separator: "\n")
+    }
 
     /// The venv is there with exactly these requirements.
     #if !APP_STORE
@@ -125,6 +138,11 @@ final class AudioRuntime: ObservableObject {
             guard hasVenv else { throw error }
             return error
         }
+    }
+
+    /// ensureInstalledOrKeep, the kept error as text (nil: installed or kept fine).
+    func ensureInstalledOrKeepError() async -> String? {
+        do { return try await ensureInstalledOrKeep().map { $0.localizedDescription } } catch { return error.localizedDescription }
     }
 
     private static func installedRequirements() -> String? {
@@ -183,6 +201,7 @@ final class AudioRuntime: ObservableObject {
             // replace the package itself, then check which commit it is.
             report(installing + " " + NSLocalizedString("finishing", comment: "pip install detail: the last step of an install"))
             try await run(Self.venvPython, ["-m", "pip", "install", "--quiet", "--force-reinstall", "--no-deps", Self.requirements[0]])
+            try await run(Self.venvPython, ["-m", "pip", "install", "--quiet", "--no-deps"] + Self.noDepsRequirements)
             try await run(Self.venvPython, [
                 "-c",
                 """
@@ -278,6 +297,20 @@ final class AudioRuntime: ObservableObject {
     /// `cancellable`: cancelling the caller's task stops it -- for a caller
     /// that removes `dir` on failure (music); voice keeps its partial download.
     func snapshotDownload(repo: String, patterns: [String]? = nil, into dir: String, cancellable: Bool = false) async throws {
+        // Our Kaggle mirror instead, when Settings or the network says so
+        // (adr/0032): the same files, fetched by the app.
+        if let handle = await ModelSource.kaggleCopy(of: repo) {
+            try await KaggleFetch.download(handle, patterns: patterns, into: dir)
+            return
+        }
+        do {
+            try await snapshotDownloadFromHub(repo: repo, patterns: patterns, into: dir, cancellable: cancellable)
+        } catch {
+            throw await ModelSource.explain(error, repo: repo)
+        }
+    }
+
+    private func snapshotDownloadFromHub(repo: String, patterns: [String]?, into dir: String, cancellable: Bool) async throws {
         let allow = patterns.map { "allow_patterns=[" + $0.map { "\"\($0)\"" }.joined(separator: ",") + "], " } ?? ""
         try await run(Self.venvPython, failure: RuntimeError.downloadFailed, cancellable: cancellable, [
             "-c",
@@ -286,6 +319,47 @@ final class AudioRuntime: ObservableObject {
             snapshot_download("\(repo)", \(allow)local_dir="\(dir)")
             """,
         ])
+    }
+
+    /// Fetches ruaccent's pinned files into `dir` and builds the stress
+    /// dictionary there (runtime/llmtray_ru_stress.py build). Resumable:
+    /// files already there are kept. From our Kaggle mirror when Settings or
+    /// the network says so (adr/0032): the same files at the same revision,
+    /// fetched first, so the script finds them and only builds.
+    func buildRussianStress(into dir: String) async throws {
+        let repo = SpokenVoiceFile.russianStress.repo
+        if let handle = await ModelSource.kaggleCopy(of: repo) {
+            // Only what's still missing: after a failed build the rest is
+            // there (KaggleFetch would otherwise start the folder over).
+            var names = try await missingRussianStressFiles(in: dir)
+            if !names.isEmpty {
+                try await KaggleFetch.download(handle, patterns: names, into: dir)
+                // A file the copy doesn't have would send the script to
+                // Hugging Face, which is why we're here: say so instead.
+                names = try await missingRussianStressFiles(in: dir)
+                if !names.isEmpty {
+                    throw KaggleDownloadError.failed(file: names[0], reason: "not in the Kaggle copy")
+                }
+            }
+        }
+        do {
+            try await run(Self.venvPython, failure: RuntimeError.downloadFailed, [
+                RuntimePaths.runtimeDir + "/llmtray_ru_stress.py", "build", dir,
+            ])
+        } catch {
+            throw await ModelSource.explain(error, repo: repo)
+        }
+    }
+
+    /// What a ruaccent build still needs, by the Kaggle copy's names
+    /// (llmtray_ru_stress.py missing).
+    private func missingRussianStressFiles(in dir: String) async throws -> [String] {
+        let list = FileManager.default.temporaryDirectory.appendingPathComponent("llmtray-ru-missing-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: list) }
+        try await run(Self.venvPython, failure: RuntimeError.downloadFailed, [
+            RuntimePaths.runtimeDir + "/llmtray_ru_stress.py", "missing", dir, list.path,
+        ])
+        return try JSONDecoder().decode([String].self, from: Data(contentsOf: list))
     }
 
     private func run(_ executable: String, failure: (String) -> RuntimeError = RuntimeError.installFailed,
@@ -297,3 +371,4 @@ final class AudioRuntime: ObservableObject {
         }
     }
 }
+

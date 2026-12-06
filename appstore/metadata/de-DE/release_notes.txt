@@ -1,0 +1,3 @@
+- Qwen4-MoE-Modelle (Text), etwa Qwen4-35B-A3B.
+- Inkling 2 und Inkling 2 Mini, mit ihrem Gedankengang und ihren Tool-Aufrufen.
+- Der Denkaufwand nutzt jetzt die Stufen, die die Vorlage eines Modells festlegt. Die höchste Stufe und „Aus“ funktionieren daher bei Modellen wie Qwen3.8.

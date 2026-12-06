@@ -59,7 +59,7 @@ struct DocumentRef: Codable, Equatable, Identifiable {
 struct ChatMessage: Identifiable, Equatable {
     /// An image, a song or a document: what a save keeps a content-less
     /// message for, compaction stops before, and a turn counts as made.
-    var hasMedia: Bool { !images.isEmpty || !audios.isEmpty || !documents.isEmpty }
+    var hasMedia: Bool { !images.isEmpty || !audios.isEmpty || !documents.isEmpty || !shared.isEmpty }
 
     let id = UUID()
     var role: String   // "user" | "assistant" | "tool"
@@ -112,6 +112,16 @@ struct ChatMessage: Identifiable, Equatable {
     // A message the app adds for the model only -- an image view_image put
     // in front of it. Not shown as a bubble, not saved with the session.
     var isToolContext: Bool = false
+    // A user message: the files added to the chat's project since the
+    // message before it (ProjectFilesNote) -- told to the model with it,
+    // shown under the bubble, saved with it.
+    var projectFilesAdded: [String] = []
+    /// A user message: windows, the screen or browser tabs shown with it
+    /// (adr/0030) -- their text told to the model with it, chips on the
+    /// bubble, saved with it.
+    var shared: [SharedContext] = []
+    /// The MCP calls behind this answer (adr/0027), one line each under it.
+    var mcpCalls: [MCPCallRecord] = []
     // A "tool" result refusing a call (see ToolResult.refused): left out of
     // the history of later turns. Not saved (tool messages never are).
     var isRefusal: Bool = false
@@ -132,6 +142,15 @@ struct ChatMessage: Identifiable, Equatable {
     // How an LLM text answer was made (its info popover): the turn's
     // requests, set when the turn ends. Saved with the session.
     var answerStats: AnswerStats?
+    // A user message's number in its chat, assigned once and saved: what
+    // memory's watermark and evidence point at (adr/0024). nil for others.
+    var seq: Int?
+    // When a user message was sent: its evidence's date (adr/0024). nil
+    // for others and for ones from before.
+    var sentAt: Date?
+    // The model a user message was sent to (its path): the one that reads
+    // it for memory by default (adr/0024). nil for others and older ones.
+    var modelPath: String?
 }
 
 extension ChatMessage {
@@ -235,12 +254,27 @@ struct ChatSettings {
     var maxTokensCap: Int = 32768
     /// The chat model accepts images (view_image is offered only then).
     var modelSupportsVision: Bool = false
+    /// The model hears audio: a user message's recordings go as input_audio.
+    var modelSupportsAudio: Bool = false
+    /// What the model's template offers for thinking, and the effort asked
+    /// (the composer's picker): the request's fields (Thinking.requestFields).
+    var thinkingStyle: ThinkingStyle = .none
+    var thinkingEffort: ThinkingEffort = .high
+    /// A looped model's (Dory's) own loop count, nil for other models; and
+    /// the composer's pick, 0 = the profile's. Sent as recurrent_loops.
+    var modelLoops: Int?
+    var recurrentLoops = 0
     /// Appended to the system prompt whenever tools are offered.
     var toolUsePolicy: String = Profile.defaultToolUsePolicy
+    /// Rounds of tool calls per message (the profile's).
+    var toolRounds = 10
     /// The chat's project, set when the turn starts (ChatClient) and kept
     /// through its tool rounds like modelPath; nil for a chat in none and
     /// for a temporary chat.
     var project: ProjectContext?
+    /// The chat's memory block (adr/0024), set when the turn starts like
+    /// `project`; nil in a temporary chat, with memory off, or with no note.
+    var memoryBlock: String?
     /// The chat as the folder tools know it (adr/0014), set when the turn
     /// starts while the feature is on; nil: no folder tool is declared.
     var folders: FolderChat?
@@ -251,8 +285,21 @@ struct ChatSettings {
     var toolLoading: [String: ToolLoading] = ToolGroups.builtIn
     /// The on-demand groups this chat has loaded (load_tools, the + menu).
     var loadedToolGroups: Set<String> = []
+    /// MCP servers' tools may be declared (adr/0027): a saved chat; never a
+    /// temporary one.
+    var mcpChat = false
     /// The profile's name, for an answer's details.
     var profileName: String?
+    /// Voice conversation (adr/0031): the voice-mode prompt joins the
+    /// profile's. Set by ChatClient from its own flag on every request.
+    var voiceMode = false
+    /// A spoken answer can't keep the user waiting in silence while the
+    /// model thinks (adr/0031): a voice conversation doesn't think.
+    var effectiveThinkingEffort: ThinkingEffort { voiceMode ? .off : thinkingEffort }
+    /// The request's recurrent_loops: nil keeps the server's (the profile's).
+    var effectiveRecurrentLoops: Int? {
+        RecurrentLoops.requestValue(modelLoops: modelLoops, picked: recurrentLoops)
+    }
 
     /// The chat settings a model's profile resolves to.
     init(profile p: ResolvedProfile, maxTokensCap: Int) {
@@ -277,6 +324,7 @@ struct ChatSettings {
         unloadModelDuringImageGen = p.unloadModelDuringImageGen
         imageQuality = ImageQuality(rawValue: p.imageQuality) ?? .balanced
         toolUsePolicy = p.toolUsePolicy
+        toolRounds = p.toolRounds
         toolLoading = p.toolLoading
     }
 
@@ -288,10 +336,19 @@ extension ChatSettings {
     /// Default), max tokens capped at the model's trained context. Shared by
     /// the chat view and compaction, which also runs with no view on screen.
     @MainActor
-    static func forModel(_ modelID: String?, supportsVision: Bool, maxContext: Int? = nil) -> ChatSettings {
+    static func forModel(_ modelID: String?, supportsVision: Bool, maxContext: Int? = nil,
+                         thinkingStyle: ThinkingStyle = .none, supportsAudio: Bool = false) -> ChatSettings {
         let cap = maxContext ?? Self.maxContext(forModel: modelID)
         var settings = ChatSettings(profile: ProfileManager.shared.resolved(for: modelID), maxTokensCap: cap)
+        // Apple's context holds the input and the answer: at most half for
+        // the answer, so the input budget (pinned files, history) has room.
+        if modelID == AppleSystemModel.id { settings.maxTokens = min(settings.maxTokens, max(256, cap / 2)) }
         settings.modelSupportsVision = supportsVision
+        settings.thinkingStyle = thinkingStyle
+        settings.modelSupportsAudio = supportsAudio
+        settings.thinkingEffort = ThinkingEffort(rawValue: UserDefaults.standard[Pref.thinkingEffort]) ?? .high
+        settings.modelLoops = modelID.flatMap { ModelDiscovery.pickableLoops(modelPath: $0) }
+        settings.recurrentLoops = UserDefaults.standard[Pref.recurrentLoops]
         settings.modelPath = modelID
         return settings
     }
@@ -299,6 +356,8 @@ extension ChatSettings {
     /// The model's trained context ceiling (max_position_embeddings);
     /// 32768 only when its config.json doesn't say.
     static func maxContext(forModel modelID: String?) -> Int {
-        max(64, modelID.flatMap(ModelDiscovery.maxContextLength(forModelPath:)) ?? 32768)
+        // Apple's model: its context holds the input and the answer both.
+        if modelID == AppleSystemModel.id { return AppleSystemModel.contextSize ?? 4096 }
+        return max(64, modelID.flatMap(ModelDiscovery.maxContextLength(forModelPath:)) ?? 32768)
     }
 }

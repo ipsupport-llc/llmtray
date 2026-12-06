@@ -9,7 +9,8 @@ public struct OrphanProcess: Equatable, Sendable {
         case imageRunner
         case musicRunner
         case embedRunner
-        case voiceRunner
+        case speechRunner
+        case listenRunner
     }
 
     public let kind: Kind
@@ -43,10 +44,11 @@ public enum OrphanScan {
     /// Set on every embed runner (EmbedRunner). It exits by itself within
     /// 0.1 s of its parent's death; this is the backstop.
     public static let embedRunnerMarker = "LLMTRAY_EMBED_RUNNER"
-    /// Set on every Voice Lab runner (VoiceLabSession, adr/0016). It exits at
-    /// stdin EOF, which its parent's death is; this is the backstop for the
-    /// ~9 GB model it holds.
-    public static let voiceRunnerMarker = "LLMTRAY_VOICE_RUNNER"
+    /// Set on every spoken-answers runner (SpokenAnswers, adr/0016). It
+    /// exits at stdin EOF too; this is the backstop.
+    public static let speechRunnerMarker = "LLMTRAY_SPEECH_RUNNER"
+    /// Set on every voice-conversation listen runner (VoiceConversation, adr/0031).
+    public static let listenRunnerMarker = "LLMTRAY_LISTEN_RUNNER"
 
     /// The arguments for `/bin/ps` whose output `orphans(inPSOutput:)` reads:
     /// every process, full width, with its environment (-E; only the
@@ -71,8 +73,10 @@ public enum OrphanScan {
             kind = .musicRunner
         } else if line.contains("llmtray_embed_runner.py"), tokens.contains(embedRunnerMarker + "=1") {
             kind = .embedRunner
-        } else if line.contains("llmtray_voice_runner.py"), tokens.contains(voiceRunnerMarker + "=1") {
-            kind = .voiceRunner
+        } else if line.contains("llmtray_tts_runner.py"), tokens.contains(speechRunnerMarker + "=1") {
+            kind = .speechRunner
+        } else if line.contains("llmtray_listen_runner.py"), tokens.contains(listenRunnerMarker + "=1") {
+            kind = .listenRunner
         } else {
             return nil
         }

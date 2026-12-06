@@ -71,16 +71,27 @@ enum ToolRunnerCLI {
                     print(error)
                     exit(1)
                 }
-                switch DocumentSpec.read(parsed.values) {
+                // `--base <file>`: an earlier call (JSON) that `changes` change.
+                let args = CommandLine.arguments
+                let base = args.firstIndex(of: "--base").flatMap { j in j + 1 < args.count ? try? String(contentsOfFile: args[j + 1], encoding: .utf8) : nil }
+                let values: [String: Any]
+                var changed: [String] = []
+                var earlier: String?
+                switch DocumentEdit.resolve(parsed.values, documents: base.map { [(title: "", arguments: $0)] } ?? []) {
+                case .success(let (v, notes, base)): values = v; changed = notes; earlier = base?.content
+                case .failure(let problem): print(problem.text); exit(1)
+                }
+                switch DocumentSpec.read(values, earlier: earlier) {
                 case .failure(let e): print(e.text); exit(1)
-                case .success(let spec):
+                case .success(var spec):
+                    spec.adjusted = changed + spec.adjusted
                     let here = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
-                    switch await DocumentRenderer.render(spec, source: DocumentSource(arguments: json, project: nil)) {
+                    switch await DocumentRenderer.render(spec, source: DocumentSource(arguments: MakeDocumentTool.argumentsJSON(values), project: nil)) {
                     case .success(var made):
                         made.thumbnail = nil
                         guard let document = try? DocumentRenderer.install(made, in: here) else { print("couldn't write the PDF here"); exit(1) }
                         print(here.appendingPathComponent(document.filename).path + " (\(document.pages) pages)")
-                        for note in spec.notes + made.notes { print("note: " + note) }
+                        for note in spec.adjusted + spec.notes + made.notes { print("note: " + note) }
                         exit(0)
                     case .failure(let e): print(e.text); exit(1)
                     }
@@ -95,7 +106,7 @@ enum ToolRunnerCLI {
             case .text(let text), .refused(let text): print(text)
             case .generatedImage(_, _, _, let text), .generatedAudio(_, _, _, let text), .imageForModel(_, let text): print(text)
             case .projectText(let output): print(output.rendered(byteBudget: 1 << 30).text)
-            case .generatedDocument(_, let text), .loadedTools(_, _, let text): print(text)
+            case .generatedDocument(_, let text), .loadedTools(_, _, let text), .mcp(_, let text, _): print(text)
             }
             exit(0)
         }

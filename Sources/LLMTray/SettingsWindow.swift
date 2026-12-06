@@ -4,7 +4,7 @@ import LLMTrayCore
 
 /// The panes of the Settings window, in toolbar order.
 enum SettingsPane: String, CaseIterable {
-    case general, models, profiles, folders, voice, server, benchmark, updates
+    case general, models, profiles, folders, tools, memory, voice, server, benchmark, updates
 
     /// Localized via Localizable.strings (keys are the English titles).
     var title: String {
@@ -13,6 +13,8 @@ enum SettingsPane: String, CaseIterable {
         case .models: return NSLocalizedString("Models", comment: "Settings pane")
         case .profiles: return NSLocalizedString("Profiles", comment: "Settings pane")
         case .folders: return NSLocalizedString("Files", comment: "Settings pane")
+        case .tools: return NSLocalizedString("Tools", comment: "Settings pane")
+        case .memory: return NSLocalizedString("Memory", comment: "Settings pane")
         case .voice: return NSLocalizedString("Voice", comment: "Settings pane")
         case .server: return NSLocalizedString("Server", comment: "Settings pane")
         case .benchmark: return NSLocalizedString("Benchmark", comment: "Settings pane")
@@ -26,6 +28,8 @@ enum SettingsPane: String, CaseIterable {
         case .models: return "square.stack.3d.up"
         case .profiles: return "slider.horizontal.3"
         case .folders: return "doc.on.doc"
+        case .tools: return "puzzlepiece.extension"
+        case .memory: return "brain"
         case .voice: return "waveform"
         case .server: return "server.rack"
         case .benchmark: return "speedometer"
@@ -98,6 +102,8 @@ final class SettingsWindowController: NSWindowController {
         case .models: ModelsPane()
         case .profiles: ProfilesPane()
         case .folders: FoldersPane()
+        case .tools: ToolsPane()
+        case .memory: MemoryPane()
         case .voice: VoicePane()
         case .server: ServerPane()
         case .benchmark: BenchmarkPane()
@@ -124,16 +130,30 @@ extension Notification.Name {
 
 // MARK: - Shared building blocks
 
-/// The "?" next to every setting: hover shows what it does.
+/// The "?" next to every setting: a click shows what it does (a hover's
+/// tooltip came late, and in a Form often not at all).
 struct SettingHelp: View {
     let text: LocalizedStringKey
+    @State private var shown = false
 
     var body: some View {
-        Image(systemName: "questionmark.circle")
-            .foregroundStyle(.secondary)
-            .imageScale(.small)
-            .help(Text(text))
-            .accessibilityLabel(Text(text))
+        Button {
+            shown.toggle()
+        } label: {
+            Image(systemName: "questionmark.circle")
+                .foregroundStyle(.secondary)
+                .imageScale(.small)
+        }
+        .buttonStyle(.plain)
+        .help(Text(text))
+        .accessibilityLabel(Text(text))
+        .popover(isPresented: $shown, arrowEdge: .trailing) {
+            Text(text)
+                .font(.callout)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(width: 300, alignment: .leading)
+                .padding(12)
+        }
     }
 }
 
