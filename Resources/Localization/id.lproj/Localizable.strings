@@ -87,7 +87,7 @@
 "%lld tools changed on the server: Configure to accept them." = "%lld alat berubah di server: Konfigurasikan untuk menerimanya.";
 "%lld · %lld×%lld" = "%lld · %lld×%lld";
 "%lld-bit" = "%lld-bit";
-"(Not sent: pick a chat model, or wait for the answer in progress.)" = "(Tidak dikirim: pilih model obrolan, atau tunggu jawaban yang sedang berlangsung.)";
+"(Not sent: pick a chat model, or wait for the answer in progress.)" = "(Tidak dikirim: pilih model obrolan atau tunggu sampai jawabannya selesai.)";
 "(Please attach the report file shown in Finder.)" = "(Harap lampirkan file laporan yang ditampilkan di Finder.)";
 "(estimate; exact after the first answer)" = "(perkiraan; tepat setelah jawaban pertama)";
 "(measured for this model)" = "(diukur untuk model ini)";
