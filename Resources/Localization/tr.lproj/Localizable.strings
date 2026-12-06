@@ -32,7 +32,7 @@
 "%@ didn't download: %@" = "%@ indirilmedi: %@";
 "%@ from cache" = "önbellekten %@";
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@, erişilemeyen bir klasöre bağlantı: diskini bağlayın ya da bağlantıyı kaldırın.";
-"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ kısıtlı: lisansını huggingface.co/%@ adresinde kabul edin, sonra Ayarlar → Models'te bir Hugging Face tokenı ekleyin.";
+"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ erişim kısıtlı: huggingface.co/%@ üzerinde lisansını kabul edin, ardından Ayarlar > Modeller’de bir Hugging Face tokenı ekleyin.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ bu sohbette açık: her çağrıdan önce size sorulacak.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ LLMTray'in bağlantısı değil, bu yüzden olduğu gibi bırakıldı.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ henüz indirilmiyor — Görüntü oluşturmayı Ayarlar'dan tekrar etkinleştirin.";
@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta: Hâlâ test edilen özelliklere sahip yayın öncesi derlemeler ve mlx-lm’nin beta dalından çalışma zamanı güncellemeleri. Stable’a geri dönmek yüklü bir betayı düşürmez; sonraki kararlı sürüm onun yerine geçer.";
 "Beta: pre-release builds with features still being tested." = "Beta: hâlâ test edilen özellikler içeren ön sürümler.";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "Önerilenden büyük: daha iyi yanıtlar, ancak daha yavaş ve diğer uygulamalar için daha az bellek kalır.";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "ipsupport.us sürümünün sohbetleri, projeleri, profilleri, görsel, müzik, ses ve embedding modellerini ve ayarlarını getirir (önce onu kapatın). Buradaki sohbetler ve modeller kalır; onun ayarları bunların yerini alır. Modeller ekstra disk alanı kullanmaz. Sohbet modelleri modeller klasörünüzde kalır: Settings › Models bölümünden seçin.";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "ipsupport.us sürümündeki sohbetleri, projeleri, profilleri, görüntü, müzik, ses ve gömü modellerini ve ayarları getirir (önce onu kapatın). Buradaki sohbetler ve modeller kalır; onun ayarları bunların yerine geçer. Modeller ek disk alanı kullanmaz. Sohbet modelleri modeller klasörünüzde kalır: Ayarlar › Modeller’de seçin.";
 "Browse Hugging Face…" = "Hugging Face’e Göz At…";
 "Browse Models…" = "Modellere Göz At…";
 "Built into macOS · LLMTray's chat only" = "macOS’e yerleşik · Yalnızca LLMTray Sohbet";
@@ -574,8 +574,8 @@
 "GPU memory limit" = "GPU bellek limiti";
 "GPU memory the model server leaves alone beside the weights, for activations and macOS. The shares below split what's left after it." = "Model sunucusunun ağırlıklar dışında aktivasyonlar ve macOS için ayırdığı GPU belleği. Aşağıdaki paylar geride kalan belleği böler.";
 "Gated: accept its license on Hugging Face and save a token in Settings › Models first." = "Kısıtlı erişim: Önce Hugging Face’te lisansını kabul edip Ayarlar › Modeller’de bir token kaydedin.";
-"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "Kısıtlı: Hugging Face sayfasındaki lisansını kabul edin ve Ayarlar → Models bölümüne bir token ekleyin.";
-"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "Kısıtlı: Hugging Face sayfasından erişim isteyin (yazarlar inceler) ve Ayarlar → Models bölümüne bir token ekleyin.";
+"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "Erişim kısıtlı: Hugging Face sayfasında lisansını kabul edin ve Ayarlar > Modeller’de bir token ekleyin.";
+"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "Erişim kısıtlı: Hugging Face sayfasında erişim isteyin (yazarlar inceler) ve Ayarlar > Modeller’de bir token ekleyin.";
 "General" = "Genel";
 "Generate" = "Oluştur";
 "Generate an image: a lighthouse at dawn, in watercolor" = "Görsel oluştur: gündoğumunda bir deniz feneri, sulu boya";
@@ -629,7 +629,7 @@
 "How?" = "Nasıl?";
 "Hugging Face answered HTTP %d for %@." = "Hugging Face %2$@ için HTTP %1$d döndü.";
 "Hugging Face can't be reached from this network, and %@ has no copy on Kaggle to download instead." = "Bu ağdan Hugging Face’e erişilemiyor ve bunun yerine indirmek için %@ öğesinin Kaggle’da bir kopyası yok.";
-"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face %@ (HTTP %d) isteğini reddetti: kısıtlı, özel veya mevcut değil. Eğer kısıtlıysa, lisansını huggingface.co/%@ adresinde kabul edin ve Ayarlar → Models'teki tokenı kontrol edin.";
+"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face %@ isteğini reddetti (HTTP %d): erişim kısıtlı ya da özel olabilir veya mevcut değildir. Erişim kısıtlıysa huggingface.co/%@ üzerinde lisansını kabul edin ve Ayarlar > Modeller’deki tokenı denetleyin.";
 "Hugging Face stopped answering during the download. %@ has a copy on Kaggle: choose Kaggle first in Settings → Models to take it from there." = "İndirme sırasında Hugging Face yanıt vermeyi durdurdu. %@ için Kaggle’da bir kopya var: oradan almak için Ayarlar → Modeller’de önce Kaggle’ı seçin.";
 "Hugging Face token" = "Hugging Face tokenı";
 "Hugging Face, Kaggle if it can't be reached" = "Hugging Face, erişilemezse Kaggle";
@@ -874,7 +874,7 @@
 "No chat model yet." = "Henüz sohbet modeli yok.";
 "No chats found" = "Sohbet bulunamadı";
 "No details for this answer." = "Bu cevap için ayrıntı yok.";
-"No embedding model: files are searched by their words. Download it in Settings > Files for search by meaning." = "Gömmelenme modeli yok: dosyalar sözcüklerine göre aranır. Anlamına göre arama için Ayarlar > Files bölümünden indirin.";
+"No embedding model: files are searched by their words. Download it in Settings > Files for search by meaning." = "Gömü modeli yok: dosyalar sözcüklerine göre aranır. Anlama göre arama için Ayarlar > Dosyalar’dan indirin.";
 "No files found in %@ on Kaggle." = "Kaggle’da %@ içinde dosya bulunamadı.";
 "No files yet" = "Henüz dosya yok";
 "No folder changes yet." = "Henüz klasör değişikliği yok.";
@@ -1334,7 +1334,7 @@
 "The + menu can show the model a window or the whole screen -- you pick it in the system's picker, and one picture is taken, nothing more -- or the page open in your browser (its title, address and text; macOS asks once per browser). A model that can't see images gets the text, read on this Mac." = "+ menüsü modele bir pencereyi, ekranın tamamını — bunu sistemin seçicisinde seçersiniz ve yalnızca tek bir resim alınır, başka bir şey değil — veya tarayıcınızda açık olan sayfayı gösterebilir (başlığı, adresi ve metni; macOS her tarayıcı için bir kez sorar). Görüntüleri göremeyen bir model, Bu Mac’te okunan metni alır.";
 "The + menu can show the model a window or the whole screen: you pick it in the system's picker, and one picture is taken, nothing more. A model that can't see images gets the text in it, read on this Mac." = "+ menüsü modele bir pencereyi veya ekranın tamamını gösterebilir: bunu sistemin seçicisinde seçersiniz ve yalnızca tek bir resim alınır, başka bir şey değil. Görüntüleri göremeyen bir model, içindeki metni Bu Mac’te okunmuş olarak alır.";
 "The App Store couldn't confirm the purchase." = "App Store satın alımı doğrulayamadı.";
-"The App Store version of LLMTray is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "App Store'dan yüklenen LLMTray açık. Önce onu kapatın (menü çubuğu simgesi › Quit), sonra bunu yeniden açın: ikisi aynı porta bağlanır ve modeller iki kez yüklenir.";
+"The App Store version of LLMTray is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "LLMTray’nin App Store sürümü açık. Önce onu kapatın (menü çubuğu simgesi › Çık), sonra bunu yeniden açın: ikisi aynı portu kullanır ve modelleri iki kez yükler.";
 "The JSON a server's README gives, with \"mcpServers\". Each server is added switched off, to review before it runs." = "Bir sunucunun README dosyasında verilen, \"mcpServers\" içeren JSON. Her sunucu, çalışmadan önce değerlendirilebilmesi için kapalı olarak eklenir.";
 "The Keychain refused to remove the token." = "Keychain tokenı kaldırmayı reddetti.";
 "The Keychain refused to save the token." = "Keychain tokenı kaydetmeyi reddetti.";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "Bunları okuyan model";
 "The model's license, from its card." = "Modelin lisansı, model kartından.";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "Model, konuşma tokenizer’ı ve Rusça vurgu sözlüğü: modeller klasöründe %@. Chatterbox (Resemble AI) ve ruaccent MIT lisanslıdır; CosyVoice2’den gelen konuşma tokenizer’ı ise Apache-2.0 lisanslıdır.";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "Models klasörü kullanılamıyor — diski bağlı mı? Ayarlar → Models'den tekrar seçin.";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "Modeller klasörü kullanılamıyor -- diski bağlı mı? Ayarlar > Modeller’de yeniden seçin.";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "Önceki istemlerin önbelleğinin alabileceği maksimum (profilin İsteme önbelleği boyutu da bir üst sınırdır). Daha fazla uzun sohbetleri ve ajanları hızlandırır; çok fazlası okunan istem için yer bırakmaz.";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "Notların bir sohbet isteminde kaplayacağı en fazla alan. Önce Sabitlenen notlar ve belirttiğiniz tercihler, ardından güncelliklerine göre diğerleri gider.";
 "The music draft above is open: Generate or Skip it to keep chatting." = "Yukarıdaki müzik taslağı açık: Sohbete devam etmek için Oluştur’u veya Atla’yı seçin.";
@@ -1446,7 +1446,7 @@
 "The speech recognizer stopped: %@" = "Konuşma tanıyıcı durdu: %@";
 "The suggestions for this Mac are already here. Browse Hugging Face for another model." = "Bu Mac için öneriler zaten burada. Başka bir model için Hugging Face'e göz atın.";
 "The tips aren't available right now." = "Bahşişler şu anda kullanılamıyor.";
-"The version of LLMTray from ipsupport.us is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "ipsupport.us adresinden indirilen LLMTray sürümü açık. Önce onu kapatın (menü çubuğu simgesi › Quit), sonra bunu yeniden açın: ikisi aynı porta bağlanır ve modeller iki kez yüklenir.";
+"The version of LLMTray from ipsupport.us is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "LLMTray’nin ipsupport.us sürümü açık. Önce onu kapatın (menü çubuğu simgesi › Çık), sonra bunu yeniden açın: ikisi aynı portu kullanır ve modelleri iki kez yükler.";
 "The voice couldn't open the audio output." = "Ses, ses çıkışını açamadı.";
 "The voice couldn't open the audio output: %@" = "Ses, ses çıkışını açamadı: %@";
 "The voice failed: %@" = "Ses başarısız oldu: %@";
@@ -1576,7 +1576,7 @@
 "Used by image generation, music and voice, which download them. They're kept in the models folder too, under their Hugging Face names." = "Görüntü oluşturma, müzik ve ses tarafından kullanılır; bunlar onları indirir. Ayrıca Modeller klasörü’nde de Hugging Face adlarıyla tutulurlar.";
 "Uses the internet" = "İnterneti kullanır";
 "Verbose server logging" = "Ayrıntılı sunucu günlüklemesi";
-"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "Ayrıntılı sunucu kaydı açıktı, bu yüzden kayıt sohbetlerinizi içerir: eklenmemiştir. Eklemek için Ayarlar › Server’da ayrıntılı kaydı kapatın, sunucuyu yeniden başlatın ve sorunu yeniden oluşturun.";
+"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "Ayrıntılı sunucu günlüklemesi açıktı, bu yüzden günlük sohbetlerinizi içeriyor: eklenmedi. Eklemek için Ayarlar › Sunucu’da ayrıntılı günlüklemeyi kapatın, sunucuyu yeniden başlatın ve sorunu yeniden oluşturun.";
 "Version" = "Sürüm";
 "Version %@" = "Sürüm %@";
 "View model card" = "Model kartını görüntüle.";

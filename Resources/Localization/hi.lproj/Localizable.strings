@@ -32,7 +32,7 @@
 "%@ didn't download: %@" = "%@ डाउनलोड नहीं हुआ: %@";
 "%@ from cache" = "कैश से %@";
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ एक फ़ोल्डर का लिंक है जो उपलब्ध नहीं है: इसका डिस्क कनेक्ट करें, या लिंक हटाएँ।";
-"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ सीमित है: huggingface.co/%@ पर इसकी लाइसेंस शर्तें स्वीकार करें, फिर Settings → Models में एक Hugging Face token जोड़ें।";
+"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ gated है: huggingface.co/%@ पर इसका लाइसेंस स्वीकार करें, फिर सेटिंग्स → मॉडल में एक Hugging Face token जोड़ें।";
 "%@ is on in this chat: you'll be asked before each call." = "%@ इस चैट में चालू है: हर कॉल से पहले आपसे पूछा जाएगा।";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ LLMTray का लिंक नहीं है, इसलिए इसे जैसा है वैसा ही छोड़ा गया।";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ अभी डाउनलोड नहीं हुआ है — Settings में जाकर generate_image फिर से सक्षम करें।";
@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta: प्री-रिलीज़ बिल्ड जिनमें सुविधाएँ अभी परीक्षण में हैं, और mlx-lm की beta ब्रांच से रनटाइम अपडेट। Stable पर वापस जाने से इंस्टॉल किया गया beta डाउनग्रेड नहीं होता; अगली stable रिलीज़ उसे बदल देती है।";
 "Beta: pre-release builds with features still being tested." = "Beta: प्री‑रिलीज बिल्ड जिनमें फीचर्स अभी परीक्षण में हैं।";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "सुझावित से बड़ा: उत्तर बेहतर, पर धीमा, और अन्य ऐप्स के लिए कम मेमोरी बचती है।";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "ipsupport.us से आए संस्करण के चैट, प्रोजेक्ट, प्रोफ़ाइल, छवि, संगीत, वॉइस और एम्बेडिंग मॉडल तथा सेटिंग्स लाता है (पहले उसे बंद करें)। यहाँ के चैट और मॉडल बने रहते हैं; उसकी सेटिंग्स इन्हें बदल देंगी। मॉडल अतिरिक्त डिस्क स्थान नहीं लेते। चैट मॉडल आपके models फ़ोल्डर में रहते हैं: Settings › Models में चुनें।";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "ipsupport.us वाले संस्करण से चैट, प्रोजेक्ट, प्रोफ़ाइल, image, music, voice और embedding मॉडल, और उसकी सेटिंग्स ले आता है (पहले उसे बंद करें)। यहाँ के चैट और मॉडल बने रहते हैं; उसकी सेटिंग्स इनकी जगह ले लेती हैं। मॉडल के लिए अतिरिक्त डिस्क स्थान नहीं लगता। चैट मॉडल आपके मॉडल फ़ोल्डर में रहते हैं: उसे सेटिंग्स › मॉडल में चुनें।";
 "Browse Hugging Face…" = "Hugging Face ब्राउज़ करें…";
 "Browse Models…" = "मॉडल ब्राउज़ करें…";
 "Built into macOS · LLMTray's chat only" = "macOS में शामिल · केवल LLMTray की चैट";
@@ -380,7 +380,7 @@
 "Couldn't move “%@” to the Trash: %@" = "“%@” को ट्रैश में नहीं भेजा जा सका: %@";
 "Couldn't reach ipsupport.us. Your review is kept: try again later." = "ipsupport.us से संपर्क नहीं हो सका। आपकी समीक्षा सुरक्षित रखी गई है: बाद में फिर कोशिश करें।";
 "Couldn't reach the server -- please try again later." = "सर्वर तक पहुंच नहीं हो पाई — कृपया बाद में पुन: प्रयास करें।";
-"Couldn't read some parts of chats; tries again at %@ (why: Settings › Server › Log)." = "चैट के कुछ हिस्से पढ़े नहीं जा सके; %@ पर फिर से कोशिश करेगा (क्यों: सेटिंग्स › सर्वर › Log)।";
+"Couldn't read some parts of chats; tries again at %@ (why: Settings › Server › Log)." = "चैट के कुछ हिस्से पढ़े नहीं जा सके; %@ पर फिर से कोशिश होगी (कारण: सेटिंग्स › सर्वर › लॉग)।";
 "Couldn't start the voice: %@" = "वॉइस शुरू नहीं की जा सकी: %@";
 "Count requests and tokens per model, client and day, and how fast they ran. Kept only on this Mac, never sent anywhere." = "हर मॉडल, क्लाइंट और दिन के अनुसार अनुरोधों और टोकन की संख्या, और वे कितनी तेज़ी से चले, गिनें। केवल इस Mac पर रखी जाती हैं, कहीं भी भेजी नहीं जातीं।";
 "Countdown" = "काउंटडाउन";
@@ -574,8 +574,8 @@
 "GPU memory limit" = "GPU मेमोरी सीमा";
 "GPU memory the model server leaves alone beside the weights, for activations and macOS. The shares below split what's left after it." = "मॉडल सर्वर वेट्स के अलावा सक्रियताओं और macOS के लिए जो GPU मेमोरी अलग रखता है। नीचे दिए शेयर उस बची हुई मेमोरी को विभाजित करते हैं।";
 "Gated: accept its license on Hugging Face and save a token in Settings › Models first." = "सीमित: पहले Hugging Face पर इसका लाइसेंस स्वीकार करें और सेटिंग्स › मॉडल में token सहेजें।";
-"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "सीमित: इसकी Hugging Face पेज पर लाइसेंस स्वीकार करें और Settings → Models में token जोड़ें।";
-"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "सीमित: इसकी Hugging Face पेज पर एक्सेस का अनुरोध करें (लेखक समीक्षा करते हैं), और Settings → Models में token जोड़ें।";
+"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "Gated: इसके Hugging Face पेज पर इसका लाइसेंस स्वीकार करें, और सेटिंग्स → मॉडल में एक token जोड़ें।";
+"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "Gated: इसके Hugging Face पेज पर access का अनुरोध करें (लेखक इसकी समीक्षा करते हैं), और सेटिंग्स → मॉडल में एक token जोड़ें।";
 "General" = "सामान्य";
 "Generate" = "Generate";
 "Generate an image: a lighthouse at dawn, in watercolor" = "एक छवि बनाएं: सूर्योदय में एक लाइटहाउस, वॉटरकलर में";
@@ -629,7 +629,7 @@
 "How?" = "कैसे?";
 "Hugging Face answered HTTP %d for %@." = "Hugging Face ने %2$@ के लिए HTTP %1$d उत्तर दिया।";
 "Hugging Face can't be reached from this network, and %@ has no copy on Kaggle to download instead." = "इस नेटवर्क से Hugging Face तक पहुँचा नहीं जा सकता, और %@ की कोई कॉपी Kaggle पर भी नहीं है जिससे इसके बजाय डाउनलोड किया जा सके।";
-"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face ने %@ (HTTP %d) अस्वीकार कर दिया: यह सीमित, निजी है, या मौजूद नहीं है। यदि यह सीमित है तो huggingface.co/%@ पर लाइसेंस स्वीकार करें और Settings → Models में token जाँचें।";
+"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face ने %@ को अस्वीकार कर दिया (HTTP %d): यह gated या private है, या मौजूद नहीं है। अगर यह gated है, तो huggingface.co/%@ पर इसका लाइसेंस स्वीकार करें और सेटिंग्स → मॉडल में token जाँचें।";
 "Hugging Face stopped answering during the download. %@ has a copy on Kaggle: choose Kaggle first in Settings → Models to take it from there." = "डाउनलोड के दौरान Hugging Face ने जवाब देना बंद कर दिया। %@ की एक कॉपी Kaggle पर है: वहाँ से लेने के लिए सेटिंग्स → मॉडल में पहले Kaggle चुनें।";
 "Hugging Face token" = "Hugging Face token";
 "Hugging Face, Kaggle if it can't be reached" = "Hugging Face, और यदि उस तक पहुँचा न जा सके तो Kaggle";
@@ -1311,7 +1311,7 @@
 "System" = "सिस्टम";
 "System and private places (the home folder itself, Library, Applications, keys) are never shared." = "सिस्टम और निजी स्थान (होम फ़ोल्डर स्वयं, Library, Applications, keys) कभी साझा नहीं होते।";
 "System prompt" = "सिस्टम प्रॉम्प्ट";
-"System: the macOS voice for the answer's language, nothing to download (more voices in System Settings > Accessibility > Spoken Content). Chatterbox: a natural neural voice in 23 languages, Russian among them, that can imitate a voice from a short clip; runs on this Mac." = "सिस्टम: जवाब की भाषा के लिए macOS वॉइस, कुछ भी डाउनलोड करने की ज़रूरत नहीं (और वॉइस System Settings > Accessibility > Spoken Content में)। Chatterbox: 23 भाषाओं में प्राकृतिक न्यूरल वॉइस, जिनमें रूसी भी शामिल है, जो छोटी क्लिप से वॉइस की नकल कर सकती है; यह इस Mac पर चलता है।";
+"System: the macOS voice for the answer's language, nothing to download (more voices in System Settings > Accessibility > Spoken Content). Chatterbox: a natural neural voice in 23 languages, Russian among them, that can imitate a voice from a short clip; runs on this Mac." = "सिस्टम: जवाब की भाषा के लिए macOS की आवाज़, कुछ भी डाउनलोड करने की ज़रूरत नहीं है (और आवाज़ें सिस्टम सेटिंग्स > सुगम्यता > बोले गए कॉन्टेंट में)। Chatterbox: 23 भाषाओं में एक स्वाभाविक neural voice, जिनमें रूसी भी शामिल है, जो छोटी clip से आवाज़ की नकल कर सकती है; यह इसी Mac पर चलता है।";
 "Tab %lld" = "टैब %lld";
 "Talk with the model, hands free" = "हैंड्स-फ़्री होकर मॉडल से बात करें";
 "Talk with the model: a voice conversation (Esc ends it)" = "मॉडल से बात करें: वॉइस बातचीत (Esc इसे समाप्त करता है)";
@@ -1334,7 +1334,7 @@
 "The + menu can show the model a window or the whole screen -- you pick it in the system's picker, and one picture is taken, nothing more -- or the page open in your browser (its title, address and text; macOS asks once per browser). A model that can't see images gets the text, read on this Mac." = "+ मेनू मॉडल को कोई विंडो, पूरी स्क्रीन -- आप इसे सिस्टम के पिकर में चुनते हैं, और सिर्फ एक तस्वीर ली जाती है, उससे अधिक कुछ नहीं -- या आपके ब्राउज़र में खुला पेज (उसका शीर्षक, पता और टेक्स्ट; macOS हर ब्राउज़र के लिए एक बार पूछता है) दिखा सकता है। जो मॉडल तस्वीरें नहीं देख सकता, उसे उसका टेक्स्ट मिलता है, जो इस Mac पर पढ़ा जाता है।";
 "The + menu can show the model a window or the whole screen: you pick it in the system's picker, and one picture is taken, nothing more. A model that can't see images gets the text in it, read on this Mac." = "+ मेनू मॉडल को कोई विंडो या पूरी स्क्रीन दिखा सकता है: आप इसे सिस्टम के पिकर में चुनते हैं, और सिर्फ एक तस्वीर ली जाती है, उससे अधिक कुछ नहीं। जो मॉडल तस्वीरें नहीं देख सकता, उसे उसमें मौजूद टेक्स्ट मिलता है, जो इस Mac पर पढ़ा जाता है।";
 "The App Store couldn't confirm the purchase." = "App Store खरीद की पुष्टि नहीं कर सका।";
-"The App Store version of LLMTray is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "LLMTray का App Store संस्करण खुला है। पहले उसे बंद करें (इसका मेनू बार आइकन › Quit), फिर इसको फिर खोलें: दोनों एक ही पोर्ट उपयोग करेंगे और मॉडल दो बार लोड होंगे।";
+"The App Store version of LLMTray is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "LLMTray का App Store संस्करण खुला है। पहले उसे बंद करें (उसका menu bar icon › बंद करें), फिर इसे दोबारा खोलें: दोनों एक ही port का उपयोग करेंगे और मॉडल दो बार लोड करेंगे।";
 "The JSON a server's README gives, with \"mcpServers\". Each server is added switched off, to review before it runs." = "सर्वर के README में दिया गया JSON, जिसमें \"mcpServers\" हो। हर सर्वर बंद स्थिति में जोड़ा जाता है, ताकि चलने से पहले उसकी समीक्षा की जा सके।";
 "The Keychain refused to remove the token." = "Keychain ने token हटाने से मना कर दिया।";
 "The Keychain refused to save the token." = "Keychain ने token सहेजने से मना कर दिया।";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "वह मॉडल जो उन्हें पढ़ता है";
 "The model's license, from its card." = "मॉडल की लाइसेंस जानकारी, उसके कार्ड से।";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "मॉडल, उसका speech tokenizer और रूसी stress dictionary: मॉडल फ़ोल्डर में %@। Chatterbox (Resemble AI) और ruaccent MIT-licensed हैं; speech tokenizer, CosyVoice2 से, Apache-2.0 है।";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "models फ़ोल्डर उपलब्ध नहीं है — क्या इसका डिस्क जुड़ा हुआ है? Settings → Models में जाकर फिर चुनें।";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "मॉडल फ़ोल्डर उपलब्ध नहीं है — क्या उसकी डिस्क कनेक्ट है? इसे सेटिंग्स → मॉडल में फिर से चुनें।";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "पहले के प्रॉम्प्ट्स का कैश अधिकतम कितना ले सकता है (प्रोफ़ाइल का Prompt cache size भी सीमा है)। अधिक रखने से लंबे चैट और एजेंट तेज़ होते हैं; बहुत ज्यादा रखने से वर्तमान पढ़े जा रहे प्रॉम्प्ट के लिए जगह नहीं बचती।";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "चैट के प्रॉम्प्ट में नोट अधिकतम इतनी जगह लेते हैं। पिन किया गया नोट और आपकी बताई गई प्राथमिकताएँ पहले जाती हैं, फिर बाकी उनकी हाल की स्थिति के अनुसार।";
 "The music draft above is open: Generate or Skip it to keep chatting." = "ऊपर दिया गया संगीत ड्राफ़्ट खुला है: चैट जारी रखने के लिए Generate या Skip करें।";
@@ -1446,7 +1446,7 @@
 "The speech recognizer stopped: %@" = "स्पीच रिकग्नाइज़र रुक गया: %@";
 "The suggestions for this Mac are already here. Browse Hugging Face for another model." = "इस Mac के सुझाव पहले से ही यहाँ हैं। किसी अन्य मॉडल के लिए Hugging Face ब्राउज़ करें।";
 "The tips aren't available right now." = "टिप्स अभी उपलब्ध नहीं हैं।";
-"The version of LLMTray from ipsupport.us is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "ipsupport.us से आया LLMTray वर्शन खुला है। पहले उसे बंद करें (इसका मेनू बार आइकन › Quit), फिर इसको फिर खोलें: दोनों एक ही पोर्ट उपयोग करेंगे और मॉडल दो बार लोड होंगे।";
+"The version of LLMTray from ipsupport.us is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "ipsupport.us वाला LLMTray संस्करण खुला है। पहले उसे बंद करें (उसका menu bar icon › बंद करें), फिर इसे दोबारा खोलें: दोनों एक ही port का उपयोग करेंगे और मॉडल दो बार लोड करेंगे।";
 "The voice couldn't open the audio output." = "वॉइस ऑडियो आउटपुट नहीं खोल सकी।";
 "The voice couldn't open the audio output: %@" = "वॉइस ऑडियो आउटपुट नहीं खोल सकी: %@";
 "The voice failed: %@" = "वॉइस विफल हुई: %@";

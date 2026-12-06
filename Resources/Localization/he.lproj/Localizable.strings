@@ -32,7 +32,7 @@
 "%@ didn't download: %@" = "%@ לא הורד: %@";
 "%@ from cache" = "%@ מהמטמון";
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "‎%@ הוא קישור לתיקיה שאינה זמינה: חבר/י את הדיסק שלה או הסר/י את הקישור.";
-"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ מוגבל: קבל את הרישיון בעמוד huggingface.co/%@, ואז הוסף אסימון של Hugging Face ב‑Settings → Models.";
+"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "הגישה אל %@ מוגבלת: אשרו את הרישיון שלו ב-huggingface.co/%@, ואז הוסיפו אסימון של Hugging Face בהגדרות > מודלים.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ פועל בצ׳אט הזה: תישאל לפני כל קריאה.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ אינו קישור של LLMTray, לכן הוא נשאר כמות שהוא.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "ה‑%@ עדיין לא הורד — אפשר/י שוב יצירת תמונות ב‑Settings.";
@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta: גרסאות טרום־הפצה עם תכונות שעדיין נבדקות, ועדכוני זמן ריצה מענף ה־Beta של mlx-lm. חזרה ל־Stable לא משנמכת Beta מותקנת; גרסת Stable הבאה תחליף אותה.";
 "Beta: pre-release builds with features still being tested." = "Beta: גרסאות קדם‑שחרור עם תכונות שנבדקות עדיין.";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "גדול מהמומלץ: תשובות טובות יותר, אך איטי יותר ויש פחות זיכרון פנוי לאפליקציות אחרות.";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "יבא את השיחות, הפרויקטים, הפרופילים, מודלי תמונה, מוזיקה, קול והטמעה ואת ההגדרות מהגרסה ב-ipsupport.us (סגור אותה קודם). השיחות והמודלים כאן נותרות; ההגדרות שלה יחליפו את אלה. המודלים לא תופסים שטח דיסק נוסף. מודלי שיחה נשארים בתיקיית המודלים שלך: בחר אותה ב‑Settings › Models.";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "מייבא את הצ׳אטים, הפרויקטים, הפרופילים, מודלי התמונות, המוזיקה, הקול וה-embedding ואת ההגדרות מהגרסה שמ-ipsupport.us (סגרו אותה קודם). הצ׳אטים והמודלים שכבר כאן נשארים; ההגדרות שלה מחליפות את ההגדרות האלה. המודלים אינם תופסים שטח דיסק נוסף. מודלי צ׳אט נשארים בתיקיית המודלים שלכם: בחרו אותה בהגדרות › מודלים.";
 "Browse Hugging Face…" = "עיון ב־Hugging Face…";
 "Browse Models…" = "עיין במודלים…";
 "Built into macOS · LLMTray's chat only" = "מובנה ב‑macOS · רק בצ׳אט של LLMTray";
@@ -574,8 +574,8 @@
 "GPU memory limit" = "מגבלת זיכרון GPU";
 "GPU memory the model server leaves alone beside the weights, for activations and macOS. The shares below split what's left after it." = "זיכרון GPU שהשרת של המודל משאיר פנוי לצד המשקלים, עבור אקטיבציות ו‑macOS. החלוקות למטה מחלקות את מה שנשאר לאחר מכן.";
 "Gated: accept its license on Hugging Face and save a token in Settings › Models first." = "מוגבל בגישה: תחילה יש לאשר את הרישיון שלו ב־Hugging Face ולשמור אסימון ב־הגדרות › מודלים.";
-"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "מוגבל: קבל את הרישיון בעמוד ה‑Hugging Face שלו, והוסף אסימון ב‑Settings → Models.";
-"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "מוגבל: בקש גישה בעמוד ה‑Hugging Face שלו (המחברים בוחנים את הבקשה), והוסף אסימון ב‑Settings → Models.";
+"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "הגישה מוגבלת: אשרו את הרישיון שלו בדף Hugging Face שלו, והוסיפו אסימון בהגדרות > מודלים.";
+"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "הגישה מוגבלת: בקשו גישה בדף Hugging Face שלו (המחברים בודקים אותה), והוסיפו אסימון בהגדרות > מודלים.";
 "General" = "כללי";
 "Generate" = "צור";
 "Generate an image: a lighthouse at dawn, in watercolor" = "צור תמונה: מגדלור בשחר, בצבעי מים";
@@ -629,7 +629,7 @@
 "How?" = "איך?";
 "Hugging Face answered HTTP %d for %@." = "Hugging Face החזיר HTTP %d עבור %@.";
 "Hugging Face can't be reached from this network, and %@ has no copy on Kaggle to download instead." = "אי אפשר להגיע אל Hugging Face מהרשת הזו, ול-%@ אין עותק ב-Kaggle להורדה במקום זאת.";
-"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face דחה את %@ (HTTP %d): הוא מוגבל, פרטי או לא קיים. אם הוא מוגבל — קבל את הרישיון ב‑huggingface.co/%@ ובדוק את האסימון ב‑Settings → Models.";
+"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face דחה את %@ ‏(HTTP %d): הגישה אליו מוגבלת או שהוא פרטי, או שהוא לא קיים. אם הגישה אליו מוגבלת, אשרו את הרישיון שלו ב-huggingface.co/%@ ובדקו את האסימון בהגדרות > מודלים.";
 "Hugging Face stopped answering during the download. %@ has a copy on Kaggle: choose Kaggle first in Settings → Models to take it from there." = "Hugging Face הפסיק להשיב במהלך ההורדה. ל-%@ יש עותק ב-Kaggle: בחרו „Kaggle first” ב״הגדרות״ → ״מודלים״ כדי להוריד אותו משם.";
 "Hugging Face token" = "אסימון של Hugging Face";
 "Hugging Face, Kaggle if it can't be reached" = "Hugging Face, ‏Kaggle אם אי אפשר להגיע אליו";
@@ -951,7 +951,7 @@
 "Only for gated or private Kaggle models: accept the model's terms on its Kaggle page, then paste an API token (or username:key from kaggle.json) here. Public models, LLMTray's own among them, need none. Kept in your Keychain, sent only to kaggle.com." = "רק למודלי Kaggle מוגבלים או פרטיים: אשרו את התנאים של המודל בעמוד ה-Kaggle שלו, ואז הדביקו כאן אסימון API ‏(או username:key מתוך kaggle.json). מודלים ציבוריים, ובהם גם המודלים של LLMTray, לא צריכים זאת. נשמר ב-Keychain שלכם, ונשלח רק אל kaggle.com.";
 "Only if you want: chats get it first, it never expires, and learning never changes it. It stays on this computer." = "רק אם ברצונך: צ׳אטים מקבלים את זה קודם, זה אף פעם לא פג, והלמידה אף פעם לא משנה את זה. זה נשאר במחשב הזה.";
 "Only in the packaged app (not when run from a build folder)." = "זמין רק באפליקציה המארוזת (לא כשמריצים מתוך תיקיית build).";
-"Only the tab's title and address: for its text, turn on View › Developer › Allow JavaScript from Apple Events in %@." = "רק הכותרת והכתובת של הכרטיסייה: כדי לקבל את הטקסט שלה, הפעל ב-%@ את ״View״ › ״Developer״ › ״Allow JavaScript from Apple Events״.";
+"Only the tab's title and address: for its text, turn on View › Developer › Allow JavaScript from Apple Events in %@." = "רק הכותרת והכתובת של הכרטיסייה: כדי לקבל את הטקסט שלה, הפעילו ב-%@ את View › Developer › Allow JavaScript from Apple Events.";
 "Only this Mac can connect now (local network access is off), so no client is asked for the key." = "רק ה-Mac הזה יכול להתחבר עכשיו (הגישה לרשת המקומית כבויה), ולכן אף לקוח לא מתבקש לספק את המפתח.";
 "Only this Mac can use the server" = "רק Mac זה יכול להשתמש בשרת";
 "Only turbo has this knob: sft has no song planner to vary." = "רק ל‑turbo קיים הכפתור הזה: ל‑sft אין מתכנן שירים לשינויים.";
@@ -1334,7 +1334,7 @@
 "The + menu can show the model a window or the whole screen -- you pick it in the system's picker, and one picture is taken, nothing more -- or the page open in your browser (its title, address and text; macOS asks once per browser). A model that can't see images gets the text, read on this Mac." = "בתפריט + אפשר להראות למודל חלון או את כל המסך -- אתה בוחר זאת בבורר של המערכת, ונלקחת תמונה אחת בלבד -- או את הדף שפתוח בדפדפן שלך (הכותרת, הכתובת והטקסט שלו; macOS מבקש הרשאה פעם אחת לכל דפדפן). מודל שלא יכול לראות תמונות יקבל את הטקסט, שנקרא על ה-Mac הזה.";
 "The + menu can show the model a window or the whole screen: you pick it in the system's picker, and one picture is taken, nothing more. A model that can't see images gets the text in it, read on this Mac." = "בתפריט + אפשר להראות למודל חלון או את כל המסך: אתה בוחר זאת בבורר של המערכת, ונלקחת תמונה אחת בלבד, לא יותר. מודל שלא יכול לראות תמונות יקבל את הטקסט שבו, שנקרא על ה-Mac הזה.";
 "The App Store couldn't confirm the purchase." = "App Store לא הצליח לאשר את הרכישה.";
-"The App Store version of LLMTray is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "גרסת ה‑App Store של LLMTray פתוחה. סגור אותה קודם (באייקון בשורת התפריטים › Quit), ואז פתח את זו שוב: שתיהן ישתמשו באותו פורט ויטענו מודלים פעמיים.";
+"The App Store version of LLMTray is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "גרסת App Store של LLMTray פתוחה. סגרו אותה קודם (סמל שורת התפריטים שלה › סגור), ואז פתחו שוב את הגרסה הזאת: שתיהן ישתמשו באותה יציאה ויטענו מודלים פעמיים.";
 "The JSON a server's README gives, with \"mcpServers\". Each server is added switched off, to review before it runs." = "ה-JSON שמופיע ב-README של השרת, עם \"mcpServers\". כל שרת נוסף במצב כבוי, כדי לסקור אותו לפני שיפעל.";
 "The Keychain refused to remove the token." = "Keychain סרב להסיר את האסימון.";
 "The Keychain refused to save the token." = "Keychain סרב לשמור את האסימון.";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "המודל שקורא אותן";
 "The model's license, from its card." = "רישיון המודל, כפי שמופיע בכרטיס.";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "המודל, ה-tokenizer של הדיבור ומילון ההטעמות הרוסי: %@ בתוך תיקיית המודלים. ל-Chatterbox ‏(Resemble AI) ול-ruaccent יש רישיון MIT; ה-tokenizer של הדיבור, מ-CosyVoice2, הוא Apache-2.0.";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "תיקיית ה‑models אינה זמינה — האם הדיסק שלה מחובר? בחרי/ה בחר/י אותה שוב ב‑Settings → Models.";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "תיקיית המודלים לא זמינה — האם הכונן שלה מחובר? בחרו אותה שוב בהגדרות > מודלים.";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "המקסימום שמטמון הפקודות הקודמות יכול לתפוס (גם הגדרת גודל מטמון הפקודות בפרופיל מהווה תקרה). יותר משפר מהירויות בצ'אטים ארוכים ובסוכנים; יותר מדי ישאיר מעט מקום לקריאת הפקודה הנוכחית.";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "המקום המרבי שההערות תופסות בפרומפט של צ׳אט. הערות נעוצות וההעדפות שציינת מופיעות ראשונות, ואחריהן השאר לפי מידת העדכניות שלהן.";
 "The music draft above is open: Generate or Skip it to keep chatting." = "טיוטת המוזיקה שלמעלה פתוחה: צור או דלג כדי להמשיך לשוחח.";
@@ -1446,7 +1446,7 @@
 "The speech recognizer stopped: %@" = "מזהה הדיבור נעצר: %@";
 "The suggestions for this Mac are already here. Browse Hugging Face for another model." = "ההצעות עבור Mac זה כבר כאן. דפדף ב‑Hugging Face לדגם אחר.";
 "The tips aren't available right now." = "הטיפים אינם זמינים כרגע.";
-"The version of LLMTray from ipsupport.us is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "הגרסה של LLMTray מ‑ipsupport.us פתוחה. סגור אותה קודם (באייקון בשורת התפריטים › Quit), ואז פתח את זו שוב: שתיהן ישתמשו באותו פורט ויטענו מודלים פעמיים.";
+"The version of LLMTray from ipsupport.us is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "הגרסה של LLMTray מ-ipsupport.us פתוחה. סגרו אותה קודם (סמל שורת התפריטים שלה › סגור), ואז פתחו שוב את הגרסה הזאת: שתיהן ישתמשו באותה יציאה ויטענו מודלים פעמיים.";
 "The voice couldn't open the audio output." = "הקול לא הצליח לפתוח את פלט השמע.";
 "The voice couldn't open the audio output: %@" = "הקול לא הצליח לפתוח את פלט השמע: %@";
 "The voice failed: %@" = "הקול נכשל: %@";

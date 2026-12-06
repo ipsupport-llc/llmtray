@@ -32,7 +32,7 @@
 "%@ didn't download: %@" = "%@ をダウンロードできませんでした: %@";
 "%@ from cache" = "キャッシュから %@";
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ は利用できないフォルダへのリンクです。ディスクを接続するか、リンクを削除してください。";
-"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ は制限付きです: huggingface.co/%@ でライセンスを承諾し、設定 → Models に Hugging Face トークンを追加してください。";
+"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ は制限付きです。huggingface.co/%@ でライセンスに同意してから、「設定 › モデル」で Hugging Face トークンを追加してください。";
 "%@ is on in this chat: you'll be asked before each call." = "%@ はこのチャットでオンです。各呼び出しの前に確認があります。";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ は LLMTray のリンクではないため、そのままにしてあります。";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ はまだダウンロードされていません — 設定で画像生成を再度有効にしてください。";
@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta: テスト中の機能を含むプレリリースビルドと、mlx-lmのBetaブランチからのランタイムアップデートです。Stableに戻しても、インストール済みのBetaはダウングレードされません。次のStableリリースで置き換えられます。";
 "Beta: pre-release builds with features still being tested." = "Beta：機能がテスト中のプレリリースビルドです。";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "推奨より大きい：より良い応答だが遅く、他のアプリに使えるメモリが少なくなります。";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "ipsupport.us 版からチャット、プロジェクト、プロファイル、画像・音楽・音声・埋め込みモデルおよび設定を取り込みます（先に終了してください）。こちらのチャットとモデルは残り、取り込まれる設定がこれを置き換えます。モデルは追加のディスク容量を要しません。チャットモデルは models フォルダに残ります：設定 › Models で選択してください。";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "ipsupport.us 版から、チャット、プロジェクト、プロファイル、画像・音楽・音声・埋め込みモデル、および設定を引き継ぎます（先に終了してください）。このアプリのチャットとモデルはそのまま残り、設定は相手のもので置き換えられます。モデルで追加のディスク容量は使いません。チャットモデルはモデルフォルダに残ります。「設定 › モデル」で選択してください。";
 "Browse Hugging Face…" = "Hugging Faceをブラウズ…";
 "Browse Models…" = "モデルを表示…";
 "Built into macOS · LLMTray's chat only" = "macOSに内蔵 · LLMTrayのチャットのみ";
@@ -574,8 +574,8 @@
 "GPU memory limit" = "GPU メモリ制限";
 "GPU memory the model server leaves alone beside the weights, for activations and macOS. The shares below split what's left after it." = "モデルサーバーが重みのほかに活性化やmacOSのために確保しておくGPUメモリ。以下の比率は、そこから残った部分を分割します。";
 "Gated: accept its license on Hugging Face and save a token in Settings › Models first." = "制限付き: 先にHugging Faceでライセンスに同意し、「設定」›「モデル」でトークンを保存してください。";
-"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "制限付き: その Hugging Face ページでライセンスを承諾し、設定 → Models にトークンを追加してください。";
-"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "制限付き: その Hugging Face ページでアクセスを申請してください（著者による審査があります）。設定 → Models にトークンを追加してください。";
+"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "制限付き: Hugging Face ページでライセンスに同意し、「設定 › モデル」でトークンを追加してください。";
+"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "制限付き: Hugging Face ページでアクセスを申請し（作成者が審査します）、「設定 › モデル」でトークンを追加してください。";
 "General" = "一般";
 "Generate" = "生成";
 "Generate an image: a lighthouse at dawn, in watercolor" = "画像を生成：夜明けの灯台（水彩）";
@@ -629,7 +629,7 @@
 "How?" = "方法";
 "Hugging Face answered HTTP %d for %@." = "Hugging Face が %2$@ に対して HTTP %1$d を返しました。";
 "Hugging Face can't be reached from this network, and %@ has no copy on Kaggle to download instead." = "このネットワークからは Hugging Face に接続できず、%@ には代わりにダウンロードできる Kaggle 上のコピーもありません。";
-"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face が %@ を拒否しました (HTTP %d): 制限付き、非公開、または存在しない可能性があります。制限付きの場合は huggingface.co/%@ でライセンスを承諾し、設定 → Models のトークンを確認してください。";
+"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face が %@ を拒否しました（HTTP %d）。制限付きか非公開、または存在しません。制限付きの場合は、huggingface.co/%@ でライセンスに同意し、「設定 › モデル」でトークンを確認してください。";
 "Hugging Face stopped answering during the download. %@ has a copy on Kaggle: choose Kaggle first in Settings → Models to take it from there." = "ダウンロード中に Hugging Face から応答がなくなりました。%@ には Kaggle 上のコピーがあります: 設定 → モデル で「Kaggle first」を選ぶと、そこから取得できます。";
 "Hugging Face token" = "Hugging Face トークン";
 "Hugging Face, Kaggle if it can't be reached" = "Hugging Face、到達できない場合は Kaggle";
@@ -1334,7 +1334,7 @@
 "The + menu can show the model a window or the whole screen -- you pick it in the system's picker, and one picture is taken, nothing more -- or the page open in your browser (its title, address and text; macOS asks once per browser). A model that can't see images gets the text, read on this Mac." = "「+」メニューでは、モデルにウインドウ、画面全体、またはブラウザで開いているページを表示できます。システムのピッカーで選択すると、1枚の画像だけが撮影され、それ以上は取得されません。ブラウザのページでは、タイトル、アドレス、テキストが使われます。macOS はブラウザごとに一度だけ確認します。画像を見られないモデルには、このMacで読み取ったテキストが渡されます。";
 "The + menu can show the model a window or the whole screen: you pick it in the system's picker, and one picture is taken, nothing more. A model that can't see images gets the text in it, read on this Mac." = "「+」メニューでは、モデルにウインドウまたは画面全体を表示できます。システムのピッカーで選択すると、1枚の画像だけが撮影され、それ以上は取得されません。画像を見られないモデルには、その中のテキストがこのMacで読み取られて渡されます。";
 "The App Store couldn't confirm the purchase." = "App Storeが購入を確認できませんでした。";
-"The App Store version of LLMTray is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "App Store 版の LLMTray が開かれています。先にそちらを終了してください（メニューバーアイコン › Quit）、その後こちらを再度開いてください：両方が同じポートを使用し、モデルを二重に読み込みます。";
+"The App Store version of LLMTray is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "App Store 版の LLMTray はすでに開いています。先に終了（メニューバーアイコン › 終了）してから、こちらをもう一度開いてください。両方が同じポートを使い、モデルを二重に読み込んでしまいます。";
 "The JSON a server's README gives, with \"mcpServers\". Each server is added switched off, to review before it runs." = "サーバの README にある「mcpServers」を含む JSON。各サーバはオフのまま追加されるので、実行前にレビューできます。";
 "The Keychain refused to remove the token." = "Keychain がトークンの削除を拒否しました。";
 "The Keychain refused to save the token." = "Keychain がトークンの保存を拒否しました。";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "それらを読むモデル";
 "The model's license, from its card." = "モデルカードに記載されたモデルのライセンス。";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "モデル、その音声トークナイザー、ロシア語のアクセント辞書: モデルフォルダで %@。Chatterbox（Resemble AI）とruaccentはMITライセンス、CosyVoice2由来の音声トークナイザーはApache-2.0です。";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "モデルフォルダが利用できません — ディスクは接続されていますか？ 設定 → Models で再度選択してください。";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "モデルフォルダを利用できません。ディスクは接続されていますか？「設定 › モデル」で再度選択してください。";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "過去プロンプトのキャッシュが占め得る最大量（プロファイルのPrompt cacheサイズも上限になります）。多いと長い会話やエージェントが高速になりますが、過剰だと現在読み取るプロンプトの余地がなくなります。";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "チャットのプロンプト内でノートが使用できる上限です。ピン留め済みのノートと明示した好みが先に入り、残りは新しい順に入ります。";
 "The music draft above is open: Generate or Skip it to keep chatting." = "上の音楽の下書きが開いています。チャットを続けるには「生成」または「スキップ」してください。";
@@ -1446,7 +1446,7 @@
 "The speech recognizer stopped: %@" = "音声認識が停止しました：%@";
 "The suggestions for this Mac are already here. Browse Hugging Face for another model." = "このMac向けの提案は既にここにあります。別のモデルは Hugging Face で参照してください。";
 "The tips aren't available right now." = "現在チップは利用できません。";
-"The version of LLMTray from ipsupport.us is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "ipsupport.us 版の LLMTray が開かれています。先にそちらを終了してください（メニューバーアイコン › Quit）、その後こちらを再度開いてください：両方が同じポートを使用し、モデルを二重に読み込みます。";
+"The version of LLMTray from ipsupport.us is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "ipsupport.us 版の LLMTray はすでに開いています。先に終了（メニューバーアイコン › 終了）してから、こちらをもう一度開いてください。両方が同じポートを使い、モデルを二重に読み込んでしまいます。";
 "The voice couldn't open the audio output." = "音声がオーディオ出力を開けませんでした。";
 "The voice couldn't open the audio output: %@" = "音声がオーディオ出力を開けませんでした: %@";
 "The voice failed: %@" = "音声でエラーが発生しました: %@";
@@ -1576,7 +1576,7 @@
 "Used by image generation, music and voice, which download them. They're kept in the models folder too, under their Hugging Face names." = "画像生成、音楽、音声で使用され、それぞれがそれらをダウンロードします。モデルフォルダにも、Hugging Face での名前のまま保持されます。";
 "Uses the internet" = "インターネットを使用";
 "Verbose server logging" = "詳細なサーバログ";
-"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "詳細なサーバーログが有効になっているため、ログにチャットが含まれています。ログは添付されていません。添付するには、設定 › Server で詳細ログをオフにし、サーバーを再起動して問題を再現してください。";
+"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "詳細なサーバログがオンだったため、ログにチャットが含まれており、添付していません。含めるには、「設定 › サーバ」で詳細なサーバログをオフにし、サーバを再起動して問題を再現してください。";
 "Version" = "バージョン";
 "Version %@" = "バージョン %@";
 "View model card" = "モデルカードを表示します。";

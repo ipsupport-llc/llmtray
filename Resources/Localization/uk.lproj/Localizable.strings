@@ -32,7 +32,7 @@
 "%@ didn't download: %@" = "%@ не завантажено: %@";
 "%@ from cache" = "%@ з кешу";
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ — посилання на папку, яка недоступна: підключіть диск або видаліть посилання.";
-"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ має обмеження: прийміть ліцензію на huggingface.co/%@, потім додайте токен Hugging Face у Налаштування → Models.";
+"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ має обмежений доступ: прийміть ліцензію на huggingface.co/%@, а потім додайте токен Hugging Face у розділі «Налаштування › Моделі».";
 "%@ is on in this chat: you'll be asked before each call." = "%@ увімкнено в цьому чаті: перед кожним викликом у вас питатимуть підтвердження.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ не є посиланням LLMTray, тож його залишили без змін.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ ще не завантажено — знову ввімкніть генерацію зображень у Налаштуваннях.";
@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Бета — попередні збірки з функціями, які ще тестуються, і оновлення рантайму з бета-гілки mlx-lm. Повернення на Stable не відкочує встановлену бету: її замінить наступний стабільний реліз.";
 "Beta: pre-release builds with features still being tested." = "Бета: передрелізні збірки з функціями, що ще тестуються.";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "Більше за рекомендований: кращі відповіді, але повільніше й менше пам’яті лишається для інших програм.";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Імпортує чати, проєкти, профілі, моделі для зображень, музики, голосу та ембедингів і налаштування з версії з ipsupport.us (завершіть її спочатку). Чати й моделі тут збережено; її налаштування замінять ці. Моделі не займають додаткового місця на диску. Моделі чатів лишаються в папці моделей: виберіть її в Settings › Models.";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Переносить чати, проєкти, профілі, моделі зображень, музики, голосу та embedding, а також налаштування версії з ipsupport.us (спочатку закрийте її). Чати й моделі тут залишаться; її налаштування замінять ці. Моделі не займуть додаткового місця на диску. Моделі чату залишаються у вашій теці моделей: виберіть її в розділі «Налаштування › Моделі».";
 "Browse Hugging Face…" = "Відкрити Hugging Face…";
 "Browse Models…" = "Переглянути моделі…";
 "Built into macOS · LLMTray's chat only" = "Вбудовано в macOS · лише для Чату LLMTray";
@@ -574,8 +574,8 @@
 "GPU memory limit" = "Обмеження пам'яті GPU";
 "GPU memory the model server leaves alone beside the weights, for activations and macOS. The shares below split what's left after it." = "Пам’ять GPU, яку сервер моделі залишає вільною окрім ваг, для активацій і macOS. Нижче наведені частки, що ділять залишок.";
 "Gated: accept its license on Hugging Face and save a token in Settings › Models first." = "Обмежений доступ: спочатку прийміть ліцензію на Hugging Face і збережіть токен у розділі «Налаштування › Моделі».";
-"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "Обмежено: прийміть ліцензію на сторінці Hugging Face моделі й додайте токен у Налаштування → Models.";
-"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "Обмежено: запросіть доступ на сторінці моделі на Hugging Face (автори переглядають запити) і додайте токен у Налаштування → Models.";
+"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "Обмежений доступ: прийміть ліцензію на сторінці Hugging Face і додайте токен у розділі «Налаштування › Моделі».";
+"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "Обмежений доступ: надішліть запит на сторінці Hugging Face (його розглядають автори) і додайте токен у розділі «Налаштування › Моделі».";
 "General" = "Основні";
 "Generate" = "Створити";
 "Generate an image: a lighthouse at dawn, in watercolor" = "Згенерувати зображення: маяк на світанку, акварель";
@@ -629,7 +629,7 @@
 "How?" = "Як?";
 "Hugging Face answered HTTP %d for %@." = "Hugging Face відповів HTTP %d для %@.";
 "Hugging Face can't be reached from this network, and %@ has no copy on Kaggle to download instead." = "Hugging Face недоступний із цієї мережі, а %@ не має копії на Kaggle, щоб завантажити звідти.";
-"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face відхилив %@ (HTTP %d): модель обмежена, приватна або не існує. Якщо вона обмежена, прийміть ліцензію на huggingface.co/%@ і перевірте токен у Налаштування → Models.";
+"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face відхилив %@ (HTTP %d): доступ до неї обмежено або вона приватна, або її не існує. Якщо доступ обмежено, прийміть ліцензію на huggingface.co/%@ і перевірте токен у розділі «Налаштування › Моделі».";
 "Hugging Face stopped answering during the download. %@ has a copy on Kaggle: choose Kaggle first in Settings → Models to take it from there." = "Hugging Face перестав відповідати під час завантаження. %@ має копію на Kaggle: виберіть «Спочатку Kaggle» у Налаштування → Моделі, щоб брати її звідти.";
 "Hugging Face token" = "Токен Hugging Face";
 "Hugging Face, Kaggle if it can't be reached" = "Hugging Face, Kaggle, якщо недоступний";
@@ -717,9 +717,9 @@
 "LLMTray events" = "Події LLMTray";
 "LLMTray fetches it with the model it speeds up: download that model." = "LLMTray завантажує це разом із моделлю, яку воно пришвидшує: завантажте цю модель.";
 "LLMTray is free: no subscriptions, no locked features. If it's useful to you, you can support its development." = "LLMTray безплатний: без підписок, без заблокованих функцій. Якщо він вам корисний, ви можете підтримати його розвиток.";
-"LLMTray isn't allowed to read %@'s tab: turn it on in System Settings › Privacy & Security › Automation." = "LLMTray не має дозволу читати вкладку %@: увімкніть це в Системних параметрах › Приватність і безпека › Автоматизація.";
+"LLMTray isn't allowed to read %@'s tab: turn it on in System Settings › Privacy & Security › Automation." = "LLMTray не має дозволу читати вкладку %@: увімкніть це в «Системні параметри › Приватність і безпека › Автоматизація».";
 "LLMTray isn't allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone." = "LLMTray не має дозволу використовувати мікрофон. Дозвольте це в Системних налаштуваннях › Приватність і безпека › Мікрофон.";
-"LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone." = "LLMTray не має дозволу на використання мікрофона: Системні параметри > Конфіденційність і безпека > Мікрофон.";
+"LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone." = "LLMTray не має дозволу використовувати мікрофон: «Системні параметри › Приватність і безпека › Мікрофон».";
 "LLMTray restarts now to load them." = "LLMTray зараз перезапуститься, щоб завантажити їх.";
 "LLMTray status, indexing project files" = "Статус LLMTray: індексація файлів проєкту";
 "LLMTray — Chat" = "LLMTray — Чат";
@@ -1259,7 +1259,7 @@
 "Speaking" = "Говорю";
 "Speculative decoding (MTP)" = "Спекулятивне декодування (MTP)";
 "Speech recognition" = "Розпізнавання мовлення";
-"Speech recognition isn't allowed, or Siri and Dictation are off: System Settings > Keyboard > Dictation." = "Розпізнавання мовлення не дозволено або Siri й Диктування вимкнено: Системні параметри > Клавіатура > Диктування.";
+"Speech recognition isn't allowed, or Siri and Dictation are off: System Settings > Keyboard > Dictation." = "Немає дозволу на розпізнавання мовлення, або Siri й Диктування вимкнено: «Системні параметри › Клавіатура › Диктування».";
 "Speed" = "Швидкість";
 "Speeds up %@: fetched where LLMTray loads it from." = "Пришвидшує %@: завантажується звідти, звідки його завантажує LLMTray.";
 "Spoken answers" = "Озвучення відповідей";
@@ -1311,7 +1311,7 @@
 "System" = "Системна";
 "System and private places (the home folder itself, Library, Applications, keys) are never shared." = "Системні та приватні місця (сам домашній каталог, Library, Applications, keys) ніколи не передаються.";
 "System prompt" = "Системний промпт";
-"System: the macOS voice for the answer's language, nothing to download (more voices in System Settings > Accessibility > Spoken Content). Chatterbox: a natural neural voice in 23 languages, Russian among them, that can imitate a voice from a short clip; runs on this Mac." = "Системна: голос macOS для мови відповіді, нічого завантажувати не потрібно (більше голосів — у System Settings > Accessibility > Spoken Content). Chatterbox: природний нейромережевий голос 23 мовами, зокрема російською, який може імітувати голос із короткого запису; працює на цьому Цей Mac.";
+"System: the macOS voice for the answer's language, nothing to download (more voices in System Settings > Accessibility > Spoken Content). Chatterbox: a natural neural voice in 23 languages, Russian among them, that can imitate a voice from a short clip; runs on this Mac." = "Системна: голос macOS для мови відповіді, нічого завантажувати не потрібно (більше голосів у «Системні параметри › Універсальний доступ › Промовляння вмісту»). Chatterbox: природний нейронний голос 23 мовами, зокрема російською, який може імітувати голос із короткого фрагмента; працює на цьому Mac.";
 "Tab %lld" = "Вкладка %lld";
 "Talk with the model, hands free" = "Спілкуйтеся з моделлю без рук";
 "Talk with the model: a voice conversation (Esc ends it)" = "Говорити з моделлю: голосова розмова (Esc завершує її)";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "Модель, яка їх читає";
 "The model's license, from its card." = "Ліцензія моделі з її картки.";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "Модель, її мовний токенізатор і словник російських наголосів: %@ у Теці моделей. Chatterbox (Resemble AI) і ruaccent мають ліцензію MIT; мовний токенізатор із CosyVoice2 — Apache-2.0.";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "Папка models недоступна — чи підключено її диск? Виберіть папку заново в Налаштування → Models.";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "Тека моделей недоступна — чи під’єднано її диск? Виберіть її знову в розділі «Налаштування › Моделі».";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "Максимальна пам’ять, яку може займати кеш попередніх підказок (розмір Prompt cache у профілі також встановлює обмеження). Більше пришвидшує довгі розмови та агентів; занадто багато залишає замало місця для підказки, що читається.";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "Максимальний обсяг нотаток у запиті чату. Спершу йдуть закріплені нотатки та вказані вами вподобання, потім решта — за новизною.";
 "The music draft above is open: Generate or Skip it to keep chatting." = "Чернетку музики вище відкрито: натисніть «Створити» або «Пропустити», щоб продовжити чат.";
