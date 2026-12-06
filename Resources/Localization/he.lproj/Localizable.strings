@@ -87,7 +87,7 @@
 "%lld tools changed on the server: Configure to accept them." = "%lld כלים השתנו בשרת: יש להגדיר כדי לאשר אותם.";
 "%lld · %lld×%lld" = "%lld · %lld×%lld";
 "%lld-bit" = "%lld סיביות";
-"(Not sent: pick a chat model, or wait for the answer in progress.)" = "‏(לא נשלח: בחרו מודל צ׳אט, או המתינו לתשובה שבמהלך.)";
+"(Not sent: pick a chat model, or wait for the answer in progress.)" = "‏(לא נשלח: בחרו מודל צ׳אט, או המתינו לתשובה הנוכחית.)";
 "(Please attach the report file shown in Finder.)" = "(אנא צרפו את קובץ הדוח שמוצג ב‑Finder.)";
 "(estimate; exact after the first answer)" = "(הערכה; מדויק לאחר התשובה הראשונה)";
 "(measured for this model)" = "(נמדד עבור המודל הזה)";

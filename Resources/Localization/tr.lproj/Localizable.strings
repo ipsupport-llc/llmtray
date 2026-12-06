@@ -87,7 +87,7 @@
 "%lld tools changed on the server: Configure to accept them." = "Sunucudaki %lld araç değişti: kabul etmek için Yapılandırın.";
 "%lld · %lld×%lld" = "%lld · %lld×%lld";
 "%lld-bit" = "%lld bit";
-"(Not sent: pick a chat model, or wait for the answer in progress.)" = "（Gönderilmedi: bir Sohbet modeli seçin ya da sürmekte olan yanıtı bekleyin.）";
+"(Not sent: pick a chat model, or wait for the answer in progress.)" = "(Gönderilmedi: bir sohbet modeli seçin ya da sürmekte olan yanıtı bekleyin.)";
 "(Please attach the report file shown in Finder.)" = "(Lütfen Finder’da gösterilen rapor dosyasını ekleyin.)";
 "(estimate; exact after the first answer)" = "(tahmini; ilk yanıttan sonra kesinleşir)";
 "(measured for this model)" = "(bu model için ölçüldü)";

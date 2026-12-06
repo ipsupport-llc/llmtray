@@ -87,7 +87,7 @@
 "%lld tools changed on the server: Configure to accept them." = "На сервері змінено %lld інструментів: налаштуйте, щоб прийняти їх.";
 "%lld · %lld×%lld" = "%lld · %lld×%lld";
 "%lld-bit" = "%lld біт";
-"(Not sent: pick a chat model, or wait for the answer in progress.)" = "«Не надіслано»: виберіть «Модель для чату» або дочекайтеся поточної відповіді.";
+"(Not sent: pick a chat model, or wait for the answer in progress.)" = "(Не надіслано: виберіть модель для чату або дочекайтеся поточної відповіді.)";
 "(Please attach the report file shown in Finder.)" = "(Будь ласка, додайте файл звіту, показаний у Finder.)";
 "(estimate; exact after the first answer)" = "(оцінка; точно після першої відповіді)";
 "(measured for this model)" = "(виміряно для цієї моделі)";

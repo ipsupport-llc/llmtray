@@ -87,7 +87,7 @@
 "%lld tools changed on the server: Configure to accept them." = "%lld công cụ đã thay đổi trên máy chủ: hãy cấu hình để chấp nhận chúng.";
 "%lld · %lld×%lld" = "%lld · %lld×%lld";
 "%lld-bit" = "%lld bit";
-"(Not sent: pick a chat model, or wait for the answer in progress.)" = "（Chưa gửi: hãy chọn Mô hình trò chuyện hoặc đợi câu trả lời đang xử lý xong.）";
+"(Not sent: pick a chat model, or wait for the answer in progress.)" = "(Chưa gửi: hãy chọn mô hình trò chuyện hoặc đợi câu trả lời đang xử lý xong.)";
 "(Please attach the report file shown in Finder.)" = "(Vui lòng đính kèm tệp báo cáo hiển thị trong Finder.)";
 "(estimate; exact after the first answer)" = "(ước tính; chính xác sau câu trả lời đầu tiên)";
 "(measured for this model)" = "(đã đo cho mô hình này)";

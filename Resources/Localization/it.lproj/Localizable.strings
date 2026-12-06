@@ -87,7 +87,7 @@
 "%lld tools changed on the server: Configure to accept them." = "%lld strumenti sono stati modificati sul server: Configura per accettarli.";
 "%lld · %lld×%lld" = "%lld · %lld×%lld";
 "%lld-bit" = "%lld bit";
-"(Not sent: pick a chat model, or wait for the answer in progress.)" = "(non inviato: scegli Un modello per chat oppure attendi la risposta in corso.)";
+"(Not sent: pick a chat model, or wait for the answer in progress.)" = "(Non inviato: scegli un modello per chat oppure attendi la risposta in corso.)";
 "(Please attach the report file shown in Finder.)" = "(Allega il file di rapporto mostrato in Finder.)";
 "(estimate; exact after the first answer)" = "(stima; preciso dopo la prima risposta)";
 "(measured for this model)" = "(misurato per questo modello)";
