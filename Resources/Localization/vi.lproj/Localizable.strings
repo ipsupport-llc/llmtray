@@ -32,7 +32,7 @@
 "%@ didn't download: %@" = "%@ không tải về: %@";
 "%@ from cache" = "%@ từ bộ nhớ đệm";
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ là một liên kết đến một thư mục không khả dụng: kết nối đĩa của thư mục đó hoặc xóa liên kết.";
-"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ bị hạn chế: chấp nhận giấy phép trên huggingface.co/%@, sau đó thêm token Hugging Face trong Cài đặt → Models.";
+"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ bị giới hạn quyền truy cập: hãy chấp nhận giấy phép của mô hình tại huggingface.co/%@, rồi thêm Token Hugging Face trong Cài đặt → Mô hình.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ đang bật trong cuộc trò chuyện này: bạn sẽ được hỏi trước mỗi lần gọi.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ không phải là liên kết của LLMTray, nên để nguyên.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ chưa được tải xuống — bật lại tạo ảnh trong Cài đặt.";
@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta: bản dựng phát hành sớm với các tính năng vẫn đang được thử nghiệm và các bản cập nhật môi trường chạy từ nhánh beta của mlx-lm. Chuyển lại về Stable sẽ không hạ cấp bản beta đã cài đặt; bản Stable tiếp theo sẽ thay thế bản đó.";
 "Beta: pre-release builds with features still being tested." = "Beta: bản phát hành trước với các tính năng còn đang thử nghiệm.";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "Lớn hơn khuyến nghị: câu trả lời tốt hơn nhưng chậm hơn và để lại ít bộ nhớ cho ứng dụng khác.";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Sao chép cuộc trò chuyện, dự án, hồ sơ, các mô hình ảnh, nhạc, giọng nói và embedding cùng cài đặt từ phiên bản trên ipsupport.us (đóng nó trước). Cuộc trò chuyện và mô hình tại đây được giữ; cài đặt của nó sẽ thay thế. Các mô hình không chiếm thêm dung lượng đĩa. Mô hình chat vẫn nằm trong thư mục models của bạn: chọn nó trong Settings › Models.";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Chuyển sang các Trò chuyện, Dự án, hồ sơ, các mô hình hình ảnh, nhạc, giọng nói và embedding, cùng cài đặt từ phiên bản trên ipsupport.us (hãy thoát ứng dụng đó trước). Trò chuyện và mô hình ở đây vẫn được giữ nguyên; cài đặt của phiên bản đó sẽ thay thế cài đặt hiện tại. Các mô hình không chiếm thêm dung lượng đĩa. Mô hình Trò chuyện vẫn nằm trong Thư mục mô hình của bạn: hãy chọn thư mục đó trong Cài đặt › Mô hình.";
 "Browse Hugging Face…" = "Duyệt Hugging Face…";
 "Browse Models…" = "Duyệt Mô hình…";
 "Built into macOS · LLMTray's chat only" = "Tích hợp sẵn trong macOS · Chỉ trong Trò chuyện của LLMTray";
@@ -574,8 +574,8 @@
 "GPU memory limit" = "Giới hạn bộ nhớ GPU";
 "GPU memory the model server leaves alone beside the weights, for activations and macOS. The shares below split what's left after it." = "Bộ nhớ GPU mà model server để trống ngoài phần trọng số, dành cho activations và macOS. Các tỷ lệ bên dưới chia phần còn lại sau đó.";
 "Gated: accept its license on Hugging Face and save a token in Settings › Models first." = "Bị giới hạn quyền truy cập: trước tiên hãy chấp nhận giấy phép trên Hugging Face và lưu token trong Cài đặt › Mô hình.";
-"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "Bị hạn chế: chấp nhận giấy phép trên trang Hugging Face của mô hình, rồi thêm token trong Cài đặt → Models.";
-"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "Bị hạn chế: yêu cầu quyền truy cập trên trang Hugging Face của mô hình (tác giả sẽ xem xét), rồi thêm token trong Cài đặt → Models.";
+"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "Bị giới hạn quyền truy cập: hãy chấp nhận giấy phép trên trang Hugging Face của mô hình, rồi thêm token trong Cài đặt → Mô hình.";
+"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "Bị giới hạn quyền truy cập: hãy yêu cầu quyền truy cập trên trang Hugging Face của mô hình (sẽ do tác giả xét duyệt), rồi thêm token trong Cài đặt → Mô hình.";
 "General" = "Chung";
 "Generate" = "Tạo";
 "Generate an image: a lighthouse at dawn, in watercolor" = "Tạo ảnh: ngọn hải đăng lúc bình minh, bằng màu nước";
@@ -629,7 +629,7 @@
 "How?" = "Cách làm?";
 "Hugging Face answered HTTP %d for %@." = "Hugging Face trả về HTTP %d cho %@.";
 "Hugging Face can't be reached from this network, and %@ has no copy on Kaggle to download instead." = "Không thể truy cập Hugging Face từ mạng này và %@ không có bản sao trên Kaggle để tải về thay thế.";
-"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face từ chối %@ (HTTP %d): mô hình bị hạn chế hoặc riêng tư, hoặc không tồn tại. Nếu bị hạn chế, chấp nhận giấy phép trên huggingface.co/%@ và kiểm tra token trong Cài đặt → Models.";
+"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face từ chối %@ (HTTP %d): mô hình bị giới hạn quyền truy cập, là riêng tư hoặc không tồn tại. Nếu mô hình bị giới hạn quyền truy cập, hãy chấp nhận giấy phép của mô hình tại huggingface.co/%@ và kiểm tra token trong Cài đặt → Mô hình.";
 "Hugging Face stopped answering during the download. %@ has a copy on Kaggle: choose Kaggle first in Settings → Models to take it from there." = "Hugging Face ngừng phản hồi trong khi tải về. %@ có bản sao trên Kaggle: hãy chọn “Ưu tiên Kaggle” trong Cài đặt → Mô hình để lấy từ đó.";
 "Hugging Face token" = "Token Hugging Face";
 "Hugging Face, Kaggle if it can't be reached" = "Hugging Face, Kaggle nếu không thể truy cập";
@@ -681,7 +681,7 @@
 "It had no settings of its own to bring; the ones here were kept." = "Nó không có cài đặt riêng để sao chép; các cài đặt ở đây đã được giữ.";
 "It is being set up or updated. Try again once that's done." = "Đang được thiết lập hoặc cập nhật. Thử lại khi xong.";
 "Items go to the Trash, not deleted. To put them back, use Undo here or in Settings: Finder's Put Back doesn't know their folder." = "Các mục được chuyển vào Trash, không bị xóa. Để khôi phục, dùng Undo ở đây hoặc trong Settings: Finder's Put Back không biết thư mục của chúng.";
-"Its Default profile is in Settings › Profiles as “Default (ipsupport.us)”: yours here was changed, so it was kept." = "Hồ sơ Default của nó nằm trong Cài đặt › Profiles dưới tên “Default (ipsupport.us)”: hồ sơ của bạn ở đây đã bị thay đổi, nên đã được giữ lại.";
+"Its Default profile is in Settings › Profiles as “Default (ipsupport.us)”: yours here was changed, so it was kept." = "Hồ sơ Default của phiên bản đó nằm trong Cài đặt › Hồ sơ với tên “Default (ipsupport.us)”: hồ sơ của bạn ở đây đã được thay đổi, nên được giữ lại.";
 "Its chats stay, back among the recents; the project's instructions and files are deleted." = "Các cuộc trò chuyện được giữ, trở lại mục Gần đây; hướng dẫn và tệp của dự án bị xóa.";
 "Its memory, in GB." = "Bộ nhớ của nó, tính theo GB.";
 "Its settings came too; a Hugging Face token has to be entered again in Settings › Models." = "Cài đặt của nó cũng được chuyển sang; bạn cần nhập lại token Hugging Face trong Cài đặt › Mô hình.";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "Mô hình đọc chúng";
 "The model's license, from its card." = "Giấy phép của mô hình, lấy từ model card.";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "Mô hình, speech tokenizer của nó và từ điển trọng âm tiếng Nga: %@ trong Thư mục mô hình. Chatterbox (Resemble AI) và ruaccent dùng giấy phép MIT; speech tokenizer, từ CosyVoice2, dùng Apache-2.0.";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "Thư mục models không khả dụng — đĩa của nó đã được kết nối chưa? Chọn lại trong Cài đặt → Models.";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "Thư mục mô hình không khả dụng — ổ đĩa của thư mục có đang được kết nối không? Hãy chọn lại trong Cài đặt → Mô hình.";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "Dung lượng tối đa bộ nhớ đệm cho các prompt trước (kích thước Prompt cache của cấu hình cũng là giới hạn). Nhiều hơn làm các cuộc trò chuyện dài và agents nhanh hơn; quá nhiều sẽ không còn chỗ cho prompt đang được đọc.";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "Mức tối đa mà ghi chú chiếm trong prompt của một Trò chuyện. Ghi chú Đã ghim và các tùy chọn bạn đã nêu được ưu tiên trước, sau đó đến các ghi chú còn lại theo độ mới.";
 "The music draft above is open: Generate or Skip it to keep chatting." = "Bản nháp nhạc ở trên đang mở: Tạo hoặc Bỏ qua để tiếp tục trò chuyện.";

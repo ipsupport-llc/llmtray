@@ -32,7 +32,7 @@
 "%@ didn't download: %@" = "%@ no se descargó: %@";
 "%@ from cache" = "%@ desde la caché";
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ es un alias a una carpeta que no está disponible: conecte su disco o elimine el alias.";
-"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ está restringido: acepta su licencia en huggingface.co/%@ y luego añade un token de Hugging Face en Ajustes → Models.";
+"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ tiene acceso restringido: acepta su licencia en huggingface.co/%@ y luego añade un Token de Hugging Face en Ajustes → Modelos.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ está activado en este chat: se te preguntará antes de cada llamada.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ no es un enlace de LLMTray, así que se dejó tal cual.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ aún no está descargado: vuelve a activar la generación de imágenes en Ajustes.";
@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta: versiones preliminares con funciones aún en pruebas, y actualizaciones del runtime desde la rama beta de mlx-lm. Volver a Estable no revierte una beta instalada; la siguiente versión estable la reemplaza.";
 "Beta: pre-release builds with features still being tested." = "Beta: compilaciones previas al lanzamiento con funciones aún en prueba.";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "Más grande que la recomendada: mejores respuestas, pero más lento y con menos memoria disponible para otras apps.";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Importa los chats, proyectos, perfiles, los modelos de imagen, música, voz y embeddings y la configuración de la versión desde ipsupport.us (ciérrala primero). Los chats y modelos locales se conservan; su configuración los reemplazará. Los modelos no ocupan espacio adicional. Los modelos de chat permanecen en tu carpeta de modelos: selecciónala en Ajustes › Models.";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Importa los Chats, Proyectos, perfiles, los modelos de imagen, música, voz y embeddings, y los ajustes de la versión de ipsupport.us (ciérrala primero). Los Chats y modelos de aquí se conservan; los ajustes de esa versión sustituyen a los de aquí. Los modelos no ocupan espacio adicional en disco. Los modelos de Chat permanecen en tu Carpeta de modelos: selecciónala en Ajustes › Modelos.";
 "Browse Hugging Face…" = "Explorar Hugging Face…";
 "Browse Models…" = "Explorar modelos…";
 "Built into macOS · LLMTray's chat only" = "Integrado en macOS · Solo para el Chat de LLMTray";
@@ -380,7 +380,7 @@
 "Couldn't move “%@” to the Trash: %@" = "No se pudo mover «%@» a la Papelera: %@";
 "Couldn't reach ipsupport.us. Your review is kept: try again later." = "No se pudo contactar con ipsupport.us. Tu valoración se ha guardado: inténtalo de nuevo más tarde.";
 "Couldn't reach the server -- please try again later." = "No se pudo conectar con el servidor; inténtalo de nuevo más tarde.";
-"Couldn't read some parts of chats; tries again at %@ (why: Settings › Server › Log)." = "No se pudieron leer algunas partes de los chats; se volverá a intentar a las %@ (por qué: Ajustes › Servidor › Log).";
+"Couldn't read some parts of chats; tries again at %@ (why: Settings › Server › Log)." = "No se pudieron leer algunas partes de los Chats; se volverá a intentar en %@ (motivo: Ajustes › Servidor › Registro).";
 "Couldn't start the voice: %@" = "No se pudo iniciar la voz: %@";
 "Count requests and tokens per model, client and day, and how fast they ran. Kept only on this Mac, never sent anywhere." = "Cuenta las solicitudes y los tokens por modelo, cliente y día, y la velocidad a la que se ejecutaron. Se guarda solo en este Mac; no se envía nunca a ningún sitio.";
 "Countdown" = "Cuenta atrás";
@@ -574,8 +574,8 @@
 "GPU memory limit" = "Límite de memoria GPU";
 "GPU memory the model server leaves alone beside the weights, for activations and macOS. The shares below split what's left after it." = "Memoria GPU que el servidor de modelos deja libre además de los pesos, para activaciones y macOS. Las proporciones siguientes dividen lo que queda.";
 "Gated: accept its license on Hugging Face and save a token in Settings › Models first." = "Restringido: primero acepta su licencia en Hugging Face y guarda un token en Ajustes › Modelos.";
-"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "Restringido: acepta su licencia en su página de Hugging Face y añade un token en Ajustes → Models.";
-"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "Restringido: solicita acceso en su página de Hugging Face (los autores lo revisan) y añade un token en Ajustes → Models.";
+"Gated: accept its license on its Hugging Face page, and add a token in Settings → Models." = "Acceso restringido: acepta su licencia en su página de Hugging Face y añade un token en Ajustes → Modelos.";
+"Gated: request access on its Hugging Face page (the authors review it), and add a token in Settings → Models." = "Acceso restringido: solicita acceso en su página de Hugging Face (sus autores lo revisan) y añade un token en Ajustes → Modelos.";
 "General" = "General";
 "Generate" = "Generar";
 "Generate an image: a lighthouse at dawn, in watercolor" = "Generar una imagen: un faro al amanecer, en acuarela";
@@ -629,7 +629,7 @@
 "How?" = "¿Cómo?";
 "Hugging Face answered HTTP %d for %@." = "Hugging Face respondió HTTP %d para %@.";
 "Hugging Face can't be reached from this network, and %@ has no copy on Kaggle to download instead." = "No se puede acceder a Hugging Face desde esta red, y %@ no tiene ninguna copia en Kaggle para descargarla en su lugar.";
-"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face rechazó %@ (HTTP %d): está restringido, es privado o no existe. Si está restringido, acepta su licencia en huggingface.co/%@ y comprueba el token en Ajustes → Models.";
+"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face rechazó %@ (HTTP %d): tiene acceso restringido o es privado, o no existe. Si tiene acceso restringido, acepta su licencia en huggingface.co/%@ y comprueba el token en Ajustes → Modelos.";
 "Hugging Face stopped answering during the download. %@ has a copy on Kaggle: choose Kaggle first in Settings → Models to take it from there." = "Hugging Face dejó de responder durante la descarga. %@ tiene una copia en Kaggle: elige primero Kaggle en Ajustes → Modelos para descargarla desde allí.";
 "Hugging Face token" = "Token de Hugging Face";
 "Hugging Face, Kaggle if it can't be reached" = "Hugging Face; Kaggle si no se puede acceder";
@@ -681,10 +681,10 @@
 "It had no settings of its own to bring; the ones here were kept." = "No tenía configuración propia para importar; se mantuvo la configuración actual.";
 "It is being set up or updated. Try again once that's done." = "Se está configurando o actualizando. Intenta de nuevo cuando termine.";
 "Items go to the Trash, not deleted. To put them back, use Undo here or in Settings: Finder's Put Back doesn't know their folder." = "Los elementos van a la Papelera, no se borran. Para restaurarlos, usa Deshacer aquí o en Ajustes: Put Back de Finder no conoce su carpeta.";
-"Its Default profile is in Settings › Profiles as “Default (ipsupport.us)”: yours here was changed, so it was kept." = "Su perfil Default está en Ajustes › Profiles como “Default (ipsupport.us)”: el tuyo aquí fue modificado, por eso se conservó.";
+"Its Default profile is in Settings › Profiles as “Default (ipsupport.us)”: yours here was changed, so it was kept." = "Su perfil Default está en Ajustes › Perfiles como «Default (ipsupport.us)»: el de aquí se había cambiado, así que se conservó.";
 "Its chats stay, back among the recents; the project's instructions and files are deleted." = "Sus conversaciones permanecen, de nuevo entre las recientes; las instrucciones y archivos del proyecto se eliminan.";
 "Its memory, in GB." = "Su memoria, en GB.";
-"Its settings came too; a Hugging Face token has to be entered again in Settings › Models." = "También se importó su configuración; hay que volver a introducir el token de Hugging Face en Ajustes › Models.";
+"Its settings came too; a Hugging Face token has to be entered again in Settings › Models." = "Sus ajustes también se importaron; hay que volver a introducir un Token de Hugging Face en Ajustes › Modelos.";
 "Its settings were the same as these already." = "Su configuración ya era la misma que la actual.";
 "Its settings weren't imported: that isn't %@ in ~/Library/Preferences." = "No se importó su configuración: %@ no está en ~/Library/Preferences.";
 "KGAT_… / username:key" = "KGAT_… / username:key";
@@ -874,7 +874,7 @@
 "No chat model yet." = "Todavía no hay un modelo de chat.";
 "No chats found" = "No se encontraron chats";
 "No details for this answer." = "No hay detalles para esta respuesta.";
-"No embedding model: files are searched by their words. Download it in Settings > Files for search by meaning." = "Sin modelo de embeddings: los archivos se buscan por sus palabras. Descárgalo en Ajustes > Files para buscar por significado.";
+"No embedding model: files are searched by their words. Download it in Settings > Files for search by meaning." = "No hay Modelo de embeddings: en los archivos se busca por sus palabras. Descárgalo en Ajustes > Archivos para buscar por significado.";
 "No files found in %@ on Kaggle." = "No se encontraron archivos en %@ en Kaggle.";
 "No files yet" = "Aún no hay archivos";
 "No folder changes yet." = "Aún no hay cambios en carpetas.";
@@ -1237,7 +1237,7 @@
 "Show tool calls" = "Mostrar llamadas a herramientas";
 "Shows Pause, Stop and the project's files" = "Muestra Pausar, Detener y los archivos del proyecto";
 "Shows the chat window" = "Muestra la ventana de chat";
-"Shows the model's thinking (the collapsible “Thought process” block) above its answer." = "Muestra el razonamiento del modelo (el bloque plegable «Thought process») encima de su respuesta.";
+"Shows the model's thinking (the collapsible “Thought process” block) above its answer." = "Muestra el razonamiento del modelo (el bloque desplegable «Razonamiento») encima de su respuesta.";
 "Sign In" = "Iniciar sesión";
 "Sign Out" = "Cerrar sesión";
 "Signed in at %@" = "Sesión iniciada a las %@";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "El modelo que los lee";
 "The model's license, from its card." = "La licencia del modelo, según su card.";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "El modelo, su tokenizador de voz y el diccionario de acentos del ruso: %@ en la Carpeta de modelos. Chatterbox (Resemble AI) y ruaccent tienen licencia MIT; el tokenizador de voz, de CosyVoice2, es Apache-2.0.";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "La carpeta Models no está disponible: ¿está conectado su disco? Selecciónela de nuevo en Ajustes → Models.";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "La Carpeta de modelos no está disponible; ¿está conectado su disco? Vuelve a elegirla en Ajustes → Modelos.";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "Máximo que puede ocupar la caché de prompts anteriores (el tamaño de Caché de prompts del perfil también es un límite). Más hace que chats largos y agentes vayan más rápido; demasiado no deja espacio para el prompt que se está leyendo.";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "Lo máximo que ocupan las notas en el prompt de un Chat. Primero van las notas fijadas y tus preferencias indicadas; después, el resto según lo recientes que sean.";
 "The music draft above is open: Generate or Skip it to keep chatting." = "El borrador de música anterior está abierto: selecciona Generar u Omitir para seguir chateando.";
@@ -1576,7 +1576,7 @@
 "Used by image generation, music and voice, which download them. They're kept in the models folder too, under their Hugging Face names." = "Los usan la Generación de imágenes, la música y la voz, que los descargan. También se conservan en la carpeta de modelos, con sus nombres de Hugging Face.";
 "Uses the internet" = "Usa Internet";
 "Verbose server logging" = "Registro detallado del servidor";
-"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "El registro detallado del servidor estaba activado, por lo que el registro contiene tus chats: no se adjunta. Para incluirlo, desactiva el registro detallado en Ajustes › Server, reinicia el servidor y reproduce el problema.";
+"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "«Registro detallado del servidor» estaba activado, así que el registro contiene tus Chats: no se adjunta. Para incluirlo, desactiva «Registro detallado del servidor» en Ajustes › Servidor, reinicia el servidor y reproduce el problema.";
 "Version" = "Versión";
 "Version %@" = "Versión %@";
 "View model card" = "Ver la ficha del modelo";

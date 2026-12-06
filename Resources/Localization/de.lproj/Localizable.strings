@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta: Vorabversionen mit Funktionen, die noch getestet werden, und Laufzeitupdates aus dem Beta-Branch von mlx-lm. Ein Wechsel zurück zu Stable stuft eine installierte Beta nicht herunter; sie wird durch das nächste stabile Release ersetzt.";
 "Beta: pre-release builds with features still being tested." = "Beta: Vorabversionen mit noch getesteten Funktionen.";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "Größer als empfohlen: bessere Antworten, aber langsamer und mit weniger freiem Arbeitsspeicher für andere Apps.";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Übernimmt Chats, Projekte, Profile, die Image-, Music-, Voice- und Embedding-Modelle sowie die Einstellungen der Version von ipsupport.us (zuerst dort beenden). Lokale Chats und Modelle bleiben erhalten; dessen Einstellungen ersetzen diese. Die Modelle belegen keinen zusätzlichen Speicherplatz. Chat-Modelle bleiben in Ihrem Models-Ordner: wählen Sie ihn in Einstellungen › Models.";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "Übernimmt die Chats, Projekte, Profile, die Modelle für Bilder, Musik, Stimme und Embeddings sowie die Einstellungen der Version von ipsupport.us (beende sie zuerst). Die Chats und Modelle hier bleiben erhalten; ihre Einstellungen ersetzen die bisherigen. Die Modelle belegen keinen zusätzlichen Speicherplatz. Chat-Modelle bleiben in deinem Modellordner: Wähle ihn in „Einstellungen“ > „Modelle“ aus.";
 "Browse Hugging Face…" = "Hugging Face durchsuchen …";
 "Browse Models…" = "Modelle durchsuchen…";
 "Built into macOS · LLMTray's chat only" = "In macOS integriert · nur für den Chat von LLMTray";
@@ -380,7 +380,7 @@
 "Couldn't move “%@” to the Trash: %@" = "Konnte „%@“ nicht in den Papierkorb verschieben: %@";
 "Couldn't reach ipsupport.us. Your review is kept: try again later." = "ipsupport.us konnte nicht erreicht werden. Ihre Bewertung wird zwischengespeichert: Bitte später erneut versuchen.";
 "Couldn't reach the server -- please try again later." = "Server nicht erreichbar – bitte versuche es später noch einmal.";
-"Couldn't read some parts of chats; tries again at %@ (why: Settings › Server › Log)." = "Einige Teile von Chats konnten nicht gelesen werden; versucht es um %@ erneut (Grund: Einstellungen › Server › Log).";
+"Couldn't read some parts of chats; tries again at %@ (why: Settings › Server › Log)." = "Einige Teile von Chats konnten nicht gelesen werden; neuer Versuch um %@ (Grund: „Einstellungen“ > „Server“ > „Protokoll“).";
 "Couldn't start the voice: %@" = "Die Stimme konnte nicht gestartet werden: %@";
 "Count requests and tokens per model, client and day, and how fast they ran. Kept only on this Mac, never sent anywhere." = "Zählt Anfragen und Token pro Modell, Client und Tag sowie ihre Ausführungsgeschwindigkeit. Wird nur auf diesem Mac behalten und niemals irgendwohin gesendet.";
 "Countdown" = "Countdown";
@@ -684,7 +684,7 @@
 "Its Default profile is in Settings › Profiles as “Default (ipsupport.us)”: yours here was changed, so it was kept." = "Das Default‑Profil befindet sich in Einstellungen › Profile als „Default (ipsupport.us)“: Ihres hier wurde geändert und deshalb behalten.";
 "Its chats stay, back among the recents; the project's instructions and files are deleted." = "Die Chats bleiben erhalten und erscheinen wieder unter den Kürzlichen; die Projekt‑Anweisungen und Dateien werden gelöscht.";
 "Its memory, in GB." = "Arbeitsspeicher in GB.";
-"Its settings came too; a Hugging Face token has to be entered again in Settings › Models." = "Dessen Einstellungen wurden ebenfalls übernommen; ein Hugging Face-Token muss in Einstellungen › Models erneut eingegeben werden.";
+"Its settings came too; a Hugging Face token has to be entered again in Settings › Models." = "Ihre Einstellungen wurden ebenfalls übernommen; ein Hugging Face‑Token muss in „Einstellungen“ > „Modelle“ erneut eingegeben werden.";
 "Its settings were the same as these already." = "Dessen Einstellungen waren bereits identisch mit diesen.";
 "Its settings weren't imported: that isn't %@ in ~/Library/Preferences." = "Dessen Einstellungen wurden nicht importiert: das ist nicht %@ in ~/Library/Preferences.";
 "KGAT_… / username:key" = "KGAT_… / username:key";
@@ -951,7 +951,7 @@
 "Only for gated or private Kaggle models: accept the model's terms on its Kaggle page, then paste an API token (or username:key from kaggle.json) here. Public models, LLMTray's own among them, need none. Kept in your Keychain, sent only to kaggle.com." = "Nur für eingeschränkte oder private Kaggle-Modelle: Akzeptiere die Bedingungen des Modells auf seiner Kaggle-Seite und füge dann hier ein API-Token ein (oder username:key aus kaggle.json). Öffentliche Modelle, darunter auch LLMTrays eigene, benötigen keines. Wird in deinem Schlüsselbund aufbewahrt und nur an kaggle.com gesendet.";
 "Only if you want: chats get it first, it never expires, and learning never changes it. It stays on this computer." = "Nur wenn Sie möchten: Chats erhalten es zuerst, es läuft nie ab, und Lernen ändert es nie. Es bleibt auf diesem Computer.";
 "Only in the packaged app (not when run from a build folder)." = "Nur in der gepackten App (nicht beim Start aus einem Build‑Ordner).";
-"Only the tab's title and address: for its text, turn on View › Developer › Allow JavaScript from Apple Events in %@." = "Nur Titel und Adresse des Tabs: Aktiviere für seinen Text in %@ „Darstellung“ › „Entwickler“ › „Allow JavaScript from Apple Events“.";
+"Only the tab's title and address: for its text, turn on View › Developer › Allow JavaScript from Apple Events in %@." = "Nur der Titel und die Adresse des Tabs: Für seinen Text aktiviere in %@ „Darstellung“ > „Entwickler“ > „JavaScript von Apple-Ereignissen erlauben“.";
 "Only this Mac can connect now (local network access is off), so no client is asked for the key." = "Derzeit kann sich nur „Dieser Mac“ verbinden (der Zugriff auf das lokale Netzwerk ist aus), daher wird kein Client nach dem Schlüssel gefragt.";
 "Only this Mac can use the server" = "Nur dieser Mac kann den Server nutzen";
 "Only turbo has this knob: sft has no song planner to vary." = "Diesen Regler hat nur turbo: sft hat keinen Song‑Planer zur Variation.";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "Das Modell, das sie liest";
 "The model's license, from its card." = "Die Lizenz des Modells, von dessen Modell‑Card.";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "Das Modell, sein Sprach-Tokenizer und das russische Betonungswörterbuch: %@ im Modellordner. Chatterbox (Resemble AI) und ruaccent sind unter MIT lizenziert; der Sprach-Tokenizer aus CosyVoice2 unter Apache-2.0.";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "Der Models-Ordner ist nicht verfügbar — ist die Festplatte verbunden? Wähle ihn erneut in Einstellungen → Models.";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "Der Modellordner ist nicht verfügbar – ist sein Datenträger verbunden? Wähle ihn erneut in „Einstellungen“ > „Modelle“ aus.";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "Maximaler Platz, den der Cache früherer Prompts einnehmen darf (die Prompt‑Cache‑Größe des Profils ist ebenfalls eine Obergrenze). Mehr beschleunigt lange Chats und Agenten; zu viel lässt keinen Platz fürs aktuelle Einlesen des Prompts.";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "Der maximale Platz, den Notizen im Prompt eines Chats einnehmen. Angeheftete Notizen und Ihre angegebenen Präferenzen kommen zuerst, dann der Rest nach Aktualität.";
 "The music draft above is open: Generate or Skip it to keep chatting." = "Der Musikentwurf oben ist geöffnet: Generieren oder überspringen Sie ihn, um weiter zu chatten.";

@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta：预发布版本，包含仍在测试的功能，并使用来自 mlx-lm 的 Beta 分支的运行时更新。切换回 Stable 不会降级已安装的 Beta；下一个 Stable 版本会替换它。";
 "Beta: pre-release builds with features still being tested." = "Beta：预发布版本，功能仍在测试中。";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "比推荐的更大：回答更好，但更慢，会占用更多内存，留给其他应用的内存更少。";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "从 ipsupport.us 的版本导入对话、项目、配置文件、图像、音乐、语音与向量（embedding）模型以及设置（请先退出该版本）。此处的对话与模型将保留；其设置会替换为此处设置。模型不会占用额外磁盘空间。聊天模型保存在你的模型文件夹：在“设置 › Models”中选择。";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "导入来自 ipsupport.us 的版本中的对话、项目、配置、图像/音乐/语音/嵌入模型以及设置（请先退出该版本）。此处的对话和模型会保留；它的设置会替换这里的设置。模型不会额外占用磁盘空间。聊天模型会保留在你的模型文件夹中：请在“设置”›“模型”中选择。";
 "Browse Hugging Face…" = "浏览 Hugging Face…";
 "Browse Models…" = "浏览模型…";
 "Built into macOS · LLMTray's chat only" = "macOS 内建 · 仅限 LLMTray 的聊天";
@@ -951,7 +951,7 @@
 "Only for gated or private Kaggle models: accept the model's terms on its Kaggle page, then paste an API token (or username:key from kaggle.json) here. Public models, LLMTray's own among them, need none. Kept in your Keychain, sent only to kaggle.com." = "仅用于受限或私有的 Kaggle 模型：请先在模型的 Kaggle 页面上接受条款，然后将 API token（或 kaggle.json 中的 username:key）粘贴到这里。公开模型（包括 LLMTray 自有模型）不需要。会保存在你的钥匙串中，且仅发送到 kaggle.com。";
 "Only if you want: chats get it first, it never expires, and learning never changes it. It stays on this computer." = "仅在你需要时填写：聊天会优先获取这些内容，它永不过期，且学习永远不会更改它。它会留在这台电脑上。";
 "Only in the packaged app (not when run from a build folder)." = "仅适用于打包应用（在构建文件夹运行时不适用）。";
-"Only the tab's title and address: for its text, turn on View › Developer › Allow JavaScript from Apple Events in %@." = "只能获取标签页的标题和地址：如需获取其文本，请在 %@ 中开启“显示”›“开发”›“Allow JavaScript from Apple Events”。";
+"Only the tab's title and address: for its text, turn on View › Developer › Allow JavaScript from Apple Events in %@." = "只能获取标签页的标题和地址；若要获取其文本，请在 %@ 中开启“视图”›“开发”›“允许来自 Apple Events 的 JavaScript”。";
 "Only this Mac can connect now (local network access is off), so no client is asked for the key." = "现在只有这台 Mac 可以连接（局域网访问已关闭），因此不会向任何客户端要求提供密钥。";
 "Only this Mac can use the server" = "仅此 Mac 可使用服务器";
 "Only turbo has this knob: sft has no song planner to vary." = "仅 turbo 有此旋钮：sft 无歌曲规划器以供变化。";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "读取这些消息的模型";
 "The model's license, from its card." = "来自模型卡的许可。";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "模型、其语音 tokenizer 以及俄语重音词典：位于模型文件夹中的 %@。Chatterbox（Resemble AI）和 ruaccent 采用 MIT 许可；来自 CosyVoice2 的语音 tokenizer 采用 Apache-2.0 许可。";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "models 文件夹不可用——其磁盘已连接吗？请在 设置 → Models 中重新选择。";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "模型文件夹不可用——它所在的磁盘已连接吗？请在“设置”›“模型”中重新选择。";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "先前提示缓存最多可占用的空间（配置文件中的提示缓存大小同样是上限）。更多缓存可加速长对话与代理；但过多会挤占正在读取的提示空间。";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "笔记在聊天提示中最多占用的空间。已固定的笔记和你声明的偏好会优先发送，其余按最近程度排序。";
 "The music draft above is open: Generate or Skip it to keep chatting." = "上方的音乐草稿仍处于打开状态：请生成或跳过它以继续聊天。";
@@ -1576,7 +1576,7 @@
 "Used by image generation, music and voice, which download them. They're kept in the models folder too, under their Hugging Face names." = "供图像生成、音乐和语音使用，并由它们下载。它们也会保留在模型文件夹中，名称使用各自在 Hugging Face 上的名称。";
 "Uses the internet" = "使用互联网";
 "Verbose server logging" = "详细服务器日志";
-"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "启用了详细服务器日志，因此日志中包含你的聊天记录：不会附加日志。若要包含，请在“设置 › Server”中关闭详细日志，重启服务器并重现问题。";
+"Verbose server logging was on, so the log holds your chats: it isn't attached. To include it, turn verbose logging off in Settings › Server, restart the server and reproduce the problem." = "由于已开启“详细服务器日志”，日志中包含你的聊天内容，因此未附上。若要附上它，请在“设置”›“服务器”中关闭详细服务器日志，重启服务器并重现问题。";
 "Version" = "版本";
 "Version %@" = "版本 %@";
 "View model card" = "查看模型卡片";

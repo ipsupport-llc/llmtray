@@ -32,7 +32,7 @@
 "%@ didn't download: %@" = "%@를 다운로드하지 못함: %@";
 "%@ from cache" = "캐시에서 %@";
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@는 사용할 수 없는 폴더로 가는 링크입니다: 해당 디스크를 연결하거나 링크를 제거하세요.";
-"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@은(는) 접근 제한됨: huggingface.co/%@에서 사용권에 동의한 뒤 설정 → Models에 Hugging Face 토큰을 추가하세요.";
+"%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@은(는) gated 모델입니다. huggingface.co/%@에서 라이선스에 동의한 다음, 설정 → 모델에서 Hugging Face 토큰을 추가하세요.";
 "%@ is on in this chat: you'll be asked before each call." = "이 채팅에서 %@이(가) 켜져 있습니다. 각 호출 전에 확인을 요청합니다.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@은(는) LLMTray의 링크가 아니므로 그대로 두었습니다.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@이(가) 아직 다운로드되지 않았습니다 — 설정에서 이미지 생성을 다시 활성화하세요.";
@@ -255,7 +255,7 @@
 "Beta: pre-release builds with features still being tested, and runtime updates from mlx-lm's beta branch. Switching back to Stable doesn't downgrade an installed beta; the next stable release replaces it." = "Beta: 아직 테스트 중인 기능이 포함된 사전 출시 빌드와 mlx-lm의 beta 브랜치 런타임 업데이트를 사용합니다. Stable로 다시 전환해도 설치된 beta는 다운그레이드되지 않으며, 다음 Stable 릴리스가 이를 대체합니다.";
 "Beta: pre-release builds with features still being tested." = "Beta: 아직 테스트 중인 기능을 포함한 사전 릴리스 빌드입니다.";
 "Bigger than the recommended one: better answers, but slower, with less memory left for other apps." = "권장값보다 큼: 더 나은 응답을 제공하지만 느리고 다른 앱에 남는 메모리가 적습니다.";
-"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "ipsupport.us 버전의 채팅, 프로젝트, 프로필, 이미지·음악·음성·임베딩 모델과 설정을 가져옵니다(먼저 해당 앱을 종료하세요). 여기의 채팅과 모델은 유지되며, 가져온 설정이 이를 대체합니다. 모델은 추가 디스크 공간을 차지하지 않습니다. 채팅 모델은 모델 폴더에 남아 있습니다: Settings › Models에서 선택하세요.";
+"Brings over the chats, projects, profiles, the image, music, voice and embedding models and the settings of the version from ipsupport.us (quit it first). Chats and models here stay; its settings replace these. The models take no extra disk space. Chat models stay in your models folder: choose it in Settings › Models." = "ipsupport.us 버전의 대화, 프로젝트, 프로필, 이미지·음악·음성·임베딩 모델과 설정을 가져옵니다(먼저 종료). 여기의 대화와 모델은 그대로 유지되고, 설정은 그 버전의 설정으로 대체됩니다. 모델은 디스크 공간을 추가로 차지하지 않습니다. 채팅 모델은 사용자의 모델 폴더에 그대로 유지됩니다. 설정 › 모델에서 선택하세요.";
 "Browse Hugging Face…" = "Hugging Face 둘러보기…";
 "Browse Models…" = "모델 찾아보기…";
 "Built into macOS · LLMTray's chat only" = "macOS에 내장됨 · LLMTray의 채팅 전용";
@@ -629,7 +629,7 @@
 "How?" = "방법?";
 "Hugging Face answered HTTP %d for %@." = "Hugging Face가 %2$@에 대해 HTTP %1$d를 응답했습니다.";
 "Hugging Face can't be reached from this network, and %@ has no copy on Kaggle to download instead." = "이 네트워크에서는 Hugging Face에 연결할 수 없으며, %@의 Kaggle 사본도 없어 대신 다운로드할 수 없습니다.";
-"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face가 %@을(를) 거부했습니다(HTTP %d): 접근 제한이 있거나 비공개이거나 존재하지 않습니다. 접근 제한이 있는 경우 huggingface.co/%@에서 사용권에 동의하고 설정 → Models의 토큰을 확인하세요.";
+"Hugging Face refused %@ (HTTP %d): it's gated or private, or doesn't exist. If it's gated, accept its license on huggingface.co/%@ and check the token in Settings → Models." = "Hugging Face에서 %@을(를) 거부했습니다(HTTP %d). gated 또는 비공개이거나, 존재하지 않을 수 있습니다. gated 모델이라면 huggingface.co/%@에서 라이선스에 동의하고 설정 → 모델의 토큰을 확인하세요.";
 "Hugging Face stopped answering during the download. %@ has a copy on Kaggle: choose Kaggle first in Settings → Models to take it from there." = "다운로드 중에 Hugging Face의 응답이 중단되었습니다. %@에는 Kaggle 사본이 있으므로, 설정 → 모델에서 ‘Kaggle 우선’을 선택해 그곳에서 다운로드하세요.";
 "Hugging Face token" = "Hugging Face 토큰";
 "Hugging Face, Kaggle if it can't be reached" = "Hugging Face, 연결할 수 없으면 Kaggle";
@@ -723,7 +723,7 @@
 "LLMTray restarts now to load them." = "LLMTray를 재시작하여 해당 항목을 불러옵니다.";
 "LLMTray status, indexing project files" = "LLMTray 상태, 프로젝트 파일 인덱스 중";
 "LLMTray — Chat" = "LLMTray — 채팅";
-"LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them." = "LLMTray 자체 모델은 동일한 파일로 된 Kaggle 사본이 있습니다. Hugging Face에 연결할 수 없을 때(차단하는 네트워크 등)에는 Kaggle에서 가져오며, “Kaggle first”를 선택하면 항상 그곳에서 가져옵니다. 다른 모델은 찾은 곳에서 가져옵니다.";
+"LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them." = "LLMTray 전용 모델은 동일한 파일의 사본이 Kaggle에도 있습니다. Hugging Face에 연결할 수 없을 때(차단된 네트워크 등)에는 Kaggle에서 가져오며, “Kaggle 우선”을 사용하면 항상 그곳에서 가져옵니다. 다른 모델은 찾은 곳에서 가져옵니다.";
 "LLMTray's version." = "LLMTray 버전.";
 "Language" = "언어";
 "Larger than this Mac's RAM -- unlikely to load" = "이 Mac의 RAM보다 큽니다 — 로드될 가능성이 낮습니다";
@@ -1334,7 +1334,7 @@
 "The + menu can show the model a window or the whole screen -- you pick it in the system's picker, and one picture is taken, nothing more -- or the page open in your browser (its title, address and text; macOS asks once per browser). A model that can't see images gets the text, read on this Mac." = "+ 메뉴에서 모델에 윈도우나 전체 화면을 보여줄 수 있습니다. 시스템 선택기에서 선택하면 사진 한 장만 찍고 그 외에는 아무것도 하지 않습니다. 또는 브라우저에 열린 페이지를 보여줄 수 있습니다(제목, 주소 및 텍스트이며, 브라우저마다 macOS가 한 번 물어봅니다). 이미지를 볼 수 없는 모델에는 이 Mac에서 읽은 텍스트가 전달됩니다.";
 "The + menu can show the model a window or the whole screen: you pick it in the system's picker, and one picture is taken, nothing more. A model that can't see images gets the text in it, read on this Mac." = "+ 메뉴에서 모델에 윈도우나 전체 화면을 보여줄 수 있습니다. 시스템 선택기에서 선택하면 사진 한 장만 찍고 그 외에는 아무것도 하지 않습니다. 이미지를 볼 수 없는 모델에는 그 안의 텍스트가 이 Mac에서 읽혀 전달됩니다.";
 "The App Store couldn't confirm the purchase." = "App Store가 구매를 확인할 수 없습니다.";
-"The App Store version of LLMTray is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "App Store 버전의 LLMTray가 열려 있습니다. 먼저 종료하세요(메뉴 막대 아이콘 › Quit), 그런 다음 이 앱을 다시 여세요: 두 앱이 같은 포트를 사용하고 모델을 두 번 로드합니다.";
+"The App Store version of LLMTray is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "App Store 버전의 LLMTray가 열려 있습니다. 먼저 종료한 다음(메뉴 막대 아이콘 › 종료), 이 버전을 다시 여세요. 두 버전이 같은 포트를 사용하고 모델을 두 번 로드하게 됩니다.";
 "The JSON a server's README gives, with \"mcpServers\". Each server is added switched off, to review before it runs." = "\"mcpServers\"가 포함된 서버 README의 JSON입니다. 각 서버는 꺼진 상태로 추가되며, 실행 전에 리뷰할 수 있습니다.";
 "The Keychain refused to remove the token." = "키체인이 토큰 삭제를 거부했습니다.";
 "The Keychain refused to save the token." = "키체인이 토큰 저장을 거부했습니다.";
@@ -1405,7 +1405,7 @@
 "The model that reads them" = "읽는 데 사용하는 모델";
 "The model's license, from its card." = "모델 카드에 기재된 사용권입니다.";
 "The model, its speech tokenizer and the Russian stress dictionary: %@ in the models folder. Chatterbox (Resemble AI) and ruaccent are MIT-licensed; the speech tokenizer, from CosyVoice2, is Apache-2.0." = "모델, 해당 음성 토크나이저, 러시아어 강세 사전: 모델 폴더의 %@. Chatterbox(Resemble AI)와 ruaccent는 MIT 라이선스이며, CosyVoice2의 음성 토크나이저는 Apache-2.0입니다.";
-"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "models 폴더를 사용할 수 없습니다 — 해당 디스크가 연결되어 있나요? 설정 → Models에서 다시 선택하세요.";
+"The models folder isn't available -- is its disk connected? Choose it again in Settings → Models." = "모델 폴더를 사용할 수 없습니다. 해당 디스크가 연결되어 있나요? 설정 → 모델에서 다시 선택하세요.";
 "The most the cache of earlier prompts may take (the profile's Prompt cache size is also a cap). More makes long chats and agents faster; too much leaves no room for the prompt being read." = "이전 프롬프트 캐시가 차지할 수 있는 최대치입니다(프로필의 Prompt cache 크기도 상한입니다). 값을 늘리면 긴 대화와 에이전트가 빨라지지만 지나치면 현재 읽는 프롬프트에 공간이 남지 않습니다.";
 "The most the notes take in a chat's prompt. Pinned notes and your stated preferences go first, then the rest by how recent they are." = "채팅 프롬프트에서 메모가 차지할 수 있는 최대량입니다. 고정됨 메모와 사용자가 명시한 선호 사항이 먼저 들어가고, 나머지는 최신순으로 들어갑니다.";
 "The music draft above is open: Generate or Skip it to keep chatting." = "위의 음악 초안이 열려 있습니다. 채팅을 계속하려면 생성하거나 건너뛰십시오.";
@@ -1446,7 +1446,7 @@
 "The speech recognizer stopped: %@" = "음성 인식기가 중지됨: %@";
 "The suggestions for this Mac are already here. Browse Hugging Face for another model." = "이 Mac에 대한 제안은 이미 여기에 있습니다. 다른 모델은 Hugging Face에서 찾아보세요.";
 "The tips aren't available right now." = "지금은 팁을 받을 수 없습니다.";
-"The version of LLMTray from ipsupport.us is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "ipsupport.us 버전의 LLMTray가 열려 있습니다. 먼저 종료하세요(메뉴 막대 아이콘 › Quit), 그런 다음 이 앱을 다시 여세요: 두 앱이 같은 포트를 사용하고 모델을 두 번 로드합니다.";
+"The version of LLMTray from ipsupport.us is open. Quit it first (its menu bar icon › Quit), then open this one again: the two would use the same port and load models twice." = "ipsupport.us 버전의 LLMTray가 열려 있습니다. 먼저 종료한 다음(메뉴 막대 아이콘 › 종료), 이 버전을 다시 여세요. 두 버전이 같은 포트를 사용하고 모델을 두 번 로드하게 됩니다.";
 "The voice couldn't open the audio output." = "음성이 오디오 출력을 열 수 없습니다.";
 "The voice couldn't open the audio output: %@" = "음성이 오디오 출력을 열 수 없습니다: %@";
 "The voice failed: %@" = "음성에 실패했습니다: %@";
