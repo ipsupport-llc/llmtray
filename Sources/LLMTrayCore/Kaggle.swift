@@ -213,6 +213,7 @@ public enum Kaggle {
             ("roman220220/chatterbox-multilingual-v3-mlx-8bit", "chatterbox-multilingual-v3-ipsupport", "mlx-8bit"),
             ("roman220220/Dory1.0-4B-gptq-mlx-jang", "dory-1-0-4b-ipsupport", "mlx-gptq-jang"),
             ("roman220220/Nemotron-3.5-Bolt-E4B-gptq-mlx-jang", "nemotron-3-5-bolt-e4b-ipsupport", "mlx-gptq-jang"),
+            ("roman220220/Qwen4-35B-A3B-gptq-mlx-jang", "qwen4-35b-a3b-ipsupport", "mlx-gptq-jang"),
         ]
 
         /// The third-party models LLMTray's own features download (voice
