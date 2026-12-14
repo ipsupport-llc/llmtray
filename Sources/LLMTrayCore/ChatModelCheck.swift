@@ -62,16 +62,30 @@ public enum ChatModelCheck {
         guard !name.hasPrefix("."), !org.lastPathComponent.hasPrefix("."), !MediaModelLocation.isPartial(name),
               org.deletingLastPathComponent().path == URL(fileURLWithPath: root).standardizedFileURL.path,
               isRealFolder(org.path, fm), isRealFolder(url.path, fm),
-              fm.fileExists(atPath: url.path + "/" + ModelFolder.completionMarkerName),
-              !fm.fileExists(atPath: url.path + "/config.json"),
+              // The marker the browser writes: a file, not a link or folder.
+              type(url.path + "/" + ModelFolder.completionMarkerName, fm) == .typeRegular,
+              // Any config.json, even a link to a disk that isn't there.
+              type(url.path + "/config.json", fm) == nil,
               !MediaModelLocation.isOneOf(skip, path: url.path, root: root) else { return false }
-        let real = url.resolvingSymlinksInPath().path
-        return !skipPaths.contains { URL(fileURLWithPath: $0).resolvingSymlinksInPath().path == real }
+        // Nor a folder an installed media model is, or is inside of.
+        return !skipPaths.contains { overlaps(url.path, $0) }
+    }
+
+    /// Either path, links resolved, is the other or inside it.
+    public static func overlaps(_ a: String, _ b: String) -> Bool {
+        let x = URL(fileURLWithPath: a).resolvingSymlinksInPath().standardizedFileURL.pathComponents
+        let y = URL(fileURLWithPath: b).resolvingSymlinksInPath().standardizedFileURL.pathComponents
+        let n = min(x.count, y.count)
+        return Array(x.prefix(n)) == Array(y.prefix(n))
+    }
+
+    /// The item's own type (a link is a link), nil when nothing is there.
+    private static func type(_ path: String, _ fm: FileManager) -> FileAttributeType? {
+        (try? fm.attributesOfItem(atPath: path))?[.type] as? FileAttributeType
     }
 
     /// A folder, not a link to one (ModelRemoval refuses those too).
     private static func isRealFolder(_ path: String, _ fm: FileManager) -> Bool {
-        guard let attributes = try? fm.attributesOfItem(atPath: path) else { return false }
-        return attributes[.type] as? FileAttributeType == .typeDirectory
+        type(path, fm) == .typeDirectory
     }
 }

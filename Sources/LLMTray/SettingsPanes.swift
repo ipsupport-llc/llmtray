@@ -525,7 +525,8 @@ struct ModelsPane: View {
     private func removeUnusable(_ path: String) {
         let name = LocalModel(path: path).displayName
         // As for a model: not while the server is busy or has this folder.
-        let inUse = server.loadedModelPath == path || switchPrompter.pending?.target == path
+        // Links resolved: the server may have loaded it by another path.
+        let inUse = [server.loadedModelPath, switchPrompter.pending?.target].contains { $0.map { ChatModelCheck.overlaps($0, path) } ?? false }
         guard OperationAvailability(server: server, benchmark: benchmark).canRemoveModel(isLoaded: inUse) else {
             removeError = String(format: NSLocalizedString("\u{201C}%@\u{201D} wasn't removed: the server is busy or using it. Try again when it's idle.",
                                                            comment: "deleting a model refused at confirmation: name"), name)

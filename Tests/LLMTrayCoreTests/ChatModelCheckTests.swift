@@ -55,6 +55,20 @@ final class ChatModelCheckTests: XCTestCase {
         XCTAssertTrue(ChatModelCheck.isUnusableDownload(flux, root: root, skip: []))
         try Data("{}".utf8).write(to: URL(fileURLWithPath: flux + "/config.json"))
         XCTAssertFalse(ChatModelCheck.isUnusableDownload(flux, root: root, skip: []))
+        // An installed media model links inside the folder.
+        try folder("archive/parts", config: false, marker: true)
+        try fm.createSymbolicLink(atPath: root + "/media/inside", withDestinationPath: root + "/archive/parts/transformer")
+        XCTAssertFalse(ChatModelCheck.isUnusableDownload(root + "/archive/parts", root: root, skip: [], skipPaths: [root + "/media/inside"]))
+        // config.json as a link to a disk that isn't connected.
+        try folder("org/external", config: false, marker: true)
+        try fm.createSymbolicLink(atPath: root + "/org/external/config.json", withDestinationPath: "/Volumes/gone-\(UUID())/config.json")
+        XCTAssertFalse(ChatModelCheck.isUnusableDownload(root + "/org/external", root: root, skip: []))
+        // A marker that is a folder (or a link) isn't the browser's.
+        try folder("org/fake", config: false, marker: false)
+        try fm.createDirectory(atPath: root + "/org/fake/" + ModelFolder.completionMarkerName, withIntermediateDirectories: true)
+        XCTAssertFalse(ChatModelCheck.isUnusableDownload(root + "/org/fake", root: root, skip: []))
+        XCTAssertTrue(ChatModelCheck.overlaps(root + "/archive", root + "/archive/parts/x"))
+        XCTAssertFalse(ChatModelCheck.overlaps(root + "/archive/a", root + "/archive/ab"))
         // Not two levels below the models folder.
         XCTAssertFalse(ChatModelCheck.isUnusableDownload(root + "/archive", root: root, skip: []))
     }
