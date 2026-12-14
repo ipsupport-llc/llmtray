@@ -1,3 +1,4 @@
-- Modèles Qwen4 MoE (texte), comme Qwen4-35B-A3B.
-- Modèles Inkling 2 et Inkling 2 Mini, avec leur réflexion et leurs appels d’outils.
-- L’effort de réflexion utilise désormais les niveaux définis par le modèle de chat de chaque modèle : le niveau le plus élevé et la désactivation fonctionnent sur des modèles comme Qwen3.8.
+- Les modèles Qwen4 comprennent désormais les images.
+- La version de Qwen4-35B-A3B propre à LLMTray utilise sa tête de prédiction multi-jetons (MTP) pour le décodage spéculatif.
+- L'interface est entièrement traduite : environ 110 textes qui s'affichaient en anglais sont désormais dans votre langue, et les noms de sections dans les indications sont corrigés.
+- La recherche de modèles ne propose plus les générateurs d'images et autres modèles que LLMTray ne peut pas exécuter. Ceux déjà téléchargés sont listés dans Réglages › Modèles, où vous pouvez les supprimer.

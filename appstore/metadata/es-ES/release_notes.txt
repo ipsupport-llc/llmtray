@@ -1,3 +1,4 @@
-- Modelos Qwen4 MoE (texto), como Qwen4-35B-A3B.
-- Modelos Inkling 2 e Inkling 2 Mini, con su razonamiento y sus llamadas a herramientas.
-- El esfuerzo de razonamiento usa ahora los niveles que define la plantilla de cada modelo, así que el nivel más alto y «No» funcionan en modelos como Qwen3.8.
+- Los modelos Qwen4 ahora entienden imágenes.
+- La versión propia de Qwen4-35B-A3B de LLMTray usa su cabeza de predicción de varios tokens (MTP) para la decodificación especulativa.
+- La interfaz está traducida por completo: unos 110 textos que aparecían en inglés ahora están en tu idioma, y se han corregido los nombres de secciones en las indicaciones.
+- La búsqueda de modelos ya no ofrece generadores de imágenes ni otros modelos que LLMTray no puede ejecutar. Los ya descargados aparecen en Ajustes › Modelos, donde puedes eliminarlos.

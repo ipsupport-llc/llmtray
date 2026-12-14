@@ -1,3 +1,4 @@
-- Qwen4 MoE modelleri (metin), örneğin Qwen4-35B-A3B.
-- Düşünme ve araç çağrılarıyla Inkling 2 ve Inkling 2 Mini modelleri.
-- Düşünme çabası artık modelin şablonunda tanımlı seviyeleri kullanıyor; böylece en yüksek seviye ve “Kapalı” Qwen3.8 gibi modellerde çalışıyor.
+- Qwen4 modelleri artık görselleri anlıyor.
+- LLMTray'in kendi Qwen4-35B-A3B derlemesi, spekülatif kod çözme için çoklu token tahmin (MTP) başlığını kullanıyor.
+- Arayüz tamamen çevrildi: İngilizce görünen yaklaşık 110 metin artık sizin dilinizde ve ipuçlarındaki bölüm adları düzeltildi.
+- Model araması artık LLMTray'in çalıştıramadığı görsel üreticileri ve diğer modelleri önermiyor. Önceden indirilenler Ayarlar › Modeller'de listeleniyor, oradan kaldırabilirsiniz.
