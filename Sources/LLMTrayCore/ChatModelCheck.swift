@@ -64,8 +64,9 @@ public enum ChatModelCheck {
               isRealFolder(org.path, fm), isRealFolder(url.path, fm),
               // The marker the browser writes: a file, not a link or folder.
               type(url.path + "/" + ModelFolder.completionMarkerName, fm) == .typeRegular,
-              // Any config.json, even a link to a disk that isn't there.
-              type(url.path + "/config.json", fm) == nil,
+              // No config.json at all -- not a link to a disk that isn't
+              // there, nor one an I/O error hides: only "no such file".
+              isMissing(url.path + "/config.json"),
               !MediaModelLocation.isOneOf(skip, path: url.path, root: root) else { return false }
         // Nor a folder an installed media model is, or is inside of.
         return !skipPaths.contains { overlaps(url.path, $0) }
@@ -77,6 +78,12 @@ public enum ChatModelCheck {
         let y = URL(fileURLWithPath: b).resolvingSymlinksInPath().standardizedFileURL.pathComponents
         let n = min(x.count, y.count)
         return Array(x.prefix(n)) == Array(y.prefix(n))
+    }
+
+    /// Nothing at `path`, not even a dangling link: lstat says ENOENT.
+    private static func isMissing(_ path: String) -> Bool {
+        var info = stat()
+        return lstat(path, &info) != 0 && errno == ENOENT
     }
 
     /// The item's own type (a link is a link), nil when nothing is there.
