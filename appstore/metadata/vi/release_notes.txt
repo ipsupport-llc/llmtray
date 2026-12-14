@@ -1,3 +1,4 @@
-- Các mô hình Qwen4 MoE (văn bản), như Qwen4-35B-A3B.
-- Các mô hình Inkling 2 và Inkling 2 Mini, kèm suy luận và gọi công cụ.
-- Mức suy nghĩ giờ dùng các mức do mẫu của mô hình quy định, nên mức cao nhất và “Tắt” hoạt động trên các mô hình như Qwen3.8.
+- Các mô hình Qwen4 giờ đã hiểu hình ảnh.
+- Bản Qwen4-35B-A3B riêng của LLMTray dùng đầu dự đoán nhiều token (MTP) để giải mã suy đoán.
+- Giao diện đã được dịch đầy đủ: khoảng 110 đoạn văn bản từng hiện bằng tiếng Anh nay đã ở ngôn ngữ của bạn, và tên các mục trong phần gợi ý đã được sửa.
+- Tìm kiếm mô hình không còn đề xuất trình tạo ảnh và các mô hình khác mà LLMTray không chạy được. Những mô hình đã tải xuống được liệt kê trong Cài đặt › Mô hình, nơi bạn có thể xóa chúng.

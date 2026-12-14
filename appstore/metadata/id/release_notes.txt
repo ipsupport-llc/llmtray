@@ -1,3 +1,4 @@
-- Model Qwen4 MoE (teks), seperti Qwen4-35B-A3B.
-- Model Inkling 2 dan Inkling 2 Mini, dengan penalaran dan panggilan alatnya.
-- Upaya berpikir kini memakai level yang ditetapkan templat model, sehingga level tertinggi dan “Mati” berfungsi pada model seperti Qwen3.8.
+- Model Qwen4 kini memahami gambar.
+- Build Qwen4-35B-A3B milik LLMTray memakai kepala prediksi multi-token (MTP) untuk decoding spekulatif.
+- Antarmuka kini diterjemahkan sepenuhnya: sekitar 110 teks yang tampil dalam bahasa Inggris kini dalam bahasa Anda, dan nama bagian di petunjuk telah diperbaiki.
+- Pencarian model tidak lagi menawarkan pembuat gambar dan model lain yang tidak bisa dijalankan LLMTray. Yang sudah diunduh tercantum di Pengaturan › Model, tempat Anda bisa menghapusnya.

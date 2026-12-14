@@ -1,3 +1,4 @@
-- Qwen4-MoE-Modelle (Text), etwa Qwen4-35B-A3B.
-- Inkling 2 und Inkling 2 Mini, mit ihrem Gedankengang und ihren Tool-Aufrufen.
-- Der Denkaufwand nutzt jetzt die Stufen, die die Vorlage eines Modells festlegt. Die höchste Stufe und „Aus“ funktionieren daher bei Modellen wie Qwen3.8.
+- Qwen4-Modelle verstehen jetzt Bilder.
+- LLMTrays eigener Build von Qwen4-35B-A3B nutzt seinen Multi-Token-Prediction-Kopf (MTP) für spekulatives Decoding.
+- Die Oberfläche ist vollständig übersetzt: Rund 110 Texte, die auf Englisch erschienen, sind jetzt in deiner Sprache, und Bereichsnamen in Hinweisen sind korrigiert.
+- Die Modellsuche bietet keine Bildgeneratoren und anderen Modelle mehr an, die LLMTray nicht ausführen kann. Bereits geladene stehen unter Einstellungen › Modelle, wo du sie entfernen kannst.

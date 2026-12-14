@@ -1,3 +1,4 @@
-- Qwen4 MoE models (text), such as Qwen4-35B-A3B.
-- Inkling 2 and Inkling 2 Mini models, with their thinking and tool calls.
-- Thinking effort now uses the levels a model's template defines, so the highest level and Off work on models such as Qwen3.8.
+- Qwen4 models now read images.
+- LLMTray's own Qwen4-35B-A3B build uses its multi-token prediction (MTP) head for speculative decoding.
+- The interface is fully translated: about 110 texts that showed in English are now in your language, and section names in hints are corrected.
+- Model search no longer offers image generators and other models LLMTray can't run. Ones already downloaded are listed in Settings › Models, where you can remove them.
