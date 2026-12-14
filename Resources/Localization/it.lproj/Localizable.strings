@@ -35,6 +35,7 @@
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ ha accesso limitato: accetta la licenza su huggingface.co/%@, poi aggiungi un Token Hugging Face in Impostazioni → Modelli.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ è attivo in questa chat: ti verrà chiesto prima di ogni chiamata.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ non è un collegamento di LLMTray, quindi è stato lasciato com'è.";
+"%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ non è un modello per chat che LLMTray può eseguire (non ha config.json). I modelli per immagini, musica e voce provengono dall’elenco di LLMTray in Impostazioni.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ non è ancora scaricato — riattiva la generazione immagini in Impostazioni.";
 "%@ isn't installed yet" = "%@ non è ancora installato";
 "%@ needs your own app: add its Client ID and secret in Configure, add the Redirect URL shown there to your app, then Sign In." = "%@ richiede la tua app: aggiungi il suo ID client e il segreto in Configura, aggiungi alla tua app l’URL di reindirizzamento mostrato lì, poi Accedi.";
@@ -407,6 +408,7 @@
 "Delete Project" = "Elimina progetto";
 "Delete Project…" = "Elimina progetto…";
 "Delete expired notes after %lld days" = "Elimina le note scadute dopo %lld giorni";
+"Delete folder" = "Elimina cartella";
 "Delete model" = "Elimina modello";
 "Delete profile “%@”?" = "Eliminare il profilo “%@”?";
 "Delete this chat?" = "Eliminare questa chat?";
@@ -453,6 +455,7 @@
 "Download the speech recognizer first: Settings > Voice > Voice conversation." = "Scarica prima il riconoscimento vocale: Impostazioni > Voce > Conversazione vocale.";
 "Downloaded" = "Scaricato";
 "Downloaded by an earlier version, on another disk than the models folder: it stays where it is." = "Scaricato da una versione precedente su un disco diverso dalla cartella Models: rimane lì dov'è.";
+"Downloaded from Hugging Face or Kaggle, but not a chat model LLMTray can run (no config.json) -- an image generator, for one. LLMTray's image, music and voice models come from its own list." = "Scaricato da Hugging Face o Kaggle, ma non è un modello per chat che LLMTray può eseguire (manca config.json), per esempio un generatore di immagini. I modelli per immagini, musica e voce di LLMTray provengono dal suo elenco.";
 "Downloading" = "Download in corso";
 "Downloading %@" = "Scaricamento di %@";
 "Downloading %@…" = "Scaricamento di %@…";
@@ -463,6 +466,7 @@
 "Downloading the fast decoder…" = "Download del decoder veloce in corso…";
 "Downloading…" = "Scaricamento…";
 "Downloads" = "Download";
+"Downloads LLMTray can't use" = "Download che LLMTray non può usare";
 "Downloads waiting: %lld" = "Download in attesa: %lld";
 "Drag chats here, or use a chat's menu" = "Trascina le chat qui, oppure usa il menu di una chat";
 "Drag chats or files here, or use a chat's menu" = "Trascina qui chat o file, oppure usa il menu della chat";
@@ -815,6 +819,8 @@
 "More" = "Altro";
 "Move %1$@ to %2$@" = "Sposta %1$@ in %2$@";
 "Move %@ to the Trash" = "Sposta %@ nel Cestino";
+"Move this folder to the Trash?" = "Spostare questa cartella nel Cestino?";
+"Move this folder to the Trash…" = "Sposta questa cartella nel Cestino…";
 "Move this model to the Trash?" = "Spostare questo modello nel Cestino?";
 "Move this model to the Trash…" = "Sposta questo modello nel Cestino…";
 "Move to Project" = "Sposta nel progetto";
@@ -906,6 +912,7 @@
 "None" = "Nessuno";
 "None of these servers can be updated from here (added by hand or from a file)." = "Nessuno di questi server può essere aggiornato da qui (aggiunto manualmente o da un file).";
 "None yet. Grants for one chat or one request aren't listed here: they end with it." = "Ancora nulla. Le autorizzazioni per una singola chat o richiesta non sono elencate qui: terminano con essa.";
+"Not a chat model -- safe to remove" = "Non è un modello per chat — può essere rimosso in sicurezza";
 "Not enough disk space: the voice needs %1$@, %2$@ is free." = "Spazio su disco insufficiente: la voce richiede %1$@, %2$@ disponibili.";
 "Not enough free disk space for this model." = "Spazio su disco insufficiente per questo modello.";
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Spazio su disco insufficiente: %@ richiede circa %@, sono liberi %@.";
@@ -1767,6 +1774,7 @@
 "×%lld" = "×%lld";
 "“%1$@” couldn't be removed: %2$@" = "«%1$@» non è stato possibile rimuoverlo: %2$@";
 "“%1$@”: the pin couldn't be changed: %2$@" = "“%1$@”: impossibile modificare l'appunto: %2$@";
+"“%@” (%@) goes to the Trash, where you can still restore it." = "“%@” (%@) viene spostato nel Cestino, da cui puoi ancora ripristinarlo.";
 "“%@” (%@) goes to the Trash, where you can still restore it. %@ needs it: download it again in Settings to use it." = "“%@” (%@) viene spostato nel Cestino, dove puoi ancora ripristinarlo. %@ ne ha bisogno: scaricalo di nuovo in Impostazioni per usarlo.";
 "“%@” (%@) goes to the Trash, where you can still restore it. Its alias and profile choice are forgotten." = "“%@” (%@) viene spostato nel Cestino, da dove puoi ancora ripristinarlo. Il suo alias e la scelta del profilo verranno dimenticati.";
 "“%@” and its index are deleted from the project. The file you added it from isn't touched." = "«%@» e il suo indice sono stati eliminati dal progetto. Il file da cui lo hai aggiunto non viene modificato.";

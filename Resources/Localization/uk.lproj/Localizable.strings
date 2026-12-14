@@ -35,6 +35,7 @@
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "Доступ до %@ обмежено: прийміть ліцензію на huggingface.co/%@, а потім додайте токен Hugging Face у розділі «Налаштування › Моделі».";
 "%@ is on in this chat: you'll be asked before each call." = "%@ увімкнено в цьому чаті: перед кожним викликом у вас питатимуть підтвердження.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ не є посиланням LLMTray, тож його залишили без змін.";
+"%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ — не модель для чату, яку може запускати LLMTray (у неї немає config.json). Моделі зображень, музики й голосу беруться з власного списку LLMTray у Налаштуваннях.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ ще не завантажено — знову ввімкніть генерацію зображень у Налаштуваннях.";
 "%@ isn't installed yet" = "%@ ще не встановлено";
 "%@ needs your own app: add its Client ID and secret in Configure, add the Redirect URL shown there to your app, then Sign In." = "Для %@ потрібен ваш власний застосунок: додайте його ID клієнта й секрет у «Налаштувати», додайте показаний там URL переспрямування до свого застосунку, а потім натисніть «Увійти».";
@@ -407,6 +408,7 @@
 "Delete Project" = "Видалити проєкт";
 "Delete Project…" = "Видалити проєкт…";
 "Delete expired notes after %lld days" = "Видалити нотатки, що сплили, через %lld дн.";
+"Delete folder" = "Видалити теку";
 "Delete model" = "Видалити модель";
 "Delete profile “%@”?" = "Видалити профіль «%@»?";
 "Delete this chat?" = "Видалити цей чат?";
@@ -453,6 +455,7 @@
 "Download the speech recognizer first: Settings > Voice > Voice conversation." = "Спершу завантажте розпізнавач мовлення: Налаштування > Голос > Голосова розмова.";
 "Downloaded" = "Завантажено";
 "Downloaded by an earlier version, on another disk than the models folder: it stays where it is." = "Завантажено попередньою версією на іншому диску, не в папці models: файл залишиться на місці.";
+"Downloaded from Hugging Face or Kaggle, but not a chat model LLMTray can run (no config.json) -- an image generator, for one. LLMTray's image, music and voice models come from its own list." = "Завантажено з Hugging Face або Kaggle, але це не модель для чату, яку може запускати LLMTray (немає config.json) — наприклад, генератор зображень. Моделі зображень, музики й голосу LLMTray бере зі свого власного списку.";
 "Downloading" = "Завантаження";
 "Downloading %@" = "Завантажується %@";
 "Downloading %@…" = "Завантаження %@…";
@@ -463,6 +466,7 @@
 "Downloading the fast decoder…" = "Завантаження швидкого декодера…";
 "Downloading…" = "Завантаження…";
 "Downloads" = "Завантаження";
+"Downloads LLMTray can't use" = "Завантаження, які LLMTray не може використовувати";
 "Downloads waiting: %lld" = "Черга завантажень: %lld";
 "Drag chats here, or use a chat's menu" = "Перетягніть чати сюди або скористайтеся меню чату";
 "Drag chats or files here, or use a chat's menu" = "Перетягніть чати або файли сюди або використайте меню чату";
@@ -815,6 +819,8 @@
 "More" = "Докладніше";
 "Move %1$@ to %2$@" = "Перемістити %1$@ до %2$@";
 "Move %@ to the Trash" = "Перемістити %@ у Кошик";
+"Move this folder to the Trash?" = "Перемістити цю теку в Смітник?";
+"Move this folder to the Trash…" = "Перемістити цю теку в Смітник…";
 "Move this model to the Trash?" = "Перемістити цю модель у Кошик?";
 "Move this model to the Trash…" = "Перемістити цю модель у Кошик…";
 "Move to Project" = "Перемістити в проєкт";
@@ -906,6 +912,7 @@
 "None" = "Немає";
 "None of these servers can be updated from here (added by hand or from a file)." = "Жоден із цих серверів не можна оновити звідси (їх додано вручну або з файлу).";
 "None yet. Grants for one chat or one request aren't listed here: they end with it." = "Ще немає. Дозволи для одного чату або одного запиту тут не списуються: вони закінчуються разом із ним.";
+"Not a chat model -- safe to remove" = "Не модель для чату — можна безпечно видалити";
 "Not enough disk space: the voice needs %1$@, %2$@ is free." = "Недостатньо місця на диску: для голосу потрібно %1$@, доступно %2$@.";
 "Not enough free disk space for this model." = "Недостатньо вільного місця на диску для цієї моделі.";
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Недостатньо вільного місця на диску: %@ потребує приблизно %@, вільно %@.";
@@ -1767,6 +1774,7 @@
 "×%lld" = "×%lld";
 "“%1$@” couldn't be removed: %2$@" = "«%1$@» не вдалося видалити: %2$@";
 "“%1$@”: the pin couldn't be changed: %2$@" = "«%1$@»: не вдалося змінити закріплення: %2$@";
+"“%@” (%@) goes to the Trash, where you can still restore it." = "«%@» (%@) буде переміщено в Смітник, звідки її ще можна відновити.";
 "“%@” (%@) goes to the Trash, where you can still restore it. %@ needs it: download it again in Settings to use it." = "«%@» (%@) переміщається в Кошик, звідки його ще можна відновити. %@ потребує цього: завантажте знову в Налаштування → Models, щоб використовувати.";
 "“%@” (%@) goes to the Trash, where you can still restore it. Its alias and profile choice are forgotten." = "«%@» (%@) переміщено в Кошик — звідти її можна відновити. Її псевдонім та вибір профілю будуть забуті.";
 "“%@” and its index are deleted from the project. The file you added it from isn't touched." = "«%@» та його індекс видалено з проєкту. Файл, з якого ви його додали, не змінюється.";

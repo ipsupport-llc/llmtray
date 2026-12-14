@@ -35,6 +35,7 @@
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ erişim kısıtlı: huggingface.co/%@ üzerinde lisansını kabul edin, ardından Ayarlar > Modeller’de bir Hugging Face tokenı ekleyin.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ bu sohbette açık: her çağrıdan önce size sorulacak.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ LLMTray'in bağlantısı değil, bu yüzden olduğu gibi bırakıldı.";
+"%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@, LLMTray'in çalıştırabileceği bir sohbet modeli değil (config.json yok). Görüntü, müzik ve ses modelleri, Ayarlar'daki LLMTray listesinden gelir.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ henüz indirilmiyor — Görüntü oluşturmayı Ayarlar'dan tekrar etkinleştirin.";
 "%@ isn't installed yet" = "%@ henüz yüklü değil";
 "%@ needs your own app: add its Client ID and secret in Configure, add the Redirect URL shown there to your app, then Sign In." = "%@ için kendi uygulamanız gerekir: Yapılandır bölümüne İstemci Kimliği ve gizli anahtarını ekleyin, orada gösterilen yönlendirme URL’sini uygulamanıza ekleyin, ardından Oturum Açın.";
@@ -407,6 +408,7 @@
 "Delete Project" = "Projeyi Sil";
 "Delete Project…" = "Projeyi Sil…";
 "Delete expired notes after %lld days" = "Süresi dolmuş notları %lld gün sonra sil";
+"Delete folder" = "Klasörü sil";
 "Delete model" = "Modeli sil";
 "Delete profile “%@”?" = "“%@” profili silinsin mi?";
 "Delete this chat?" = "Bu sohbet silinsin mi?";
@@ -453,6 +455,7 @@
 "Download the speech recognizer first: Settings > Voice > Voice conversation." = "Önce konuşma tanıyıcıyı indirin: Ayarlar > Ses > Sesli konuşma.";
 "Downloaded" = "İndirildi";
 "Downloaded by an earlier version, on another disk than the models folder: it stays where it is." = "Daha eski bir sürüm tarafından, models klasöründen farklı bir diske indirildi: bulunduğu yerde kalır.";
+"Downloaded from Hugging Face or Kaggle, but not a chat model LLMTray can run (no config.json) -- an image generator, for one. LLMTray's image, music and voice models come from its own list." = "Hugging Face veya Kaggle'dan indirildi, ancak LLMTray'in çalıştırabileceği bir sohbet modeli değil (config.json yok) — örneğin bir görüntü oluşturucu olabilir. LLMTray'in görüntü, müzik ve ses modelleri kendi listesinden gelir.";
 "Downloading" = "İndiriliyor";
 "Downloading %@" = "%@ indiriliyor";
 "Downloading %@…" = "%@ indiriliyor…";
@@ -463,6 +466,7 @@
 "Downloading the fast decoder…" = "Hızlı çözücü indiriliyor…";
 "Downloading…" = "İndiriliyor…";
 "Downloads" = "İndirmeler";
+"Downloads LLMTray can't use" = "LLMTray'in kullanamadığı indirmeler";
 "Downloads waiting: %lld" = "Bekleyen indirmeler: %lld";
 "Drag chats here, or use a chat's menu" = "Sohbetleri buraya sürükleyin veya bir sohbetin menüsünü kullanın";
 "Drag chats or files here, or use a chat's menu" = "Sohbetleri ya da dosyaları buraya sürükleyin veya bir sohbetin menüsünü kullanın";
@@ -815,6 +819,8 @@
 "More" = "Daha Fazla";
 "Move %1$@ to %2$@" = "%1$@ öğesini %2$@ konumuna taşı";
 "Move %@ to the Trash" = "%@ öğesini Çöp'e taşı";
+"Move this folder to the Trash?" = "Bu klasör Çöp Sepeti'ne taşınsın mı?";
+"Move this folder to the Trash…" = "Bu klasörü Çöp Sepeti'ne taşı…";
 "Move this model to the Trash?" = "Bu modeli Çöp Kutusu'na taşımak istiyor musunuz?";
 "Move this model to the Trash…" = "Bu modeli Çöp Kutusu'na taşı…";
 "Move to Project" = "Projeye Taşı";
@@ -906,6 +912,7 @@
 "None" = "Yok";
 "None of these servers can be updated from here (added by hand or from a file)." = "Bu sunucuların hiçbiri buradan güncellenemez (elle veya bir dosyadan eklendi).";
 "None yet. Grants for one chat or one request aren't listed here: they end with it." = "Henüz yok. Tek bir sohbet veya tek bir istek için verilen izinler burada listelenmez: onlar işlemle sona erer.";
+"Not a chat model -- safe to remove" = "Bir sohbet modeli değil — kaldırılması güvenli";
 "Not enough disk space: the voice needs %1$@, %2$@ is free." = "Yeterli disk alanı yok: ses için %1$@ gerekiyor, %2$@ boş alan var.";
 "Not enough free disk space for this model." = "Bu model için yeterli boş disk alanı yok.";
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Yeterli boş disk alanı yok: %@ yaklaşık %@ gerektiriyor, %@ boş.";
@@ -1767,6 +1774,7 @@
 "×%lld" = "×%lld";
 "“%1$@” couldn't be removed: %2$@" = "“%1$@” kaldırılamadı: %2$@";
 "“%1$@”: the pin couldn't be changed: %2$@" = "“%1$@”: sabitleme değiştirilemedi: %2$@";
+"“%@” (%@) goes to the Trash, where you can still restore it." = "“%@” (%@), Çöp Sepeti'ne taşınır; oradan yine geri yükleyebilirsiniz.";
 "“%@” (%@) goes to the Trash, where you can still restore it. %@ needs it: download it again in Settings to use it." = "“%@” (%@) Çöp'e taşınacak; yine de geri yükleyebilirsiniz. %@ buna ihtiyaç duyuyor: kullanmak için Ayarlar'dan tekrar indirin.";
 "“%@” (%@) goes to the Trash, where you can still restore it. Its alias and profile choice are forgotten." = "“%@” (%@) Çöp Kutusu'na taşınacak; buradan geri yükleyebilirsiniz. Takma adı ve profil seçimi unutulacak.";
 "“%@” and its index are deleted from the project. The file you added it from isn't touched." = "“%@” ve indeksi projeden silindi. Eklediğiniz kaynak dosya etkilenmez.";

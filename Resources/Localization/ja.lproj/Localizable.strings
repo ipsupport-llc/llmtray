@@ -35,6 +35,7 @@
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ は制限付きです。huggingface.co/%@ でライセンスに同意してから、「設定 › モデル」で Hugging Face トークンを追加してください。";
 "%@ is on in this chat: you'll be asked before each call." = "%@ はこのチャットでオンです。各呼び出しの前に確認があります。";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ は LLMTray のリンクではないため、そのままにしてあります。";
+"%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ は、LLMTray で実行できるチャット用モデルではありません（config.json がありません）。画像・音楽・音声のモデルは、「設定」にある LLMTray 独自のリストから提供されます。";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ はまだダウンロードされていません — 設定で画像生成を再度有効にしてください。";
 "%@ isn't installed yet" = "%@ はまだインストールされていません";
 "%@ needs your own app: add its Client ID and secret in Configure, add the Redirect URL shown there to your app, then Sign In." = "%@にはご自身のアプリが必要です: 「設定」でそのクライアントIDとシークレットを追加し、そこに表示されるリダイレクトURLをアプリに追加してから、「サインイン」してください。";
@@ -407,6 +408,7 @@
 "Delete Project" = "プロジェクトを削除";
 "Delete Project…" = "プロジェクトを削除…";
 "Delete expired notes after %lld days" = "期限切れのノートを%lld日後に削除";
+"Delete folder" = "フォルダを削除";
 "Delete model" = "モデルを削除";
 "Delete profile “%@”?" = "プロファイル“%@”を削除しますか？";
 "Delete this chat?" = "このチャットを削除しますか？";
@@ -453,6 +455,7 @@
 "Download the speech recognizer first: Settings > Voice > Voice conversation." = "先に音声認識をダウンロードしてください：設定 > 音声 > 音声で会話。";
 "Downloaded" = "ダウンロード済み";
 "Downloaded by an earlier version, on another disk than the models folder: it stays where it is." = "以前のバージョンにより、モデルフォルダとは別のディスクにダウンロードされています: そのままの場所に残ります。";
+"Downloaded from Hugging Face or Kaggle, but not a chat model LLMTray can run (no config.json) -- an image generator, for one. LLMTray's image, music and voice models come from its own list." = "Hugging Face または Kaggle からダウンロードしたものの、LLMTray で実行できるチャット用モデルではありません（config.json なし）。たとえば画像生成モデルなどです。LLMTray の画像・音楽・音声のモデルは、独自のリストから提供されます。";
 "Downloading" = "ダウンロード中";
 "Downloading %@" = "%@ をダウンロード中";
 "Downloading %@…" = "%@ をダウンロード中…";
@@ -463,6 +466,7 @@
 "Downloading the fast decoder…" = "高速デコーダをダウンロード中…";
 "Downloading…" = "ダウンロード中…";
 "Downloads" = "ダウンロード";
+"Downloads LLMTray can't use" = "LLMTray で使えないダウンロード";
 "Downloads waiting: %lld" = "待機中のダウンロード: %lld";
 "Drag chats here, or use a chat's menu" = "ここにチャットをドラッグするか、チャットのメニューを使ってください";
 "Drag chats or files here, or use a chat's menu" = "チャットかファイルをここにドラッグするか、チャットのメニューを使ってください";
@@ -815,6 +819,8 @@
 "More" = "さらに表示";
 "Move %1$@ to %2$@" = "%1$@ を %2$@ に移動";
 "Move %@ to the Trash" = "%@ をゴミ箱に移動";
+"Move this folder to the Trash?" = "このフォルダをゴミ箱に入れますか？";
+"Move this folder to the Trash…" = "このフォルダをゴミ箱に入れます…";
 "Move this model to the Trash?" = "このモデルをゴミ箱に移動しますか？";
 "Move this model to the Trash…" = "このモデルをゴミ箱に移動します…";
 "Move to Project" = "プロジェクトに移動";
@@ -906,6 +912,7 @@
 "None" = "なし";
 "None of these servers can be updated from here (added by hand or from a file)." = "これらのサーバはどれもここからはアップデートできません（手動またはファイルから追加されたものです）。";
 "None yet. Grants for one chat or one request aren't listed here: they end with it." = "まだありません。単一のチャットやリクエストに対する許可はここに表示されません：そのチャット／リクエストの終了で消えます。";
+"Not a chat model -- safe to remove" = "チャット用モデルではないため、削除しても安全";
 "Not enough disk space: the voice needs %1$@, %2$@ is free." = "ディスクの空き容量が足りません: 音声には%1$@必要ですが、空きは%2$@です。";
 "Not enough free disk space for this model." = "このモデルを保存するためのディスク空き容量が不足しています。";
 "Not enough free disk space: %@ needs about %@, %@ is free." = "空きディスク容量が不足しています：%@ は約 %@ が必要で、%@ の空きがあります。";
@@ -1767,6 +1774,7 @@
 "×%lld" = "×%lld";
 "“%1$@” couldn't be removed: %2$@" = "「%1$@」を削除できませんでした: %2$@";
 "“%1$@”: the pin couldn't be changed: %2$@" = "「%1$@」のピンを変更できませんでした: %2$@";
+"“%@” (%@) goes to the Trash, where you can still restore it." = "「%@」（%@）はゴミ箱に移動します。あとで復元することもできます。";
 "“%@” (%@) goes to the Trash, where you can still restore it. %@ needs it: download it again in Settings to use it." = "“%@”（%@）はゴミ箱に移されます。まだ復元できます。%@ がこれを必要とします: 使用するには設定で再度ダウンロードしてください。";
 "“%@” (%@) goes to the Trash, where you can still restore it. Its alias and profile choice are forgotten." = "「%@」（%@）はゴミ箱に移動されます。そこから復元できますが、エイリアスとプロファイルの選択は失われます。";
 "“%@” and its index are deleted from the project. The file you added it from isn't touched." = "「%@」とそのインデックスはプロジェクトから削除されます。元の追加元ファイルは変更されません。";

@@ -35,6 +35,7 @@
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@은(는) gated 모델입니다. huggingface.co/%@에서 라이선스에 동의한 다음, 설정 → 모델에서 Hugging Face 토큰을 추가하세요.";
 "%@ is on in this chat: you'll be asked before each call." = "이 채팅에서 %@이(가) 켜져 있습니다. 각 호출 전에 확인을 요청합니다.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@은(는) LLMTray의 링크가 아니므로 그대로 두었습니다.";
+"%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@은(는) LLMTray에서 실행할 수 있는 채팅 모델이 아닙니다(config.json이 없음). 이미지, 음악 및 음성 모델은 설정의 LLMTray 자체 목록에서 가져옵니다.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@이(가) 아직 다운로드되지 않았습니다 — 설정에서 이미지 생성을 다시 활성화하세요.";
 "%@ isn't installed yet" = "%@이(가) 아직 설치되어 있지 않습니다";
 "%@ needs your own app: add its Client ID and secret in Configure, add the Redirect URL shown there to your app, then Sign In." = "%@에는 자체 앱이 필요합니다. 구성에서 해당 클라이언트 ID와 시크릿을 추가하고, 거기에 표시된 Redirect URL을 앱에 추가한 다음, 로그인하세요.";
@@ -407,6 +408,7 @@
 "Delete Project" = "프로젝트 삭제";
 "Delete Project…" = "프로젝트 삭제…";
 "Delete expired notes after %lld days" = "만료된 메모를 %lld일 후 삭제";
+"Delete folder" = "폴더 삭제";
 "Delete model" = "모델 삭제";
 "Delete profile “%@”?" = "“%@” 프로파일을 삭제하겠습니까?";
 "Delete this chat?" = "이 채팅을 삭제하시겠습니까?";
@@ -453,6 +455,7 @@
 "Download the speech recognizer first: Settings > Voice > Voice conversation." = "먼저 음성 인식기를 다운로드하세요: 설정 > 음성 > 음성 대화.";
 "Downloaded" = "다운로드됨";
 "Downloaded by an earlier version, on another disk than the models folder: it stays where it is." = "이전 버전이 models 폴더와 다른 디스크에 다운로드했습니다: 원래 위치에 그대로 남아 있습니다.";
+"Downloaded from Hugging Face or Kaggle, but not a chat model LLMTray can run (no config.json) -- an image generator, for one. LLMTray's image, music and voice models come from its own list." = "Hugging Face 또는 Kaggle에서 다운로드되었지만, LLMTray에서 실행할 수 있는 채팅 모델은 아닙니다(config.json 없음). 예를 들면 이미지 생성기 같은 것입니다. LLMTray의 이미지, 음악 및 음성 모델은 자체 목록에서 가져옵니다.";
 "Downloading" = "다운로드 중";
 "Downloading %@" = "%@ 다운로드 중";
 "Downloading %@…" = "%@ 다운로드 중…";
@@ -463,6 +466,7 @@
 "Downloading the fast decoder…" = "빠른 디코더 다운로드 중…";
 "Downloading…" = "다운로드 중…";
 "Downloads" = "다운로드";
+"Downloads LLMTray can't use" = "LLMTray에서 사용할 수 없는 다운로드";
 "Downloads waiting: %lld" = "대기 중인 다운로드: %lld";
 "Drag chats here, or use a chat's menu" = "여기에 채팅을 끌어다 놓하거나 채팅의 메뉴를 사용하세요";
 "Drag chats or files here, or use a chat's menu" = "여기에 채팅이나 파일을 끌어오거나 채팅 메뉴 사용";
@@ -815,6 +819,8 @@
 "More" = "더 보기";
 "Move %1$@ to %2$@" = "%1$@을(를) %2$@로 이동";
 "Move %@ to the Trash" = "%@을(를) 휴지통으로 이동";
+"Move this folder to the Trash?" = "이 폴더를 휴지통으로 이동하시겠습니까?";
+"Move this folder to the Trash…" = "이 폴더를 휴지통으로 이동합니다…";
 "Move this model to the Trash?" = "이 모델을 휴지통으로 옮기시겠습니까?";
 "Move this model to the Trash…" = "이 모델을 휴지통으로 옮깁니다…";
 "Move to Project" = "프로젝트로 이동";
@@ -906,6 +912,7 @@
 "None" = "없음";
 "None of these servers can be updated from here (added by hand or from a file)." = "이 서버들은 여기에서 업데이트할 수 없습니다(수동으로 추가했거나 파일에서 추가됨).";
 "None yet. Grants for one chat or one request aren't listed here: they end with it." = "아직 없음. 개별 채팅 또는 요청에 대한 권한은 여기 나열되지 않습니다: 권한은 해당 채팅/요청과 함께 종료됩니다.";
+"Not a chat model -- safe to remove" = "채팅 모델이 아님 — 안전하게 제거 가능";
 "Not enough disk space: the voice needs %1$@, %2$@ is free." = "디스크 공간이 부족합니다. 음성에 %1$@이 필요하지만, 사용 가능한 공간은 %2$@입니다.";
 "Not enough free disk space for this model." = "이 모델을 위해 디스크 여유 공간이 충분하지 않습니다.";
 "Not enough free disk space: %@ needs about %@, %@ is free." = "디스크 여유 공간이 부족합니다: %@에 약 %@가 필요하지만 %@만 남아 있습니다.";
@@ -1767,6 +1774,7 @@
 "×%lld" = "×%lld";
 "“%1$@” couldn't be removed: %2$@" = "“%1$@”을(를) 제거할 수 없음: %2$@";
 "“%1$@”: the pin couldn't be changed: %2$@" = "“%1$@”: 고정을 변경할 수 없습니다: %2$@";
+"“%@” (%@) goes to the Trash, where you can still restore it." = "“%@” (%@)은(는) 휴지통으로 이동되며, 이후에도 복원할 수 있습니다.";
 "“%@” (%@) goes to the Trash, where you can still restore it. %@ needs it: download it again in Settings to use it." = "“%@” (%@)가 휴지통으로 이동됩니다. 복원할 수 있습니다. %@에서 필요로 합니다: 사용하려면 설정에서 다시 다운로드하세요.";
 "“%@” (%@) goes to the Trash, where you can still restore it. Its alias and profile choice are forgotten." = "“%@” (%@)가 휴지통으로 이동됩니다. 복원할 수 있습니다. 별칭과 프로필 선택은 삭제됩니다.";
 "“%@” and its index are deleted from the project. The file you added it from isn't touched." = "“%@” 및 해당 인덱스가 프로젝트에서 삭제되었습니다. 해당 파일은 변경되지 않습니다.";
