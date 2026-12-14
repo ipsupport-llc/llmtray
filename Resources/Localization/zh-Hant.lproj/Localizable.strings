@@ -35,6 +35,7 @@
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ 受限存取：請先在 huggingface.co/%@ 接受其授權，然後在「設定」→「模型」中加入 Hugging Face 代幣。";
 "%@ is on in this chat: you'll be asked before each call." = "%@ 已在此聊天中開啟：每次呼叫前都會先詢問你。";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ 不是 LLMTray 的連結，已保留原樣。";
+"%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ 不是 LLMTray 可執行的聊天模型（它沒有 config.json）。影像、音樂和語音模型來自「設定」中的 LLMTray 自有列表。";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ 尚未下載 — 請在「設定」中重新啟用影像生成功能。";
 "%@ isn't installed yet" = "%@ 尚未安裝";
 "%@ needs your own app: add its Client ID and secret in Configure, add the Redirect URL shown there to your app, then Sign In." = "%@ 需要您自己的 app：在「設定」中加入其用戶端 ID 和 secret，將那裡顯示的 Redirect URL 加到您的 app，然後登入。";
@@ -407,6 +408,7 @@
 "Delete Project" = "刪除專案";
 "Delete Project…" = "刪除專案…";
 "Delete expired notes after %lld days" = "%lld 天後刪除過期附註";
+"Delete folder" = "刪除資料夾";
 "Delete model" = "刪除模型";
 "Delete profile “%@”?" = "要刪除描述檔「%@」嗎？";
 "Delete this chat?" = "要刪除此對話嗎？";
@@ -453,6 +455,7 @@
 "Download the speech recognizer first: Settings > Voice > Voice conversation." = "請先下載語音辨識器：設定 > 語音 > 語音對話。";
 "Downloaded" = "已下載";
 "Downloaded by an earlier version, on another disk than the models folder: it stays where it is." = "由較早版本下載，位於不同於 models 資料夾的磁碟：會保留在原處。";
+"Downloaded from Hugging Face or Kaggle, but not a chat model LLMTray can run (no config.json) -- an image generator, for one. LLMTray's image, music and voice models come from its own list." = "從 Hugging Face 或 Kaggle 下載，但不是 LLMTray 可執行的聊天模型（沒有 config.json），例如影像產生器。LLMTray 的影像、音樂和語音模型來自其自有列表。";
 "Downloading" = "下載中";
 "Downloading %@" = "正在下載 %@";
 "Downloading %@…" = "正在下載 %@…";
@@ -463,6 +466,7 @@
 "Downloading the fast decoder…" = "正在下載快速解碼器⋯";
 "Downloading…" = "正在下載…";
 "Downloads" = "下載項目";
+"Downloads LLMTray can't use" = "LLMTray 無法使用的下載項目";
 "Downloads waiting: %lld" = "等待下載：%lld";
 "Drag chats here, or use a chat's menu" = "將聊天拖放到此處，或使用聊天的選單";
 "Drag chats or files here, or use a chat's menu" = "將聊天或檔案拖到此處，或使用聊天選單";
@@ -815,6 +819,8 @@
 "More" = "更多";
 "Move %1$@ to %2$@" = "將 %1$@ 移到 %2$@";
 "Move %@ to the Trash" = "將 %@ 移到垃圾桶";
+"Move this folder to the Trash?" = "要將此資料夾移到垃圾桶嗎？";
+"Move this folder to the Trash…" = "將此資料夾移到垃圾桶⋯";
 "Move this model to the Trash?" = "要將此模型移到資源回收筒嗎？";
 "Move this model to the Trash…" = "將此模型移到資源回收筒…";
 "Move to Project" = "移至專案";
@@ -906,6 +912,7 @@
 "None" = "無";
 "None of these servers can be updated from here (added by hand or from a file)." = "這些伺服器都無法在此處更新（手動加入或從檔案加入）。";
 "None yet. Grants for one chat or one request aren't listed here: they end with it." = "尚無。單一聊天室或單次請求的授權不會列在此處：會隨該請求結束。";
+"Not a chat model -- safe to remove" = "不是聊天模型，可安心移除";
 "Not enough disk space: the voice needs %1$@, %2$@ is free." = "磁碟空間不足：此語音需要 %1$@，目前可用空間為 %2$@。";
 "Not enough free disk space for this model." = "此模型所需的磁碟空間不足。";
 "Not enough free disk space: %@ needs about %@, %@ is free." = "磁碟空間不足：%@ 大約需要 %@，目前可用 %@。";
@@ -1767,6 +1774,7 @@
 "×%lld" = "×%lld";
 "“%1$@” couldn't be removed: %2$@" = "「%1$@」無法移除：%2$@";
 "“%1$@”: the pin couldn't be changed: %2$@" = "「%1$@」：無法變更釘選：%2$@";
+"“%@” (%@) goes to the Trash, where you can still restore it." = "「%@」(%@) 會移到垃圾桶，之後仍可回復。";
 "“%@” (%@) goes to the Trash, where you can still restore it. %@ needs it: download it again in Settings to use it." = "「%@」（%@）會移到垃圾桶，您仍可復原。%@ 需要此檔：請於設定重新下載以使用。";
 "“%@” (%@) goes to the Trash, where you can still restore it. Its alias and profile choice are forgotten." = "「%@」（%@）將移到資源回收筒，您仍可從中還原。其別名與設定檔選擇將一併遺失。";
 "“%@” and its index are deleted from the project. The file you added it from isn't touched." = "「%@」及其索引已從專案刪除。您用來加入該項目的原始檔不受影響。";

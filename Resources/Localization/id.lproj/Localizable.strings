@@ -35,6 +35,7 @@
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ dibatasi: terima lisensinya di huggingface.co/%@, lalu tambahkan Token Hugging Face di Pengaturan → Model.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ aktif di obrolan ini: Anda akan ditanya sebelum setiap panggilan.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ bukan tautan milik LLMTray, jadi tidak diubah.";
+"%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ bukan model obrolan yang dapat dijalankan LLMTray (tidak memiliki config.json). Model gambar, musik, dan suara berasal dari daftar milik LLMTray sendiri di Pengaturan.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ belum diunduh — aktifkan ulang pembuatan gambar di Pengaturan.";
 "%@ isn't installed yet" = "%@ belum terpasang";
 "%@ needs your own app: add its Client ID and secret in Configure, add the Redirect URL shown there to your app, then Sign In." = "%@ memerlukan app Anda sendiri: tambahkan ID Klien dan rahasianya di Konfigurasikan, tambahkan URL pengalihan yang ditampilkan di sana ke app Anda, lalu Masuk.";
@@ -407,6 +408,7 @@
 "Delete Project" = "Hapus Proyek";
 "Delete Project…" = "Hapus Proyek…";
 "Delete expired notes after %lld days" = "Hapus catatan kedaluwarsa setelah %lld hari";
+"Delete folder" = "Hapus folder";
 "Delete model" = "Hapus model";
 "Delete profile “%@”?" = "Hapus profil “%@”?";
 "Delete this chat?" = "Hapus chat ini?";
@@ -453,6 +455,7 @@
 "Download the speech recognizer first: Settings > Voice > Voice conversation." = "Unduh pengenal ucapan terlebih dahulu: Pengaturan > Suara > Percakapan suara.";
 "Downloaded" = "Diunduh";
 "Downloaded by an earlier version, on another disk than the models folder: it stays where it is." = "Diunduh oleh versi sebelumnya, pada disk yang berbeda dari folder models: tetap di tempatnya.";
+"Downloaded from Hugging Face or Kaggle, but not a chat model LLMTray can run (no config.json) -- an image generator, for one. LLMTray's image, music and voice models come from its own list." = "Diunduh dari Hugging Face atau Kaggle, tetapi bukan model obrolan yang dapat dijalankan LLMTray (tanpa config.json) — misalnya generator gambar. Model gambar, musik, dan suara LLMTray berasal dari daftarnya sendiri.";
 "Downloading" = "Mengunduh";
 "Downloading %@" = "Mengunduh %@";
 "Downloading %@…" = "Mengunduh %@…";
@@ -463,6 +466,7 @@
 "Downloading the fast decoder…" = "Mengunduh decoder cepat…";
 "Downloading…" = "Mengunduh…";
 "Downloads" = "Unduhan";
+"Downloads LLMTray can't use" = "Unduhan yang tidak dapat digunakan LLMTray";
 "Downloads waiting: %lld" = "Unduhan menunggu: %lld";
 "Drag chats here, or use a chat's menu" = "Seret percakapan ke sini, atau gunakan menu percakapan";
 "Drag chats or files here, or use a chat's menu" = "Seret obrolan atau berkas ke sini, atau gunakan menu obrolan";
@@ -815,6 +819,8 @@
 "More" = "Lainnya";
 "Move %1$@ to %2$@" = "Pindahkan %1$@ ke %2$@";
 "Move %@ to the Trash" = "Pindahkan %@ ke Trash";
+"Move this folder to the Trash?" = "Pindahkan folder ini ke Tong Sampah?";
+"Move this folder to the Trash…" = "Pindahkan folder ini ke Tong Sampah…";
 "Move this model to the Trash?" = "Pindahkan model ini ke Sampah?";
 "Move this model to the Trash…" = "Pindahkan model ini ke Sampah…";
 "Move to Project" = "Pindah ke Proyek";
@@ -906,6 +912,7 @@
 "None" = "Tidak Ada";
 "None of these servers can be updated from here (added by hand or from a file)." = "Tidak ada server ini yang dapat diperbarui dari sini (ditambahkan secara manual atau dari file).";
 "None yet. Grants for one chat or one request aren't listed here: they end with it." = "Belum ada. Izin untuk satu chat atau satu permintaan tidak tercantum di sini: izin berakhir bersamanya.";
+"Not a chat model -- safe to remove" = "Bukan model obrolan — aman untuk dihapus";
 "Not enough disk space: the voice needs %1$@, %2$@ is free." = "Ruang disk tidak cukup: suara memerlukan %1$@, tersedia %2$@.";
 "Not enough free disk space for this model." = "Ruang disk tidak cukup untuk model ini.";
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Ruang disk tidak cukup: %@ memerlukan sekitar %@, tersedia %@.";
@@ -1767,6 +1774,7 @@
 "×%lld" = "×%lld";
 "“%1$@” couldn't be removed: %2$@" = "“%1$@” tidak dapat dihapus: %2$@";
 "“%1$@”: the pin couldn't be changed: %2$@" = "“%1$@”: pin tidak dapat diubah: %2$@";
+"“%@” (%@) goes to the Trash, where you can still restore it." = "“%@” (%@) dipindahkan ke Tong Sampah, dan masih dapat dipulihkan.";
 "“%@” (%@) goes to the Trash, where you can still restore it. %@ needs it: download it again in Settings to use it." = "“%@” (%@) dipindahkan ke Sampah, Anda masih bisa memulihkannya. %@ membutuhkannya: unduh lagi di Pengaturan untuk menggunakannya.";
 "“%@” (%@) goes to the Trash, where you can still restore it. Its alias and profile choice are forgotten." = "“%@” (%@) akan dipindahkan ke Sampah, di mana Anda masih bisa mengembalikannya. alias dan pilihan profilnya akan dilupakan.";
 "“%@” and its index are deleted from the project. The file you added it from isn't touched." = "“%@” dan indeksnya dihapus dari proyek. Berkas sumber yang Anda tambahkan tidak diubah.";

@@ -35,6 +35,7 @@
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ مقيّد: اقبل ترخيصه على huggingface.co/%@، ثم أضف رمز Hugging Face في «الإعدادات ← النماذج».";
 "%@ is on in this chat: you'll be asked before each call." = "%@ قيد التشغيل في هذه الدردشة: سيُطلب منك التأكيد قبل كل استدعاء.";
 "%@ isn't LLMTray's link, so it was left as it is." = "الرمز %@ ليس رابطًا لـ LLMTray، لذا تُرك كما هو.";
+"%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ ليس نموذج دردشة يمكن لـ LLMTray تشغيله (لا يحتوي على config.json). نماذج الصور والموسيقى والصوت تأتي من قائمة LLMTray الخاصة في الإعدادات.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "لم يتم تنزيل %@ بعد — أعد تمكين توليد الصور في الإعدادات.";
 "%@ isn't installed yet" = "لم يُثَبَّت %@ بعد";
 "%@ needs your own app: add its Client ID and secret in Configure, add the Redirect URL shown there to your app, then Sign In." = "يتطلب %@ تطبيقك الخاص: أضِف معرّف العميل والسر الخاص به في «تكوين»، وأضِف Redirect URL المعروض هناك إلى تطبيقك، ثم سجّل الدخول.";
@@ -407,6 +408,7 @@
 "Delete Project" = "حذف المشروع";
 "Delete Project…" = "حذف المشروع…";
 "Delete expired notes after %lld days" = "حذف الملاحظات المنتهية الصلاحية بعد %lld يومًا";
+"Delete folder" = "حذف المجلد";
 "Delete model" = "حذف النموذج";
 "Delete profile “%@”?" = "حذف ملف التعريف «%@»؟";
 "Delete this chat?" = "حذف هذه الدردشة؟";
@@ -453,6 +455,7 @@
 "Download the speech recognizer first: Settings > Voice > Voice conversation." = "نزّل أولاً أداة التعرّف على الكلام: الإعدادات > الصوت > محادثة صوتية.";
 "Downloaded" = "تم التنزيل";
 "Downloaded by an earlier version, on another disk than the models folder: it stays where it is." = "تم تنزيله بواسطة إصدار أقدم، على قرص مختلف عن مجلد النماذج: سيبقى في مكانه.";
+"Downloaded from Hugging Face or Kaggle, but not a chat model LLMTray can run (no config.json) -- an image generator, for one. LLMTray's image, music and voice models come from its own list." = "تم تنزيله من Hugging Face أو Kaggle، لكنه ليس نموذج دردشة يمكن لـ LLMTray تشغيله (لا يحتوي على config.json) — مثل مولّد صور. نماذج الصور والموسيقى والصوت في LLMTray تأتي من قائمته الخاصة.";
 "Downloading" = "جارٍ التنزيل";
 "Downloading %@" = "جارٍ تنزيل %@";
 "Downloading %@…" = "جارٍ تنزيل %@…";
@@ -463,6 +466,7 @@
 "Downloading the fast decoder…" = "جارٍ تنزيل مفكِّك الترميز السريع…";
 "Downloading…" = "جارٍ التنزيل…";
 "Downloads" = "التنزيلات";
+"Downloads LLMTray can't use" = "تنزيلات لا يمكن لـ LLMTray استخدامها";
 "Downloads waiting: %lld" = "تنزيلات قيد الانتظار: %lld";
 "Drag chats here, or use a chat's menu" = "اسحب المحادثات هنا، أو استخدم قائمة المحادثة";
 "Drag chats or files here, or use a chat's menu" = "اسحب المحادثات أو الملفات إلى هنا، أو استخدم قائمة المحادثة";
@@ -815,6 +819,8 @@
 "More" = "المزيد";
 "Move %1$@ to %2$@" = "نقل %1$@ إلى %2$@";
 "Move %@ to the Trash" = "نقل %@ إلى Trash";
+"Move this folder to the Trash?" = "هل تريد نقل هذا المجلد إلى سلة المهملات؟";
+"Move this folder to the Trash…" = "نقل هذا المجلد إلى سلة المهملات…";
 "Move this model to the Trash?" = "هل تريد نقل هذا النموذج إلى سلة المحذوفات؟";
 "Move this model to the Trash…" = "نقل هذا النموذج إلى سلة المحذوفات…";
 "Move to Project" = "نقل إلى المشروع";
@@ -906,6 +912,7 @@
 "None" = "بلا";
 "None of these servers can be updated from here (added by hand or from a file)." = "لا يمكن تحديث أي من هذه الخوادم من هنا (أُضيفت يدويًا أو من ملف).";
 "None yet. Grants for one chat or one request aren't listed here: they end with it." = "لا شيء حتى الآن. الأذونات لدردشة واحدة أو طلب واحد غير مدرجة هنا: تنتهي معه.";
+"Not a chat model -- safe to remove" = "ليس نموذج دردشة — من الآمن إزالته";
 "Not enough disk space: the voice needs %1$@, %2$@ is free." = "لا توجد مساحة كافية على القرص: يحتاج الصوت إلى %1$@، والمتاح %2$@.";
 "Not enough free disk space for this model." = "لا توجد مساحة قرص كافية لهذا النموذج.";
 "Not enough free disk space: %@ needs about %@, %@ is free." = "لم يتبقَّ مساحة كافية على القرص: %@ يحتاج نحو %@، و%@ متاح.";
@@ -1767,6 +1774,7 @@
 "×%lld" = "×%lld";
 "“%1$@” couldn't be removed: %2$@" = "«%1$@» لم يتم إزالته: %2$@";
 "“%1$@”: the pin couldn't be changed: %2$@" = "«%1$@»: لم يتمكن من تغيير التثبيت: %2$@";
+"“%@” (%@) goes to the Trash, where you can still restore it." = "سينتقل «%@» (%@) إلى سلة المهملات، حيث لا يزال بإمكانك استعادته.";
 "“%@” (%@) goes to the Trash, where you can still restore it. %@ needs it: download it again in Settings to use it." = "«%@» (%@) ينتقل إلى سلة المهملات، حيث يمكنك استعادته. %@ بحاجة إليه: أعد تنزيله من الإعدادات لاستخدامه.";
 "“%@” (%@) goes to the Trash, where you can still restore it. Its alias and profile choice are forgotten." = "«%@» (%@) سيُنقل إلى سلة المحذوفات، حيث يمكن استعادته بعد. سيتم نسيان الاسم المستعار وخيار الملف الشخصي.";
 "“%@” and its index are deleted from the project. The file you added it from isn't touched." = "«%@» وفهرسه حُذفا من المشروع. الملف الذي أضفته منه لم يتأثر.";

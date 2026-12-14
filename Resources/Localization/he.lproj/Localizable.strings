@@ -35,6 +35,7 @@
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "הגישה אל %@ מוגבלת: אשרו את הרישיון שלו ב-huggingface.co/%@, ואז הוסיפו אסימון של Hugging Face בהגדרות > מודלים.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ פועל בצ׳אט הזה: תישאל לפני כל קריאה.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ אינו קישור של LLMTray, לכן הוא נשאר כמות שהוא.";
+"%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ אינו מודל צ'אט ש-LLMTray יכולה להריץ (אין לו config.json). מודלי תמונה, מוזיקה וקול מגיעים מהרשימה של LLMTray ב״הגדרות״.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "ה‑%@ עדיין לא הורד — אפשר/י שוב יצירת תמונות ב‑Settings.";
 "%@ isn't installed yet" = "%@ עדיין לא מותקן";
 "%@ needs your own app: add its Client ID and secret in Configure, add the Redirect URL shown there to your app, then Sign In." = "‏%@ מחייב יישום משלכם: הוסיפו את מזהה לקוח והסוד שלו ב״הגדר״, הוסיפו ליישום שלכם את URL ההפניה שמוצג שם, ואז בחרו ״התחברות״.";
@@ -407,6 +408,7 @@
 "Delete Project" = "מחק פרויקט";
 "Delete Project…" = "מחק פרויקט…";
 "Delete expired notes after %lld days" = "מחק הערות שפגו אחרי %lld ימים";
+"Delete folder" = "מחק תיקיה";
 "Delete model" = "מחק דגם";
 "Delete profile “%@”?" = "למחוק את הפרופיל ״%@״?";
 "Delete this chat?" = "למחוק את הצ'אט הזה?";
@@ -453,6 +455,7 @@
 "Download the speech recognizer first: Settings > Voice > Voice conversation." = "קודם הורידו את מזהה הדיבור: הגדרות > קול > שיחת קול.";
 "Downloaded" = "הורד";
 "Downloaded by an earlier version, on another disk than the models folder: it stays where it is." = "הורד על‑ידי גרסה קודמת על דיסק שונה מתיקיית ה‑models: יישאר במקום בו נמצא.";
+"Downloaded from Hugging Face or Kaggle, but not a chat model LLMTray can run (no config.json) -- an image generator, for one. LLMTray's image, music and voice models come from its own list." = "הורד מ-Hugging Face או מ-Kaggle, אבל אינו מודל צ'אט ש-LLMTray יכולה להריץ (אין config.json) — למשל, מחולל תמונות. מודלי התמונה, המוזיקה והקול של LLMTray מגיעים מהרשימה שלה.";
 "Downloading" = "מוריד";
 "Downloading %@" = "מוריד %@";
 "Downloading %@…" = "מוריד/ת %@…";
@@ -463,6 +466,7 @@
 "Downloading the fast decoder…" = "מוריד את המפענח המהיר…";
 "Downloading…" = "מוריד/ת…";
 "Downloads" = "הורדות";
+"Downloads LLMTray can't use" = "הורדות ש-LLMTray לא יכולה להשתמש בהן";
 "Downloads waiting: %lld" = "הורדות בהמתנה: %lld";
 "Drag chats here, or use a chat's menu" = "גרור שיחות לכאן, או השתמש בתפריט של שיחה";
 "Drag chats or files here, or use a chat's menu" = "גרור שיחות או קבצים לכאן, או השתמש בתפריט השיחה";
@@ -815,6 +819,8 @@
 "More" = "עוד";
 "Move %1$@ to %2$@" = "העבר %1$@ אל %2$@";
 "Move %@ to the Trash" = "העבר %@ אל ה־Trash";
+"Move this folder to the Trash?" = "להעביר את התיקיה הזו לפח?";
+"Move this folder to the Trash…" = "להעביר את התיקיה הזו לפח…";
 "Move this model to the Trash?" = "להעביר דגם זה לפח?";
 "Move this model to the Trash…" = "העבר דגם זה לפח…";
 "Move to Project" = "העבר לפרויקט";
@@ -906,6 +912,7 @@
 "None" = "ללא";
 "None of these servers can be updated from here (added by hand or from a file)." = "אי אפשר לעדכן מכאן אף אחד מהשרתים האלה (נוספו ידנית או מקובץ).";
 "None yet. Grants for one chat or one request aren't listed here: they end with it." = "עדיין אין. הרשאות לשיחה אחת או בקשה אחת אינן מופיעות כאן: הן מסתיימות איתה.";
+"Not a chat model -- safe to remove" = "לא מודל צ'אט — בטוח להסרה";
 "Not enough disk space: the voice needs %1$@, %2$@ is free." = "אין מספיק שטח אחסון: הקול צריך %1$@, ויש %2$@ פנויים.";
 "Not enough free disk space for this model." = "אין מספיק מקום פנוי בדיסק עבור המודל הזה.";
 "Not enough free disk space: %@ needs about %@, %@ is free." = "אין מספיק מקום פנוי בדיסק: %@ זקוק/ה לכ־%@, זמינים %@.";
@@ -1767,6 +1774,7 @@
 "×%lld" = "×%lld";
 "“%1$@” couldn't be removed: %2$@" = "לא ניתן להסיר “%1$@”: %2$@";
 "“%1$@”: the pin couldn't be changed: %2$@" = "“%1$@”: לא ניתן לשנות את הסימון: %2$@";
+"“%@” (%@) goes to the Trash, where you can still restore it." = "״%@״ (%@) יועבר לפח, שממנו עדיין אפשר לשחזר אותו.";
 "“%@” (%@) goes to the Trash, where you can still restore it. %@ needs it: download it again in Settings to use it." = "“%@” (%@) מועבר לשמור־אשפה, שם ניתן לשחזרו. %@ זקוק/ה לו: הורד/י אותו שוב ב‑Settings כדי להשתמש בו.";
 "“%@” (%@) goes to the Trash, where you can still restore it. Its alias and profile choice are forgotten." = "“%@” (%@) מועבר/ת לפח, שם ניתן לשחזר אותו/אותה. הכינוי ובחירת הפרופיל נשכחים.";
 "“%@” and its index are deleted from the project. The file you added it from isn't touched." = "“%@” והאינדקס שלה נמחקו מהפרויקט. הקובץ שממנו הוספת אותה לא נגע בו.";

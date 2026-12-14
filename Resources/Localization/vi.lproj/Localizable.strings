@@ -35,6 +35,7 @@
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ bị giới hạn quyền truy cập: hãy chấp nhận giấy phép tại huggingface.co/%@, rồi thêm Token Hugging Face trong Cài đặt → Mô hình.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ đang bật trong cuộc trò chuyện này: bạn sẽ được hỏi trước mỗi lần gọi.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ không phải là liên kết của LLMTray, nên để nguyên.";
+"%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ không phải là mô hình trò chuyện mà LLMTray có thể chạy (không có config.json). Các mô hình ảnh, nhạc và giọng nói lấy từ danh sách riêng của LLMTray trong Cài đặt.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ chưa được tải xuống — bật lại tạo ảnh trong Cài đặt.";
 "%@ isn't installed yet" = "%@ chưa được cài đặt";
 "%@ needs your own app: add its Client ID and secret in Configure, add the Redirect URL shown there to your app, then Sign In." = "%@ cần ứng dụng riêng của bạn: thêm ID ứng dụng khách và mã bí mật của ứng dụng đó trong Cấu hình, thêm URL chuyển hướng hiển thị ở đó vào ứng dụng của bạn, rồi Đăng nhập.";
@@ -407,6 +408,7 @@
 "Delete Project" = "Xóa Dự án";
 "Delete Project…" = "Xóa Dự án…";
 "Delete expired notes after %lld days" = "Xóa ghi chú đã hết hạn sau %lld ngày";
+"Delete folder" = "Xóa thư mục";
 "Delete model" = "Xóa mô hình";
 "Delete profile “%@”?" = "Xóa hồ sơ “%@”?";
 "Delete this chat?" = "Xóa cuộc trò chuyện này?";
@@ -453,6 +455,7 @@
 "Download the speech recognizer first: Settings > Voice > Voice conversation." = "Trước tiên, hãy tải về trình nhận dạng giọng nói: Cài đặt > Giọng > Trò chuyện bằng giọng nói.";
 "Downloaded" = "Đã tải về";
 "Downloaded by an earlier version, on another disk than the models folder: it stays where it is." = "Được tải xuống bởi phiên bản trước, trên một đĩa khác với thư mục models: nó sẽ ở nguyên vị trí.";
+"Downloaded from Hugging Face or Kaggle, but not a chat model LLMTray can run (no config.json) -- an image generator, for one. LLMTray's image, music and voice models come from its own list." = "Được tải về từ Hugging Face hoặc Kaggle, nhưng không phải là mô hình trò chuyện mà LLMTray có thể chạy (không có config.json) — ví dụ như trình tạo ảnh. Các mô hình ảnh, nhạc và giọng nói của LLMTray lấy từ danh sách riêng của ứng dụng.";
 "Downloading" = "Đang tải về";
 "Downloading %@" = "Đang tải về %@";
 "Downloading %@…" = "Đang tải %@…";
@@ -463,6 +466,7 @@
 "Downloading the fast decoder…" = "Đang tải về bộ giải mã nhanh…";
 "Downloading…" = "Đang tải…";
 "Downloads" = "Tải về";
+"Downloads LLMTray can't use" = "Tải về mà LLMTray không dùng được";
 "Downloads waiting: %lld" = "Các tải chờ: %lld";
 "Drag chats here, or use a chat's menu" = "Kéo cuộc trò chuyện vào đây, hoặc dùng menu của cuộc trò chuyện";
 "Drag chats or files here, or use a chat's menu" = "Kéo cuộc trò chuyện hoặc tệp vào đây, hoặc dùng menu cuộc trò chuyện";
@@ -815,6 +819,8 @@
 "More" = "Thêm";
 "Move %1$@ to %2$@" = "Di chuyển %1$@ tới %2$@";
 "Move %@ to the Trash" = "Di chuyển %@ vào Trash";
+"Move this folder to the Trash?" = "Chuyển thư mục này vào Thùng rác?";
+"Move this folder to the Trash…" = "Chuyển thư mục này vào Thùng rác…";
 "Move this model to the Trash?" = "Chuyển mô hình này vào Thùng Rác?";
 "Move this model to the Trash…" = "Chuyển mô hình này vào Thùng Rác…";
 "Move to Project" = "Chuyển vào Dự án";
@@ -906,6 +912,7 @@
 "None" = "Không có";
 "None of these servers can be updated from here (added by hand or from a file)." = "Không thể cập nhật máy chủ nào trong số này từ đây (được thêm thủ công hoặc từ một tệp).";
 "None yet. Grants for one chat or one request aren't listed here: they end with it." = "Chưa có. Các quyền cấp cho một cuộc trò chuyện hoặc một yêu cầu không được liệt kê ở đây: chúng kết thúc cùng với nó.";
+"Not a chat model -- safe to remove" = "Không phải mô hình trò chuyện — có thể xóa an toàn";
 "Not enough disk space: the voice needs %1$@, %2$@ is free." = "Không đủ dung lượng đĩa: giọng nói cần %1$@, hiện còn trống %2$@.";
 "Not enough free disk space for this model." = "Không đủ dung lượng trống trên ổ để cài mô hình này.";
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Không đủ dung lượng đĩa trống: %@ cần khoảng %@, hiện có %@.";
@@ -1767,6 +1774,7 @@
 "×%lld" = "×%lld";
 "“%1$@” couldn't be removed: %2$@" = "“%1$@” không thể gỡ: %2$@";
 "“%1$@”: the pin couldn't be changed: %2$@" = "“%1$@”: không thể thay đổi ghim: %2$@";
+"“%@” (%@) goes to the Trash, where you can still restore it." = "“%@” (%@) sẽ được chuyển vào Thùng rác, tại đó bạn vẫn có thể khôi phục.";
 "“%@” (%@) goes to the Trash, where you can still restore it. %@ needs it: download it again in Settings to use it." = "“%@” (%@) sẽ được chuyển vào Thùng rác, nơi bạn vẫn có thể khôi phục. %@ cần nó: tải lại trong Cài đặt để sử dụng.";
 "“%@” (%@) goes to the Trash, where you can still restore it. Its alias and profile choice are forgotten." = "“%@” (%@) sẽ được chuyển vào Thùng Rác, nơi bạn vẫn có thể khôi phục. Bí danh và lựa chọn cấu hình của nó sẽ bị quên.";
 "“%@” and its index are deleted from the project. The file you added it from isn't touched." = "“%@” và chỉ mục của nó đã bị xóa khỏi dự án. Tệp bạn thêm từ đó không bị ảnh hưởng.";
