@@ -33,6 +33,7 @@
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ is on in this chat: you'll be asked before each call.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ isn't LLMTray's link, so it was left as it is.";
+"%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ isn't downloaded yet -- re-enable image generation in Settings.";
 "%@ isn't installed yet" = "%@ isn't installed yet";
 "%@ needs your own app: add its Client ID and secret in Configure, add the Redirect URL shown there to your app, then Sign In." = "%@ needs your own app: add its Client ID and secret in Configure, add the Redirect URL shown there to your app, then Sign In.";
@@ -405,6 +406,7 @@
 "Delete Project" = "Delete Project";
 "Delete Project…" = "Delete Project…";
 "Delete expired notes after %lld days" = "Delete expired notes after %lld days";
+"Delete folder" = "Delete folder";
 "Delete model" = "Delete model";
 "Delete profile “%@”?" = "Delete profile “%@”?";
 "Delete this chat?" = "Delete this chat?";
@@ -451,6 +453,7 @@
 "Download the speech recognizer first: Settings > Voice > Voice conversation." = "Download the speech recognizer first: Settings > Voice > Voice conversation.";
 "Downloaded" = "Downloaded";
 "Downloaded by an earlier version, on another disk than the models folder: it stays where it is." = "Downloaded by an earlier version, on another disk than the models folder: it stays where it is.";
+"Downloaded from Hugging Face or Kaggle, but not a chat model LLMTray can run (no config.json) -- an image generator, for one. LLMTray's image, music and voice models come from its own list." = "Downloaded from Hugging Face or Kaggle, but not a chat model LLMTray can run (no config.json) -- an image generator, for one. LLMTray's image, music and voice models come from its own list.";
 "Downloading" = "Downloading";
 "Downloading %@" = "Downloading %@";
 "Downloading %@…" = "Downloading %@…";
@@ -461,6 +464,7 @@
 "Downloading the fast decoder…" = "Downloading the fast decoder…";
 "Downloading…" = "Downloading…";
 "Downloads" = "Downloads";
+"Downloads LLMTray can't use" = "Downloads LLMTray can't use";
 "Downloads waiting: %lld" = "Downloads waiting: %lld";
 "Drag chats here, or use a chat's menu" = "Drag chats here, or use a chat's menu";
 "Drag chats or files here, or use a chat's menu" = "Drag chats or files here, or use a chat's menu";
@@ -813,6 +817,8 @@
 "More" = "More";
 "Move %1$@ to %2$@" = "Move %1$@ to %2$@";
 "Move %@ to the Trash" = "Move %@ to the Trash";
+"Move this folder to the Trash?" = "Move this folder to the Trash?";
+"Move this folder to the Trash…" = "Move this folder to the Trash…";
 "Move this model to the Trash?" = "Move this model to the Trash?";
 "Move this model to the Trash…" = "Move this model to the Trash…";
 "Move to Project" = "Move to Project";
@@ -904,6 +910,7 @@
 "None" = "None";
 "None of these servers can be updated from here (added by hand or from a file)." = "None of these servers can be updated from here (added by hand or from a file).";
 "None yet. Grants for one chat or one request aren't listed here: they end with it." = "None yet. Grants for one chat or one request aren't listed here: they end with it.";
+"Not a chat model -- safe to remove" = "Not a chat model -- safe to remove";
 "Not enough disk space: the voice needs %1$@, %2$@ is free." = "Not enough disk space: the voice needs %1$@, %2$@ is free.";
 "Not enough free disk space for this model." = "Not enough free disk space for this model.";
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Not enough free disk space: %@ needs about %@, %@ is free.";
@@ -1765,6 +1772,7 @@
 "×%lld" = "×%lld";
 "“%1$@” couldn't be removed: %2$@" = "“%1$@” couldn't be removed: %2$@";
 "“%1$@”: the pin couldn't be changed: %2$@" = "“%1$@”: the pin couldn't be changed: %2$@";
+"“%@” (%@) goes to the Trash, where you can still restore it." = "“%@” (%@) goes to the Trash, where you can still restore it.";
 "“%@” (%@) goes to the Trash, where you can still restore it. %@ needs it: download it again in Settings to use it." = "“%@” (%@) goes to the Trash, where you can still restore it. %@ needs it: download it again in Settings to use it.";
 "“%@” (%@) goes to the Trash, where you can still restore it. Its alias and profile choice are forgotten." = "“%@” (%@) goes to the Trash, where you can still restore it. Its alias and profile choice are forgotten.";
 "“%@” and its index are deleted from the project. The file you added it from isn't touched." = "“%@” and its index are deleted from the project. The file you added it from isn't touched.";
