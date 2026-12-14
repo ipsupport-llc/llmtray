@@ -43,5 +43,19 @@ final class ChatModelCheckTests: XCTestCase {
         XCTAssertEqual(ChatModelCheck.unusableDownloads(root: root, skip: ["roman220220/z-image"]),
                        [root + "/mflux-community/flux2-klein-9b-mflux-q4"])
         XCTAssertEqual(ChatModelCheck.unusableDownloads(root: root + "/missing", skip: []), [])
+        // A media model linked to a folder of its own (roman220220/Z-Image -> archive/flux).
+        try folder("archive/flux", config: false, marker: true)
+        let linked = root + "/media/klein"
+        try fm.createDirectory(atPath: root + "/media", withIntermediateDirectories: true)
+        try fm.createSymbolicLink(atPath: linked, withDestinationPath: root + "/archive/flux")
+        XCTAssertEqual(ChatModelCheck.unusableDownloads(root: root, skip: ["roman220220/z-image"], skipPaths: [linked]),
+                       [root + "/mflux-community/flux2-klein-9b-mflux-q4"])
+        // Checked again before a removal: a config.json arrived meanwhile.
+        let flux = root + "/mflux-community/flux2-klein-9b-mflux-q4"
+        XCTAssertTrue(ChatModelCheck.isUnusableDownload(flux, root: root, skip: []))
+        try Data("{}".utf8).write(to: URL(fileURLWithPath: flux + "/config.json"))
+        XCTAssertFalse(ChatModelCheck.isUnusableDownload(flux, root: root, skip: []))
+        // Not two levels below the models folder.
+        XCTAssertFalse(ChatModelCheck.isUnusableDownload(root + "/archive", root: root, skip: []))
     }
 }

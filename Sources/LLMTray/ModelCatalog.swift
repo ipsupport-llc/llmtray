@@ -73,7 +73,7 @@ final class ModelCatalog: ObservableObject {
         let usage = ModelUsageStore()
         let used = Dictionary(uniqueKeysWithValues: scanned.compactMap { m in usage.lastUsed(m.id).map { (m.id, $0) } })
         if used != lastUsed { lastUsed = used }
-        let unusableNow = ChatModelCheck.unusableDownloads(root: root, skip: MediaModels.repos)
+        let unusableNow = ChatModelCheck.unusableDownloads(root: root, skip: MediaModels.repos, skipPaths: Self.mediaPaths)
         if unusableNow != unusable { unusable = unusableNow }
         // Every rescan goes through here: the model card reads each model's
         // capabilities again (its next render, or the sizes landing).
@@ -150,6 +150,11 @@ final class ModelCatalog: ObservableObject {
         if let download, ModelRemoval.isSameOrInside(download, path) {
             throw ModelRemoval.Refusal.downloading
         }
+        // Still what was listed: the folder may have changed meanwhile.
+        guard ChatModelCheck.isUnusableDownload(path, root: root, skip: MediaModels.repos, skipPaths: Self.mediaPaths) else {
+            rescan()
+            throw ModelRemoval.Refusal.notAModel
+        }
         let url = try ModelRemoval.check(modelPath: path, root: root, requireConfig: false)
         let fm = FileManager.default
         try fm.trashItem(at: url, resultingItemURL: nil)
@@ -157,6 +162,12 @@ final class ModelCatalog: ObservableObject {
             try? fm.trashItem(at: dir, resultingItemURL: nil)
         }
         rescan()
+    }
+
+    /// Where the installed image, music and voice models are: a link in
+    /// the models folder may lead to any folder there.
+    private static var mediaPaths: [String] {
+        MediaModels.all.filter(MediaModels.isInstalled).map(MediaModels.path)
     }
 
     /// Moves an image, music or voice model to the Trash: from the models

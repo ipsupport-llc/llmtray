@@ -29,27 +29,44 @@ public enum ChatModelCheck {
         paths.contains("config.json")
     }
 
-    /// <root>/<org>/<name> folders the model browser downloaded in full (its
-    /// completion marker) that hold no config.json: nothing LLMTray can run,
-    /// listed so they can be removed. `skip`: repos ("org/name") another
-    /// part of the app owns (image, music and voice models), matched as
-    /// MediaModelLocation.isOneOf does. Sorted by path.
-    public static func unusableDownloads(root: String, skip: [String], fileManager fm: FileManager = .default) -> [String] {
+    /// <root>/<org>/<name> folders the model browser downloaded in full that
+    /// LLMTray can't run (isUnusableDownload), sorted by path.
+    public static func unusableDownloads(root: String, skip: [String], skipPaths: [String] = [],
+                                         fileManager fm: FileManager = .default) -> [String] {
         guard let orgs = try? fm.contentsOfDirectory(atPath: root) else { return [] }
         var found: [String] = []
         for org in orgs where !org.hasPrefix(".") {
             let orgPath = root + "/" + org
             guard isRealFolder(orgPath, fm), let names = try? fm.contentsOfDirectory(atPath: orgPath) else { continue }
-            for name in names where !name.hasPrefix(".") && !MediaModelLocation.isPartial(name) {
+            for name in names {
                 let path = orgPath + "/" + name
-                guard isRealFolder(path, fm),
-                      fm.fileExists(atPath: path + "/" + ModelFolder.completionMarkerName),
-                      !fm.fileExists(atPath: path + "/config.json"),
-                      !MediaModelLocation.isOneOf(skip, path: path, root: root) else { continue }
-                found.append(path)
+                if isUnusableDownload(path, root: root, skip: skip, skipPaths: skipPaths, fileManager: fm) { found.append(path) }
             }
         }
         return found.sorted()
+    }
+
+    /// `path`, a <root>/<org>/<name> folder (no links on the way), is one
+    /// the model browser downloaded in full (its completion marker) that
+    /// holds no config.json: nothing LLMTray can run. Not when it's a repo
+    /// another part of the app owns -- `skip` ("org/name", matched as
+    /// MediaModelLocation.isOneOf does: image, music and voice models) or
+    /// `skipPaths` (where those really are, links resolved). Checked again
+    /// right before a removal: the folder may have changed since it was
+    /// listed.
+    public static func isUnusableDownload(_ path: String, root: String, skip: [String], skipPaths: [String] = [],
+                                          fileManager fm: FileManager = .default) -> Bool {
+        let url = URL(fileURLWithPath: path).standardizedFileURL
+        let name = url.lastPathComponent
+        let org = url.deletingLastPathComponent()
+        guard !name.hasPrefix("."), !org.lastPathComponent.hasPrefix("."), !MediaModelLocation.isPartial(name),
+              org.deletingLastPathComponent().path == URL(fileURLWithPath: root).standardizedFileURL.path,
+              isRealFolder(org.path, fm), isRealFolder(url.path, fm),
+              fm.fileExists(atPath: url.path + "/" + ModelFolder.completionMarkerName),
+              !fm.fileExists(atPath: url.path + "/config.json"),
+              !MediaModelLocation.isOneOf(skip, path: url.path, root: root) else { return false }
+        let real = url.resolvingSymlinksInPath().path
+        return !skipPaths.contains { URL(fileURLWithPath: $0).resolvingSymlinksInPath().path == real }
     }
 
     /// A folder, not a link to one (ModelRemoval refuses those too).
