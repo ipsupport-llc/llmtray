@@ -34,6 +34,10 @@ final class ModelCatalog: ObservableObject {
     /// Each installed image, music and voice model's size (by repo), in
     /// the models folder or the app's old one -- with the chat models'.
     @Published private(set) var mediaSizes: [String: Int64] = [:]
+    /// Folders the model browser downloaded that LLMTray can't run (an
+    /// image generator found in a search, ChatModelCheck): listed for
+    /// removal, their sizes in `sizes`.
+    @Published private(set) var unusable: [String] = []
     var totalBytes: Int64 { sizes.values.reduce(0, +) + mediaSizes.values.reduce(0, +) }
     private(set) var root: String = ModelDiscovery.currentModelsRoot()
     private var observers: [AnyCancellable] = []
@@ -69,6 +73,8 @@ final class ModelCatalog: ObservableObject {
         let usage = ModelUsageStore()
         let used = Dictionary(uniqueKeysWithValues: scanned.compactMap { m in usage.lastUsed(m.id).map { (m.id, $0) } })
         if used != lastUsed { lastUsed = used }
+        let unusableNow = ChatModelCheck.unusableDownloads(root: root, skip: MediaModels.repos)
+        if unusableNow != unusable { unusable = unusableNow }
         // Every rescan goes through here: the model card reads each model's
         // capabilities again (its next render, or the sizes landing).
         ModelCapabilities.invalidate()
@@ -78,7 +84,7 @@ final class ModelCatalog: ObservableObject {
     /// Recomputes model sizes and free space off the main thread.
     func refreshUsage() {
         usageTask?.cancel()
-        let paths = models.filter { !$0.isAppleSystem }.map(\.path)
+        let paths = models.filter { !$0.isAppleSystem }.map(\.path) + unusable
         let media = MediaModels.all.filter(MediaModels.isInstalled).map { ($0.repo, MediaModels.path($0)) }
         let root = root
         usageTask = Task.detached(priority: .utility) { [weak self] in
@@ -134,6 +140,22 @@ final class ModelCatalog: ObservableObject {
         ProfileManager.shared.assign(profileID: Profile.defaultID, to: model.id)
         ModelUsageStore().forget(model.id)
         if UserDefaults.standard[Pref.selectedModelID] == model.id { UserDefaults.standard[Pref.selectedModelID] = nil }
+        rescan()
+    }
+
+    /// Moves a folder LLMTray can't run (`unusable`) to the Trash, an
+    /// emptied <org>/ folder with it.
+    func removeUnusable(_ path: String) throws {
+        let download = HFModelBrowser.activeDownload.map { root + "/" + $0 }
+        if let download, ModelRemoval.isSameOrInside(download, path) {
+            throw ModelRemoval.Refusal.downloading
+        }
+        let url = try ModelRemoval.check(modelPath: path, root: root, requireConfig: false)
+        let fm = FileManager.default
+        try fm.trashItem(at: url, resultingItemURL: nil)
+        for dir in ModelRemoval.emptyParents(of: url, root: root) where download.map({ !ModelRemoval.isSameOrInside($0, dir.path) }) ?? true {
+            try? fm.trashItem(at: dir, resultingItemURL: nil)
+        }
         rescan()
     }
 

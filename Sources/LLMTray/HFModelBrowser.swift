@@ -13,12 +13,18 @@ struct HFModelSummary: Identifiable, Decodable, Hashable {
     let downloads: Int?
     let likes: Int?
     let lastModified: String?
+    /// The Hub's library and pipeline tags, from a search: an image or
+    /// sound model is left out of the results (ChatModelCheck).
+    var libraryName: String? = nil
+    var pipelineTag: String? = nil
 
     enum CodingKeys: String, CodingKey {
         case modelId = "id"
         case downloads
         case likes
         case lastModified
+        case libraryName = "library_name"
+        case pipelineTag = "pipeline_tag"
     }
 }
 
@@ -296,7 +302,14 @@ final class HFModelBrowser: NSObject, ObservableObject, URLSessionDownloadDelega
                 ]
                 let (data, _) = try await URLSession.shared.data(from: comps.url!)
                 guard generation == searchGeneration else { return }
-                let fetched = try JSONDecoder().decode([HFModelSummary].self, from: data)
+                // `filter=mlx` lets image generators (mflux), speech and
+                // sound models through as well: not chat models, they'd
+                // download and never be listed. Ours (MediaModels, drafters)
+                // have their own rows.
+                let fetched = try JSONDecoder().decode([HFModelSummary].self, from: data).filter {
+                    MediaModels.entry(repo: $0.id) != nil || ModelDiscovery.mtpDrafters[$0.id] != nil
+                        || ChatModelCheck.mayBeChatModel(library: $0.libraryName, pipeline: $0.pipelineTag)
+                }
                 results = fetched
                 fetchSizes(for: fetched, generation: generation)
             } catch {
@@ -456,6 +469,15 @@ final class HFModelBrowser: NSObject, ObservableObject, URLSessionDownloadDelega
                 }
                 guard !entries.isEmpty else {
                     downloadError = "No files found in \(model.id)"
+                    downloadingID = nil
+                    return
+                }
+                // No config.json at the top: an image generator or another
+                // model mlx-lm can't load -- nothing to download.
+                guard ChatModelCheck.hasTopConfig(entries.map(\.path)) else {
+                    downloadError = String(format: NSLocalizedString(
+                        "%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings.",
+                        comment: "download refused: repo id"), model.id)
                     downloadingID = nil
                     return
                 }

@@ -234,6 +234,7 @@ struct ModelsPane: View {
     /// The model the Delete confirmation is for, and why the last removal failed.
     @State private var toRemove: LocalModel?
     @State private var mediaToRemove: MediaModels.Entry?
+    @State private var unusableToRemove: String?
     @State private var removeError: String?
     @ObservedObject private var switchPrompter = ModelSwitchPrompter.shared
 
@@ -385,6 +386,16 @@ struct ModelsPane: View {
                     }
                 }
             }
+            if !catalog.unusable.isEmpty {
+                Section {
+                    ForEach(catalog.unusable, id: \.self) { unusableRow($0) }
+                } header: {
+                    HStack(spacing: 4) {
+                        Text("Downloads LLMTray can't use")
+                        SettingHelp(text: "Downloaded from Hugging Face or Kaggle, but not a chat model LLMTray can run (no config.json) -- an image generator, for one. LLMTray's image, music and voice models come from its own list.")
+                    }
+                }
+            }
         }
         .formStyle(.grouped)
         .onAppear(perform: rescan)
@@ -397,6 +408,16 @@ struct ModelsPane: View {
             Text(String(format: NSLocalizedString("\u{201C}%@\u{201D} (%@) goes to the Trash, where you can still restore it. %@ needs it: download it again in Settings to use it.",
                                                   comment: "deleting a media model: name, size, its kind"),
                         e.name, catalog.mediaSizes[e.repo].map(ModelCatalog.format) ?? "…", e.kind.title))
+        }
+        .confirmationDialog(
+            Text("Move this folder to the Trash?"), isPresented: Binding(get: { unusableToRemove != nil }, set: { if !$0 { unusableToRemove = nil } }),
+            presenting: unusableToRemove
+        ) { path in
+            Button("Move to Trash", role: .destructive) { removeUnusable(path) }
+        } message: { path in
+            Text(String(format: NSLocalizedString("\u{201C}%@\u{201D} (%@) goes to the Trash, where you can still restore it.",
+                                                  comment: "deleting a download LLMTray can't use: name, size"),
+                        LocalModel(path: path).displayName, catalog.sizes[path].map(ModelCatalog.format) ?? "…"))
         }
         .confirmationDialog(
             Text("Move this model to the Trash?"), isPresented: Binding(get: { toRemove != nil }, set: { if !$0 { toRemove = nil } }),
@@ -479,6 +500,41 @@ struct ModelsPane: View {
                 }
                 .font(.caption).foregroundStyle(.secondary)
             }
+        }
+    }
+
+    private func unusableRow(_ path: String) -> some View {
+        LabeledContent {
+            Button { unusableToRemove = path } label: { Image(systemName: "trash") }
+                .buttonStyle(.borderless)
+                .help(Text("Move this folder to the Trash…"))
+                .accessibilityLabel(Text("Delete folder"))
+        } label: {
+            VStack(alignment: .leading) {
+                Text(LocalModel(path: path).displayName).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                    .help(Text(verbatim: path))
+                HStack(spacing: 6) {
+                    if let size = catalog.sizes[path] { Text(ModelCatalog.format(size)).monospacedDigit() }
+                    Text("Not a chat model -- safe to remove")
+                }
+                .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func removeUnusable(_ path: String) {
+        let name = LocalModel(path: path).displayName
+        do {
+            try catalog.removeUnusable(path)
+            removeError = nil
+        } catch let refusal as ModelRemoval.Refusal {
+            let reason = refusal == .downloading ? NSLocalizedString("it's being downloaded", comment: "deleting a model refused: reason")
+                : NSLocalizedString("it isn't a model folder in the models folder", comment: "deleting a model refused: reason")
+            removeError = String(format: NSLocalizedString("Couldn't move \u{201C}%@\u{201D} to the Trash: %@", comment: "deleting a model failed: name, reason"),
+                                 name, reason)
+        } catch {
+            removeError = String(format: NSLocalizedString("Couldn't move \u{201C}%@\u{201D} to the Trash: %@", comment: "deleting a model failed: name, reason"),
+                                 name, error.localizedDescription)
         }
     }
 
