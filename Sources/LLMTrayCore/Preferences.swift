@@ -30,6 +30,9 @@ public enum Pref {
     public static let expertsOnDisk = PrefKey("llmtray.expertsOnDisk.enabled", default: false)
     /// `ModelSwitchPolicy` raw value: an outside client asking for another model.
     public static let modelSwitchPolicy = PrefKey("llmtray.modelSwitchPolicy", default: ModelSwitchPolicy.auto.rawValue)
+    /// Chat templates (TemplateAudit fingerprints) the user chose to load
+    /// despite findings.
+    public static let approvedTemplates = PrefKey<[String]>("llmtray.templateAudit.approved", default: [])
     public static let verboseServerLogging = PrefKey("llmtray.verboseServerLogging", default: false)
     public static let stallThresholdSeconds = PrefKey("llmtray.stallThresholdSeconds", default: 60)
     public static let autoRestartStallThreshold = PrefKey("llmtray.autoRestartStallThreshold", default: 3)

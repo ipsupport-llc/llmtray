@@ -95,6 +95,52 @@ final class ServerManager: ObservableObject {
     /// ensureModelLoaded() instead of reloading the model next to mflux.
     @Published private(set) var suspendedForImageGeneration = false
 
+    /// A model whose chat template TemplateAudit flagged, not loaded: the
+    /// app asks whether to load it anyway (approveTemplate) or not.
+    struct UnsafeTemplate: Identifiable, Equatable {
+        let id = UUID()
+        let modelPath: String
+        let alias: String
+        let port: Int
+        let review: TemplateAudit.Review
+    }
+    @Published private(set) var unsafeTemplate: UnsafeTemplate?
+    static let unsafeTemplateCode = 11
+
+    /// Load it anyway: these exact templates are approved from now on.
+    func approveTemplate(_ flagged: UnsafeTemplate) {
+        var approved = UserDefaults.standard[Pref.approvedTemplates]
+        if !approved.contains(flagged.review.fingerprint) { approved.append(flagged.review.fingerprint) }
+        UserDefaults.standard[Pref.approvedTemplates] = approved
+        if unsafeTemplate == flagged { unsafeTemplate = nil }
+        start(modelPath: flagged.modelPath, port: flagged.port, alias: flagged.alias)
+    }
+
+    /// Don't load: not asked again until the app restarts (a client
+    /// retrying its request doesn't bring the question back each time).
+    func dismissUnsafeTemplate(_ flagged: UnsafeTemplate) {
+        declinedTemplates.insert(flagged.review.fingerprint)
+        if unsafeTemplate == flagged { unsafeTemplate = nil }
+    }
+    private var declinedTemplates: Set<String> = []
+
+    /// Throws (and asks the app, see unsafeTemplate) when the model's chat
+    /// template has findings the user hasn't approved.
+    private func checkTemplate(modelPath: String, alias: String) throws {
+        guard let review = TemplateAudit.review(modelFolder: modelPath),
+              !UserDefaults.standard[Pref.approvedTemplates].contains(review.fingerprint) else { return }
+        let name = TemplateAudit.uploader(ofModelFolder: modelPath)
+        // Asked once: not again while the question is open or after Don't Load.
+        if !declinedTemplates.contains(review.fingerprint),
+           unsafeTemplate?.modelPath != modelPath || unsafeTemplate?.review != review {
+            unsafeTemplate = UnsafeTemplate(modelPath: modelPath, alias: alias,
+                                            port: currentPublicPort ?? UserDefaults.standard[Pref.port], review: review)
+        }
+        let message = "not loaded: \(name)'s chat template contains commands or links -- open LLMTray to review it"
+        state = .failed(message)
+        throw NSError(domain: "ServerManager", code: Self.unsafeTemplateCode, userInfo: [NSLocalizedDescriptionKey: message])
+    }
+
     // Consecutive endRequestStalled() calls with no successful endRequest()
     // in between -- reset to 0 by any request that actually completes.
     // Used by restartWedgedProcess() below: a single stall can be a
@@ -516,6 +562,7 @@ final class ServerManager: ObservableObject {
             return
         }
         try checkNotStopped(epoch)
+        try checkTemplate(modelPath: modelPath, alias: alias)
         await reapOrphans()
         try checkNotStopped(epoch)
         state = .starting

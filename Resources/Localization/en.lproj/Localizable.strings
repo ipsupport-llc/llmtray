@@ -11,6 +11,7 @@
 "%1$@ asks for %2$@" = "%1$@ asks for %2$@";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@ asks for %2$@. Switching unloads the model loaded now.";
 "%1$@ couldn't be updated: %2$@" = "%1$@ couldn't be updated: %2$@";
+"%1$@ has commands or links in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@ has commands or links in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from.";
 "%1$@ items, %2$@" = "%1$@ items, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ wasn't installed: %2$@.";
 "%1$@: the command %2$@ wasn't found." = "%1$@: the command %2$@ wasn't found.";
@@ -340,6 +341,7 @@
 "Close Tab" = "Close Tab";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "Closes this window. Settings › General › Set Up LLMTray… opens it again.";
 "Code in the chat." = "Code in the chat.";
+"Code outside the template" = "Code outside the template";
 "Coding agents" = "Coding agents";
 "Coffee" = "Coffee";
 "Comes with %@" = "Comes with %@";
@@ -435,6 +437,7 @@
 "Doesn't run in this version of LLMTray." = "Doesn't run in this version of LLMTray.";
 "Don't Add" = "Don't Add";
 "Don't Ask Again" = "Don't Ask Again";
+"Don't Load" = "Don't Load";
 "Don't Remember This Chat…" = "Don't Remember This Chat…";
 "Don't remember this chat?" = "Don't remember this chat?";
 "Don't show again" = "Don't show again";
@@ -499,6 +502,7 @@
 "Enable music generation?" = "Enable music generation?";
 "Enable project files?" = "Enable project files?";
 "Enable…" = "Enable…";
+"Encoded data" = "Encoded data";
 "End" = "End";
 "End the conversation" = "End the conversation";
 "End the conversation (Esc)" = "End the conversation (Esc)";
@@ -604,6 +608,7 @@
 "Hearing you" = "Hearing you";
 "Help" = "Help";
 "Help improve LLMTray?" = "Help improve LLMTray?";
+"Hidden instruction" = "Hidden instruction";
 "Hide" = "Hide";
 "Hide chats" = "Hide chats";
 "Hide the reasoning" = "Hide the reasoning";
@@ -752,11 +757,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler.";
 "Like LLMTray?" = "Like LLMTray?";
 "Likes" = "Likes";
+"Link" = "Link";
 "List my name" = "List my name";
 "List my name in Supporters" = "List my name in Supporters";
 "Listening" = "Listening";
 "Live output of the model process: loading, errors, requests." = "Live output of the model process: loading, errors, requests.";
 "Load %@" = "Load %@";
+"Load Anyway" = "Load Anyway";
 "Load it itself" = "Load it itself";
 "Load it yourself, or let memory do it (Load it itself, below)." = "Load it yourself, or let memory do it (Load it itself, below).";
 "Loaded: %1$@ · selected: %2$@" = "Loaded: %1$@ · selected: %2$@";
@@ -1052,6 +1059,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "Proposed right after reading outside text (mail, files, web) -- check it.";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "Proposed right after reading your files: check each of these %lld changes before approving.";
 "Public holidays" = "Public holidays";
+"Published by IPSupport, the makers of LLMTray" = "Published by IPSupport, the makers of LLMTray";
 "Puts this step back to how it was when setup opened, and goes on." = "Puts this step back to how it was when setup opened, and goes on.";
 "Quantization group size for the KV cache. 64 is a good default." = "Quantization group size for the KV cache. 64 is a good default.";
 "Quantize KV from token" = "Quantize KV from token";
@@ -1327,6 +1335,7 @@
 "Temporary — not saved" = "Temporary — not saved";
 "Text · %@" = "Text · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents.";
+"Text-reordering characters" = "Text-reordering characters";
 "Thank you!" = "Thank you!";
 "Thank you! List your name in Supporters?" = "Thank you! List your name in Supporters?";
 "Thanks! Your name will appear once it's been checked." = "Thanks! Your name will appear once it's been checked.";
@@ -1484,6 +1493,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit.";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model.";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "This model's card doesn't list %@: it may read chats in it poorly and write worse notes.";
+"This model's chat template looks unsafe" = "This model's chat template looks unsafe";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings.";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "This server takes it on its command line: other users of this Mac can see it while the server runs.";
 "This tool" = "This tool";
