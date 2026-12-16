@@ -1596,7 +1596,7 @@ struct ServerPane: View {
                 }
                 Section("Experimental") {
                     Toggle(isOn: $expertsOnDisk) {
-                        SettingLabel(title: "Run big MoE models with experts on disk", help: "A mixture-of-experts model (Gemma 4 26B-A4B, Nemotron 30B-A3B, Qwen MoE…) that doesn't fit the GPU memory keeps only part of its experts in memory and reads the others from the SSD as it needs them. Several times slower than a model that fits, but it runs. Takes effect on the next start of such a model.")
+                        SettingLabel(title: "Run models bigger than memory from the disk", help: "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model.")
                     }
                 }
                 ToolCallsSection()
