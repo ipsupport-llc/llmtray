@@ -783,7 +783,9 @@ final class ServerManager: ObservableObject {
                 expertsAuto = experts > 0
                 let resident = ServerLaunch.residentWeightsBytes(gpuLimitBytes: limit, weightsBytes: weights, shares: shares)
                 layersAuto = experts == 0 && resident < weights
-                weights = resident
+                // A MoE model's weights are already cut by its share when
+                // it doesn't fit; one that fits keeps them all.
+                if layersAuto { weights = resident }
             }
         }
         let scratchMB = ServerLaunch.prefillMemoryMB(gpuLimitBytes: limit, weightsBytes: weights, shares: shares)
