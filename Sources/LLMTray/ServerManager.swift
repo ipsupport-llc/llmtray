@@ -706,6 +706,8 @@ final class ServerManager: ObservableObject {
             supportsLowMemoryWeights: memory.supportsLowMemoryWeights,
             mtpHead: head && memory.supportsMTPHead && ModelDiscovery.declaresMTPHead(forModelPath: modelPath),
             expertsOnDiskShare: memory.expertsOnDiskShare,
+            expertsOnDiskAuto: memory.expertsOnDiskAuto,
+            layersOnDiskAuto: memory.layersOnDiskAuto,
             modelLoops: MLXRuntimeInstaller.serverSupportsFlag("--recurrent-loops") ? ModelDiscovery.recurrentLoops(modelPath: modelPath) : nil
         )
     }
@@ -719,6 +721,9 @@ final class ServerManager: ObservableObject {
         var supportsMTPHead = false
         /// Experts on disk (experimental): the share kept in memory.
         var expertsOnDiskShare: Double?
+        /// The runtime decides what stays on disk from the free memory.
+        var expertsOnDiskAuto = false
+        var layersOnDiskAuto = false
     }
 
     /// Read once per model folder, installed runtime (a runtime update
@@ -763,11 +768,22 @@ final class ServerManager: ObservableObject {
         // Experimental: a MoE model that doesn't fit keeps only a share of
         // its routed experts in memory; the rest is sized by what stays.
         var expertsShare: Double?
+        var expertsAuto = false, layersAuto = false
         if UserDefaults.standard[Pref.expertsOnDisk], MLXRuntimeInstaller.serverSupportsFlag("--experts-on-disk") {
             let experts = ModelWeights.routedExpertBytes(inFolder: modelPath)
             if let share = ServerLaunch.expertsOnDiskShare(gpuLimitBytes: limit, weightsBytes: weights, expertBytes: experts, shares: shares) {
                 expertsShare = share
                 weights -= Int64(Double(experts) * (1 - share))
+            }
+            // A runtime that checks the free memory itself: a MoE model's
+            // experts whenever it's short; another model's layers only when
+            // it's bigger than the GPU memory. The GPU memory left is sized
+            // by what can stay.
+            if MLXRuntimeInstaller.serverSupportsFlag("--layers-on-disk") {
+                expertsAuto = experts > 0
+                let resident = ServerLaunch.residentWeightsBytes(gpuLimitBytes: limit, weightsBytes: weights, shares: shares)
+                layersAuto = experts == 0 && resident < weights
+                weights = resident
             }
         }
         let scratchMB = ServerLaunch.prefillMemoryMB(gpuLimitBytes: limit, weightsBytes: weights, shares: shares)
@@ -777,7 +793,9 @@ final class ServerManager: ObservableObject {
             gpuHeadroomBytes: ServerLaunch.gpuHeadroomBytes(gpuLimitBytes: limit, weightsBytes: weights),
             supportsLowMemoryWeights: supportsLowMemory,
             supportsMTPHead: MLXRuntimeInstaller.supportsMTPHead,
-            expertsOnDiskShare: expertsShare
+            expertsOnDiskShare: expertsShare,
+            expertsOnDiskAuto: expertsAuto,
+            layersOnDiskAuto: layersAuto
         )
         memoryFactsCache[key] = facts
         return facts

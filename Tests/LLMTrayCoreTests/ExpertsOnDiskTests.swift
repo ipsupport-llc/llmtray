@@ -51,5 +51,29 @@ final class ExpertsOnDiskTests: XCTestCase {
         c.expertsOnDiskShare = 0.25
         let args = ServerLaunch.arguments(p, c)
         XCTAssertEqual(args[(args.firstIndex(of: "--experts-on-disk") ?? 0) + 1], "0.25")
+        // A runtime that measures the free memory itself: auto in place of
+        // the share; layers only when asked for.
+        c.expertsOnDiskAuto = true
+        let auto = ServerLaunch.arguments(p, c)
+        XCTAssertEqual(auto[(auto.firstIndex(of: "--experts-on-disk") ?? 0) + 1], "auto")
+        XCTAssertEqual(auto.filter { $0 == "--experts-on-disk" }.count, 1)
+        XCTAssertFalse(auto.contains("--layers-on-disk"))
+        c.expertsOnDiskAuto = false
+        c.expertsOnDiskShare = nil
+        c.layersOnDiskAuto = true
+        let layers = ServerLaunch.arguments(p, c)
+        XCTAssertEqual(layers[(layers.firstIndex(of: "--layers-on-disk") ?? 0) + 1], "auto")
+        XCTAssertFalse(layers.contains("--experts-on-disk"))
+    }
+
+    func testResidentWeights() {
+        let gb: Int64 = 1 << 30
+        let limit = UInt64(19 * gb)
+        // Fits: all of it stays.
+        XCTAssertEqual(ServerLaunch.residentWeightsBytes(gpuLimitBytes: limit, weightsBytes: 8 * gb), 8 * gb)
+        // Bigger than the GPU memory: what fits beside the margin and the reserve.
+        XCTAssertEqual(ServerLaunch.residentWeightsBytes(gpuLimitBytes: limit, weightsBytes: 30 * gb),
+                       19 * gb - ServerLaunch.MemoryShares.default.marginBytes - ServerLaunch.expertsOnDiskReserveBytes)
+        XCTAssertEqual(ServerLaunch.residentWeightsBytes(gpuLimitBytes: nil, weightsBytes: 30 * gb), 30 * gb)
     }
 }

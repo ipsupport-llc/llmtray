@@ -51,6 +51,16 @@ public enum ServerLaunch {
         /// `--experts-on-disk`: the share of routed experts kept in memory
         /// (Settings > Server > Experimental, a MoE model that doesn't fit).
         public var expertsOnDiskShare: Double?
+        /// `--experts-on-disk auto` (a runtime that has it, the same
+        /// switch, a MoE model): the runtime checks the free memory as the
+        /// model loads and while it runs, and leaves on disk the experts
+        /// that don't fit -- none if all do. Takes the place of
+        /// expertsOnDiskShare in the arguments.
+        public var expertsOnDiskAuto: Bool
+        /// `--layers-on-disk auto` (same runtime and switch): for a model
+        /// bigger than the GPU memory only -- reading layers each token is
+        /// far slower than letting macOS make room for one that fits.
+        public var layersOnDiskAuto: Bool
         /// A looped model's own loop count (Dory: 2), on a runtime with
         /// --recurrent-loops; nil otherwise.
         public var modelLoops: Int?
@@ -58,8 +68,11 @@ public enum ServerLaunch {
         public init(modelPath: String, internalPort: Int, alias: String, disallowQuantizedKV: Bool, drafterRepo: String?, maxContext: Int? = nil, verboseLogging: Bool = false,
                     prefillMemoryMB: Int? = nil, bufferCacheMB: Int? = nil, gpuHeadroomBytes: Int64? = nil,
                     memoryShares: MemoryShares = .default, supportsLowMemoryWeights: Bool = false, mtpHead: Bool = false,
-                    expertsOnDiskShare: Double? = nil, modelLoops: Int? = nil) {
+                    expertsOnDiskShare: Double? = nil, expertsOnDiskAuto: Bool = false, layersOnDiskAuto: Bool = false,
+                    modelLoops: Int? = nil) {
             self.expertsOnDiskShare = expertsOnDiskShare
+            self.expertsOnDiskAuto = expertsOnDiskAuto
+            self.layersOnDiskAuto = layersOnDiskAuto
             self.modelLoops = modelLoops
             self.modelPath = modelPath
             self.internalPort = internalPort
@@ -121,6 +134,16 @@ public enum ServerLaunch {
         let share = (Double(room) / Double(expertBytes) * 20).rounded(.down) / 20
         guard share >= 0.1 else { return nil }
         return min(0.9, share)
+    }
+
+    /// The weights a model keeps in GPU memory when the runtime may leave
+    /// layers on disk: all of them if they fit beside the margin and the
+    /// reserve, else what does (for sizing the prefill and the cache).
+    public static func residentWeightsBytes(gpuLimitBytes: UInt64?, weightsBytes: Int64,
+                                            shares: MemoryShares = .default) -> Int64 {
+        guard let limit = gpuLimitBytes else { return weightsBytes }
+        let room = Int64(clamping: limit) - shares.marginBytes - expertsOnDiskReserveBytes
+        return max(0, min(weightsBytes, room))
     }
 
     public static func gpuHeadroomBytes(gpuLimitBytes: UInt64?, weightsBytes: Int64) -> Int64? {
@@ -284,8 +307,13 @@ public enum ServerLaunch {
            !extraArgsSet("--recurrent-loops", p) {
             args += ["--recurrent-loops", String(p.recurrentLoops)]
         }
-        if let share = c.expertsOnDiskShare {
+        if c.expertsOnDiskAuto {
+            args += ["--experts-on-disk", "auto"]
+        } else if let share = c.expertsOnDiskShare {
             args += ["--experts-on-disk", String(format: "%.2f", share)]
+        }
+        if c.layersOnDiskAuto {
+            args += ["--layers-on-disk", "auto"]
         }
         args += p.extraServerArgs.split(separator: " ").map(String.init)
         // The model process listens on this Mac only, whatever the extra
