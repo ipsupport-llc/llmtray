@@ -184,24 +184,13 @@ enum ModelDiscovery {
     /// the main model, not its weights.
     /// Our MTP drafters on Hugging Face, and the model family each speeds
     /// up: not chat models (the browser shows them as what they are).
-    static let mtpDrafters: [String: String] = [
-        gemma426BDrafter: "Gemma 4 26B-A4B",
-    ]
-    static let gemma426BDrafter = "roman220220/gemma-4-26B-A4B-it-assistant-mlx-8bit"
+    static let mtpDrafters: [String: String] = Drafters.families
+    static let gemma426BDrafter = Drafters.gemma426B
 
     static func mtpDrafterRepo(forModelPath path: String) -> String? {
         guard let data = FileManager.default.contents(atPath: path + "/config.json"),
               let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
-        let modelType = obj["model_type"] as? String
-        guard modelType == "gemma4" || modelType == "gemma4_text" else { return nil }
-        let text = (obj["text_config"] as? [String: Any]) ?? obj
-        // Gemma 4 26B-A4B: 2816 hidden, 30 layers, MoE block.
-        if text["hidden_size"] as? Int == 2816,
-           text["num_hidden_layers"] as? Int == 30,
-           text["enable_moe_block"] as? Bool == true {
-            return gemma426BDrafter
-        }
-        return nil
+        return Drafters.repo(forConfig: obj)
     }
 
     /// The file a model's own MTP head ships in (our Qwen 3.5 quants): an

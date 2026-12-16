@@ -127,11 +127,8 @@ final class DownloadQueue: ObservableObject {
             knownRepo: ModelDiscovery.mtpDrafterRepo(forModelPath: folder),
             cached: ModelDiscovery.mtpDrafterRepo(forModelPath: folder).flatMap { HFHubCache.localSnapshot(repo: $0) } != nil
         ) else { return }
-        add(.init(kind: .mtpDrafter, target: repo, approxBytes: Self.mtpDrafterBytes))
+        add(.init(kind: .mtpDrafter, target: repo, approxBytes: Drafters.bytes(repo)))
     }
-
-    /// About what a drafter takes (Gemma 4 26B's: ~450MB).
-    private static let mtpDrafterBytes: Int64 = 500 * 1_048_576
 
     private func add(_ item: DownloadQueueState.Item) {
         guard state.enqueue(item) else { return }
