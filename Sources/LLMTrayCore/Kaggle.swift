@@ -210,6 +210,7 @@ public enum Kaggle {
             ("roman220220/FrogNano-4B-2609-gptq-mlx-jang", "frognano-4b-2609-ipsupport", "mlx-gptq-jang"),
             ("roman220220/Ornith-1.5-35B-A3B-gptq-mlx-jang", "ornith-1-5-35b-a3b-ipsupport", "mlx-gptq-jang"),
             ("roman220220/Ornith-1.5-35B-A3B-gptq-mlx-jang-small", "ornith-1-5-35b-a3b-ipsupport", "mlx-gptq-jang-small"),
+            ("roman220220/Ornith-1.5-35B-A3B-DFlash2-mlx", "ornith-1-5-35b-a3b-ipsupport", "mlx-dflash2-drafter"),
             ("roman220220/chatterbox-multilingual-v3-mlx-8bit", "chatterbox-multilingual-v3-ipsupport", "mlx-8bit"),
             ("roman220220/Dory1.0-4B-gptq-mlx-jang", "dory-1-0-4b-ipsupport", "mlx-gptq-jang"),
             ("roman220220/Nemotron-3.5-Bolt-E4B-gptq-mlx-jang", "nemotron-3-5-bolt-e4b-ipsupport", "mlx-gptq-jang"),
