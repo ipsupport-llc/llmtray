@@ -577,7 +577,7 @@ final class ServerManager: ObservableObject {
         let repo = ModelDiscovery.mtpDrafterRepo(forModelPath: modelPath)
         return ServerLaunch.drafterPlan(
             for: profile, knownRepo: repo,
-            runtimeSupports: repo != nil && MLXRuntimeInstaller.supportsModelType("gemma4_assistant"),
+            runtimeSupports: repo.map { MLXRuntimeInstaller.supportsModelType(Drafters.runtimeType($0)) } ?? false,
             localSnapshot: repo.flatMap { HFHubCache.localSnapshot(repo: $0) }
         )
     }
@@ -589,7 +589,7 @@ final class ServerManager: ObservableObject {
     /// offline).
     private func availableDrafter(forModelPath modelPath: String) -> String? {
         guard let repo = ModelDiscovery.mtpDrafterRepo(forModelPath: modelPath),
-              MLXRuntimeInstaller.supportsModelType("gemma4_assistant") else { return nil }
+              MLXRuntimeInstaller.supportsModelType(Drafters.runtimeType(repo)) else { return nil }
         return HFHubCache.localSnapshot(repo: repo)
     }
 
@@ -690,7 +690,10 @@ final class ServerManager: ObservableObject {
     private func launchContext(modelPath: String, alias: String, drafterRepo: String?, lowMemoryWeights: Bool,
                                withoutMTPHead: Bool = false) -> ServerLaunch.Context {
         let head = !withoutMTPHead && ModelDiscovery.hasMTPHead(forModelPath: modelPath)
-        let memory = Self.memoryFacts(forModelPath: modelPath, lowMemoryWeights: lowMemoryWeights, withMTPHead: head)
+        // A drafter's weights sit in GPU memory beside the model's.
+        let drafter = drafterRepo.map { ModelWeights.bytes(inFolder: $0) } ?? 0
+        let memory = Self.memoryFacts(forModelPath: modelPath, lowMemoryWeights: lowMemoryWeights, withMTPHead: head,
+                                      drafterBytes: drafter)
         return ServerLaunch.Context(
             modelPath: modelPath,
             internalPort: internalPort,
@@ -739,7 +742,8 @@ final class ServerManager: ObservableObject {
                                          prefillPercent: d[Pref.prefillSharePercent])
     }
 
-    private static func memoryFacts(forModelPath modelPath: String, lowMemoryWeights: Bool, withMTPHead: Bool) -> MemoryFacts {
+    private static func memoryFacts(forModelPath modelPath: String, lowMemoryWeights: Bool, withMTPHead: Bool,
+                                    drafterBytes: Int64 = 0) -> MemoryFacts {
         let runtime = (try? FileManager.default.attributesOfItem(atPath: MLXRuntimeInstaller.venvDir + "/lib"))?[.modificationDate] as? Date
         // An in-place reinstall rewrites server.py without touching lib/.
         let server = MLXRuntimeInstaller.sitePackageDirs.compactMap {
@@ -749,7 +753,7 @@ final class ServerManager: ObservableObject {
         let key = modelPath + "|" + String(runtime?.timeIntervalSince1970 ?? 0) + "|" + server + "|" + String(HardwareProbe.wiredLimitMB ?? -1)
             + "|\(shares.marginMB)/\(shares.promptCachePercent)/\(shares.prefillPercent)|\(lowMemoryWeights)"
             // A downloaded MTP head adds to the weights.
-            + "|\(withMTPHead)|\(UserDefaults.standard[Pref.expertsOnDisk])"
+            + "|\(withMTPHead)|\(UserDefaults.standard[Pref.expertsOnDisk])|\(drafterBytes)"
         if let known = memoryFactsCache[key] { return known }
         let limit = HardwareProbe.current().gpuLimitBytes
         let supportsLowMemory = MLXRuntimeInstaller.serverSupportsFlag("--mmap-lookup-tables")
@@ -761,6 +765,7 @@ final class ServerManager: ObservableObject {
             atPath: modelPath + "/" + ModelDiscovery.mtpHeadFile))?[.size] as? Int64 {
             weights = max(0, weights - head)
         }
+        weights += drafterBytes
         if lowMemoryWeights, supportsLowMemory {
             let tables = MLXRuntimeInstaller.declaredLookupTables(modelTypes: ModelWeights.modelTypes(inFolder: modelPath))
             weights = max(0, weights - ModelWeights.lookupTableBytes(inFolder: modelPath, tables: tables))
