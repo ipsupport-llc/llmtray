@@ -105,7 +105,7 @@
 "A deleted project" = "פרויקט שנמחק";
 "A fact or observation learned from one chat waits until another chat shows it too (or you approve it): one question isn't who you are. What you ask for -- preferences, corrections -- is used at once." = "עובדה או תובנה שנלמדה מצ׳אט אחד ממתינה עד שצ׳אט נוסף יראה אותה גם הוא (או עד שתאשר אותה): שאלה אחת לא מגדירה מי אתה. מה שאתה מבקש -- העדפות, תיקונים -- משמש מיד.";
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "מיקס מלא ומעובד יותר; המילים נשמעות פחות בבירור. כ‑20 שנ׳ להכנת 30 שנ׳ מוזיקה.";
-"A mixture-of-experts model (Gemma 4 26B-A4B, Nemotron 30B-A3B, Qwen MoE…) that doesn't fit the GPU memory keeps only part of its experts in memory and reads the others from the SSD as it needs them. Several times slower than a model that fits, but it runs. Takes effect on the next start of such a model." = "מודל mixture-of-experts ‏(Gemma 4 26B-A4B, Nemotron 30B-A3B, Qwen MoE…) שלא נכנס לזיכרון ה-GPU שומר בזיכרון רק חלק מהמומחים שלו וקורא את השאר מה-SSD לפי הצורך. הוא איטי פי כמה ממודל שכן נכנס לזיכרון, אבל הוא פועל. השינוי ייכנס לתוקף בהפעלה הבאה של מודל כזה.";
+"A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "מודל mixture-of-experts ‏(Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) שלא נכנס לזיכרון הפנוי בעת ההפעלה שומר בזיכרון רק חלק מהמומחים שלו, וקורא את האחרים מה-SSD לפי הצורך;‏ LLMTray בודק בעצמו את הזיכרון הפנוי כשהמודל מתחיל לפעול ובזמן שהוא פועל, כך שאין צורך לסגור יישומים מראש. איטי בערך פי 2–3 לעומת מצב שבו הוא נכנס כולו. מודל מסוג אחר שגדול מזיכרון ה-GPU קורא חלק מהשכבות שלו מה-SSD עבור כל מילה: הוא פועל, אבל לאט (פחות ממילה אחת בשנייה במודל 30B). השינוי ייכנס לתוקף בהפעלה הבאה של מודל.";
 "A model is a tool, not an authority" = "מודל הוא כלי, לא סמכות";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "החשיבות של הערה יורדת לחצי אחרי פרק זמן כזה בלי שאושרה, והיא פגה אחרי בערך פי שלושה מזה. הערות נעוצות אף פעם לא פגות.";
 "A package: moved as one item." = "חבילה: הועברה כפריט יחיד.";
@@ -1153,7 +1153,7 @@
 "Right after each answer" = "מיד אחרי כל תשובה";
 "Room in each chat: %lld tokens" = "מקום בכל צ׳אט: %lld טוקנים";
 "Run benchmark" = "הרץ מבחן ביצועים";
-"Run big MoE models with experts on disk" = "להפעיל מודלי MoE גדולים עם מומחים בדיסק";
+"Run models bigger than memory from the disk" = "הפעלת מודלים שגדולים מהזיכרון מהכונן";
 "Run without asking:" = "להריץ בלי לשאול:";
 "Running" = "פועל";
 "Running — %@ on :%lld" = "פועל — %@ ב־:%lld";
