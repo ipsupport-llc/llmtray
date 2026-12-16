@@ -95,6 +95,82 @@ final class ServerManager: ObservableObject {
     /// ensureModelLoaded() instead of reloading the model next to mflux.
     @Published private(set) var suspendedForImageGeneration = false
 
+    /// A model whose chat template TemplateAudit flagged, not loaded: the
+    /// app asks whether to load it anyway (approveTemplate) or not
+    /// (dismissUnsafeTemplate). One question at a time: the latest model
+    /// flagged. Stop withdraws it.
+    struct UnsafeTemplate: Identifiable, Equatable {
+        let id = UUID()
+        let modelPath: String
+        var alias: String
+        let review: TemplateAudit.Review
+    }
+    @Published private(set) var unsafeTemplate: UnsafeTemplate?
+    static let unsafeTemplateCode = 11
+    /// Don't Load: a client's request doesn't ask again until the app
+    /// restarts; the user's own Start does.
+    private var declinedTemplates: Set<String> = []
+
+    /// Load Anyway: these exact templates are approved from now on, and the
+    /// model loads -- unless the question was withdrawn meanwhile (Stop).
+    func approveTemplate(_ flagged: UnsafeTemplate) {
+        // A withdrawn question (Stop) approves nothing.
+        guard let current = unsafeTemplate, current.id == flagged.id else { return }
+        var approved = UserDefaults.standard[Pref.approvedTemplates]
+        if !approved.contains(current.review.fingerprint) { approved.append(current.review.fingerprint) }
+        UserDefaults.standard[Pref.approvedTemplates] = approved
+        declinedTemplates.remove(current.review.fingerprint)
+        unsafeTemplate = nil
+        if hasModelToReplace {
+            // Another model is up, idle-unloaded or out for a picture: switch
+            // to this one the way the picker does (it waits for the picture).
+            Task { try? await self.switchLoadedModel(to: current.modelPath, alias: current.alias) }
+        } else {
+            start(modelPath: current.modelPath, port: currentPublicPort ?? UserDefaults.standard[Pref.port], alias: current.alias)
+        }
+    }
+
+    /// A model is loaded, or unloaded only for now (idle, a picture): a
+    /// refused template leaves it as it is.
+    private var hasModelToReplace: Bool {
+        if case .running = state { return true }
+        return isIdleUnloaded || suspendedForImageGeneration
+    }
+
+    func dismissUnsafeTemplate(_ flagged: UnsafeTemplate) {
+        declinedTemplates.insert(flagged.review.fingerprint)
+        if unsafeTemplate?.id == flagged.id { unsafeTemplate = nil }
+    }
+
+    /// Throws when the model's chat template has findings the user hasn't
+    /// approved, and asks the app (unsafeTemplate). File reads only: called
+    /// before anything is unloaded, so a refused switch leaves the loaded
+    /// model answering. `byUser`: the user's own Start, asked even after
+    /// Don't Load. `failState`: nothing else is loaded -- the state says why.
+    private func checkTemplate(modelPath: String, alias: String, byUser: Bool, failState: Bool) throws {
+        guard modelPath != AppleSystemModel.id,
+              let review = TemplateAudit.review(modelFolder: modelPath),
+              !UserDefaults.standard[Pref.approvedTemplates].contains(review.fingerprint) else { return }
+        if byUser { declinedTemplates.remove(review.fingerprint) }
+        let name = TemplateAudit.uploader(ofModelFolder: modelPath)
+        let declined = declinedTemplates.contains(review.fingerprint)
+        if !declined {
+            if unsafeTemplate?.modelPath == modelPath, unsafeTemplate?.review == review {
+                unsafeTemplate?.alias = alias
+            } else {
+                unsafeTemplate = UnsafeTemplate(modelPath: modelPath, alias: alias, review: review)
+            }
+        }
+        let message = declined
+            ? "not loaded: you chose not to load \(name) (its chat template contains commands or hidden code) -- start it in LLMTray to be asked again"
+            : "not loaded: \(name)'s chat template contains commands or hidden code -- open LLMTray to review it"
+        if failState {
+            isIdleUnloaded = false
+            state = .failed(message)
+        }
+        throw NSError(domain: "ServerManager", code: Self.unsafeTemplateCode, userInfo: [NSLocalizedDescriptionKey: message])
+    }
+
     // Consecutive endRequestStalled() calls with no successful endRequest()
     // in between -- reset to 0 by any request that actually completes.
     // Used by restartWedgedProcess() below: a single stall can be a
@@ -219,6 +295,7 @@ final class ServerManager: ObservableObject {
                     // A transition queued ahead of this one may already have
                     // brought exactly this model up.
                     if case .running = self.state, self.currentModelPath == modelPath, self.currentPublicPort == port { return }
+                    try self.checkTemplate(modelPath: modelPath, alias: alias, byUser: true, failState: !self.hasModelToReplace)
                     // Otherwise whatever it left running is replaced (waiting
                     // for it to exit on its own could wait forever).
                     await self.terminateAndWaitForExit()
@@ -325,6 +402,9 @@ final class ServerManager: ObservableObject {
                 if self.suspendedForImageGeneration, target != AppleSystemModel.id {
                     throw NSError(domain: "ServerManager", code: 7, userInfo: [NSLocalizedDescriptionKey: "a picture or song is being made -- the model loads after it"])
                 }
+                // Before anything changes: a refused template leaves the
+                // loaded model answering.
+                try self.checkTemplate(modelPath: target, alias: alias, byUser: false, failState: !self.hasModelToReplace)
                 // From Apple's model the runtime may never have been set up
                 // (a first run that started with it): before anything changes,
                 // so a failed setup leaves Apple's model answering.
@@ -516,6 +596,8 @@ final class ServerManager: ObservableObject {
             return
         }
         try checkNotStopped(epoch)
+        // Every other way in (reload after idle unload, restarts).
+        try checkTemplate(modelPath: modelPath, alias: alias, byUser: false, failState: true)
         await reapOrphans()
         try checkNotStopped(epoch)
         state = .starting
@@ -982,6 +1064,8 @@ final class ServerManager: ObservableObject {
         stopEpoch += 1
         isIdleUnloaded = false
         suspendedForImageGeneration = false
+        // A pending template question goes too: Load Anyway mustn't restart it.
+        unsafeTemplate = nil
         proxy.stop()
         proxyStartPending = false
         state = .stopped

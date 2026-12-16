@@ -97,6 +97,13 @@ struct HFBrowserView: View {
                             }
                             Text(verbatim: browser.kaggleByID[model.id].map { Self.kaggleName($0) } ?? model.id)
                                 .font(.callout.weight(.medium))
+                            if model.id.hasPrefix("roman220220/") || browser.kaggleByID[model.id]?.handle.owner == Kaggle.Mirror.owner {
+                                // Ours: built and checked by LLMTray's makers.
+                                Image(systemName: "checkmark.seal.fill")
+                                    .font(.system(size: 10))
+                                    .foregroundColor(.accentColor)
+                                    .help(Text("Published by IPSupport, the makers of LLMTray"))
+                            }
                             if case .gated(let manual)? = browser.infoByID[model.id]?.access {
                                 Image(systemName: "lock.fill")
                                     .font(.system(size: 9))
