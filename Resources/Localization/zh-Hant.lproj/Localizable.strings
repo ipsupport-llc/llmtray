@@ -105,7 +105,7 @@
 "A deleted project" = "已刪除的專案";
 "A fact or observation learned from one chat waits until another chat shows it too (or you approve it): one question isn't who you are. What you ask for -- preferences, corrections -- is used at once." = "從一個聊天學到的事實或觀察，會等到另一個聊天也顯示相同內容（或你核准）後才使用：一個問題不代表你是誰。你提出的要求——偏好、修正——會立即使用。";
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "音色更豐滿、聽起來更完成；歌詞較不突出。生成約需 30 秒音樂的 20 秒。";
-"A mixture-of-experts model (Gemma 4 26B-A4B, Nemotron 30B-A3B, Qwen MoE…) that doesn't fit the GPU memory keeps only part of its experts in memory and reads the others from the SSD as it needs them. Several times slower than a model that fits, but it runs. Takes effect on the next start of such a model." = "放不進 GPU 記憶體的 Mixture-of-Experts 模型（Gemma 4 26B-A4B、Nemotron 30B-A3B、Qwen MoE…）只會將部分專家保留在記憶體中，並在需要時從 SSD 讀取其他專家。速度比放得下的模型慢好幾倍，但可以執行。會在下次啟動這類模型時生效。";
+"A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "無法完全放入啟動時可用記憶體的混合專家模型（Qwen MoE、Gemma 4 26B-A4B、Nemotron 30B-A3B…），只會將部分專家保留在記憶體中，並在需要時從 SSD 讀取其他專家；LLMTray 會在模型啟動時和執行期間自行檢查可用記憶體，因此你不必先關閉應用程式。速度約比可完全放入時慢 2 到 3 倍。其他類型中，大於 GPU 記憶體的模型會在每生成一個詞時從 SSD 讀取部分層：仍可執行，但速度很慢（30B 模型每秒不到一個詞）。於下次啟動模型時生效。";
 "A model is a tool, not an authority" = "模型是工具，不是權威";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "附註這麼久未確認後，權重會減半；約三倍時間後會過期。已釘選的附註永不過期。";
 "A package: moved as one item." = "封裝：以單一項目移動。";
@@ -1153,7 +1153,7 @@
 "Right after each answer" = "每次回答後立即";
 "Room in each chat: %lld tokens" = "每個聊天中的空間：%lld 個 token";
 "Run benchmark" = "執行基準測試";
-"Run big MoE models with experts on disk" = "使用磁碟上的專家執行大型 MoE 模型";
+"Run models bigger than memory from the disk" = "從磁碟執行超出記憶體的模型";
 "Run without asking:" = "免詢問直接執行：";
 "Running" = "執行中";
 "Running — %@ on :%lld" = "執行中 — %@ 於 :%lld";

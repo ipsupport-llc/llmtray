@@ -105,7 +105,7 @@
 "A deleted project" = "Видалений проєкт";
 "A fact or observation learned from one chat waits until another chat shows it too (or you approve it): one question isn't who you are. What you ask for -- preferences, corrections -- is used at once." = "Факт або спостереження, вивчені з одного чату, чекатимуть, доки це з’явиться ще в одному чаті (або доки ви це схвалите): одне запитання — це ще не ви. Те, що ви просите — уподобання, виправлення — використовується одразу.";
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "Більш насичена, завершеніша мікс‑версія; слова менше виділяються. Приблизно 20 с для 30 с музики.";
-"A mixture-of-experts model (Gemma 4 26B-A4B, Nemotron 30B-A3B, Qwen MoE…) that doesn't fit the GPU memory keeps only part of its experts in memory and reads the others from the SSD as it needs them. Several times slower than a model that fits, but it runs. Takes effect on the next start of such a model." = "MoE-модель (Gemma 4 26B-A4B, Nemotron 30B-A3B, Qwen MoE…), яка не вміщується в пам’ять GPU, зберігає в пам’яті лише частину своїх експертів, а решту читає з SSD за потреби. У кілька разів повільніше за модель, яка вміщується, але працює. Застосовується після наступного запуску такої моделі.";
+"A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "Модель mixture-of-experts (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…), яка під час запуску не вміщується у вільну пам’ять, тримає в пам’яті лише частину своїх експертів, а решту за потреби зчитує з SSD; LLMTray сам перевіряє обсяг вільної пам’яті під час запуску моделі та її роботи, тож вам не потрібно спершу закривати програми. Працює приблизно у 2–3 рази повільніше, ніж коли вміщується. Модель іншого типу, яка перевищує обсяг пам’яті GPU, для кожного слова зчитує частину своїх шарів із SSD: вона працює, але повільно (для моделі 30B — менш як одне слово за секунду). Зміни набудуть чинності після наступного запуску моделі.";
 "A model is a tool, not an authority" = "Модель — інструмент, а не авторитет";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "Нотатка має вдвічі меншу вагу, якщо її не підтверджено протягом цього часу, і спливає приблизно за втричі довший час. Закріплені нотатки ніколи не спливають.";
 "A package: moved as one item." = "Пакунок: переміщається як один елемент.";
@@ -1153,7 +1153,7 @@
 "Right after each answer" = "Одразу після кожної відповіді";
 "Room in each chat: %lld tokens" = "Місце в кожному чаті: %lld токенів";
 "Run benchmark" = "Запустити бенчмарк";
-"Run big MoE models with experts on disk" = "Запускати великі MoE-моделі з експертами на диску";
+"Run models bigger than memory from the disk" = "Запускати з диска моделі, більші за обсяг пам’яті";
 "Run without asking:" = "Запускати без запиту:";
 "Running" = "Запущена";
 "Running — %@ on :%lld" = "Працює — %@ на :%lld";
