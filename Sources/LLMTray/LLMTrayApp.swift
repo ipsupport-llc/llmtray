@@ -1009,14 +1009,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         server.$unsafeTemplate
             .compactMap { $0 }
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] flagged in
-                DispatchQueue.main.async { self?.askAboutTemplate(flagged) }
+            .sink { [weak self] _ in
+                DispatchQueue.main.async { self?.askAboutTemplate() }
             }
             .store(in: &cancellables)
     }
 
-    private func askAboutTemplate(_ flagged: ServerManager.UnsafeTemplate) {
-        guard server.unsafeTemplate == flagged else { return }
+    /// One question at a time: another model flagged while it's open is
+    /// asked about after it.
+    private var askingAboutTemplate = false
+
+    private func askAboutTemplate() {
+        guard !askingAboutTemplate, let flagged = server.unsafeTemplate else { return }
+        askingAboutTemplate = true
+        defer {
+            askingAboutTemplate = false
+            DispatchQueue.main.async { [weak self] in self?.askAboutTemplate() }
+        }
         let alert = NSAlert()
         alert.alertStyle = .critical
         alert.messageText = NSLocalizedString("This model's chat template looks unsafe", comment: "template audit alert title")

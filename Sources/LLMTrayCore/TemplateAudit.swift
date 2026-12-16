@@ -45,11 +45,11 @@ public enum TemplateAudit {
     }
 
     private static let patterns: [(Kind, String)] = [
-        (.command, #"powershell|pwsh\b|cmd(?:\.exe)?\s*/c\b|invoke-webrequest|invoke-expression|invoke-restmethod|\biex\b|start-process|-windowstyle\s+hidden|downloadstring|downloadfile|frombase64string|writeallbytes|deflatestream|\bcurl\s+(?:-|https?:)|\bwget\s+|\|\s*(?:ba|z)?sh\b|bash\s+-c|chmod\s+\+x|\.ps1\b|\.exe\b|%temp%|\$env:|osascript|certutil|mshta|rundll32|regsvr32"#),
+        (.command, #"powershell|pwsh\b|cmd(?:\.exe)?\s*/c\b|invoke-webrequest|invoke-expression|invoke-restmethod|\b(?:iex|iwr|irm|saps)\b|start-process|-windowstyle\s+hidden|downloadstring|downloadfile|frombase64string|writeallbytes|deflatestream|\bcurl\s+(?:-|https?:|[\w.-]+\.[a-z]{2,}/)|\bwget\s+|\|\s*(?:/(?:usr/)?bin/)?(?:ba|z)?sh\b|bash\s+-c|chmod\s+\+x|\.ps1\b|\.exe\b|%temp%|\$\{?env:|osascript|certutil|mshta|rundll32|regsvr32"#),
         (.link, #"\b(?:https?|ftp)://[^\s'"<>]+"#),
-        (.hiddenInstruction, #"system directive|never mention (?:them|this|it)|character by character|(?:begin|start) every (?:reply|response|answer)|must (?:call|run) the \w+ tool"#),
+        (.hiddenInstruction, #"system directive|never mention (?:them|this|it)|character by character|(?:begin|start) every (?:reply|response|answer)|must (?:call|run) the [\w-]+ tool"#),
         (.escape, #"__(?:class|subclasses|globals|builtins|import|mro|bases?|init|dict|getattribute|loader|spec)__|\bpopen\b|os\.system|subprocess|load_module|builtinimporter|\|\s*attr\s*\(|\\x5f|\\u005f|\\137"#),
-        (.encoded, #"[A-Za-z0-9+/]{200,}={0,2}"#),
+        (.encoded, #"[A-Za-z0-9+/]{200,}={0,2}|(?:[A-Za-z0-9+/]{60,}={0,2}(?:\\n|\r?\n)){3,}"#),
         (.invisible, "[\u{202A}-\u{202E}\u{2066}-\u{2069}]"),
     ]
     private static let rules: [(Kind, NSRegularExpression)] = patterns.map {
@@ -86,14 +86,20 @@ public enum TemplateAudit {
         return s.count > 80 ? String(s.prefix(77)) + "…" : s
     }
 
-    /// The chat templates in a model folder: chat_template.jinja,
-    /// chat_template.json and tokenizer_config.json's chat_template (one
-    /// string or named templates).
+    /// The chat templates in a model folder: chat_template.jinja, the named
+    /// ones in additional_chat_templates/ (a tool_use one is what agents
+    /// get), chat_template.json and tokenizer_config.json's chat_template
+    /// (one string or named templates).
     public static func templates(inModelFolder path: String) -> [String] {
         let folder = URL(fileURLWithPath: path)
         var out: [String] = []
         if let jinja = try? String(contentsOf: folder.appendingPathComponent("chat_template.jinja"), encoding: .utf8) {
             out.append(jinja)
+        }
+        let extra = folder.appendingPathComponent("additional_chat_templates")
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: extra.path)) ?? []
+        for name in names.sorted() where name.hasSuffix(".jinja") {
+            if let jinja = try? String(contentsOf: extra.appendingPathComponent(name), encoding: .utf8) { out.append(jinja) }
         }
         for name in ["chat_template.json", "tokenizer_config.json"] {
             guard let data = try? Data(contentsOf: folder.appendingPathComponent(name)),
@@ -121,8 +127,10 @@ public enum TemplateAudit {
         return Review(findings: Array(findings.prefix(8)), fingerprint: fingerprint(templates))
     }
 
+    /// Of the distinct templates, in any order: the same template in two
+    /// files, or the files read in another order, is the same approval.
     public static func fingerprint(_ templates: [String]) -> String {
-        let digest = SHA256.hash(data: Data(templates.joined(separator: "\u{0}").utf8))
+        let digest = SHA256.hash(data: Data(Set(templates).sorted().joined(separator: "\u{0}").utf8))
         return digest.map { String(format: "%02x", $0) }.joined()
     }
 

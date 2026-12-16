@@ -23,16 +23,19 @@ have shells.
 
 ## Decision
 
-`TemplateAudit` (LLMTrayCore) reads a model folder's templates and looks for
-what a chat template has no business containing:
+`TemplateAudit` (LLMTrayCore) reads a model folder's templates
+(`chat_template.jinja`, every `additional_chat_templates/*.jinja` -- a
+`tool_use` one is what agents get -- `chat_template.json`,
+`tokenizer_config.json`) and looks for what a chat template has no business
+containing:
 
 | kind | examples |
 |---|---|
-| command | `powershell`, `Invoke-WebRequest`, `-WindowStyle Hidden`, `cmd /c`, `curl -…`, `\| sh`, `.ps1`, `.exe`, `$env:`, `osascript` |
+| command | `powershell`, `Invoke-WebRequest`, `iwr`, `saps`, `-WindowStyle Hidden`, `cmd /c`, `curl -…`, `curl host/path`, `\| sh`, `\| /bin/sh`, `.ps1`, `.exe`, `$env:`, `${env:`, `osascript` |
 | link | `https://…`, `ftp://…` |
 | hidden instruction | `system directive`, `character by character`, `start every reply`, `must call the X tool`, `never mention them` |
 | code outside the template | `__class__`, `__subclasses__`, `__globals__`, `popen`, `os.system`, `\|attr(` |
-| encoded data | a 200+ character base64-like run |
+| encoded data | a 200+ character base64-like run, or one wrapped over lines |
 | text-reordering characters | U+202A–202E, U+2066–2069 |
 
 Pieces joined in the template (`'power' ~ 'shell'`) are read joined too.
@@ -46,21 +49,27 @@ no findings. Phrases that real templates use ("do not tell the user about
 function calls", "must use the available tool") were dropped from the list.
 All the attacks above are found.
 
-`ServerManager` checks every launch (Start, a client's request switching
-models, reload after idle unload) before the runtime starts. With findings
-the user hasn't approved, the model isn't loaded: the state and the API
-client get "not loaded: author/name's chat template contains commands or
-links -- open LLMTray to review it", and the app asks:
+`ServerManager` checks every launch: Start, a client's request or the
+picker switching models, reload after idle unload, restarts. The check reads
+files only, so it runs before anything is unloaded: a refused switch leaves
+the loaded model answering, and only a launch with nothing else loaded
+leaves the state failed. With findings the user hasn't approved, the model
+isn't loaded: the API client (and the state, when nothing else is loaded)
+gets "not loaded: author/name's chat template contains commands or links --
+open LLMTray to review it", and the app asks:
 
 > **This model's chat template looks unsafe**
 > author/name has commands or links in its chat template … Found: • Command:
 > Invoke-WebRequest • Link: https://… Load it only if you trust where it
 > came from. — **Don't Load** / **Load Anyway**
 
-Load Anyway approves those exact templates (their SHA-256, kept in
-`llmtray.templateAudit.approved`) and starts the model; a changed template
-asks again. Don't Load isn't asked again until the app restarts, so a client
-retrying doesn't bring the question back.
+Load Anyway approves those exact templates (the SHA-256 of the distinct
+templates, kept in `llmtray.templateAudit.approved`) and loads the model: a
+start when nothing is loaded, a switch otherwise. A changed template asks
+again. Don't Load: a client's retries don't ask again until the app
+restarts; the user's own Start does. Stop withdraws an open question, so
+Load Anyway after it loads nothing. One question at a time: a second model
+flagged meanwhile is asked about after the first.
 
 The model browser marks our own models (roman220220 on Hugging Face, the
 romanromenskyi mirror on Kaggle) with a seal; every row already shows the
