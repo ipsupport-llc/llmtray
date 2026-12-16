@@ -185,7 +185,6 @@ enum ModelDiscovery {
     /// Our MTP drafters on Hugging Face, and the model family each speeds
     /// up: not chat models (the browser shows them as what they are).
     static let mtpDrafters: [String: String] = Drafters.families
-    static let gemma426BDrafter = Drafters.gemma426B
 
     static func mtpDrafterRepo(forModelPath path: String) -> String? {
         guard let data = FileManager.default.contents(atPath: path + "/config.json"),
