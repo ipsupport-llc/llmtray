@@ -13,6 +13,7 @@
 "%1$@ asks for %2$@" = "%1$@, %2$@ istiyor";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@, %2$@ istiyor. Değiştirirseniz şu anda yüklü olan model boşaltılır.";
 "%1$@ couldn't be updated: %2$@" = "%1$@ güncellenemedi: %2$@";
+"%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@’in sohbet şablonunda, model çalışma zamanının her iletinin etrafına sardığı metinde, komutlar veya gizli kod var. Bunun gibi şablonlar, kodlama ajanlarının kötü amaçlı yazılım indirip çalıştırmasını sağlamak için Hugging Face’e yüklendi.\n\nBulunan:\n%2$@\n\nYalnızca geldiği kaynağa güveniyorsanız yükleyin.";
 "%1$@ items, %2$@" = "%1$@ öğe, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ yüklenmedi: %2$@.";
 "%1$@: the command %2$@ wasn't found." = "%1$@: %2$@ komutu bulunamadı.";
@@ -342,6 +343,7 @@
 "Close Tab" = "Sekmeyi Kapat";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "Bu pencereyi kapatır. Ayarlar › Genel › LLMTray'ı Kur… öğesi yeniden açar.";
 "Code in the chat." = "Sohbet içinde kod var.";
+"Code outside the template" = "Şablon dışındaki kod";
 "Coding agents" = "Kodlama ajanları";
 "Coffee" = "Kahve";
 "Comes with %@" = "%@ ile gelir";
@@ -437,6 +439,7 @@
 "Doesn't run in this version of LLMTray." = "LLMTray’in bu sürümünde çalışmıyor.";
 "Don't Add" = "Ekleme";
 "Don't Ask Again" = "Tekrar sorma";
+"Don't Load" = "Yükleme";
 "Don't Remember This Chat…" = "Bu Sohbeti Hatırlama…";
 "Don't remember this chat?" = "Bu sohbet hatırlanmasın mı?";
 "Don't show again" = "Bir daha gösterme";
@@ -501,6 +504,7 @@
 "Enable music generation?" = "Müzik üretimini etkinleştirmek istiyor musunuz?";
 "Enable project files?" = "Proje dosyalarını açmak istiyor musunuz?";
 "Enable…" = "Aç…";
+"Encoded data" = "Kodlanmış veri";
 "End" = "Bitir";
 "End the conversation" = "Konuşmayı bitir";
 "End the conversation (Esc)" = "Konuşmayı bitir (Esc)";
@@ -606,6 +610,7 @@
 "Hearing you" = "Sizi duyuyorum";
 "Help" = "Yardım";
 "Help improve LLMTray?" = "LLMTray'in gelişmesine yardımcı olmak ister misiniz?";
+"Hidden instruction" = "Gizli yönerge";
 "Hide" = "Gizle";
 "Hide chats" = "Sohbetleri gizle";
 "Hide the reasoning" = "Sebebi gizle";
@@ -754,11 +759,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "Önerilenden daha hafif: daha hızlıdır ve diğer uygulamalara bellek bırakır, ancak yanıtları daha basittir.";
 "Like LLMTray?" = "LLMTray hoşunuza mı gidiyor?";
 "Likes" = "Beğeniler";
+"Link" = "Bağlantı";
 "List my name" = "Adımı listele";
 "List my name in Supporters" = "Adımı Destekçilerde listele";
 "Listening" = "Dinliyor";
 "Live output of the model process: loading, errors, requests." = "Model işleminin canlı çıktısı: yükleme, hatalar, istekler.";
 "Load %@" = "%@'ı yükle";
+"Load Anyway" = "Yine de Yükle";
 "Load it itself" = "Kendisi yüklesin";
 "Load it yourself, or let memory do it (Load it itself, below)." = "Kendiniz yükleyin veya belleğin yüklemesine izin verin (aşağıda: “Kendisi yüklesin”).";
 "Loaded: %1$@ · selected: %2$@" = "Yüklü: %1$@ · seçili: %2$@";
@@ -1054,6 +1061,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "Dış metin (posta, dosyalar, web) okunduktan hemen sonra önerilir -- denetleyin.";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "Dosyalarınızı okuduktan hemen sonra önerildi: onaylamadan önce bu %lld değişikliğin her birini kontrol edin.";
 "Public holidays" = "Resmi tatiller";
+"Published by IPSupport, the makers of LLMTray" = "LLMTray’in geliştiricisi IPSupport tarafından yayımlandı.";
 "Puts this step back to how it was when setup opened, and goes on." = "Bu adımı kurulum açıldığındaki hâline geri döndürür ve devam eder.";
 "Quantization group size for the KV cache. 64 is a good default." = "KV önbelleği için nicemleme grubu boyutu. 64 iyi bir varsayılandır.";
 "Quantize KV from token" = "KV’yi belirteçten itibaren nicemle";
@@ -1329,6 +1337,7 @@
 "Temporary — not saved" = "Geçici — kaydedilmez";
 "Text · %@" = "Metin · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "Metin, Markdown, kod, PDF, Word (docx, doc), ODT, RTF, HTML ve elektronik tablo (xlsx, ods) dosyaları dizinlenir; resimler belgeler için saklanır.";
+"Text-reordering characters" = "Metni yeniden sıralayan karakterler";
 "Thank you!" = "Teşekkürler!";
 "Thank you! List your name in Supporters?" = "Teşekkürler! Adınızı Destekçilerde listelemek ister misiniz?";
 "Thanks! Your name will appear once it's been checked." = "Teşekkürler! İsminiz kontrol edildikten sonra görünecek.";
@@ -1486,6 +1495,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "Bu model, GPU'nun kullanabileceği %2$@ GB'nin %1$@'sini kullanıyor; uzun girdilerde bellek tükenebilir. Daha küçük bir model kullanın veya GPU bellek sınırını yükseltin.";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "Bu model, GPU'nun kullanabileceği %2$@ GB'nin %1$@'sini kullanıyor; uzun girdilerde bellek tükenebilir. Daha küçük bir model kullanın.";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "Bu modelin kartında %@ listelenmiyor: Bu dildeki sohbetleri kötü okuyabilir ve daha kötü notlar yazabilir.";
+"This model's chat template looks unsafe" = "Bu modelin sohbet şablonu güvenli görünmüyor";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "Bu profilin dosyası okunamıyor, bu yüzden burada düzenlenemez. Dosyayı düzeltin veya silin, sonra Ayarlar’ı yeniden açın.";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "Bu sunucu bunu komut satırında alır: sunucu çalışırken Bu Mac’teki diğer kullanıcılar bunu görebilir.";
 "This tool" = "Bu araç";

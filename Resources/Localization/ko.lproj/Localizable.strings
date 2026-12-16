@@ -13,6 +13,7 @@
 "%1$@ asks for %2$@" = "%1$@이(가) %2$@을(를) 요청합니다";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@이(가) %2$@을(를) 요청합니다. 전환하면 현재 로드된 모델이 언로드됩니다.";
 "%1$@ couldn't be updated: %2$@" = "%1$@을(를) 업데이트하지 못했습니다: %2$@";
+"%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@의 채팅 템플릿에는 명령어 또는 숨겨진 코드가 있습니다. 채팅 템플릿은 모델의 런타임이 각 메시지 앞뒤에 덧붙이는 텍스트입니다. 이런 템플릿은 코딩 에이전트가 악성코드를 다운로드하고 실행하게 하려고 Hugging Face에 올라온 적이 있습니다.\n\n발견된 항목:\n%2$@\n\n출처를 신뢰할 수 있는 경우에만 로드하세요.";
 "%1$@ items, %2$@" = "%1$@개 항목, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@이(가) 설치되지 않았습니다: %2$@.";
 "%1$@: the command %2$@ wasn't found." = "%1$@: 명령 %2$@을(를) 찾을 수 없습니다.";
@@ -342,6 +343,7 @@
 "Close Tab" = "탭 닫기";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "이 창을 닫습니다. 설정 › 일반 › Set Up LLMTray…에서 다시 엽니다.";
 "Code in the chat." = "채팅에 코드가 있습니다.";
+"Code outside the template" = "템플릿 밖의 코드";
 "Coding agents" = "코딩 에이전트";
 "Coffee" = "커피";
 "Comes with %@" = "%@ 포함";
@@ -437,6 +439,7 @@
 "Doesn't run in this version of LLMTray." = "이 버전의 LLMTray에서는 실행되지 않습니다.";
 "Don't Add" = "추가 안 함";
 "Don't Ask Again" = "다시는 묻지 않기";
+"Don't Load" = "로드 안 함";
 "Don't Remember This Chat…" = "이 채팅 기억하지 않기…";
 "Don't remember this chat?" = "이 채팅을 기억하지 않겠습니까?";
 "Don't show again" = "다시 보지 않기";
@@ -501,6 +504,7 @@
 "Enable music generation?" = "음악 생성을 사용하시겠습니까?";
 "Enable project files?" = "프로젝트 파일을 켜시겠습니까?";
 "Enable…" = "켜기…";
+"Encoded data" = "인코딩된 데이터";
 "End" = "종료";
 "End the conversation" = "대화 종료";
 "End the conversation (Esc)" = "대화를 종료합니다(Esc)";
@@ -606,6 +610,7 @@
 "Hearing you" = "음성 감지됨";
 "Help" = "도움말";
 "Help improve LLMTray?" = "LLMTray 개선에 도움을 주시겠습니까?";
+"Hidden instruction" = "숨겨진 지시문";
 "Hide" = "숨기기";
 "Hide chats" = "대화 숨기기";
 "Hide the reasoning" = "추론 숨기기";
@@ -754,11 +759,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "권장값보다 작음: 더 빠르고 다른 앱에 메모리를 남기지만, 응답이 단순합니다.";
 "Like LLMTray?" = "LLMTray가 마음에 드시나요?";
 "Likes" = "좋아요";
+"Link" = "링크";
 "List my name" = "이름 등록";
 "List my name in Supporters" = "후원자 명단에 이름을 올리기";
 "Listening" = "듣는 중";
 "Live output of the model process: loading, errors, requests." = "모델 프로세스의 실시간 출력: 로딩, 오류, 요청.";
 "Load %@" = "%@ 로드";
+"Load Anyway" = "그래도 로드";
 "Load it itself" = "자체적으로 불러오기";
 "Load it yourself, or let memory do it (Load it itself, below)." = "직접 불러오거나 메모리에 맡기세요(아래의 “자체적으로 불러오기”).";
 "Loaded: %1$@ · selected: %2$@" = "로드됨: %1$@ · 선택됨: %2$@";
@@ -1054,6 +1061,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "외부 텍스트(메일, 파일, 웹)를 읽은 직후 제안됩니다 -- 확인하십시오.";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "파일을 읽은 즉시 제안되었습니다: 승인하기 전에 이 %lld개의 변경사항을 각각 확인하세요.";
 "Public holidays" = "공휴일";
+"Published by IPSupport, the makers of LLMTray" = "LLMTray를 만든 IPSupport에서 게시함";
 "Puts this step back to how it was when setup opened, and goes on." = "설정 시작 시 상태로 이 단계를 되돌리고 계속 진행합니다.";
 "Quantization group size for the KV cache. 64 is a good default." = "KV 캐시의 양자화 그룹 크기입니다. 64가 적절한 기본값입니다.";
 "Quantize KV from token" = "KV 양자화 시작 토큰";
@@ -1329,6 +1337,7 @@
 "Temporary — not saved" = "임시 — 저장되지 않음";
 "Text · %@" = "텍스트 · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "텍스트, Markdown, 코드, PDF, Word(docx, doc), ODT, RTF, HTML 및 스프레드시트(xlsx, ods) 파일이 인덱싱됩니다. 사진은 문서용으로 보관됩니다.";
+"Text-reordering characters" = "텍스트 순서 변경 문자";
 "Thank you!" = "감사합니다!";
 "Thank you! List your name in Supporters?" = "감사합니다! 후원자 명단에 이름을 등록하시겠습니까?";
 "Thanks! Your name will appear once it's been checked." = "감사합니다! 이름은 확인 후 공개됩니다.";
@@ -1486,6 +1495,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "이 모델은 GPU가 사용할 수 있는 %2$@ GB 중 %1$@을(를) 사용합니다. 긴 프롬프트는 메모리가 부족할 수 있습니다. 더 작은 모델을 사용하거나 GPU 메모리 한도를 올리세요.";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "이 모델은 GPU가 사용할 수 있는 %2$@ GB 중 %1$@을(를) 사용합니다. 긴 프롬프트는 메모리가 부족할 수 있습니다. 더 작은 모델을 사용하세요.";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "이 모델 카드에는 %@이(가) 표시되어 있지 않습니다. 해당 언어의 채팅을 제대로 읽지 못하고 더 나쁜 메모를 작성할 수 있습니다.";
+"This model's chat template looks unsafe" = "이 모델의 채팅 템플릿은 안전하지 않은 것 같습니다";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "이 프로필의 파일을 읽을 수 없어 여기에서 편집할 수 없습니다. 파일을 수정하거나 삭제한 다음 설정을 다시 여십시오.";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "이 서버는 명령줄에서 이를 받으므로, 서버가 실행되는 동안 이 Mac의 다른 사용자가 볼 수 있습니다.";
 "This tool" = "이 도구";

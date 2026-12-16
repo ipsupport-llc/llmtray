@@ -13,6 +13,7 @@
 "%1$@ asks for %2$@" = "%1$@ yêu cầu %2$@";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@ yêu cầu %2$@. Chuyển sẽ tháo mô hình đang tải.";
 "%1$@ couldn't be updated: %2$@" = "Không thể cập nhật %1$@: %2$@";
+"%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@ có lệnh hoặc mã ẩn trong mẫu trò chuyện của nó, phần văn bản mà môi trường chạy của mô hình bọc quanh mỗi tin nhắn. Những mẫu như thế này đã được đưa lên Hugging Face để khiến tác nhân lập trình tải xuống và chạy phần mềm độc hại.\n\nPhát hiện:\n%2$@\n\nChỉ tải nếu bạn tin tưởng nguồn gốc của nó.";
 "%1$@ items, %2$@" = "%1$@ mục, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ chưa được cài đặt: %2$@.";
 "%1$@: the command %2$@ wasn't found." = "%1$@: không tìm thấy lệnh %2$@.";
@@ -342,6 +343,7 @@
 "Close Tab" = "Đóng tab";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "Đóng cửa sổ này. Cài đặt › Chung › Set Up LLMTray… sẽ mở lại cửa sổ này.";
 "Code in the chat." = "Mã trong cuộc trò chuyện.";
+"Code outside the template" = "Mã bên ngoài mẫu";
 "Coding agents" = "Tác nhân lập trình";
 "Coffee" = "Cà phê";
 "Comes with %@" = "Đi kèm với %@";
@@ -437,6 +439,7 @@
 "Doesn't run in this version of LLMTray." = "Không chạy được trong phiên bản LLMTray này.";
 "Don't Add" = "Không thêm";
 "Don't Ask Again" = "Không hỏi nữa";
+"Don't Load" = "Đừng tải";
 "Don't Remember This Chat…" = "Không nhớ Trò chuyện này…";
 "Don't remember this chat?" = "Không nhớ Trò chuyện này?";
 "Don't show again" = "Không hiện lại";
@@ -501,6 +504,7 @@
 "Enable music generation?" = "Bật tính năng tạo nhạc?";
 "Enable project files?" = "Bật tệp dự án?";
 "Enable…" = "Bật…";
+"Encoded data" = "Dữ liệu đã mã hóa";
 "End" = "Kết thúc";
 "End the conversation" = "Kết thúc cuộc trò chuyện";
 "End the conversation (Esc)" = "Kết thúc cuộc trò chuyện (Esc)";
@@ -606,6 +610,7 @@
 "Hearing you" = "Đang nghe bạn";
 "Help" = "Trợ giúp";
 "Help improve LLMTray?" = "Giúp cải thiện LLMTray?";
+"Hidden instruction" = "Chỉ dẫn ẩn";
 "Hide" = "Ẩn";
 "Hide chats" = "Ẩn trò chuyện";
 "Hide the reasoning" = "Ẩn phần lý giải";
@@ -754,11 +759,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "Nhỏ hơn khuyến nghị: nhanh hơn và dành bộ nhớ cho ứng dụng khác, nhưng câu trả lời đơn giản hơn.";
 "Like LLMTray?" = "Thích LLMTray?";
 "Likes" = "Thích";
+"Link" = "Liên kết";
 "List my name" = "Liệt kê tên tôi";
 "List my name in Supporters" = "Liệt kê tên tôi trong Supporters";
 "Listening" = "Đang lắng nghe";
 "Live output of the model process: loading, errors, requests." = "Đầu ra trực tiếp của tiến trình mô hình: tải, lỗi, yêu cầu.";
 "Load %@" = "Tải %@";
+"Load Anyway" = "Vẫn tải";
 "Load it itself" = "Tự tải nó";
 "Load it yourself, or let memory do it (Load it itself, below)." = "Tự tải nó, hoặc để bộ nhớ làm việc đó (“Tự tải nó”, bên dưới).";
 "Loaded: %1$@ · selected: %2$@" = "Đang tải: %1$@ · đã chọn: %2$@";
@@ -1054,6 +1061,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "Được đề xuất ngay sau khi đọc văn bản bên ngoài (thư, tệp, web) -- hãy kiểm tra.";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "Đề xuất ngay sau khi đọc các tệp của bạn: kiểm tra từng %lld thay đổi này trước khi phê duyệt.";
 "Public holidays" = "Ngày nghỉ lễ";
+"Published by IPSupport, the makers of LLMTray" = "Được xuất bản bởi IPSupport, đơn vị tạo ra LLMTray";
 "Puts this step back to how it was when setup opened, and goes on." = "Đặt bước này về trạng thái khi mở trình thiết lập, rồi tiếp tục.";
 "Quantization group size for the KV cache. 64 is a good default." = "Kích cỡ nhóm lượng tử hóa cho bộ nhớ đệm KV. 64 là mặc định phù hợp.";
 "Quantize KV from token" = "Lượng tử hóa KV từ token";
@@ -1329,6 +1337,7 @@
 "Temporary — not saved" = "Tạm thời — không được lưu";
 "Text · %@" = "Văn bản · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "Các tệp Văn bản, Markdown, mã nguồn, PDF, Word (docx, doc), ODT, RTF, HTML và bảng tính (xlsx, ods) được lập chỉ mục; ảnh được giữ cho tài liệu.";
+"Text-reordering characters" = "Ký tự đổi thứ tự văn bản";
 "Thank you!" = "Cảm ơn!";
 "Thank you! List your name in Supporters?" = "Cảm ơn! Liệt kê tên bạn trong Supporters?";
 "Thanks! Your name will appear once it's been checked." = "Cảm ơn! Tên của bạn sẽ hiển thị sau khi được kiểm duyệt.";
@@ -1486,6 +1495,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "Mô hình này sử dụng %1$@ trên %2$@ GB bộ nhớ GPU; các prompt dài có thể hết bộ nhớ. Dùng mô hình nhỏ hơn hoặc tăng giới hạn bộ nhớ GPU.";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "Mô hình này sử dụng %1$@ trên %2$@ GB bộ nhớ GPU; các prompt dài có thể hết bộ nhớ. Dùng mô hình nhỏ hơn.";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "Thẻ của mô hình này không liệt kê %@: mô hình có thể đọc trò chuyện bằng ngôn ngữ đó kém và viết ghi chú còn kém hơn.";
+"This model's chat template looks unsafe" = "Mẫu trò chuyện của mô hình này có vẻ không an toàn";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "Không thể đọc tệp của hồ sơ này, nên bạn không thể chỉnh sửa hồ sơ tại đây. Hãy sửa hoặc xóa tệp, rồi mở lại Cài đặt.";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "Máy chủ này nhận nó qua dòng lệnh: những người dùng khác trên “Máy Mac này” có thể nhìn thấy nó khi máy chủ đang chạy.";
 "This tool" = "Công cụ này";

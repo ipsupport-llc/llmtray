@@ -13,6 +13,7 @@
 "%1$@ asks for %2$@" = "%1$@ ने %2$@ मांगा है";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@ ने %2$@ मांगा है। स्विच करने से अभी लोड किया गया मॉडल अनलोड हो जाएगा।";
 "%1$@ couldn't be updated: %2$@" = "%1$@ अपडेट नहीं हो सका: %2$@";
+"%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@ के चैट टेम्पलेट में कमांड या छिपा हुआ कोड है। यह वह टेक्स्ट है जिसे मॉडल का रनटाइम हर संदेश के चारों ओर जोड़ता है। ऐसे टेम्पलेट Hugging Face पर डाले गए थे, ताकि कोडिंग एजेंट मैलवेयर डाउनलोड करके चला दें।\n\nमिला:\n%2$@\n\nइसे केवल तभी लोड करें, जब आपको इसके स्रोत पर भरोसा हो।";
 "%1$@ items, %2$@" = "%1$@ आइटम, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ इंस्टॉल नहीं हुआ: %2$@.";
 "%1$@: the command %2$@ wasn't found." = "%1$@: कमांड %2$@ नहीं मिला.";
@@ -342,6 +343,7 @@
 "Close Tab" = "टैब बंद करें";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "यह विंडो बंद करता है। सेटिंग्स › सामान्य › LLMTray सेट अप करें… इसे फिर से खोलता है।";
 "Code in the chat." = "कोड चैट में।";
+"Code outside the template" = "टेम्पलेट के बाहर का कोड";
 "Coding agents" = "कोडिंग एजेंट";
 "Coffee" = "कॉफ़ी";
 "Comes with %@" = "%@ के साथ आता है";
@@ -437,6 +439,7 @@
 "Doesn't run in this version of LLMTray." = "LLMTray के इस संस्करण में नहीं चलता।";
 "Don't Add" = "जोड़ें न";
 "Don't Ask Again" = "फिर न पूछें";
+"Don't Load" = "लोड न करें";
 "Don't Remember This Chat…" = "यह चैट याद न रखें…";
 "Don't remember this chat?" = "यह चैट याद न रखें?";
 "Don't show again" = "फिर न दिखाएँ";
@@ -501,6 +504,7 @@
 "Enable music generation?" = "संगीत जनरेशन सक्षम करें?";
 "Enable project files?" = "प्रोजेक्ट फ़ाइलें चालू करें?";
 "Enable…" = "चालू करें…";
+"Encoded data" = "एन्कोड किया गया डेटा";
 "End" = "समाप्त";
 "End the conversation" = "बातचीत समाप्त करें";
 "End the conversation (Esc)" = "बातचीत समाप्त करें (Esc)";
@@ -606,6 +610,7 @@
 "Hearing you" = "आपको सुन रहा है";
 "Help" = "मदद";
 "Help improve LLMTray?" = "LLMTray में सुधार करने में मदद करें?";
+"Hidden instruction" = "छिपा हुआ निर्देश";
 "Hide" = "छिपाएँ";
 "Hide chats" = "चैट छुपाएँ";
 "Hide the reasoning" = "तर्क छिपाएँ";
@@ -754,11 +759,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "सुझावित से हल्का: तेज़ और अन्य ऐप्स के लिए मेमोरी छोड़ता है, पर इसके उत्तर सरल होते हैं।";
 "Like LLMTray?" = "LLMTray पसंद है?";
 "Likes" = "लाइक्स";
+"Link" = "लिंक";
 "List my name" = "मेरा नाम सूचीबद्ध करें";
 "List my name in Supporters" = "मेरे नाम को Supporters में सूचीबद्ध करें";
 "Listening" = "सुन रहा है";
 "Live output of the model process: loading, errors, requests." = "मॉडल प्रोसेस का लाइव आउटपुट: लोडिंग, त्रुटियाँ, अनुरोध।";
 "Load %@" = "%@ लोड करें";
+"Load Anyway" = "फिर भी लोड करें";
 "Load it itself" = "इसे अपने-आप लोड करें";
 "Load it yourself, or let memory do it (Load it itself, below)." = "इसे खुद लोड करें, या मेमोरी को करने दें (नीचे, \"इसे अपने-आप लोड करें\")।";
 "Loaded: %1$@ · selected: %2$@" = "लोड हुआ: %1$@ · चयनित: %2$@";
@@ -1054,6 +1061,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "बाहरी पाठ (mail, files, web) पढ़ने के तुरंत बाद प्रस्तावित — इसे जाँचें।";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "फ़ाइलें पढ़ने के तुरंत बाद प्रस्तावित: स्वीकृति से पहले इन %lld परिवर्तन‑किए हुए आइटमों की जाँच करें।";
 "Public holidays" = "सरकारी छुट्टियाँ";
+"Published by IPSupport, the makers of LLMTray" = "LLMTray के निर्माता IPSupport द्वारा प्रकाशित";
 "Puts this step back to how it was when setup opened, and goes on." = "इस चरण को उसी स्थिति पर वापस रखता है जब setup खुला था, और आगे बढ़ता है।";
 "Quantization group size for the KV cache. 64 is a good default." = "KV कैश का क्वांटाइज़ेशन समूह आकार। 64 अच्छा Default है।";
 "Quantize KV from token" = "इस टोकन से KV क्वांटाइज़ करें";
@@ -1329,6 +1337,7 @@
 "Temporary — not saved" = "अस्थायी — सहेजा नहीं गया";
 "Text · %@" = "टेक्स्ट · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML और स्प्रेडशीट (xlsx, ods) फ़ाइलें इंडेक्स की जाती हैं; चित्र दस्तावेज़ों के लिए रखे जाते हैं।";
+"Text-reordering characters" = "टेक्स्ट का क्रम बदलने वाले वर्ण";
 "Thank you!" = "धन्यवाद!";
 "Thank you! List your name in Supporters?" = "धन्यवाद! क्या आप अपना नाम Supporters में सूचीबद्ध करना चाहेंगे?";
 "Thanks! Your name will appear once it's been checked." = "धन्यवाद! आपका नाम जाँच होने के बाद दिखाई देगा।";
@@ -1486,6 +1495,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "यह मॉडल GPU द्वारा उपयोग किए जा सकने वाले %2$@ GB में से %1$@ लेता है; लंबे प्रॉम्प्ट मेमोरी ख़त्म कर सकते हैं। छोटा मॉडल प्रयोग करें, या GPU मेमोरी सीमा बढ़ाएँ।";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "यह मॉडल GPU द्वारा उपयोग किए जा सकने वाले %2$@ GB में से %1$@ लेता है; लंबे प्रॉम्प्ट मेमोरी ख़त्म कर सकते हैं। छोटा मॉडल प्रयोग करें।";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "इस मॉडल के कार्ड में %@ सूचीबद्ध नहीं है: यह उसमें चैट ठीक से नहीं पढ़ सकता और और भी खराब नोट्स लिख सकता है।";
+"This model's chat template looks unsafe" = "इस मॉडल का चैट टेम्पलेट असुरक्षित लगता है";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "इस प्रोफ़ाइल की फ़ाइल पढ़ी नहीं जा सकती, इसलिए इसे यहां संपादित नहीं किया जा सकता। फ़ाइल ठीक करें या हटाएं, फिर सेटिंग्स फिर से खोलें।";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "यह सर्वर इसे अपनी कमांड लाइन पर लेता है: सर्वर के चलने के दौरान इस Mac के अन्य उपयोगकर्ता इसे देख सकते हैं।";
 "This tool" = "यह टूल";

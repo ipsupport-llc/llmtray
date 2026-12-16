@@ -13,6 +13,7 @@
 "%1$@ asks for %2$@" = "%1$@ fordert %2$@ an";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@ fordert %2$@ an. Ein Wechsel entlädt das aktuell geladene Modell.";
 "%1$@ couldn't be updated: %2$@" = "%1$@ konnte nicht aktualisiert werden: %2$@";
+"%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@ hat in seiner Chat-Vorlage Befehle oder versteckten Code, also in dem Text, den die Laufzeit des Modells um jede Nachricht legt. Solche Vorlagen wurden auf Hugging Face veröffentlicht, damit Code‑Agenten Malware herunterladen und ausführen.\n\nGefunden:\n%2$@\n\nLade sie nur, wenn du der Quelle vertraust.";
 "%1$@ items, %2$@" = "%1$@ Elemente, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ wurde nicht installiert: %2$@.";
 "%1$@: the command %2$@ wasn't found." = "%1$@: Der Befehl %2$@ wurde nicht gefunden.";
@@ -342,6 +343,7 @@
 "Close Tab" = "Tab schließen";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "Schließt dieses Fenster. „Einstellungen“ › „Allgemein“ › „LLMTray einrichten…“ öffnet es erneut.";
 "Code in the chat." = "Code im Chat.";
+"Code outside the template" = "Code außerhalb der Vorlage";
 "Coding agents" = "Code‑Agenten";
 "Coffee" = "Coffee";
 "Comes with %@" = "Enthält %@";
@@ -437,6 +439,7 @@
 "Doesn't run in this version of LLMTray." = "Läuft in dieser Version von LLMTray nicht.";
 "Don't Add" = "Nicht hinzufügen";
 "Don't Ask Again" = "Nicht erneut fragen";
+"Don't Load" = "Nicht laden";
 "Don't Remember This Chat…" = "Diesen Chat nicht merken …";
 "Don't remember this chat?" = "Diesen Chat nicht merken?";
 "Don't show again" = "Nicht wieder anzeigen";
@@ -501,6 +504,7 @@
 "Enable music generation?" = "Musikgenerierung aktivieren?";
 "Enable project files?" = "Projektdateien einschalten?";
 "Enable…" = "Aktivieren…";
+"Encoded data" = "Kodierte Daten";
 "End" = "Beenden";
 "End the conversation" = "Gespräch beenden";
 "End the conversation (Esc)" = "Beendet das Gespräch (Esc).";
@@ -606,6 +610,7 @@
 "Hearing you" = "Ich höre dich";
 "Help" = "Hilfe";
 "Help improve LLMTray?" = "Bei der Verbesserung von LLMTray helfen?";
+"Hidden instruction" = "Versteckte Anweisung";
 "Hide" = "Ausblenden";
 "Hide chats" = "Chats ausblenden";
 "Hide the reasoning" = "Gründe ausblenden";
@@ -754,11 +759,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "Kleiner als empfohlen: schneller und schont den Arbeitsspeicher für andere Apps, liefert aber einfachere Antworten.";
 "Like LLMTray?" = "Gefällt Ihnen LLMTray?";
 "Likes" = "Gefällt mir";
+"Link" = "Link";
 "List my name" = "Meinen Namen auflisten";
 "List my name in Supporters" = "Meinen Namen unter Unterstützer eintragen";
 "Listening" = "Hört zu";
 "Live output of the model process: loading, errors, requests." = "Live-Ausgabe des Modellprozesses: Laden, Fehler, Anfragen.";
 "Load %@" = "Lade %@";
+"Load Anyway" = "Trotzdem laden";
 "Load it itself" = "Selbst laden";
 "Load it yourself, or let memory do it (Load it itself, below)." = "Lade es selbst oder lass den Speicher es erledigen („Selbst laden“, unten).";
 "Loaded: %1$@ · selected: %2$@" = "Geladen: %1$@ · ausgewählt: %2$@";
@@ -1054,6 +1061,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "Wird direkt nach dem Lesen von externem Text vorgeschlagen (Mail, Dateien, Web) -- prüfe es.";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "Vorgeschlagen direkt nach dem Lesen Ihrer Dateien: Überprüfen Sie jede dieser %lld Änderungen vor der Genehmigung.";
 "Public holidays" = "Feiertage";
+"Published by IPSupport, the makers of LLMTray" = "Veröffentlicht von IPSupport, den Machern von LLMTray";
 "Puts this step back to how it was when setup opened, and goes on." = "Setzt diesen Schritt auf den Zustand beim Öffnen der Einrichtung zurück und fährt fort.";
 "Quantization group size for the KV cache. 64 is a good default." = "Quantisierungs-Gruppengröße für den KV-Cache. 64 ist ein guter Default.";
 "Quantize KV from token" = "KV ab Token quantisieren";
@@ -1329,6 +1337,7 @@
 "Temporary — not saved" = "Temporär – nicht gespeichert";
 "Text · %@" = "Text · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "Text, Markdown, Code, PDF, Word (docx, doc), ODT, RTF, HTML und Tabellen (xlsx, ods) werden indexiert; Bilder werden zur Verwendung in Dokumenten gespeichert.";
+"Text-reordering characters" = "Zeichen zur Textumordnung";
 "Thank you!" = "Danke!";
 "Thank you! List your name in Supporters?" = "Danke! Deinen Namen unter Unterstützer eintragen?";
 "Thanks! Your name will appear once it's been checked." = "Danke! Dein Name erscheint, sobald er geprüft wurde.";
@@ -1486,6 +1495,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "Dieses Modell benötigt %1$@ von den %2$@ GB, die die GPU verwenden kann; bei langen Prompts kann der Speicher knapp werden. Verwende ein kleineres Modell oder erhöhe das GPU‑Speicherlimit.";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "Dieses Modell benötigt %1$@ von den %2$@ GB, die die GPU verwenden kann; bei langen Prompts kann der Speicher knapp werden. Verwende ein kleineres Modell.";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "In der Karte dieses Modells ist %@ nicht aufgeführt: Es liest Chats darin möglicherweise schlecht und schreibt schlechtere Notizen.";
+"This model's chat template looks unsafe" = "Die Chat-Vorlage dieses Modells wirkt unsicher";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "Dieses Profil kann hier nicht bearbeitet werden, weil seine Datei nicht gelesen werden kann. Repariere oder lösche die Datei und öffne dann die Einstellungen erneut.";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "Dieser Server erhält sie über seine Befehlszeile: Andere Benutzer:innen von „Dieser Mac“ können sie sehen, während der Server läuft.";
 "This tool" = "Dieses Tool";
