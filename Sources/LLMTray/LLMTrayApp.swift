@@ -1004,13 +1004,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self.statusItem.button?.image = self.coloredStatusImage
             }
             .store(in: &cancellables)
-        // A model whose chat template has commands or links (TemplateAudit):
+        // A model whose chat template has commands or hidden code (TemplateAudit):
         // asked before it loads. Async: not a modal inside the publisher.
         server.$unsafeTemplate
-            .compactMap { $0 }
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in
-                DispatchQueue.main.async { self?.askAboutTemplate() }
+            .sink { [weak self] flagged in
+                guard let self else { return }
+                if flagged == nil {
+                    // Withdrawn (Stop) while it's open: close it, answering nothing.
+                    if self.askingAboutTemplate { NSApp.abortModal() }
+                    return
+                }
+                DispatchQueue.main.async { self.askAboutTemplate() }
             }
             .store(in: &cancellables)
     }
@@ -1030,15 +1035,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         alert.alertStyle = .critical
         alert.messageText = NSLocalizedString("This model's chat template looks unsafe", comment: "template audit alert title")
         let found = flagged.review.findings.map { "• \(Self.templateFindingLabel($0.kind)): \($0.excerpt)" }.joined(separator: "\n")
-        alert.informativeText = String(format: NSLocalizedString("%1$@ has commands or links in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from.", comment: "template audit alert: the model (author/name), the list of findings"),
+        alert.informativeText = String(format: NSLocalizedString("%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from.", comment: "template audit alert: the model (author/name), the list of findings"),
                                        TemplateAudit.uploader(ofModelFolder: flagged.modelPath), found)
         alert.addButton(withTitle: NSLocalizedString("Don't Load", comment: "template audit alert: keep the model unloaded"))
         alert.addButton(withTitle: NSLocalizedString("Load Anyway", comment: "template audit alert: load the flagged model"))
         NSApp.activate(ignoringOtherApps: true)
-        if alert.runModal() == .alertSecondButtonReturn {
-            server.approveTemplate(flagged)
-        } else {
-            server.dismissUnsafeTemplate(flagged)
+        switch alert.runModal() {
+        case .alertSecondButtonReturn: server.approveTemplate(flagged)
+        case .alertFirstButtonReturn: server.dismissUnsafeTemplate(flagged)
+        default: break  // withdrawn
         }
     }
 

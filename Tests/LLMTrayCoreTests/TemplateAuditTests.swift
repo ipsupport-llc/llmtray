@@ -92,4 +92,15 @@ final class TemplateAuditTests: XCTestCase {
         XCTAssertEqual(TemplateAudit.fingerprint(["a", "b"]), TemplateAudit.fingerprint(["b", "a", "a"]))
     }
 
+
+    func testLinksAndWordingAloneDontAlarm() {
+        let davidAU = "{{- 'Model by https://huggingface.co/DavidAU -- support: https://huggingface.co/DavidAU/support' }}"
+        XCTAssertFalse(TemplateAudit.findings(in: davidAU).isEmpty)
+        XCTAssertNil(TemplateAudit.review(templates: [davidAU]))
+        XCTAssertNil(TemplateAudit.review(templates: ["Start every reply with a greeting."]))
+        let review = TemplateAudit.review(templates: [davidAU + " curl -s x"])
+        XCTAssertEqual(review?.findings.first?.kind, .command)
+        XCTAssert(review?.findings.contains { $0.kind == .link } == true)
+    }
+
 }

@@ -114,19 +114,27 @@ final class ServerManager: ObservableObject {
     /// Load Anyway: these exact templates are approved from now on, and the
     /// model loads -- unless the question was withdrawn meanwhile (Stop).
     func approveTemplate(_ flagged: UnsafeTemplate) {
-        var approved = UserDefaults.standard[Pref.approvedTemplates]
-        if !approved.contains(flagged.review.fingerprint) { approved.append(flagged.review.fingerprint) }
-        UserDefaults.standard[Pref.approvedTemplates] = approved
-        declinedTemplates.remove(flagged.review.fingerprint)
+        // A withdrawn question (Stop) approves nothing.
         guard let current = unsafeTemplate, current.id == flagged.id else { return }
+        var approved = UserDefaults.standard[Pref.approvedTemplates]
+        if !approved.contains(current.review.fingerprint) { approved.append(current.review.fingerprint) }
+        UserDefaults.standard[Pref.approvedTemplates] = approved
+        declinedTemplates.remove(current.review.fingerprint)
         unsafeTemplate = nil
-        switch state {
-        case .stopped, .failed:
-            start(modelPath: current.modelPath, port: currentPublicPort ?? UserDefaults.standard[Pref.port], alias: current.alias)
-        default:
-            // Another model is up: switch to this one, the way the picker does.
+        if hasModelToReplace {
+            // Another model is up, idle-unloaded or out for a picture: switch
+            // to this one the way the picker does (it waits for the picture).
             Task { try? await self.switchLoadedModel(to: current.modelPath, alias: current.alias) }
+        } else {
+            start(modelPath: current.modelPath, port: currentPublicPort ?? UserDefaults.standard[Pref.port], alias: current.alias)
         }
+    }
+
+    /// A model is loaded, or unloaded only for now (idle, a picture): a
+    /// refused template leaves it as it is.
+    private var hasModelToReplace: Bool {
+        if case .running = state { return true }
+        return isIdleUnloaded || suspendedForImageGeneration
     }
 
     func dismissUnsafeTemplate(_ flagged: UnsafeTemplate) {
@@ -154,8 +162,8 @@ final class ServerManager: ObservableObject {
             }
         }
         let message = declined
-            ? "not loaded: you chose not to load \(name) (its chat template contains commands or links) -- start it in LLMTray to be asked again"
-            : "not loaded: \(name)'s chat template contains commands or links -- open LLMTray to review it"
+            ? "not loaded: you chose not to load \(name) (its chat template contains commands or hidden code) -- start it in LLMTray to be asked again"
+            : "not loaded: \(name)'s chat template contains commands or hidden code -- open LLMTray to review it"
         if failState {
             isIdleUnloaded = false
             state = .failed(message)
@@ -287,7 +295,7 @@ final class ServerManager: ObservableObject {
                     // A transition queued ahead of this one may already have
                     // brought exactly this model up.
                     if case .running = self.state, self.currentModelPath == modelPath, self.currentPublicPort == port { return }
-                    try self.checkTemplate(modelPath: modelPath, alias: alias, byUser: true, failState: true)
+                    try self.checkTemplate(modelPath: modelPath, alias: alias, byUser: true, failState: !self.hasModelToReplace)
                     // Otherwise whatever it left running is replaced (waiting
                     // for it to exit on its own could wait forever).
                     await self.terminateAndWaitForExit()
@@ -396,11 +404,7 @@ final class ServerManager: ObservableObject {
                 }
                 // Before anything changes: a refused template leaves the
                 // loaded model answering.
-                if case .running = self.state {
-                    try self.checkTemplate(modelPath: target, alias: alias, byUser: false, failState: false)
-                } else {
-                    try self.checkTemplate(modelPath: target, alias: alias, byUser: false, failState: true)
-                }
+                try self.checkTemplate(modelPath: target, alias: alias, byUser: false, failState: !self.hasModelToReplace)
                 // From Apple's model the runtime may never have been set up
                 // (a first run that started with it): before anything changes,
                 // so a failed setup leaves Apple's model answering.

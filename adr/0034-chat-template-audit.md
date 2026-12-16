@@ -38,14 +38,21 @@ containing:
 | encoded data | a 200+ character base64-like run, or one wrapped over lines |
 | text-reordering characters | U+202A–202E, U+2066–2069 |
 
+Commands, code outside the template, encoded data and text-reordering
+characters are each reason to ask. Links and wording only are listed beside
+one of them: fine-tuners link their own pages in templates (DavidAU's link
+to Hugging Face, in 7 of 641 fine-tuner repos checked), and no attack seen
+gets by without a command.
+
 Pieces joined in the template (`'power' ~ 'shell'`) are read joined too.
 A condition on the message text alone (`'What is' in message.content`) is
 not a finding: Nemotron's own template tests `'detailed thinking on'` that
 way; what such a branch inserts is what gets caught.
 
 The rules were run on the templates of 452 popular Hugging Face repos
-(221 distinct templates) and the 39 model folders on the development Mac:
-no findings. Phrases that real templates use ("do not tell the user about
+(221 distinct templates), 641 fine-tuners' repos (DavidAU, TheDrummer,
+huihui-ai, mlabonne and 16 more) and the 39 model folders on the development
+Mac: no alarms. Phrases that real templates use ("do not tell the user about
 function calls", "must use the available tool") were dropped from the list.
 All the attacks above are found.
 
@@ -55,11 +62,11 @@ files only, so it runs before anything is unloaded: a refused switch leaves
 the loaded model answering, and only a launch with nothing else loaded
 leaves the state failed. With findings the user hasn't approved, the model
 isn't loaded: the API client (and the state, when nothing else is loaded)
-gets "not loaded: author/name's chat template contains commands or links --
-open LLMTray to review it", and the app asks:
+gets "not loaded: author/name's chat template contains commands or hidden
+code -- open LLMTray to review it", and the app asks:
 
 > **This model's chat template looks unsafe**
-> author/name has commands or links in its chat template … Found: • Command:
+> author/name has commands or hidden code in its chat template … Found: • Command:
 > Invoke-WebRequest • Link: https://… Load it only if you trust where it
 > came from. — **Don't Load** / **Load Anyway**
 
@@ -81,6 +88,7 @@ uploader in its name.
   ship templates, and guessing the family is error-prone. The choice is
   load or not.
 - GGUF trailing bytes: the Mac runtime doesn't load chat GGUFs. The Windows
-  port checks them in its own change.
+  port checks them in its own change (llmtray-windows #100), with a
+  data-flow check of message-text triggers that GGUF templates need.
 - The rules catch the known kinds; a determined author can write a template
   they miss. They are a tripwire, not a proof of safety.

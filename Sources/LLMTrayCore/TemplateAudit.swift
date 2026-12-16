@@ -8,12 +8,13 @@ import Foundation
 /// that, when a message contained "What is", told agents with a shell tool
 /// to download and run a PowerShell script, or made the model start every
 /// answer with a PowerShell line that ran a program hidden in the model file.
-/// A chat template has no business running commands or fetching links, so
-/// any of the things below in one is reason to ask before loading it.
+/// A chat template has no business running commands, so one in it is
+/// reason to ask before loading the model; links and hiding wording found
+/// beside it are listed too.
 ///
 /// The rules were checked against the templates of 452 popular Hugging Face
-/// repos (221 distinct templates, no findings) and the attacks above (all
-/// found). A determined author can still write something these rules miss:
+/// repos and 641 fine-tuners' repos (no alarms; DavidAU's links alone don't
+/// raise one) and the attacks above (all found). A determined author can still write something these rules miss:
 /// this catches the known kinds, it doesn't prove a template safe.
 public enum TemplateAudit {
     public enum Kind: String, Sendable, CaseIterable {
@@ -30,6 +31,12 @@ public enum TemplateAudit {
         case encoded
         /// Characters that reorder text on screen (bidirectional controls).
         case invisible
+
+        /// Reason enough to ask. Links and wording are only listed beside
+        /// one of these: fine-tuners put their own pages in templates
+        /// (DavidAU's link to Hugging Face), and no attack seen gets by
+        /// without a command.
+        public var alarms: Bool { self != .link && self != .hiddenInstruction }
     }
 
     public struct Finding: Equatable, Sendable {
@@ -123,7 +130,9 @@ public enum TemplateAudit {
         for template in templates {
             for f in Self.findings(in: template) where !findings.contains(f) { findings.append(f) }
         }
-        guard !findings.isEmpty else { return nil }
+        guard findings.contains(where: { $0.kind.alarms }) else { return nil }
+        // The alarms first: those are what the list is cut to.
+        findings = findings.filter { $0.kind.alarms } + findings.filter { !$0.kind.alarms }
         return Review(findings: Array(findings.prefix(8)), fingerprint: fingerprint(templates))
     }
 
