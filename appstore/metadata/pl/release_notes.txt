@@ -1,4 +1,5 @@
-- Modele Qwen4 rozumieją teraz obrazy.
-- Własna wersja Qwen4-35B-A3B od LLMTray używa swojej głowy przewidywania wielu tokenów (MTP) do dekodowania spekulatywnego.
-- Interfejs jest w pełni przetłumaczony: około 110 tekstów wyświetlanych po angielsku jest teraz w Twoim języku, a nazwy sekcji we wskazówkach zostały poprawione.
-- Wyszukiwarka modeli nie proponuje już generatorów obrazów i innych modeli, których LLMTray nie potrafi uruchomić. Już pobrane są widoczne w Ustawienia › Modele, gdzie można je usunąć.
+- Przed załadowaniem modelu LLMTray sprawdza jego szablon czatu. Jeśli szablon zawiera polecenia lub ukryty kod, LLMTray zapyta przed załadowaniem modelu: takie szablony publikowano na Hugging Face, aby agenci programistyczni pobierali i uruchamiali złośliwe oprogramowanie.
+- Modele LFM3-VL i Muse Glimmer rozumieją teraz obrazy.
+- Gdy włączone jest „Uruchamiaj z dysku modele większe niż pamięć”, LLMTray sam mierzy wolną pamięć: duży model MoE, także Qwen4, zostawia na dysku SSD tylko to, co się nie mieści, i nie trzeba już wcześniej zamykać aplikacji.
+- Ornith 1.5 35B-A3B odpowiada szybciej dzięki modelowi szkicującemu DFlash 2.
+- Modele opublikowane przez IPSupport są oznaczone pieczęcią w wyszukiwarce modeli.

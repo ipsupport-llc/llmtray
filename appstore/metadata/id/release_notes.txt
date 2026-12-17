@@ -1,4 +1,5 @@
-- Model Qwen4 kini memahami gambar.
-- Build Qwen4-35B-A3B milik LLMTray memakai kepala prediksi multi-token (MTP) untuk decoding spekulatif.
-- Antarmuka kini diterjemahkan sepenuhnya: sekitar 110 teks yang tampil dalam bahasa Inggris kini dalam bahasa Anda, dan nama bagian di petunjuk telah diperbaiki.
-- Pencarian model tidak lagi menawarkan pembuat gambar dan model lain yang tidak bisa dijalankan LLMTray. Yang sudah diunduh tercantum di Pengaturan › Model, tempat Anda bisa menghapusnya.
+- Sebelum model dimuat, LLMTray memeriksa template chat-nya. Jika template berisi perintah atau kode tersembunyi, LLMTray bertanya dulu sebelum memuat model: template seperti ini diunggah ke Hugging Face agar agen pemrograman mengunduh dan menjalankan malware.
+- Model LFM3-VL dan Muse Glimmer kini memahami gambar.
+- Dengan "Jalankan model yang lebih besar daripada memori dari disk" aktif, LLMTray mengukur memori kosong sendiri: model MoE besar, termasuk Qwen4, hanya menyimpan bagian yang tidak muat di SSD, dan Anda tidak perlu lagi menutup aplikasi terlebih dahulu.
+- Ornith 1.5 35B-A3B menjawab lebih cepat dengan model draf DFlash 2.
+- Model yang diterbitkan IPSupport ditandai dengan segel di pencarian model.
