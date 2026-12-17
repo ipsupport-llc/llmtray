@@ -1,4 +1,5 @@
-- Qwen4 modelleri artık görselleri anlıyor.
-- LLMTray'in kendi Qwen4-35B-A3B derlemesi, spekülatif kod çözme için çoklu token tahmin (MTP) başlığını kullanıyor.
-- Arayüz tamamen çevrildi: İngilizce görünen yaklaşık 110 metin artık sizin dilinizde ve ipuçlarındaki bölüm adları düzeltildi.
-- Model araması artık LLMTray'in çalıştıramadığı görsel üreticileri ve diğer modelleri önermiyor. Önceden indirilenler Ayarlar › Modeller'de listeleniyor, oradan kaldırabilirsiniz.
+- LLMTray bir modeli yüklemeden önce sohbet şablonunu denetler. Şablonda komutlar veya gizli kod varsa LLMTray modeli yüklemeden önce sorar: Bu tür şablonlar, kodlama ajanlarına kötü amaçlı yazılım indirtip çalıştırmak için Hugging Face'e yüklendi.
+- LFM3-VL ve Muse Glimmer modelleri artık görselleri anlıyor.
+- "Bellekten büyük modelleri diskten çalıştır" açıkken LLMTray boş belleği kendisi ölçer: Qwen4 dahil büyük bir MoE modeli SSD'de yalnızca sığmayan kısmı tutar ve artık önceden uygulamaları kapatmanız gerekmez.
+- Ornith 1.5 35B-A3B, DFlash 2 taslak modeliyle daha hızlı yanıt verir.
+- IPSupport'un yayımladığı modeller, model aramasında bir mühürle işaretlenir.

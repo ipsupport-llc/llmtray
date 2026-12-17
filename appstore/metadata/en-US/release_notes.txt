@@ -1,4 +1,5 @@
-- Qwen4 models now read images.
-- LLMTray's own Qwen4-35B-A3B build uses its multi-token prediction (MTP) head for speculative decoding.
-- The interface is fully translated: about 110 texts that showed in English are now in your language, and section names in hints are corrected.
-- Model search no longer offers image generators and other models LLMTray can't run. Ones already downloaded are listed in Settings › Models, where you can remove them.
+- Before a model loads, LLMTray checks its chat template. If the template contains commands or hidden code, LLMTray asks before loading the model: templates like this were put on Hugging Face to make coding agents download and run malware.
+- LFM3-VL and Muse Glimmer models now read images.
+- With "Run models bigger than memory from the disk" on, LLMTray measures free memory itself: a large MoE model, Qwen4 included, keeps only what doesn't fit on the SSD, and you no longer have to close apps first.
+- Ornith 1.5 35B-A3B answers faster with a DFlash 2 drafter.
+- Models published by IPSupport are marked with a seal in model search.

@@ -1,4 +1,5 @@
-- Các mô hình Qwen4 giờ đã hiểu hình ảnh.
-- Bản Qwen4-35B-A3B riêng của LLMTray dùng đầu dự đoán nhiều token (MTP) để giải mã suy đoán.
-- Giao diện đã được dịch đầy đủ: khoảng 110 đoạn văn bản từng hiện bằng tiếng Anh nay đã ở ngôn ngữ của bạn, và tên các mục trong phần gợi ý đã được sửa.
-- Tìm kiếm mô hình không còn đề xuất trình tạo ảnh và các mô hình khác mà LLMTray không chạy được. Những mô hình đã tải xuống được liệt kê trong Cài đặt › Mô hình, nơi bạn có thể xóa chúng.
+- Trước khi tải một mô hình, LLMTray kiểm tra mẫu trò chuyện của nó. Nếu mẫu chứa lệnh hoặc mã ẩn, LLMTray sẽ hỏi trước khi tải mô hình: những mẫu như vậy từng được đăng lên Hugging Face để khiến các tác tử lập trình tải về và chạy phần mềm độc hại.
+- Các mô hình LFM3-VL và Muse Glimmer giờ đã hiểu hình ảnh.
+- Khi bật "Chạy mô hình lớn hơn bộ nhớ từ đĩa", LLMTray tự đo bộ nhớ trống: một mô hình MoE lớn, kể cả Qwen4, chỉ để lại trên SSD phần không vừa, và bạn không cần đóng ứng dụng trước nữa.
+- Ornith 1.5 35B-A3B trả lời nhanh hơn nhờ mô hình nháp DFlash 2.
+- Các mô hình do IPSupport phát hành được đánh dấu bằng con dấu trong phần tìm kiếm mô hình.
