@@ -13,6 +13,7 @@
 "%1$@ asks for %2$@" = "%1$@ が %2$@ を要求しています";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@ が %2$@ を要求しています。切り替えると現在読み込まれているモデルはアンロードされます。";
 "%1$@ couldn't be updated: %2$@" = "%1$@をアップデートできませんでした: %2$@";
+"%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@ のチャットテンプレートには、モデルのランタイムが各メッセージの前後に付けるテキストの中に、コマンドまたは隠されたコードが含まれています。このようなテンプレートは、コーディングエージェントにマルウェアをダウンロードして実行させるために Hugging Face に公開されていました。\n\n検出された項目:\n%2$@\n\n提供元を信頼できる場合にのみ読み込んでください。";
 "%1$@ items, %2$@" = "%1$@ 個、%2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@はインストールされませんでした: %2$@。";
 "%1$@: the command %2$@ wasn't found." = "%1$@：コマンド %2$@ が見つかりませんでした。";
@@ -342,6 +343,7 @@
 "Close Tab" = "タブを閉じる";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "このウインドウを閉じます。設定 › 一般 › Set Up LLMTray… で再度開けます。";
 "Code in the chat." = "チャット内のコードです。";
+"Code outside the template" = "テンプレート外のコード";
 "Coding agents" = "コーディングエージェント";
 "Coffee" = "コーヒー";
 "Comes with %@" = "%@に付属";
@@ -437,6 +439,7 @@
 "Doesn't run in this version of LLMTray." = "このバージョンのLLMTrayでは実行できません。";
 "Don't Add" = "追加しない";
 "Don't Ask Again" = "今後尋ねない";
+"Don't Load" = "読み込まない";
 "Don't Remember This Chat…" = "このチャットを記憶しない…";
 "Don't remember this chat?" = "このチャットを記憶しませんか？";
 "Don't show again" = "今後表示しない";
@@ -501,6 +504,7 @@
 "Enable music generation?" = "音楽生成を有効にしますか？";
 "Enable project files?" = "プロジェクトファイルを有効にしますか？";
 "Enable…" = "有効にする…";
+"Encoded data" = "エンコードされたデータ";
 "End" = "終了";
 "End the conversation" = "会話を終了";
 "End the conversation (Esc)" = "会話を終了します（Esc）";
@@ -606,6 +610,7 @@
 "Hearing you" = "聞き取り中";
 "Help" = "ヘルプ";
 "Help improve LLMTray?" = "LLMTrayの改善に協力しますか？";
+"Hidden instruction" = "隠された命令";
 "Hide" = "非表示";
 "Hide chats" = "チャットを非表示";
 "Hide the reasoning" = "推論を非表示";
@@ -754,11 +759,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "推奨より軽い：高速で他のアプリにメモリを残しますが、応答はより簡素になります。";
 "Like LLMTray?" = "LLMTrayはいかがですか？";
 "Likes" = "いいね";
+"Link" = "リンク";
 "List my name" = "名前を掲載";
 "List my name in Supporters" = "Supportersに名前を掲載";
 "Listening" = "聞いています";
 "Live output of the model process: loading, errors, requests." = "モデルプロセスのライブ出力です: 読み込み、エラー、リクエスト。";
 "Load %@" = "%@ を読み込む";
+"Load Anyway" = "そのまま読み込む";
 "Load it itself" = "自動的に読み込む";
 "Load it yourself, or let memory do it (Load it itself, below)." = "自分で読み込むか、メモリに任せてください（下の「自動的に読み込む」）。";
 "Loaded: %1$@ · selected: %2$@" = "読み込み済み: %1$@ · 選択: %2$@";
@@ -1054,6 +1061,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "外部のテキスト（メール、ファイル、Web）を読んだ直後に提案されます -- 内容を確認してください。";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "ファイルを読み終えた直後に提案されています：承認する前にこれらの %lld 件の変更をそれぞれ確認してください。";
 "Public holidays" = "祝日";
+"Published by IPSupport, the makers of LLMTray" = "LLMTray の開発元である IPSupport が公開";
 "Puts this step back to how it was when setup opened, and goes on." = "このステップをセットアップ開始時の状態に戻して続行します。";
 "Quantization group size for the KV cache. 64 is a good default." = "KV キャッシュの量子化グループサイズ。64 が適切な既定値です。";
 "Quantize KV from token" = "指定トークン以降の KV を量子化";
@@ -1329,6 +1337,7 @@
 "Temporary — not saved" = "一時的 — 保存されません";
 "Text · %@" = "テキスト · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "テキスト、Markdown、コード、PDF、Word (docx, doc)、ODT、RTF、HTML、スプレッドシート (xlsx, ods) はインデックス化され、画像は文書用に保存されます。";
+"Text-reordering characters" = "テキストの表示順を入れ替える文字";
 "Thank you!" = "ありがとうございます！";
 "Thank you! List your name in Supporters?" = "ありがとうございます！Supportersに名前を掲載しますか？";
 "Thanks! Your name will appear once it's been checked." = "ありがとうございます！名前は確認後に表示されます。";
@@ -1486,6 +1495,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "このモデルは GPU が使用できる %2$@ GB のうち %1$@ を使用します。長いプロンプトではメモリ不足になる可能性があります。より小さいモデルを使うか、GPU メモリ上限を引き上げてください。";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "このモデルは GPU が使用できる %2$@ GB のうち %1$@ を使用します。長いプロンプトではメモリ不足になる可能性があります。より小さいモデルを使用してください。";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "このモデルのカードには%@が記載されていません。その言語のチャットの読み取り精度が低く、メモの品質がさらに低くなる可能性があります。";
+"This model's chat template looks unsafe" = "このモデルのチャットテンプレートは安全ではない可能性があります";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "このプロファイルのファイルを読み込めないため、ここでは編集できません。ファイルを修正または削除してから、設定を開き直してください。";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "このサーバはコマンドラインでこれを受け取るため、サーバの実行中はこのMacのほかのユーザに見える可能性があります。";
 "This tool" = "このツール";

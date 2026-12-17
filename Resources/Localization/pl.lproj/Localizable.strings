@@ -13,6 +13,7 @@
 "%1$@ asks for %2$@" = "%1$@ prosi o %2$@";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@ prosi o %2$@. Przełączenie spowoduje wypięcie aktualnie załadowanego modelu.";
 "%1$@ couldn't be updated: %2$@" = "Nie udało się uaktualnić %1$@: %2$@";
+"%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@ ma polecenia lub ukryty kod w szablonie czatu — tekście, którym środowisko wykonawcze modelu otacza każdą wiadomość. Takie szablony umieszczano w serwisie Hugging Face, aby agenci do kodowania pobierali i uruchamiali złośliwe oprogramowanie.\n\nZnaleziono:\n%2$@\n\nWczytaj go tylko wtedy, gdy ufasz jego źródłu.";
 "%1$@ items, %2$@" = "%1$@ elementów, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ nie został zainstalowany: %2$@.";
 "%1$@: the command %2$@ wasn't found." = "%1$@: nie znaleziono polecenia %2$@.";
@@ -342,6 +343,7 @@
 "Close Tab" = "Zamknij kartę";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "Zamyka to okno. Ustawienia › Ogólne › Set Up LLMTray… otworzy je ponownie.";
 "Code in the chat." = "Kod na czacie.";
+"Code outside the template" = "Kod poza szablonem";
 "Coding agents" = "Agenci do kodowania";
 "Coffee" = "Kawa";
 "Comes with %@" = "W zestawie z %@";
@@ -437,6 +439,7 @@
 "Doesn't run in this version of LLMTray." = "Nie działa w tej wersji LLMTray.";
 "Don't Add" = "Nie dodawaj";
 "Don't Ask Again" = "Nie przypominaj więcej";
+"Don't Load" = "Nie wczytuj";
 "Don't Remember This Chat…" = "Nie pamiętaj tego czatu…";
 "Don't remember this chat?" = "Nie pamiętać tego czatu?";
 "Don't show again" = "Nie pokazuj ponownie";
@@ -501,6 +504,7 @@
 "Enable music generation?" = "Włączyć generowanie muzyki?";
 "Enable project files?" = "Włączyć pliki projektu?";
 "Enable…" = "Włącz…";
+"Encoded data" = "Zakodowane dane";
 "End" = "Zakończ";
 "End the conversation" = "Zakończ rozmowę";
 "End the conversation (Esc)" = "Zakończ rozmowę (Esc)";
@@ -606,6 +610,7 @@
 "Hearing you" = "Słyszę Cię";
 "Help" = "Pomoc";
 "Help improve LLMTray?" = "Pomóc ulepszyć LLMTray?";
+"Hidden instruction" = "Ukryte polecenie";
 "Hide" = "Ukryj";
 "Hide chats" = "Ukryj czaty";
 "Hide the reasoning" = "Ukryj rozumowanie";
@@ -754,11 +759,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "Lżejszy niż zalecany: szybszy i zostawia pamięć dla innych aplikacji, ale odpowiedzi są prostsze.";
 "Like LLMTray?" = "Podoba Ci się LLMTray?";
 "Likes" = "Polubienia";
+"Link" = "Łącze";
 "List my name" = "Umieść moje imię";
 "List my name in Supporters" = "Umieść moje imię w Sponsorach";
 "Listening" = "Słucham";
 "Live output of the model process: loading, errors, requests." = "Bieżące wyjście procesu modelu: wczytywanie, błędy i żądania.";
 "Load %@" = "Załaduj %@";
+"Load Anyway" = "Wczytaj mimo to";
 "Load it itself" = "Wczytuj go automatycznie";
 "Load it yourself, or let memory do it (Load it itself, below)." = "Wczytaj go samodzielnie albo pozwól zrobić to pamięci („Wczytuj go automatycznie” poniżej).";
 "Loaded: %1$@ · selected: %2$@" = "Załadowany: %1$@ · wybrany: %2$@";
@@ -1054,6 +1061,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "Proponowane zaraz po odczytaniu zewnętrznego tekstu (mail, pliki, internet) — sprawdź.";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "Proponowane bezpośrednio po przeczytaniu plików: sprawdź każde z tych %lld zmian przed zatwierdzeniem.";
 "Public holidays" = "Święta państwowe";
+"Published by IPSupport, the makers of LLMTray" = "Opublikowane przez IPSupport, twórców LLMTray.";
 "Puts this step back to how it was when setup opened, and goes on." = "Przywraca ten krok do stanu z otwarcia konfiguracji i kontynuuje.";
 "Quantization group size for the KV cache. 64 is a good default." = "Rozmiar grupy kwantyzacji pamięci podręcznej KV. 64 to dobra wartość domyślna.";
 "Quantize KV from token" = "Kwantyzuj KV od tokena";
@@ -1329,6 +1337,7 @@
 "Temporary — not saved" = "Tymczasowe — niezapisane";
 "Text · %@" = "Tekst · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "Indeksowane są pliki tekstowe, Markdown, kod, PDF, Word (docx, doc), ODT, RTF, HTML oraz arkusze (xlsx, ods); zdjęcia są zachowywane do użycia w dokumentach.";
+"Text-reordering characters" = "Znaki zmieniające kolejność tekstu";
 "Thank you!" = "Dziękujemy!";
 "Thank you! List your name in Supporters?" = "Dziękujemy! Umieścić Twoje imię w Sponsorach?";
 "Thanks! Your name will appear once it's been checked." = "Dziękujemy! Twoje imię pojawi się po weryfikacji.";
@@ -1486,6 +1495,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "Ten model zajmuje %1$@ z %2$@ GB dostępnych dla GPU; długie zapytania mogą spowodować brak pamięci. Użyj mniejszego modelu albo zwiększ limit pamięci GPU.";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "Ten model zajmuje %1$@ z %2$@ GB dostępnych dla GPU; długie zapytania mogą spowodować brak pamięci. Użyj mniejszego modelu.";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "Karta tego modelu nie wymienia %@: może słabo odczytywać czaty w tym języku i pisać gorsze notatki.";
+"This model's chat template looks unsafe" = "Szablon czatu tego modelu wygląda na niebezpieczny";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "Nie można odczytać pliku tego profilu, więc nie można go tutaj edytować. Napraw albo usuń plik, a następnie ponownie otwórz Ustawienia.";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "Ten serwer przyjmuje to w wierszu poleceń: inni użytkownicy tego Maca mogą to zobaczyć, gdy serwer działa.";
 "This tool" = "To narzędzie";

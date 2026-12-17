@@ -13,6 +13,7 @@
 "%1$@ asks for %2$@" = "%1$@ 请求 %2$@";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@ 请求 %2$@。切换会卸载当前加载的模型。";
 "%1$@ couldn't be updated: %2$@" = "无法更新 %1$@：%2$@";
+"%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@ 的聊天模板中包含命令或隐藏代码。聊天模板是模型运行时包裹在每条消息外面的文本。有人曾将这类模板发布到 Hugging Face 上，诱使代码代理下载并运行恶意软件。\n\n发现：\n%2$@\n\n仅在您信任其来源时才加载。";
 "%1$@ items, %2$@" = "%1$@ 项，%2$@";
 "%1$@ wasn't installed: %2$@." = "未安装 %1$@：%2$@。";
 "%1$@: the command %2$@ wasn't found." = "%1$@：找不到命令 %2$@。";
@@ -342,6 +343,7 @@
 "Close Tab" = "关闭标签页";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "关闭此窗口。前往“设置 › 通用 › 设置 LLMTray…” 可重新打开。";
 "Code in the chat." = "聊天中的代码。";
+"Code outside the template" = "模板外的代码";
 "Coding agents" = "代码代理";
 "Coffee" = "咖啡";
 "Comes with %@" = "随 %@ 附带";
@@ -437,6 +439,7 @@
 "Doesn't run in this version of LLMTray." = "无法在此版本的 LLMTray 中运行。";
 "Don't Add" = "不添加";
 "Don't Ask Again" = "不再询问";
+"Don't Load" = "不加载";
 "Don't Remember This Chat…" = "不记住此聊天…";
 "Don't remember this chat?" = "不记住此聊天？";
 "Don't show again" = "不再显示";
@@ -501,6 +504,7 @@
 "Enable music generation?" = "要启用音乐生成吗？";
 "Enable project files?" = "要启用项目文件吗？";
 "Enable…" = "启用…";
+"Encoded data" = "编码数据";
 "End" = "结束";
 "End the conversation" = "结束对话";
 "End the conversation (Esc)" = "结束对话（Esc）";
@@ -606,6 +610,7 @@
 "Hearing you" = "正在听你说";
 "Help" = "帮助";
 "Help improve LLMTray?" = "帮助改进 LLMTray？";
+"Hidden instruction" = "隐藏指令";
 "Hide" = "隐藏";
 "Hide chats" = "隐藏对话";
 "Hide the reasoning" = "隐藏推理过程";
@@ -754,11 +759,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "比推荐的更轻：更快，为其他应用保留更多内存，但回答更简单。";
 "Like LLMTray?" = "喜欢 LLMTray？";
 "Likes" = "点赞";
+"Link" = "链接";
 "List my name" = "列出我的名字";
 "List my name in Supporters" = "在赞助者中列出我的名字";
 "Listening" = "正在聆听";
 "Live output of the model process: loading, errors, requests." = "模型进程的实时输出：加载、错误、请求。";
 "Load %@" = "加载 %@";
+"Load Anyway" = "仍要加载";
 "Load it itself" = "自行加载它";
 "Load it yourself, or let memory do it (Load it itself, below)." = "你可以自行加载，或让内存处理（下方“自行加载它”）。";
 "Loaded: %1$@ · selected: %2$@" = "已加载：%1$@ · 已选：%2$@";
@@ -1054,6 +1061,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "在读取外部文本（邮件、文件、网页）后会立即建议使用——请检查。";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "文件阅读后立即提出：在批准前请检查这 %lld 项更改。";
 "Public holidays" = "公共假期";
+"Published by IPSupport, the makers of LLMTray" = "由 LLMTray 的开发者 IPSupport 发布";
 "Puts this step back to how it was when setup opened, and goes on." = "将此步骤恢复为打开设置时的状态，然后继续。";
 "Quantization group size for the KV cache. 64 is a good default." = "KV 缓存的量化组大小。64 是不错的默认值。";
 "Quantize KV from token" = "KV 量化起始词元";
@@ -1329,6 +1337,7 @@
 "Temporary — not saved" = "临时——未保存";
 "Text · %@" = "文本 · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "会索引文本、Markdown、代码、PDF、Word（docx、doc）、ODT、RTF、HTML 及电子表格（xlsx、ods）；图片保留供文档使用。";
+"Text-reordering characters" = "文本重排字符";
 "Thank you!" = "谢谢！";
 "Thank you! List your name in Supporters?" = "谢谢！要在赞助者中列出你的名字吗？";
 "Thanks! Your name will appear once it's been checked." = "谢谢！你的名字将在审核通过后显示。";
@@ -1486,6 +1495,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "该模型使用了 GPU 可用 %2$@ GB 中的 %1$@；长提示可能会导致内存不足。请使用更小的模型，或提高 GPU 内存限制。";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "该模型使用了 GPU 可用 %2$@ GB 中的 %1$@；长提示可能会导致内存不足。请使用更小的模型。";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "这个模型的卡片未列出 %@：它可能无法很好地读取这种语言的聊天，写出的笔记也会更差。";
+"This model's chat template looks unsafe" = "此模型的聊天模板看起来不安全";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "无法读取此配置文件的文件，因此无法在此处编辑。请修复或删除该文件，然后重新打开“设置”。";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "此服务器会通过命令行接收它：在服务器运行期间，这台 Mac 的其他用户可以看到它。";
 "This tool" = "此工具";

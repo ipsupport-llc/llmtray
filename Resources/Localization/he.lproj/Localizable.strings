@@ -13,6 +13,7 @@
 "%1$@ asks for %2$@" = "%1$@ מבקש את %2$@";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@ מבקש את %2$@. החלפה תסיר את המודל הטעון כעת.";
 "%1$@ couldn't be updated: %2$@" = "לא ניתן היה לעדכן את %1$@: %2$@";
+"%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "ל־%1$@ יש פקודות או קוד מוסתר בתבנית הצ׳אט שלו, הטקסט שסביבת ההרצה של המודל עוטפת בו כל הודעה. תבניות כאלה הועלו ל־Hugging Face כדי לגרום לסוכני קוד להוריד ולהריץ נוזקה.\n\nנמצא:\n%2$@\n\nיש לטעון אותה רק אם אתם סומכים על המקור שלה.";
 "%1$@ items, %2$@" = "%1$@ פריטים, %2$@";
 "%1$@ wasn't installed: %2$@." = "‏%1$@ לא הותקן: %2$@.";
 "%1$@: the command %2$@ wasn't found." = "%1$@: הפקודה %2$@ לא נמצאה.";
@@ -342,6 +343,7 @@
 "Close Tab" = "סגור כרטיסייה";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "סוגר את החלון הזה. הגדרות › כללי › הגדר את LLMTray… פותח אותו שוב.";
 "Code in the chat." = "קוד בצ׳אט.";
+"Code outside the template" = "קוד מחוץ לתבנית";
 "Coding agents" = "סוכני קוד";
 "Coffee" = "קפה";
 "Comes with %@" = "מגיע עם %@";
@@ -437,6 +439,7 @@
 "Doesn't run in this version of LLMTray." = "לא פועל בגרסה זו של LLMTray.";
 "Don't Add" = "אל תוסיף";
 "Don't Ask Again" = "אל תשאל שוב";
+"Don't Load" = "לא לטעון";
 "Don't Remember This Chat…" = "אל תזכור את הצ׳אט הזה…";
 "Don't remember this chat?" = "לא לזכור את הצ׳אט הזה?";
 "Don't show again" = "אל תציג שוב";
@@ -501,6 +504,7 @@
 "Enable music generation?" = "להפעיל יצירת מוזיקה?";
 "Enable project files?" = "להפעיל את קבצי הפרויקט?";
 "Enable…" = "הפעל…";
+"Encoded data" = "נתונים מקודדים";
 "End" = "סיום";
 "End the conversation" = "סיום השיחה";
 "End the conversation (Esc)" = "מסיים את השיחה (Esc).";
@@ -606,6 +610,7 @@
 "Hearing you" = "שומע אותך";
 "Help" = "עזרה";
 "Help improve LLMTray?" = "לעזור לשפר את LLMTray?";
+"Hidden instruction" = "הוראה מוסתרת";
 "Hide" = "הסתר";
 "Hide chats" = "הסתר צ'אטים";
 "Hide the reasoning" = "הסתר את נימוקי ההחלטה";
@@ -754,11 +759,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "קל מהמומלץ: מהיר יותר ומשאיר זיכרון לאפליקציות אחרות, אך התשובות פשטניות יותר.";
 "Like LLMTray?" = "אוהבים את LLMTray?";
 "Likes" = "לייקים";
+"Link" = "קישור";
 "List my name" = "פרסם את שמי";
 "List my name in Supporters" = "פרסם את שמי ברשימת התומכים";
 "Listening" = "מאזין";
 "Live output of the model process: loading, errors, requests." = "פלט חי של תהליך המודל: טעינה, שגיאות ובקשות.";
 "Load %@" = "טען %@";
+"Load Anyway" = "לטעון בכל זאת";
 "Load it itself" = "לטעון אותו בעצמו";
 "Load it yourself, or let memory do it (Load it itself, below)." = "טען אותו בעצמך, או תן לזיכרון לעשות זאת (״לטעון אותו בעצמו״, למטה).";
 "Loaded: %1$@ · selected: %2$@" = "טעון: %1$@ · נבחר: %2$@";
@@ -1054,6 +1061,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "מוצע מיד אחרי קריאת טקסט חיצוני (דוא״ל, קבצים, אינטרנט) -- בדוק זאת.";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "מוצעים מיד לאחר קריאת הקבצים שלך: בדוק כל אחת מ־%lld השינויים האלה לפני האישור.";
 "Public holidays" = "חגים רשמיים";
+"Published by IPSupport, the makers of LLMTray" = "פורסם על־ידי IPSupport, היוצרים של LLMTray";
 "Puts this step back to how it was when setup opened, and goes on." = "מחזיר שלב זה למצב שבו היה כשפותח ההתקנה, וממשיך.";
 "Quantization group size for the KV cache. 64 is a good default." = "גודל קבוצת הקוונטיזציה של מטמון KV. 64 היא ברירת מחדל טובה.";
 "Quantize KV from token" = "קוונטיזציית KV החל מאסימון";
@@ -1329,6 +1337,7 @@
 "Temporary — not saved" = "זמני — לא נשמר";
 "Text · %@" = "טקסט · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "קבצי טקסט, Markdown, קוד, PDF, Word (docx, doc), ODT, RTF, HTML וגיליונות (xlsx, ods) מאונדקסים; תמונות נשמרות לשימוש במסמכים.";
+"Text-reordering characters" = "תווים לשינוי סדר הטקסט";
 "Thank you!" = "תודה!";
 "Thank you! List your name in Supporters?" = "תודה! לפרסם את שמך ברשימת התומכים?";
 "Thanks! Your name will appear once it's been checked." = "תודה! שמך יופיע ברגע שיבדקו אותו.";
@@ -1486,6 +1495,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "המודל משתמש ב‑%1$@ מתוך %2$@ GB שה‑GPU רשאי להשתמש בהם; בקשות ארוכות עלולות לגמרי את הזיכרון. השתמש במודל קטן יותר, או הגבּל את זיכרון ה‑GPU.";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "המודל משתמש ב‑%1$@ מתוך %2$@ GB שה‑GPU רשאי להשתמש בהם; בקשות ארוכות עלולות לגמרי את הזיכרון. השתמש במודל קטן יותר.";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "כרטיס המודל הזה לא מציין את %@: ייתכן שהוא יקרא צ׳אטים בשפה זו בצורה גרועה ויכתוב הערות גרועות יותר.";
+"This model's chat template looks unsafe" = "תבנית הצ׳אט של המודל הזה נראית לא בטוחה";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "לא ניתן לקרוא את קובץ הפרופיל הזה, לכן אי אפשר לערוך אותו כאן. יש לתקן או למחוק את הקובץ, ואז לפתוח מחדש את ההגדרות.";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "השרת הזה מקבל אותו בשורת הפקודה שלו: משתמשים אחרים של ה-Mac הזה יכולים לראות אותו כל עוד השרת פועל.";
 "This tool" = "הכלי הזה";

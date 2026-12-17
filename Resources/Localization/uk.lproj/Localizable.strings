@@ -13,6 +13,7 @@
 "%1$@ asks for %2$@" = "%1$@ запитує %2$@";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@ запитує %2$@. Переключення розвантажить поточну модель.";
 "%1$@ couldn't be updated: %2$@" = "Не вдалося оновити %1$@: %2$@";
+"%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "У шаблоні чату %1$@ є команди або прихований код — текст, яким середовище виконання моделі обгортає кожне повідомлення. Такі шаблони викладали на Hugging Face, щоб агенти для кодування завантажували й запускали шкідливе ПЗ.\n\nВиявлено:\n%2$@\n\nЗавантажуйте його, лише якщо довіряєте джерелу.";
 "%1$@ items, %2$@" = "%1$@ предметів, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ не було встановлено: %2$@.";
 "%1$@: the command %2$@ wasn't found." = "%1$@: команду %2$@ не знайдено.";
@@ -342,6 +343,7 @@
 "Close Tab" = "Закрити вкладку";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "Закриває це вікно. Налаштування › Основні › Налаштувати LLMTray… відкриває його знову.";
 "Code in the chat." = "Код у Чат.";
+"Code outside the template" = "Код поза шаблоном";
 "Coding agents" = "Агенти для кодування";
 "Coffee" = "Кава";
 "Comes with %@" = "Постачається з %@";
@@ -437,6 +439,7 @@
 "Doesn't run in this version of LLMTray." = "Не працює в цій версії LLMTray.";
 "Don't Add" = "Не додавати";
 "Don't Ask Again" = "Не питати більше";
+"Don't Load" = "Не завантажувати";
 "Don't Remember This Chat…" = "Не запам’ятовувати цей чат…";
 "Don't remember this chat?" = "Не запам’ятовувати цей чат?";
 "Don't show again" = "Більше не показувати";
@@ -501,6 +504,7 @@
 "Enable music generation?" = "Увімкнути генерацію музики?";
 "Enable project files?" = "Увімкнути файли проєкту?";
 "Enable…" = "Увімкнути…";
+"Encoded data" = "Закодовані дані";
 "End" = "Завершити";
 "End the conversation" = "Завершити розмову";
 "End the conversation (Esc)" = "Завершити розмову (Esc)";
@@ -606,6 +610,7 @@
 "Hearing you" = "Чую вас";
 "Help" = "Довідка";
 "Help improve LLMTray?" = "Допомогти покращити LLMTray?";
+"Hidden instruction" = "Прихована інструкція";
 "Hide" = "Сховати";
 "Hide chats" = "Сховати чати";
 "Hide the reasoning" = "Приховати обґрунтування";
@@ -754,11 +759,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "Менше за рекомендований: швидше й залишає пам’ять для інших програм, але відповіді простіші.";
 "Like LLMTray?" = "Сподобається LLMTray?";
 "Likes" = "Лайки";
+"Link" = "Посилання";
 "List my name" = "Додати моє ім’я";
 "List my name in Supporters" = "Додати моє ім’я до Supporters";
 "Listening" = "Слухаю";
 "Live output of the model process: loading, errors, requests." = "Живий вивід процесу моделі: завантаження, помилки, запити.";
 "Load %@" = "Завантажити %@";
+"Load Anyway" = "Все одно завантажити";
 "Load it itself" = "Завантажувати її автоматично";
 "Load it yourself, or let memory do it (Load it itself, below)." = "Завантажте її самі або дозвольте пам’яті зробити це («Завантажувати її автоматично» нижче).";
 "Loaded: %1$@ · selected: %2$@" = "Завантажено: %1$@ · вибрано: %2$@";
@@ -1054,6 +1061,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "Пропонується одразу після читання зовнішнього тексту (пошта, файли, веб) — перевірте його.";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "Запропоновано відразу після перегляду файлів: перевірте кожну з цих %lld змін перед затвердженням.";
 "Public holidays" = "Державні свята";
+"Published by IPSupport, the makers of LLMTray" = "Опубліковано IPSupport, розробником LLMTray";
 "Puts this step back to how it was when setup opened, and goes on." = "Повертає цей крок до стану на момент відкриття налаштування і продовжує.";
 "Quantization group size for the KV cache. 64 is a good default." = "Розмір групи квантування KV-кешу. 64 — добрий варіант за замовчуванням.";
 "Quantize KV from token" = "Квантувати KV з токена";
@@ -1329,6 +1337,7 @@
 "Temporary — not saved" = "Тимчасовий — не зберігається";
 "Text · %@" = "Текст · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "Індексуються текст, Markdown, код, PDF, Word (docx, doc), ODT, RTF, HTML і таблиці (xlsx, ods); зображення зберігаються для документів.";
+"Text-reordering characters" = "Символи перевпорядкування тексту";
 "Thank you!" = "Дякуємо!";
 "Thank you! List your name in Supporters?" = "Дякуємо! Додати ваше ім’я до Supporters?";
 "Thanks! Your name will appear once it's been checked." = "Дякуємо! Ваше ім’я з’явиться після перевірки.";
@@ -1486,6 +1495,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "Ця модель використовує %1$@ із %2$@ ГБ, доступних GPU; при довгих запитах може закінчитися пам’ять. Використайте меншу модель або збільшіть ліміт пам’яті GPU.";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "Ця модель використовує %1$@ із %2$@ ГБ, доступних GPU; при довгих запитах може закінчитися пам’ять. Використайте меншу модель.";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "У картці цієї моделі не вказано %@: вона може погано читати чати цією мовою й писати гірші нотатки.";
+"This model's chat template looks unsafe" = "Шаблон чату цієї моделі виглядає небезпечним";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "Файл цього профілю не читається, тож редагувати його тут не можна. Виправте або видаліть файл, потім знову відкрийте Налаштування.";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "Цей сервер отримує це в командному рядку: інші користувачі цього Mac можуть бачити це, доки сервер працює.";
 "This tool" = "Цей інструмент";

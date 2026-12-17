@@ -13,6 +13,7 @@
 "%1$@ asks for %2$@" = "%1$@ solicita %2$@";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@ solicita %2$@. Trocar descarrega o modelo atualmente carregado.";
 "%1$@ couldn't be updated: %2$@" = "Não foi possível atualizar %1$@: %2$@";
+"%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@ tem comandos ou código oculto no template de chat, o texto que o runtime do modelo envolve em cada mensagem. Templates assim foram publicados no Hugging Face para fazer agentes de código baixar e executar malware.\n\nEncontrado:\n%2$@\n\nCarregue-o apenas se você confia na origem.";
 "%1$@ items, %2$@" = "%1$@ itens, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ não foi instalado: %2$@.";
 "%1$@: the command %2$@ wasn't found." = "%1$@: o comando %2$@ não foi encontrado.";
@@ -342,6 +343,7 @@
 "Close Tab" = "Fechar aba";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "Fecha esta janela. Ajustes › Geral › Set Up LLMTray… abre-a novamente.";
 "Code in the chat." = "Código no Chat.";
+"Code outside the template" = "Código fora do template";
 "Coding agents" = "Agentes de código";
 "Coffee" = "Café";
 "Comes with %@" = "Vem com %@";
@@ -437,6 +439,7 @@
 "Doesn't run in this version of LLMTray." = "Não funciona nesta versão do LLMTray.";
 "Don't Add" = "Não adicionar";
 "Don't Ask Again" = "Não perguntar novamente";
+"Don't Load" = "Não Carregar";
 "Don't Remember This Chat…" = "Não lembrar deste Chat…";
 "Don't remember this chat?" = "Não lembrar deste Chat?";
 "Don't show again" = "Não mostrar novamente";
@@ -501,6 +504,7 @@
 "Enable music generation?" = "Ativar geração de música?";
 "Enable project files?" = "Ativar arquivos do projeto?";
 "Enable…" = "Ativar…";
+"Encoded data" = "Dados codificados";
 "End" = "Encerrar";
 "End the conversation" = "Encerrar a conversa";
 "End the conversation (Esc)" = "Encerra a conversa (Esc).";
@@ -606,6 +610,7 @@
 "Hearing you" = "Ouvindo você";
 "Help" = "Ajuda";
 "Help improve LLMTray?" = "Ajudar a melhorar o LLMTray?";
+"Hidden instruction" = "Instrução oculta";
 "Hide" = "Ocultar";
 "Hide chats" = "Ocultar conversas";
 "Hide the reasoning" = "Ocultar o raciocínio";
@@ -754,11 +759,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "Menor que o recomendado: mais rápido e deixa memória para outros apps, mas respostas mais simples.";
 "Like LLMTray?" = "Gosta do LLMTray?";
 "Likes" = "Curtidas";
+"Link" = "Link";
 "List my name" = "Listar meu nome";
 "List my name in Supporters" = "Listar meu nome em Patrocinadores";
 "Listening" = "Escutando";
 "Live output of the model process: loading, errors, requests." = "Saída em tempo real do processo do modelo: carregamento, erros e solicitações.";
 "Load %@" = "Carregar %@";
+"Load Anyway" = "Carregar Mesmo Assim";
 "Load it itself" = "Carregá-lo por conta própria";
 "Load it yourself, or let memory do it (Load it itself, below)." = "Carregue você mesmo ou deixe a memória fazer isso (“Carregá-lo por conta própria”, abaixo).";
 "Loaded: %1$@ · selected: %2$@" = "Carregado: %1$@ · selecionado: %2$@";
@@ -1054,6 +1061,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "Proposto logo após ler texto externo (e-mail, arquivos, web) — verifique.";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "Proposto logo após ler seus arquivos: verifique cada uma dessas %lld alterações antes de aprovar.";
 "Public holidays" = "Feriados";
+"Published by IPSupport, the makers of LLMTray" = "Publicado por IPSupport, a criadora do LLMTray";
 "Puts this step back to how it was when setup opened, and goes on." = "Restaura este passo ao estado inicial da configuração e prossegue.";
 "Quantization group size for the KV cache. 64 is a good default." = "Tamanho do grupo de quantização para o cache KV. 64 é um bom padrão.";
 "Quantize KV from token" = "Quantizar KV a partir do token";
@@ -1329,6 +1337,7 @@
 "Temporary — not saved" = "Temporário — não salvo";
 "Text · %@" = "Texto · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "Arquivos de texto, Markdown, código, PDF, Word (docx, doc), ODT, RTF, HTML e planilhas (xlsx, ods) são indexados; imagens são mantidas para documentos.";
+"Text-reordering characters" = "Caracteres de reordenação de texto";
 "Thank you!" = "Obrigado!";
 "Thank you! List your name in Supporters?" = "Obrigado! Deseja listar seu nome em Patrocinadores?";
 "Thanks! Your name will appear once it's been checked." = "Obrigado! Seu nome aparecerá assim que for verificado.";
@@ -1486,6 +1495,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "Este modelo usa %1$@ dos %2$@ GB que a GPU pode usar; prompts longos podem ficar sem memória. Use um modelo menor ou aumente o limite de memória da GPU.";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "Este modelo usa %1$@ dos %2$@ GB que a GPU pode usar; prompts longos podem ficar sem memória. Use um modelo menor.";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "O cartão deste modelo não lista %@: ele pode ler Chats nesse idioma mal e escrever notas ainda piores.";
+"This model's chat template looks unsafe" = "O template de chat deste modelo parece inseguro";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "O arquivo deste perfil não pode ser lido, então ele não pode ser editado aqui. Corrija ou apague o arquivo e reabra os Ajustes.";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "Este servidor recebe isso na linha de comando: outros usuários deste Mac podem ver isso enquanto o servidor estiver em execução.";
 "This tool" = "Esta ferramenta";

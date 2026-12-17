@@ -13,6 +13,7 @@
 "%1$@ asks for %2$@" = "%1$@ يطلب %2$@";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@ يطلب %2$@. التبديل يفرغ النموذج المحمّل حالياً.";
 "%1$@ couldn't be updated: %2$@" = "تعذر تحديث %1$@: %2$@";
+"%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "يحتوي %1$@ على أوامر أو تعليمات برمجية مخفية في قالب الدردشة الخاص به، وهو النص الذي يضيفه وقت تشغيل النموذج حول كل رسالة. وُضعت قوالب كهذه على Hugging Face لجعل وكلاء الترميز ينزّلون برامج ضارة ويشغّلونها.\n\nتم العثور على:\n%2$@\n\nلا تحمّله إلا إذا كنت تثق بمصدره.";
 "%1$@ items, %2$@" = "%1$@ عنصر، %2$@";
 "%1$@ wasn't installed: %2$@." = "لم يتم تثبيت %1$@: %2$@.";
 "%1$@: the command %2$@ wasn't found." = "%1$@: تعذّر العثور على الأمر %2$@.";
@@ -342,6 +343,7 @@
 "Close Tab" = "إغلاق التبويب";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "يغلق هذه النافذة. الإعدادات › عام › إعداد LLMTray… يفتحها من جديد.";
 "Code in the chat." = "رمز برمجي في الدردشة.";
+"Code outside the template" = "تعليمات برمجية خارج القالب";
 "Coding agents" = "وكلاء الترميز";
 "Coffee" = "قهوة";
 "Comes with %@" = "يأتي مع %@";
@@ -437,6 +439,7 @@
 "Doesn't run in this version of LLMTray." = "لا يعمل في هذا الإصدار من LLMTray.";
 "Don't Add" = "لا تضف";
 "Don't Ask Again" = "لا تسأل مجددًا";
+"Don't Load" = "عدم التحميل";
 "Don't Remember This Chat…" = "عدم تذكّر هذه الدردشة…";
 "Don't remember this chat?" = "ألا تريد تذكّر هذه الدردشة؟";
 "Don't show again" = "لا تُعرض مجدداً";
@@ -501,6 +504,7 @@
 "Enable music generation?" = "هل تريد تمكين إنتاج الموسيقى؟";
 "Enable project files?" = "تشغيل ملفات المشروع؟";
 "Enable…" = "تشغيل…";
+"Encoded data" = "بيانات مُرمَّزة";
 "End" = "إنهاء";
 "End the conversation" = "إنهاء المحادثة";
 "End the conversation (Esc)" = "إنهاء المحادثة (Esc)";
@@ -606,6 +610,7 @@
 "Hearing you" = "أسمعك";
 "Help" = "مساعدة";
 "Help improve LLMTray?" = "المساهمة في تحسين LLMTray؟";
+"Hidden instruction" = "تعليمة مخفية";
 "Hide" = "إخفاء";
 "Hide chats" = "إخفاء الدردشات";
 "Hide the reasoning" = "إخفاء التبرير";
@@ -754,11 +759,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "أخف من الموصى به: أسرع ويترك ذاكرة للتطبيقات الأخرى، لكن إجاباته أبسط.";
 "Like LLMTray?" = "هل أعجبك LLMTray؟";
 "Likes" = "الإعجابات";
+"Link" = "رابط";
 "List my name" = "أدرج اسمي";
 "List my name in Supporters" = "أدرج اسمي بين الرعاة";
 "Listening" = "أستمع";
 "Live output of the model process: loading, errors, requests." = "الإخراج المباشر لعملية النموذج: التحميل والأخطاء والطلبات.";
 "Load %@" = "تحميل %@";
+"Load Anyway" = "تحميل على أي حال";
 "Load it itself" = "تحميله تلقائيًا";
 "Load it yourself, or let memory do it (Load it itself, below)." = "حمّله بنفسك، أو دع الذاكرة تقوم بذلك («تحميله تلقائيًا» أدناه).";
 "Loaded: %1$@ · selected: %2$@" = "محمل: %1$@ · مختار: %2$@";
@@ -1054,6 +1061,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "يُقترح مباشرة بعد قراءة نص خارجي (البريد، الملفات، الويب) -- تحقّق منه.";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "مقترَح فور الاطّلاع على ملفاتك: راجع كلّ هذه التغييرات البالغ عددها %lld قبل الموافقة.";
 "Public holidays" = "العطلات الرسمية";
+"Published by IPSupport, the makers of LLMTray" = "منشور من IPSupport، مطوّري LLMTray";
 "Puts this step back to how it was when setup opened, and goes on." = "يعيد هذه الخطوة إلى حالتها عند فتح الإعداد، ثم يستمر.";
 "Quantization group size for the KV cache. 64 is a good default." = "حجم مجموعة التكميم لذاكرة KV المؤقتة. 64 قيمة افتراضية جيدة.";
 "Quantize KV from token" = "تكميم KV بدءًا من الرمز";
@@ -1329,6 +1337,7 @@
 "Temporary — not saved" = "مؤقت — غير محفوظ";
 "Text · %@" = "نص · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "يتم فهرسة ملفات النص، Markdown، الكود، PDF، Word (docx, doc)، ODT، RTF، HTML والجداول (xlsx, ods)؛ ويُحتفظ بالصور لاستخدامها في المستندات.";
+"Text-reordering characters" = "أحرف إعادة ترتيب النص";
 "Thank you!" = "شكراً لك!";
 "Thank you! List your name in Supporters?" = "شكراً لك! هل تريد إدراج اسمك بين الرعاة؟";
 "Thanks! Your name will appear once it's been checked." = "تمّ، سيظهر اسمك بعد مراجعته.";
@@ -1486,6 +1495,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "يستهلك هذا النموذج %1$@ من ‏%2$@ جيجابايت التي قد يستخدمها الـ GPU؛ قد تنفد الذاكرة مع المطالبات الطويلة. استخدم نموذجًا أصغر، أو زد حد ذاكرة الـ GPU.";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "يستهلك هذا النموذج %1$@ من ‏%2$@ جيجابايت التي قد يستخدمها الـ GPU؛ قد تنفد الذاكرة مع المطالبات الطويلة. استخدم نموذجًا أصغر.";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "لا تذكر بطاقة هذا النموذج %@: قد يقرأ الدردشات بها بشكل ضعيف ويكتب ملاحظات أسوأ.";
+"This model's chat template looks unsafe" = "يبدو قالب الدردشة لهذا النموذج غير آمن";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "لا يمكن قراءة ملف ملف التعريف هذا، لذلك لا يمكن تحريره هنا. أصلح الملف أو احذفه، ثم أعد فتح الإعدادات.";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "يستلمه هذا الخادم في سطر الأوامر الخاص به: يمكن للمستخدمين الآخرين لهذا الـ Mac رؤيته أثناء تشغيل الخادم.";
 "This tool" = "هذه الأداة";

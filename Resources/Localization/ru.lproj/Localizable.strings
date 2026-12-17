@@ -13,6 +13,7 @@
 "%1$@ asks for %2$@" = "%1$@ запрашивает %2$@";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@ запрашивает %2$@. Переключение выгружает текущую модель.";
 "%1$@ couldn't be updated: %2$@" = "Не удалось обновить «%1$@»: %2$@";
+"%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "В шаблоне чата %1$@ есть команды или скрытый код — текст, которым среда выполнения модели оборачивает каждое сообщение. Такие шаблоны выкладывали на Hugging Face, чтобы кодинговые агенты скачивали и запускали вредоносное ПО.\n\nНайдено:\n%2$@\n\nЗагружайте его, только если доверяете источнику.";
 "%1$@ items, %2$@" = "%1$@ элементов, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ не был установлен: %2$@.";
 "%1$@: the command %2$@ wasn't found." = "%1$@: команда %2$@ не найдена.";
@@ -342,6 +343,7 @@
 "Close Tab" = "Закрыть вкладку";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "Закрывает это окно. Снова открыть: Настройки › Основные › Настроить LLMTray…";
 "Code in the chat." = "Код в чате.";
+"Code outside the template" = "Код вне шаблона";
 "Coding agents" = "Кодинговые агенты";
 "Coffee" = "Кофе";
 "Comes with %@" = "Вместе с %@";
@@ -437,6 +439,7 @@
 "Doesn't run in this version of LLMTray." = "Не работает в этой версии LLMTray.";
 "Don't Add" = "Не добавлять";
 "Don't Ask Again" = "Больше не спрашивать";
+"Don't Load" = "Не загружать";
 "Don't Remember This Chat…" = "Не запоминать этот чат…";
 "Don't remember this chat?" = "Не запоминать этот чат?";
 "Don't show again" = "Больше не показывать";
@@ -501,6 +504,7 @@
 "Enable music generation?" = "Включить генерацию музыки?";
 "Enable project files?" = "Включить файлы проекта?";
 "Enable…" = "Включить…";
+"Encoded data" = "Закодированные данные";
 "End" = "Завершить";
 "End the conversation" = "Завершить разговор";
 "End the conversation (Esc)" = "Завершить разговор (Esc)";
@@ -606,6 +610,7 @@
 "Hearing you" = "Слышу вас";
 "Help" = "Справка";
 "Help improve LLMTray?" = "Помочь улучшить LLMTray?";
+"Hidden instruction" = "Скрытая инструкция";
 "Hide" = "Скрыть";
 "Hide chats" = "Скрыть чаты";
 "Hide the reasoning" = "Скрыть рассуждения";
@@ -754,11 +759,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "Меньше рекомендованного: быстрее и оставляет память для других приложений, но ответы проще.";
 "Like LLMTray?" = "Нравится LLMTray?";
 "Likes" = "Нравится";
+"Link" = "Ссылка";
 "List my name" = "Добавить моё имя";
 "List my name in Supporters" = "Добавить моё имя в список спонсоров";
 "Listening" = "Слушаю";
 "Live output of the model process: loading, errors, requests." = "Живой вывод процесса модели: загрузка, ошибки, запросы.";
 "Load %@" = "Загрузить %@";
+"Load Anyway" = "Всё равно загрузить";
 "Load it itself" = "Загружать ее самостоятельно";
 "Load it yourself, or let memory do it (Load it itself, below)." = "Загрузите ее сами или позвольте Памяти сделать это («Загружать ее самостоятельно» ниже).";
 "Loaded: %1$@ · selected: %2$@" = "Загружено: %1$@ · выбрано: %2$@";
@@ -1054,6 +1061,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "Предлагается сразу после чтения внешнего текста (почта, файлы, веб) — проверьте.";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "Предложено сразу после просмотра файлов: проверьте каждое из этих %lld изменений перед подтверждением.";
 "Public holidays" = "Праздничные дни";
+"Published by IPSupport, the makers of LLMTray" = "Опубликовано компанией IPSupport, создателем LLMTray";
 "Puts this step back to how it was when setup opened, and goes on." = "Возвращает этот шаг в состояние при открытии настройки и продолжает.";
 "Quantization group size for the KV cache. 64 is a good default." = "Размер группы квантования KV-кэша. 64 — хороший вариант по умолчанию.";
 "Quantize KV from token" = "Квантовать KV с токена";
@@ -1329,6 +1337,7 @@
 "Temporary — not saved" = "Временный — не сохраняется";
 "Text · %@" = "Текст · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "Индексируются текст, Markdown, код, PDF, Word (docx, doc), ODT, RTF, HTML и таблицы (xlsx, ods); изображения хранятся для документов.";
+"Text-reordering characters" = "Символы переупорядочивания текста";
 "Thank you!" = "Спасибо!";
 "Thank you! List your name in Supporters?" = "Спасибо! Добавить ваше имя в список спонсоров?";
 "Thanks! Your name will appear once it's been checked." = "Спасибо! Ваше имя появится после проверки.";
@@ -1486,6 +1495,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "Эта модель занимает %1$@ из %2$@ ГБ, доступных GPU; при длинных подсказках может закончиться память. Используйте меньшую модель или увеличьте лимит памяти GPU.";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "Эта модель занимает %1$@ из %2$@ ГБ, доступных GPU; при длинных подсказках может закончиться память. Используйте меньшую модель.";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "В карточке этой модели не указан %@: она может плохо читать чаты на этом языке и хуже писать заметки.";
+"This model's chat template looks unsafe" = "Шаблон чата этой модели выглядит небезопасно";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "Файл этого профиля не читается, поэтому редактировать его здесь нельзя. Исправьте или удалите файл, затем снова откройте Настройки.";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "Этот сервер принимает это в командной строке: другие пользователи этого Mac могут видеть это, пока сервер работает.";
 "This tool" = "Этот инструмент";

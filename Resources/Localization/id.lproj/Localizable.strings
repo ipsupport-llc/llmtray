@@ -13,6 +13,7 @@
 "%1$@ asks for %2$@" = "%1$@ meminta %2$@";
 "%1$@ asks for %2$@. Switching unloads the model loaded now." = "%1$@ meminta %2$@. Beralih akan memuat keluar model yang sedang dimuat.";
 "%1$@ couldn't be updated: %2$@" = "%1$@ tidak dapat diperbarui: %2$@";
+"%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "Template obrolan %1$@ berisi perintah atau kode tersembunyi, yaitu teks yang dipasang runtime model di sekeliling setiap pesan. Template seperti ini diunggah ke Hugging Face untuk membuat agen kode mengunduh dan menjalankan malware.\n\nDitemukan:\n%2$@\n\nMuat hanya jika Anda memercayai sumbernya.";
 "%1$@ items, %2$@" = "%1$@ item, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ tidak diinstal: %2$@.";
 "%1$@: the command %2$@ wasn't found." = "%1$@: perintah %2$@ tidak ditemukan.";
@@ -342,6 +343,7 @@
 "Close Tab" = "Tutup Tab";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "Menutup jendela ini. Pengaturan › Umum › Set Up LLMTray… akan membukanya lagi.";
 "Code in the chat." = "Kode di Obrolan.";
+"Code outside the template" = "Kode di luar template";
 "Coding agents" = "Agen kode";
 "Coffee" = "Kopi";
 "Comes with %@" = "Disertakan dengan %@";
@@ -437,6 +439,7 @@
 "Doesn't run in this version of LLMTray." = "Tidak berjalan di versi LLMTray ini.";
 "Don't Add" = "Jangan Tambahkan";
 "Don't Ask Again" = "Jangan Tanyakan Lagi";
+"Don't Load" = "Jangan Muat";
 "Don't Remember This Chat…" = "Jangan Ingat Obrolan Ini…";
 "Don't remember this chat?" = "Jangan ingat obrolan ini?";
 "Don't show again" = "Jangan tampilkan lagi";
@@ -501,6 +504,7 @@
 "Enable music generation?" = "Aktifkan pembuatan musik?";
 "Enable project files?" = "Nyalakan berkas proyek?";
 "Enable…" = "Nyalakan…";
+"Encoded data" = "Data yang dikodekan";
 "End" = "Akhiri";
 "End the conversation" = "Akhiri percakapan";
 "End the conversation (Esc)" = "Akhiri percakapan (Esc)";
@@ -606,6 +610,7 @@
 "Hearing you" = "Mendengar Anda";
 "Help" = "Bantuan";
 "Help improve LLMTray?" = "Bantu perbaiki LLMTray?";
+"Hidden instruction" = "Instruksi tersembunyi";
 "Hide" = "Sembunyikan";
 "Hide chats" = "Sembunyikan chat";
 "Hide the reasoning" = "Sembunyikan alasan";
@@ -754,11 +759,13 @@
 "Lighter than the recommended one: faster and leaves memory to other apps, but its answers are simpler." = "Lebih ringan dari yang disarankan: lebih cepat dan menyisakan memori untuk aplikasi lain, tetapi jawabannya lebih sederhana.";
 "Like LLMTray?" = "Suka LLMTray?";
 "Likes" = "Suka";
+"Link" = "Tautan";
 "List my name" = "Cantumkan nama saya";
 "List my name in Supporters" = "Cantumkan nama saya di Penyokong";
 "Listening" = "Mendengarkan";
 "Live output of the model process: loading, errors, requests." = "Output langsung dari proses model: pemuatan, kesalahan, permintaan.";
 "Load %@" = "Muat %@";
+"Load Anyway" = "Tetap Muat";
 "Load it itself" = "Muat sendiri";
 "Load it yourself, or let memory do it (Load it itself, below)." = "Muat sendiri, atau biarkan memori yang melakukannya (“Muat sendiri”, di bawah).";
 "Loaded: %1$@ · selected: %2$@" = "Dimuat: %1$@ · dipilih: %2$@";
@@ -1054,6 +1061,7 @@
 "Proposed right after reading outside text (mail, files, web) -- check it." = "Diusulkan tepat setelah membaca teks dari luar (mail, file, web) -- periksa.";
 "Proposed right after reading your files: check each of these %lld changes before approving." = "Diajukan segera setelah membaca berkas Anda: periksa masing‑masing %lld perubahan ini sebelum menyetujui.";
 "Public holidays" = "Hari libur nasional";
+"Published by IPSupport, the makers of LLMTray" = "Diterbitkan oleh IPSupport, pembuat LLMTray.";
 "Puts this step back to how it was when setup opened, and goes on." = "Mengembalikan langkah ini ke kondisi saat setup dibuka, lalu melanjutkan.";
 "Quantization group size for the KV cache. 64 is a good default." = "Ukuran grup kuantisasi untuk cache KV. 64 adalah default yang baik.";
 "Quantize KV from token" = "Kuantisasi KV mulai token";
@@ -1329,6 +1337,7 @@
 "Temporary — not saved" = "Sementara — tidak disimpan";
 "Text · %@" = "Teks · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "File teks, Markdown, kode, PDF, Word (docx, doc), ODT, RTF, HTML dan spreadsheet (xlsx, ods) diindeks; gambar disimpan untuk dokumen.";
+"Text-reordering characters" = "Karakter pengurut ulang teks";
 "Thank you!" = "Terima kasih!";
 "Thank you! List your name in Supporters?" = "Terima kasih! Cantumkan nama Anda di Penyokong?";
 "Thanks! Your name will appear once it's been checked." = "Terima kasih! Nama Anda akan muncul setelah diperiksa.";
@@ -1486,6 +1495,7 @@
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model, or raise the GPU memory limit." = "Model ini menggunakan %1$@ dari %2$@ GB yang bisa dipakai GPU; prompt panjang mungkin kehabisan memori. Gunakan model yang lebih kecil, atau tingkatkan batas memori GPU.";
 "This model takes %1$@ of the %2$@ GB the GPU may use; long prompts may run out of memory. Use a smaller model." = "Model ini menggunakan %1$@ dari %2$@ GB yang bisa dipakai GPU; prompt panjang mungkin kehabisan memori. Gunakan model yang lebih kecil.";
 "This model's card doesn't list %@: it may read chats in it poorly and write worse notes." = "Kartu model ini tidak mencantumkan %@: model mungkin kurang baik membaca Obrolan dalam bahasa itu dan menulis catatan yang lebih buruk.";
+"This model's chat template looks unsafe" = "Template obrolan model ini tampak tidak aman";
 "This profile's file can't be read, so it can't be edited here. Fix or delete the file, then reopen Settings." = "File profil ini tidak dapat dibaca, jadi tidak dapat diedit di sini. Perbaiki atau hapus file, lalu buka ulang Pengaturan.";
 "This server takes it on its command line: other users of this Mac can see it while the server runs." = "Server ini menerimanya pada command line: pengguna lain di Mac Ini dapat melihatnya saat server berjalan.";
 "This tool" = "Alat ini";
