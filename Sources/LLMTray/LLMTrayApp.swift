@@ -302,6 +302,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
         // The wizard's chat model starts the server once it's in place.
         downloadQueue.onFinished = { [weak self] in self?.downloadFinished($0) }
+        // A download ending with its window closed: a notification.
+        DownloadNotifier.shared.watch(hfBrowser)
+        DownloadNotifier.shared.isShownInFront = { [weak self] kind in
+            guard let key = NSApp.keyWindow else { return false }
+            if key === self?.hfWindow { return true }
+            return kind == .media && key.windowController is SettingsWindowController
+        }
         ReviewPrompter.shared.recordLaunch()
         // Project files (adr/0012): nothing unless turned on in Settings.
         ProjectIndexer.shared.start(server: server)
@@ -1004,6 +1011,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self.statusItem.button?.image = self.coloredStatusImage
             }
             .store(in: &cancellables)
+        // A model downloading -- the browser's, the queue's, an image or
+        // music model's: a badge on the icon, seen with every window closed.
+        hfBrowser.$downloadingID.map { $0 != nil }
+            .combineLatest(downloadQueue.$state.map { $0.current != nil },
+                           MediaDownloads.shared.$items.map { !$0.isEmpty })
+            .map { $0 || $1 || $2 }
+            .removeDuplicates()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] downloading in
+                guard let self else { return }
+                self.isDownloadingModels = downloading
+                self.statusItem.button?.image = self.coloredStatusImage
+            }
+            .store(in: &cancellables)
         // A model whose chat template has commands or hidden code (TemplateAudit):
         // asked before it loads. Async: not a modal inside the publisher.
         server.$unsafeTemplate
@@ -1060,6 +1081,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Any project indexing: the icon carries a dot.
     private var isIndexingProjects = false
+
+    /// Any model downloading: the icon carries an arrow (over the dot).
+    private var isDownloadingModels = false
 
     /// What the icon shows as busy (green, pulsing): on at once, off only
     /// once nothing has been at work for `iconBusyLinger` -- short requests
@@ -1144,6 +1168,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             ?? NSImage()
         let image = base.withSymbolConfiguration(config) ?? base
         image.isTemplate = false
+        if isDownloadingModels, let arrow = NSImage(systemSymbolName: "arrow.down.circle.fill", accessibilityDescription: nil)?
+            .withSymbolConfiguration(NSImage.SymbolConfiguration(paletteColors: [.white, .controlAccentColor])) {
+            // The arrow in the corner, drawn over the symbol (its colors kept).
+            let badged = NSImage(size: image.size, flipped: false) { rect in
+                image.draw(in: rect)
+                let d = max(7, rect.width * 0.5)
+                arrow.draw(in: NSRect(x: rect.maxX - d, y: rect.minY, width: d, height: d))
+                return true
+            }
+            badged.isTemplate = false
+            badged.accessibilityDescription = NSLocalizedString("LLMTray status, downloading a model", comment: "the menu bar icon while a model downloads")
+            return badged
+        }
         guard isIndexingProjects else { return image }
         // The dot in the corner, drawn over the symbol (its colors kept).
         let dotted = NSImage(size: image.size, flipped: false) { rect in

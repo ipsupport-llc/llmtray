@@ -287,28 +287,13 @@ struct HFBrowserView: View {
         return String(format: NSLocalizedString("Free on disk: %@ · your models: %@", comment: "HF browser: free space, size of installed models"), free, ModelCatalog.format(catalog.totalBytes))
     }
 
-    private var statusLine: String {
-        guard !browser.isPaused else { return NSLocalizedString("Paused", comment: "") }
-        guard browser.downloadSpeedBytesPerSec > 0 else { return browser.downloadStatusText }
-        let speed = Self.byteFormatter.string(fromByteCount: Int64(browser.downloadSpeedBytesPerSec)) + "/s"
-        guard let eta = browser.downloadETASeconds else { return speed }
-        return String(format: NSLocalizedString("%@ · %@ left", comment: "download speed, time left"), speed, Self.formatETA(eta))
-    }
+    private var statusLine: String { browser.downloadStatusLine }
 
     private static let byteFormatter: ByteCountFormatter = {
         let f = ByteCountFormatter()
         f.countStyle = .binary
         return f
     }()
-
-    private static func formatETA(_ seconds: Double) -> String {
-        let s = Int(seconds.rounded())
-        if s < 60 { return "\(s)s" }
-        let m = s / 60
-        if m < 60 { return "\(m)m \(s % 60)s" }
-        let h = m / 60
-        return "\(h)h \(m % 60)m"
-    }
 }
 
 

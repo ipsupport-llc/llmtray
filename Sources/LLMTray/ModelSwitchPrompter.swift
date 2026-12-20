@@ -96,7 +96,7 @@ final class ModelSwitchPrompter: NSObject, ObservableObject {
 
     /// UNUserNotificationCenter traps without an app bundle (a `swift run`
     /// build): then only the header asks.
-    private static var canNotify: Bool { Bundle.main.bundleIdentifier != nil && Bundle.main.bundleURL.pathExtension == "app" }
+    static var canNotify: Bool { Bundle.main.bundleIdentifier != nil && Bundle.main.bundleURL.pathExtension == "app" }
 
     /// The app's one notification delegate, set up before the first one any
     /// part of it posts (this prompt, an MCP server's update).
@@ -159,6 +159,10 @@ extension ModelSwitchPrompter: UNUserNotificationCenterDelegate {
                 // An MCP server's update: Settings › Tools, where Update is.
                 if response.notification.request.identifier.hasPrefix(MCPInstaller.notificationPrefix) {
                     NotificationCenter.default.post(name: .showSettings, object: nil, userInfo: ["pane": SettingsPane.tools.rawValue])
+                }
+                // A download that ended: the model browser, where models are.
+                if response.notification.request.identifier.hasPrefix(DownloadNotifier.notificationPrefix) {
+                    NotificationCenter.default.post(name: .showHFBrowser, object: nil)
                 }
                 // Else clicked: the popover's header has the choice.
             }

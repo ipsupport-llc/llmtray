@@ -1,14 +1,29 @@
 import LLMTrayCore
 import SwiftUI
 
-/// The download queue in the popover (adr/0013), one compact row while
-/// anything waits, runs or failed: the running item with its progress and
-/// how many wait; a failed one with Retry.
+/// Downloads in the popover, so they're seen with their windows closed:
+/// the download queue (adr/0013), one compact row while anything waits,
+/// runs or failed -- the running item with its progress and how many
+/// wait, a failed one with Retry -- then a chat model downloading from the
+/// model browser, and image or music models downloading from anywhere.
 @MainActor
 struct DownloadQueueRow: View {
     @EnvironmentObject private var queue: DownloadQueue
 
     var body: some View {
+        let current = queue.state.current
+        VStack(spacing: 0) {
+            queueRows
+            // The queue's own chat model is in its row already.
+            BrowserDownloadRow(browser: queue.browser,
+                               queueChatModel: current.flatMap { $0.kind == .chatModel ? $0.target : nil })
+            // As is an image or music model the queue downloads.
+            MediaDownloadRows(downloads: .shared, queueItem: current.map(DownloadQueue.name(of:)))
+        }
+    }
+
+    @ViewBuilder
+    private var queueRows: some View {
         let items = queue.state.items
         let running = queue.state.current
         let waiting = items.filter { $0.status == .pending }.count
@@ -76,6 +91,74 @@ struct DownloadQueueRow: View {
             if !queue.detail.isEmpty {
                 Text(verbatim: queue.detail).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
             }
+        }
+    }
+}
+
+/// A chat model the model browser downloads: its progress, speed and time
+/// left, Pause and Cancel; the name opens the browser.
+@MainActor
+private struct BrowserDownloadRow: View {
+    @ObservedObject var browser: HFModelBrowser
+    /// The download queue's running chat model: shown by its row.
+    let queueChatModel: String?
+
+    var body: some View {
+        if let repo = browser.downloadingID, repo != queueChatModel {
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 6) {
+                    Image(systemName: "arrow.down.circle").foregroundStyle(.secondary)
+                    Button { NotificationCenter.default.post(name: .showHFBrowser, object: nil) } label: {
+                        Text(String(format: NSLocalizedString("Downloading %@", comment: "download queue row"), repo))
+                            .font(.caption).lineLimit(1).truncationMode(.middle)
+                    }
+                    .buttonStyle(.plain)
+                    .help(Text("Show in the model browser"))
+                    Spacer()
+                    Button {
+                        if browser.isPaused { browser.resumeDownload() } else { browser.pauseDownload() }
+                    } label: {
+                        Image(systemName: browser.isPaused ? "play.circle" : "pause.circle")
+                    }
+                    .buttonStyle(.borderless).controlSize(.small)
+                    .help(Text(browser.isPaused ? "Resume download" : "Pause download"))
+                    Button { browser.cancelDownload() } label: { Image(systemName: "xmark.circle") }
+                        .buttonStyle(.borderless).controlSize(.small)
+                        .help(Text("Cancel download"))
+                }
+                HStack(spacing: 6) {
+                    ProgressView(value: browser.downloadProgress).controlSize(.small)
+                    Text(DownloadQueueRow.progressText(browser.downloadProgress, of: browser.downloadTotalBytes))
+                        .font(.caption).monospacedDigit().foregroundStyle(.secondary).fixedSize()
+                }
+                let status = browser.downloadStatusLine
+                if !status.isEmpty {
+                    Text(verbatim: status).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                }
+            }
+            .padding(.horizontal, 12).padding(.vertical, 6)
+            .background(Color.secondary.opacity(0.08))
+        }
+    }
+}
+
+/// Image and music models downloading (MediaDownloads), each with its bar.
+@MainActor
+private struct MediaDownloadRows: View {
+    @ObservedObject var downloads: MediaDownloads
+    /// The download queue's running item: shown by its row.
+    let queueItem: String?
+
+    var body: some View {
+        ForEach(downloads.items.filter { $0.name != queueItem }) { item in
+            HStack(alignment: .top, spacing: 6) {
+                Image(systemName: "arrow.down.circle").foregroundStyle(.secondary)
+                MediaDownloadProgress(status: String(format: NSLocalizedString("Downloading %@", comment: "download queue row"), item.name),
+                                      entries: item.entries, total: item.total)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 12).padding(.vertical, 6)
+            .background(Color.secondary.opacity(0.08))
         }
     }
 }

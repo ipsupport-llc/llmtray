@@ -266,6 +266,15 @@ final class MfluxManager: ObservableObject {
         defer { isBusy = false }
         try await ensurePackageInstalled()
         if model.isDownloaded { return }
+        // Listed in the menu bar while it runs (MediaDownloads).
+        try await MediaDownloads.shared.track(name: model.displayName, entries: [MediaModels.entry(model)],
+                                              total: FeatureSetup.downloadBytes(model)) {
+            try await fetchModel(model)
+        }
+    }
+
+    /// downloadModel's download itself, into the models folder.
+    private func fetchModel(_ model: ImageGenModel) async throws {
         try MediaModels.checkModelsFolder()
 
         statusText = String(format: NSLocalizedString("Downloading %@…", comment: ""), model.displayName)

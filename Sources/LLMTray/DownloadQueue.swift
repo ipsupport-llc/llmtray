@@ -19,7 +19,7 @@ final class DownloadQueue: ObservableObject {
     /// What the running item is doing (the downloader's own status line).
     @Published private(set) var detail = ""
 
-    private let browser: HFModelBrowser
+    let browser: HFModelBrowser
     private let setup: FeatureSetup
     private let profileID: String
     private var runner: Task<Void, Never>?

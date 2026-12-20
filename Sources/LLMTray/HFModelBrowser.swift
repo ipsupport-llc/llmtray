@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 import LLMTrayCore
 import SwiftUI
@@ -173,6 +174,9 @@ final class HFModelBrowser: NSObject, ObservableObject, URLSessionDownloadDelega
     @Published var downloadETASeconds: Double?
     @Published var downloadStatusText: String = ""
     @Published var downloadError: String?
+    /// A download that ran ended: completed (error nil) or failed. A
+    /// cancel, or a refusal before it started, isn't sent.
+    let downloadEnded = PassthroughSubject<(repo: String, error: String?), Never>()
 
     // Set (non-nil) to drive the model-card sheet's presentation --
     // modelCardID is the repo currently shown, independent of whatever's
@@ -427,6 +431,7 @@ final class HFModelBrowser: NSObject, ObservableObject, URLSessionDownloadDelega
                         guard generation == downloadGeneration else { return }
                         downloadError = error.localizedDescription
                         downloadingID = nil
+                        downloadEnded.send((model.id, downloadError))
                         return
                     }
                     guard generation == downloadGeneration else { return }
@@ -439,6 +444,7 @@ final class HFModelBrowser: NSObject, ObservableObject, URLSessionDownloadDelega
                     if gatedWithoutToken {
                         downloadError = gatedMessage
                         downloadingID = nil
+                        downloadEnded.send((model.id, downloadError))
                         return
                     }
                     commit = await Self.repoCommit(model.id)
@@ -462,6 +468,7 @@ final class HFModelBrowser: NSObject, ObservableObject, URLSessionDownloadDelega
                         downloadError = reachable ? Self.accessMessage(status: status, repo: model.id)
                             : ModelSource.Unreachable(repo: model.id).localizedDescription
                         downloadingID = nil
+                        downloadEnded.send((model.id, downloadError))
                         return
                     }
                     entries += try JSONDecoder().decode([HFTreeEntry].self, from: data).filter { $0.type == "file" }
@@ -470,6 +477,7 @@ final class HFModelBrowser: NSObject, ObservableObject, URLSessionDownloadDelega
                 guard !entries.isEmpty else {
                     downloadError = "No files found in \(model.id)"
                     downloadingID = nil
+                    downloadEnded.send((model.id, downloadError))
                     return
                 }
                 // No config.json at the top: an image generator or another
@@ -479,6 +487,7 @@ final class HFModelBrowser: NSObject, ObservableObject, URLSessionDownloadDelega
                         "%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings.",
                         comment: "download refused: repo id"), model.id)
                     downloadingID = nil
+                    downloadEnded.send((model.id, downloadError))
                     return
                 }
 
@@ -557,6 +566,7 @@ final class HFModelBrowser: NSObject, ObservableObject, URLSessionDownloadDelega
                 guard generation == downloadGeneration else { return }
                 downloadError = reachable ? error.localizedDescription : ModelSource.Unreachable(repo: model.id).localizedDescription
                 downloadingID = nil
+                downloadEnded.send((model.id, downloadError))
             }
         }
     }
@@ -881,6 +891,7 @@ final class HFModelBrowser: NSObject, ObservableObject, URLSessionDownloadDelega
             FileManager.default.createFile(atPath: destRoot.appendingPathComponent(Self.completionMarkerName).path, contents: nil)
         }
         downloadingID = nil
+        downloadEnded.send((currentModelID, nil))
         if let destRoot = currentDestRoot { onModelDownloaded?(destRoot.path) }
         UsageTelemetry.shared.record(.modelDownload)   // a count: not which model
         downloadStatusText = NSLocalizedString("Done", comment: "")
@@ -964,7 +975,38 @@ final class HFModelBrowser: NSObject, ObservableObject, URLSessionDownloadDelega
             try? FileManager.default.removeItem(at: root)
         }
         downloadError = message
+        downloadEnded.send((currentModelID, message))
         // The picker drops the unfinished folder.
         NotificationCenter.default.post(name: .modelsDidChange, object: nil)
     }
+}
+
+extension HFModelBrowser {
+    /// "12 MB/s · 4m 10s left", "Paused", or the status text: the
+    /// running download's line, in the browser and the menu bar.
+    var downloadStatusLine: String {
+        guard !isPaused else { return NSLocalizedString("Paused", comment: "") }
+        guard downloadSpeedBytesPerSec > 0 else { return downloadStatusText }
+        let speed = Self.byteFormatter.string(fromByteCount: Int64(downloadSpeedBytesPerSec)) + "/s"
+        guard let eta = downloadETASeconds else { return speed }
+        return String(format: NSLocalizedString("%@ · %@ left", comment: "download speed, time left"), speed, Self.formatETA(eta))
+    }
+
+    private static let byteFormatter: ByteCountFormatter = {
+        let f = ByteCountFormatter()
+        f.countStyle = .binary
+        return f
+    }()
+
+    private static func formatETA(_ seconds: Double) -> String {
+        let s = Int(seconds.rounded())
+        if s < 60 { return "\(s)s" }
+        let m = s / 60
+        if m < 60 { return "\(m)m \(s % 60)s" }
+        let h = m / 60
+        return "\(h)h \(m % 60)m"
+    }
+
+    /// The running download's size, once its file list is in.
+    var downloadTotalBytes: Int64? { totalBytesExpected > 0 ? totalBytesExpected : nil }
 }
