@@ -18,6 +18,8 @@ struct GeneralPane: View {
     @AppStorage(Pref.compactKeepEnd) private var compactKeepEnd
     @AppStorage(Pref.autoCompactThreshold) private var autoCompactThreshold
     @AppStorage(Pref.autoTitleChats) private var autoTitleChats
+    @AppStorage(Pref.temporaryChatsWithoutTools) private var temporaryChatsWithoutTools
+    @AppStorage(Pref.temporaryChatInstructions) private var temporaryChatInstructions
     @AppStorage(Pref.chatWindowShowsModelControls) private var chatWindowShowsModelControls
     // Read from FeatureSetup (SMAppService), not stored: the user can also
     // change it in System Settings > Login Items.
@@ -76,6 +78,16 @@ struct GeneralPane: View {
                 }
                 Toggle(isOn: $autoTitleChats) {
                     SettingLabel(title: "Name new chats automatically", help: "After a new chat's first answer, the model gives it a short title for the chats list (one short extra request). Off: the start of the first message. Renaming a chat always works.")
+                }
+                Toggle(isOn: $temporaryChatsWithoutTools) {
+                    SettingLabel(title: "Temporary chats start without tools", help: "A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed.")
+                }
+                // Label above, the text the row's width (beside it, it ran right-aligned).
+                VStack(alignment: .leading, spacing: 6) {
+                    SettingLabel(title: "Instructions for temporary chats", help: "Sent first in a temporary chat in place of the profile's system prompt. Empty: the profile's. Temporary chats never have memory, a project or documents.")
+                    TextEditor(text: $temporaryChatInstructions)
+                        .font(.body)
+                        .frame(minHeight: 60)
                 }
                 Picker(selection: $autoStopIdleMinutes) {
                     Text("Never").tag(0)

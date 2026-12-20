@@ -288,6 +288,9 @@ struct ChatSettings {
     /// MCP servers' tools may be declared (adr/0027): a saved chat; never a
     /// temporary one.
     var mcpChat = false
+    /// A temporary chat with its tools turned off (TemporaryChatTools):
+    /// none is declared, and a call is refused.
+    var toolsOff = false
     /// The profile's name, for an answer's details.
     var profileName: String?
     /// Voice conversation (adr/0031): the voice-mode prompt joins the
