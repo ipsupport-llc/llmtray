@@ -75,6 +75,9 @@ public enum Pref {
     /// A new temporary chat starts with no tools at all (its wrench menu
     /// turns them back on for that chat).
     public static let temporaryChatsWithoutTools = PrefKey("llmtray.temporaryChatsWithoutTools", default: false)
+    /// A temporary chat's system prompt in place of its profile's; empty:
+    /// the profile's.
+    public static let temporaryChatInstructions = PrefKey("llmtray.temporaryChatInstructions", default: "")
 
     /// The download queue (DownloadQueueState as JSON): what the first-run
     /// wizard chose that is still to download or failed, kept across a

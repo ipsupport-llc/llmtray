@@ -296,6 +296,9 @@ final class ChatClient: ObservableObject {
     /// for the whole lifetime of this conversation.
     func newTemporaryChat() {
         resetConversationState()
+        // Settings' default as the chat starts: changing it later leaves
+        // this chat as it is.
+        temporaryToolsChoice = .start(withoutTools: UserDefaults.standard[Pref.temporaryChatsWithoutTools])
         messages.removeAll()
         currentSessionID = nil
         folderChatID = Self.folderChatID(nil)
@@ -957,7 +960,7 @@ final class ChatClient: ObservableObject {
         if messages.contains(where: { $0.role == "user" && !$0.shared.isEmpty }) {
             toolbox.noteSharedText()
         }
-        let base = withTemporaryTools(withProject(settings))
+        let base = withTemporaryChat(withProject(settings))
         guard let project = base.project, ProjectIndexer.shared.isEnabled else {
             return startAssistantResponse(port: port, modelAlias: modelAlias, settings: base, server: server)
         }
@@ -1183,7 +1186,10 @@ final class ChatClient: ObservableObject {
         guard !isBusy, let i = messages.firstIndex(where: { $0.id == messageID }),
               canRegenerateMedia(messages[i], kind, index) else { return }
         let source = kind == .image ? messages[i].imageSources[index] : messages[i].audioSources[index]
-        let baseline = currentSettings(baseSettings)
+        // The user's own Regenerate, not a model's call: runs with this
+        // chat's tools off too.
+        var baseline = currentSettings(baseSettings)
+        baseline.toolsOff = false
         AudioPlayback.shared.stop(ifAnyOf: [messages[i]])
         errorText = nil
         let epoch = conversationEpoch
@@ -1209,7 +1215,9 @@ final class ChatClient: ObservableObject {
                 }
                 call = draft.editedCall
                 // Read again: the draft may have waited long, settings may have changed.
-                settings = draft.apply(to: GenerationDraft.pinning(source.model, for: call, currentSettings(baseSettings)))
+                var current = currentSettings(baseSettings)
+                current.toolsOff = false
+                settings = draft.apply(to: GenerationDraft.pinning(source.model, for: call, current))
                 model = draft.modelID
             }
             // The per-turn limits don't apply: nothing else is made meanwhile.
@@ -1570,7 +1578,7 @@ final class ChatClient: ObservableObject {
         now.loadedToolGroups = loadedToolGroups
         now.mcpChat = start.mcpChat
         // As the wrench menu has them now: turned off mid-turn, stops at once.
-        return withTemporaryTools(now)
+        return withTemporaryChat(now)
     }
 
     // MARK: - A temporary chat's tools
@@ -1591,12 +1599,16 @@ final class ChatClient: ObservableObject {
         temporaryToolsChoice = tools
     }
 
-    /// `settings` with this temporary chat's tools (a saved chat's as they are).
-    private func withTemporaryTools(_ settings: ChatSettings) -> ChatSettings {
+    /// `settings` with this temporary chat's tools and, when Settings has
+    /// them, its own instructions in place of the profile's system prompt
+    /// (a saved chat's as they are).
+    private func withTemporaryChat(_ settings: ChatSettings) -> ChatSettings {
         guard let tools = temporaryTools else { return settings }
         var settings = settings
         settings.toolsOff = tools.off
         settings.enabledTools = tools.enabledTools(profile: settings.enabledTools)
+        let instructions = UserDefaults.standard[Pref.temporaryChatInstructions].trimmingCharacters(in: .whitespacesAndNewlines)
+        if !instructions.isEmpty { settings.systemPrompt = instructions }
         return settings
     }
 
@@ -1794,7 +1806,11 @@ final class ChatClient: ObservableObject {
         // beside a project call, or after file text came back this turn, the
         // network and generator calls are refused -- no draft, no queue
         // ticket, no unload for them.
-        let untrusted = toolbox.trustRefusals(Array(toolCalls.prefix(maxToolCallsPerRound)), settings: settings)
+        // Tools off in this temporary chat: every call is refused the same
+        // way -- no draft, no queue ticket, no unload -- and pruned from the
+        // history once tools are back.
+        let untrusted = settings.toolsOff ? Set(toolCalls.map(\.id))
+            : toolbox.trustRefusals(Array(toolCalls.prefix(maxToolCallsPerRound)), settings: settings)
         // Arguments that couldn't be read (toolbox.understood, below): run
         // answers with the error; no generator gets ready for them. Asked of
         // each call, not by id: a repeated id mustn't take a readable
@@ -1909,7 +1925,7 @@ final class ChatClient: ObservableObject {
                 continue
             }
             if untrusted.contains(call.id) {
-                let text = toolbox.trustRefusalText(call, settings: settings)
+                let text = settings.toolsOff ? ChatToolbox.toolsOffText : toolbox.trustRefusalText(call, settings: settings)
                 toolbox.recordRefusal(call)
                 var refusal = ChatMessage(role: "tool", content: text, toolCallID: call.id)
                 refusal.isRefusal = true

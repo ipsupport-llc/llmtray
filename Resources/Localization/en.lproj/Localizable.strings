@@ -687,6 +687,7 @@
 "Installing mlx-audio…" = "Installing mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands.";
 "Instructions for %@" = "Instructions for %@";
+"Instructions for temporary chats" = "Instructions for temporary chats";
 "Instructions…" = "Instructions…";
 "It can be wrong and make things up: check anything that matters. It is not a doctor, lawyer, psychologist or friend. You use its answers at your own risk." = "It can be wrong and make things up: check anything that matters. It is not a doctor, lawyer, psychologist or friend. You use its answers at your own risk.";
 "It goes on in the background: you can continue." = "It goes on in the background: you can continue.";
@@ -1211,6 +1212,7 @@
 "Send my voice to models that hear" = "Send my voice to models that hear";
 "Sending…" = "Sending…";
 "Sends anonymous usage statistics" = "Sends anonymous usage statistics";
+"Sent first in a temporary chat in place of the profile's system prompt. Empty: the profile's. Temporary chats never have memory, a project or documents." = "Sent first in a temporary chat in place of the profile's system prompt. Empty: the profile's. Temporary chats never have memory, a project or documents.";
 "Sent first in every in-app chat request. Default comes with a short starting prompt -- extend it or replace it. Not applied to external API clients." = "Sent first in every in-app chat request. Default comes with a short starting prompt -- extend it or replace it. Not applied to external API clients.";
 "Sent to ipsupport.us; no account, no device identifiers. Reviews are published on the LLMTray website after moderation." = "Sent to ipsupport.us; no account, no device identifiers. Reviews are published on the LLMTray website after moderation.";
 "Server" = "Server";
