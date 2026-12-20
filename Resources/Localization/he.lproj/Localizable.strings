@@ -16,6 +16,7 @@
 "%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "ל־%1$@ יש פקודות או קוד מוסתר בתבנית הצ׳אט שלו, הטקסט שסביבת ההרצה של המודל עוטפת בו כל הודעה. תבניות כאלה הועלו ל־Hugging Face כדי לגרום לסוכני קוד להוריד ולהריץ נוזקה.\n\nנמצא:\n%2$@\n\nיש לטעון אותה רק אם אתם סומכים על המקור שלה.";
 "%1$@ items, %2$@" = "%1$@ פריטים, %2$@";
 "%1$@ wasn't installed: %2$@." = "‏%1$@ לא הותקן: %2$@.";
+"%1$@: %2$@" = "%1$@: %2$@";
 "%1$@: the command %2$@ wasn't found." = "%1$@: הפקודה %2$@ לא נמצאה.";
 "%1$lld copies couldn't be compared with their originals, so they're unticked: %2$@" = "לא ניתן להשוות %1$lld עותקים למקוריהם, לכן הם מסומנים כביטול: %2$@";
 "%1$lld copies differ from their originals, so they aren't duplicates: %2$@" = "%1$lld עותקים שונים מהממקור שלהם ולכן אינם עותקים כפולים: %2$@";
@@ -35,6 +36,7 @@
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "‎%@ הוא קישור לתיקיה שאינה זמינה: חבר/י את הדיסק שלה או הסר/י את הקישור.";
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "הגישה אל %@ מוגבלת: אשרו את הרישיון שלו ב-huggingface.co/%@, ואז הוסיפו אסימון של Hugging Face בהגדרות > מודלים.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ פועל בצ׳אט הזה: תישאל לפני כל קריאה.";
+"%@ is ready to use." = "%@ מוכן לשימוש.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ אינו קישור של LLMTray, לכן הוא נשאר כמות שהוא.";
 "%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ אינו מודל צ'אט ש-LLMTray יכולה להריץ (אין לו config.json). מודלי תמונה, מוזיקה וקול מגיעים מהרשימה של LLMTray ב״הגדרות״.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "ה‑%@ עדיין לא הורד — אפשר/י שוב יצירת תמונות ב‑Settings.";
@@ -450,6 +452,7 @@
 "Download (%@)" = "הורד (%@)";
 "Download LLMTray-Full" = "הורד LLMTray‑Full";
 "Download and Enable" = "הורד והפעל";
+"Download failed" = "ההורדה נכשלה";
 "Download for %@, into the models folder" = "הורד עבור %@ אל תיקיית ה‑models";
 "Download from" = "הורדה מ־";
 "Download into the models folder" = "הורדה לתיקיית models";
@@ -730,6 +733,7 @@
 "LLMTray isn't allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone." = "ל־LLMTray אין הרשאה להשתמש במיקרופון. אפשר זאת בהגדרות המערכת › פרטיות ואבטחה › מיקרופון.";
 "LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone." = "ל-LLMTray אין הרשאה להשתמש במיקרופון: הגדרות המערכת > פרטיות ואבטחה > מיקרופון.";
 "LLMTray restarts now to load them." = "LLMTray יאתחל עכשיו כדי לטעון אותם.";
+"LLMTray status, downloading a model" = "מצב LLMTray, מתבצעת הורדה של מודל";
 "LLMTray status, indexing project files" = "סטטוס LLMTray — אינדוקס קבצי פרויקט";
 "LLMTray — Chat" = "LLMTray — שיחה";
 "LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them." = "למודלים של LLMTray יש עותקים ב-Kaggle עם אותם קבצים. כשאי אפשר להגיע אל Hugging Face ‏(ברשת שחוסמת אותו), הם מגיעים מ-Kaggle; ‏„Kaggle first” תמיד מוריד אותם משם. מודלים אחרים מגיעים מהמקום שבו מצאתם אותם.";
@@ -813,6 +817,7 @@
 "Model" = "מודל";
 "Model actions" = "פעולות מודל";
 "Model card" = "כרטיס המודל";
+"Model downloaded" = "המודל הורד";
 "Model switching" = "החלפת מודלים";
 "Model's own" = "של המודל";
 "Models" = "מודלים";
@@ -1240,6 +1245,7 @@
 "Show What Chats Get…" = "הצג את מה צ׳אטים מקבלים…";
 "Show a Window…" = "הצג חלון…";
 "Show in Finder" = "הצג ב‑Finder";
+"Show in the model browser" = "הצג בדפדפן המודלים.";
 "Show model controls in the chat window" = "הצג בקרות מודל בחלון הצ'אט";
 "Show more" = "הצג עוד";
 "Show only overrides" = "הצגת עקיפות בלבד";

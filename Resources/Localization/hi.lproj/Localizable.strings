@@ -16,6 +16,7 @@
 "%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@ के चैट टेम्पलेट में कमांड या छिपा हुआ कोड है। यह वह टेक्स्ट है जिसे मॉडल का रनटाइम हर संदेश के चारों ओर जोड़ता है। ऐसे टेम्पलेट Hugging Face पर डाले गए थे, ताकि कोडिंग एजेंट मैलवेयर डाउनलोड करके चला दें।\n\nमिला:\n%2$@\n\nइसे केवल तभी लोड करें, जब आपको इसके स्रोत पर भरोसा हो।";
 "%1$@ items, %2$@" = "%1$@ आइटम, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ इंस्टॉल नहीं हुआ: %2$@.";
+"%1$@: %2$@" = "%1$@: %2$@";
 "%1$@: the command %2$@ wasn't found." = "%1$@: कमांड %2$@ नहीं मिला.";
 "%1$lld copies couldn't be compared with their originals, so they're unticked: %2$@" = "%1$lld कॉपीज़ की मूल फ़ाइलों से तुलना नहीं हो सकी, इसलिए वे अनचेक्ड कर दी गईं: %2$@";
 "%1$lld copies differ from their originals, so they aren't duplicates: %2$@" = "%1$lld कॉपीज़ उनकी मूल फ़ाइलों से भिन्न हैं, इसलिए वे डुप्लिकेट नहीं हैं: %2$@";
@@ -35,6 +36,7 @@
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ एक फ़ोल्डर का लिंक है जो उपलब्ध नहीं है: इसका डिस्क कनेक्ट करें, या लिंक हटाएँ।";
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ gated है: huggingface.co/%@ पर इसका लाइसेंस स्वीकार करें, फिर सेटिंग्स → मॉडल में एक Hugging Face token जोड़ें।";
 "%@ is on in this chat: you'll be asked before each call." = "%@ इस चैट में चालू है: हर कॉल से पहले आपसे पूछा जाएगा।";
+"%@ is ready to use." = "%@ इस्तेमाल के लिए तैयार है।";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ LLMTray का लिंक नहीं है, इसलिए इसे जैसा है वैसा ही छोड़ा गया।";
 "%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ ऐसा चैट मॉडल नहीं है जिसे LLMTray चला सके (इसमें config.json नहीं है)। छवि, संगीत और आवाज़ मॉडल सेटिंग्स में LLMTray की अपनी सूची से आते हैं।";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ अभी डाउनलोड नहीं हुआ है — Settings में जाकर generate_image फिर से सक्षम करें।";
@@ -450,6 +452,7 @@
 "Download (%@)" = "डाउनलोड करें (%@)";
 "Download LLMTray-Full" = "LLMTray‑Full डाउनलोड करें";
 "Download and Enable" = "डाउनलोड करें और सक्षम करें";
+"Download failed" = "डाउनलोड विफल रहा";
 "Download for %@, into the models folder" = "%@ के लिए डाउनलोड करें, models फ़ोल्डर में";
 "Download from" = "यहाँ से डाउनलोड करें";
 "Download into the models folder" = "मॉडल फ़ोल्डर में डाउनलोड करें";
@@ -730,6 +733,7 @@
 "LLMTray isn't allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone." = "LLMTray को माइक्रोफ़ोन का उपयोग करने की अनुमति नहीं है। इसे सिस्टम सेटिंग्स › गोपनीयता और सुरक्षा › माइक्रोफ़ोन में अनुमत करें।";
 "LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone." = "LLMTray को माइक्रोफ़ोन इस्तेमाल करने की अनुमति नहीं है: सिस्टम सेटिंग्स > गोपनीयता और सुरक्षा > माइक्रोफ़ोन।";
 "LLMTray restarts now to load them." = "इन्हें लोड करने के लिए LLMTray अब रीस्टार्ट होगा।";
+"LLMTray status, downloading a model" = "LLMTray की स्थिति, एक मॉडल डाउनलोड किया जा रहा है";
 "LLMTray status, indexing project files" = "LLMTray स्थिति, प्रोजेक्ट फाइलों का इंडेक्स बन रहा है";
 "LLMTray — Chat" = "LLMTray — चैट";
 "LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them." = "LLMTray के अपने मॉडल की समान फ़ाइलों वाली कॉपियाँ Kaggle पर भी हैं। जब Hugging Face तक पहुँचा नहीं जा सकता (ऐसे नेटवर्क पर जो इसे ब्लॉक करता है), तो वे Kaggle से आते हैं; “पहले Kaggle” उन्हें हमेशा वहीं से लेता है। दूसरे मॉडल वहीं से आते हैं जहाँ आपने उन्हें पाया।";
@@ -813,6 +817,7 @@
 "Model" = "मॉडल";
 "Model actions" = "मॉडल कार्रवाइयाँ";
 "Model card" = "मॉडल कार्ड";
+"Model downloaded" = "मॉडल डाउनलोड हो गया";
 "Model switching" = "मॉडल स्विचिंग";
 "Model's own" = "मॉडल का अपना";
 "Models" = "मॉडल";
@@ -1240,6 +1245,7 @@
 "Show What Chats Get…" = "चैट को क्या मिलता है दिखाएँ…";
 "Show a Window…" = "विंडो दिखाएँ…";
 "Show in Finder" = "Finder में दिखाएं";
+"Show in the model browser" = "मॉडल ब्राउज़र में दिखाएँ";
 "Show model controls in the chat window" = "चैट विंडो में मॉडल नियंत्रण दिखाएँ";
 "Show more" = "अधिक दिखाएँ";
 "Show only overrides" = "केवल ओवरराइड दिखाएँ";

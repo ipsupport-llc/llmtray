@@ -16,6 +16,7 @@
 "%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@ hat in seiner Chat-Vorlage Befehle oder versteckten Code, also in dem Text, den die Laufzeit des Modells um jede Nachricht legt. Solche Vorlagen wurden auf Hugging Face veröffentlicht, damit Code‑Agenten Malware herunterladen und ausführen.\n\nGefunden:\n%2$@\n\nLade sie nur, wenn du der Quelle vertraust.";
 "%1$@ items, %2$@" = "%1$@ Elemente, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ wurde nicht installiert: %2$@.";
+"%1$@: %2$@" = "%1$@: %2$@";
 "%1$@: the command %2$@ wasn't found." = "%1$@: Der Befehl %2$@ wurde nicht gefunden.";
 "%1$lld copies couldn't be compared with their originals, so they're unticked: %2$@" = "%1$lld Kopien konnten nicht mit ihren Originalen verglichen werden und wurden daher deaktiviert: %2$@";
 "%1$lld copies differ from their originals, so they aren't duplicates: %2$@" = "%1$lld Kopien unterscheiden sich von ihren Originalen und sind daher keine Duplikate: %2$@";
@@ -35,6 +36,7 @@
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ ist ein Verknüpfung zu einem Ordner, der nicht erreichbar ist: Verbinde die Festplatte oder entferne die Verknüpfung.";
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ ist eingeschränkt: Akzeptieren Sie die Lizenz auf huggingface.co/%@ und fügen Sie dann in Einstellungen → Modelle einen Hugging Face‑Token hinzu.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ ist in diesem Chat aktiviert: Vor jedem Aufruf wirst du gefragt.";
+"%@ is ready to use." = "%@ ist einsatzbereit.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ ist kein LLMTray-Link und wurde daher belassen.";
 "%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ ist kein Chat‑Modell, das LLMTray ausführen kann (es hat keine config.json). Bild-, Musik- und Sprachmodelle stammen aus LLMTrays eigener Liste in den Einstellungen.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ ist noch nicht heruntergeladen – Bildgenerierung in „Einstellungen“ wieder aktivieren.";
@@ -450,6 +452,7 @@
 "Download (%@)" = "Herunterladen (%@)";
 "Download LLMTray-Full" = "LLMTray‑Full herunterladen";
 "Download and Enable" = "Herunterladen und aktivieren";
+"Download failed" = "Herunterladen fehlgeschlagen";
 "Download for %@, into the models folder" = "Für %@ herunterladen, in den Models-Ordner";
 "Download from" = "Herunterladen von";
 "Download into the models folder" = "In den Models‑Ordner herunterladen";
@@ -730,6 +733,7 @@
 "LLMTray isn't allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone." = "LLMTray darf das Mikrofon nicht verwenden. Erlauben Sie dies in Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon.";
 "LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone." = "LLMTray darf das Mikrofon nicht verwenden: Systemeinstellungen > Datenschutz & Sicherheit > Mikrofon.";
 "LLMTray restarts now to load them." = "LLMTray wird jetzt neu gestartet, um sie zu laden.";
+"LLMTray status, downloading a model" = "LLMTray-Status, ein Modell wird heruntergeladen";
 "LLMTray status, indexing project files" = "LLMTray‑Status: Projektdateien werden indexiert";
 "LLMTray — Chat" = "LLMTray — Chat";
 "LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them." = "LLMTrays eigene Modelle haben auf Kaggle Kopien mit denselben Dateien. Wenn Hugging Face nicht erreichbar ist (in einem Netzwerk, das es blockiert), kommen sie von Kaggle; „Kaggle zuerst“ lädt sie immer von dort. Andere Modelle kommen von dort, wo du sie gefunden hast.";
@@ -813,6 +817,7 @@
 "Model" = "Modell";
 "Model actions" = "Modellaktionen";
 "Model card" = "Modellkarte";
+"Model downloaded" = "Modell heruntergeladen";
 "Model switching" = "Modellwechsel";
 "Model's own" = "Modell-eigen";
 "Models" = "Modelle";
@@ -1240,6 +1245,7 @@
 "Show What Chats Get…" = "„Was Chats erhalten“ anzeigen …";
 "Show a Window…" = "Ein Fenster anzeigen…";
 "Show in Finder" = "Im Finder anzeigen";
+"Show in the model browser" = "Im Modellbrowser anzeigen.";
 "Show model controls in the chat window" = "Modellsteuerung im Chatfenster anzeigen";
 "Show more" = "Mehr anzeigen";
 "Show only overrides" = "Nur Überschreibungen anzeigen";

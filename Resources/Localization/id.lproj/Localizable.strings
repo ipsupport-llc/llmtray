@@ -16,6 +16,7 @@
 "%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "Template obrolan %1$@ berisi perintah atau kode tersembunyi, yaitu teks yang dipasang runtime model di sekeliling setiap pesan. Template seperti ini diunggah ke Hugging Face untuk membuat agen kode mengunduh dan menjalankan malware.\n\nDitemukan:\n%2$@\n\nMuat hanya jika Anda memercayai sumbernya.";
 "%1$@ items, %2$@" = "%1$@ item, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ tidak diinstal: %2$@.";
+"%1$@: %2$@" = "%1$@: %2$@";
 "%1$@: the command %2$@ wasn't found." = "%1$@: perintah %2$@ tidak ditemukan.";
 "%1$lld copies couldn't be compared with their originals, so they're unticked: %2$@" = "%1$lld salinan tidak dapat dibandingkan dengan aslinya, jadi tidak dicentang: %2$@";
 "%1$lld copies differ from their originals, so they aren't duplicates: %2$@" = "%1$lld salinan berbeda dari aslinya, jadi bukan duplikat: %2$@";
@@ -35,6 +36,7 @@
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ adalah tautan ke folder yang tidak tersedia: sambungkan disknya, atau hapus tautan tersebut.";
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ dibatasi: terima lisensinya di huggingface.co/%@, lalu tambahkan Token Hugging Face di Pengaturan → Model.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ aktif di obrolan ini: Anda akan ditanya sebelum setiap panggilan.";
+"%@ is ready to use." = "%@ siap digunakan.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ bukan tautan milik LLMTray, jadi tidak diubah.";
 "%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ bukan model obrolan yang dapat dijalankan LLMTray (tidak memiliki config.json). Model gambar, musik, dan suara berasal dari daftar milik LLMTray sendiri di Pengaturan.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ belum diunduh — aktifkan ulang pembuatan gambar di Pengaturan.";
@@ -450,6 +452,7 @@
 "Download (%@)" = "Unduh (%@)";
 "Download LLMTray-Full" = "Unduh LLMTray‑Full";
 "Download and Enable" = "Unduh dan Aktifkan";
+"Download failed" = "Pengunduhan gagal";
 "Download for %@, into the models folder" = "Unduh untuk %@, ke folder models";
 "Download from" = "Unduh dari";
 "Download into the models folder" = "Unduh ke folder models";
@@ -730,6 +733,7 @@
 "LLMTray isn't allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone." = "LLMTray tidak diizinkan menggunakan mikrofon. Izinkan di Pengaturan Sistem › Privasi & Keamanan › Mikrofon.";
 "LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone." = "LLMTray tidak diizinkan menggunakan mikrofon: Pengaturan Sistem > Privasi & Keamanan > Mikrofon.";
 "LLMTray restarts now to load them." = "LLMTray akan memulai ulang sekarang untuk memuatnya.";
+"LLMTray status, downloading a model" = "Status LLMTray, sedang mengunduh model";
 "LLMTray status, indexing project files" = "Status LLMTray, mengindeks berkas proyek";
 "LLMTray — Chat" = "LLMTray — Obrolan";
 "LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them." = "Model milik LLMTray sendiri memiliki salinan di Kaggle dengan file yang sama. Saat Hugging Face tidak dapat dijangkau (jaringan yang memblokirnya), model tersebut diambil dari Kaggle; “Kaggle first” selalu mengambilnya dari sana. Model lain diambil dari tempat Anda menemukannya.";
@@ -813,6 +817,7 @@
 "Model" = "Model";
 "Model actions" = "Tindakan model";
 "Model card" = "Kartu model";
+"Model downloaded" = "Model diunduh";
 "Model switching" = "Beralih model";
 "Model's own" = "Bawaan Model";
 "Models" = "Model";
@@ -1240,6 +1245,7 @@
 "Show What Chats Get…" = "Tampilkan Yang diterima obrolan…";
 "Show a Window…" = "Tampilkan Jendela…";
 "Show in Finder" = "Tampilkan di Finder";
+"Show in the model browser" = "Tampilkan di browser model";
 "Show model controls in the chat window" = "Tampilkan kontrol model di jendela obrolan";
 "Show more" = "Tampilkan lebih banyak";
 "Show only overrides" = "Tampilkan hanya yang ditimpa";

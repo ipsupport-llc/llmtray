@@ -16,6 +16,7 @@
 "%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "У шаблоні чату %1$@ є команди або прихований код — текст, яким середовище виконання моделі обгортає кожне повідомлення. Такі шаблони викладали на Hugging Face, щоб агенти для кодування завантажували й запускали шкідливе ПЗ.\n\nВиявлено:\n%2$@\n\nЗавантажуйте його, лише якщо довіряєте джерелу.";
 "%1$@ items, %2$@" = "%1$@ предметів, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ не було встановлено: %2$@.";
+"%1$@: %2$@" = "%1$@: %2$@";
 "%1$@: the command %2$@ wasn't found." = "%1$@: команду %2$@ не знайдено.";
 "%1$lld copies couldn't be compared with their originals, so they're unticked: %2$@" = "Не вдалося порівняти %1$lld копій з оригіналами, тому вони зняті з відмітки: %2$@";
 "%1$lld copies differ from their originals, so they aren't duplicates: %2$@" = "%1$lld копій відрізняються від оригіналів, тому вони не є дублікатами: %2$@";
@@ -35,6 +36,7 @@
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ — посилання на папку, яка недоступна: підключіть диск або видаліть посилання.";
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "Доступ до %@ обмежено: прийміть ліцензію на huggingface.co/%@, а потім додайте токен Hugging Face у розділі «Налаштування › Моделі».";
 "%@ is on in this chat: you'll be asked before each call." = "%@ увімкнено в цьому чаті: перед кожним викликом у вас питатимуть підтвердження.";
+"%@ is ready to use." = "%@ готовий до використання.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ не є посиланням LLMTray, тож його залишили без змін.";
 "%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ — не модель для чату, яку може запускати LLMTray (у неї немає config.json). Моделі зображень, музики й голосу беруться з власного списку LLMTray у Налаштуваннях.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ ще не завантажено — знову ввімкніть генерацію зображень у Налаштуваннях.";
@@ -450,6 +452,7 @@
 "Download (%@)" = "Завантажити (%@)";
 "Download LLMTray-Full" = "Завантажити LLMTray‑Full";
 "Download and Enable" = "Завантажити й увімкнути";
+"Download failed" = "Не вдалося завантажити";
 "Download for %@, into the models folder" = "Завантажити для %@ у папку models";
 "Download from" = "Завантажувати з";
 "Download into the models folder" = "Завантажити в папку models";
@@ -730,6 +733,7 @@
 "LLMTray isn't allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone." = "LLMTray не має дозволу використовувати мікрофон. Дозвольте це в Системних налаштуваннях › Приватність і безпека › Мікрофон.";
 "LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone." = "LLMTray не має дозволу використовувати мікрофон: «Системні параметри › Приватність і безпека › Мікрофон».";
 "LLMTray restarts now to load them." = "LLMTray зараз перезапуститься, щоб завантажити їх.";
+"LLMTray status, downloading a model" = "Стан LLMTray: завантаження моделі";
 "LLMTray status, indexing project files" = "Статус LLMTray: індексація файлів проєкту";
 "LLMTray — Chat" = "LLMTray — Чат";
 "LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them." = "Власні моделі LLMTray мають копії на Kaggle з тими самими файлами. Коли Hugging Face недоступний (у мережі, що його блокує), вони надходять із Kaggle; «Спочатку Kaggle» завжди бере їх звідти. Інші моделі надходять звідти, де ви їх знайшли.";
@@ -813,6 +817,7 @@
 "Model" = "Модель";
 "Model actions" = "Дії з моделлю";
 "Model card" = "Картка моделі";
+"Model downloaded" = "Модель завантажено";
 "Model switching" = "Переключення моделі";
 "Model's own" = "Власне значення моделі";
 "Models" = "Моделі";
@@ -1240,6 +1245,7 @@
 "Show What Chats Get…" = "Показати, що отримують чати…";
 "Show a Window…" = "Показати вікно…";
 "Show in Finder" = "Показати у Finder";
+"Show in the model browser" = "Показує в браузері моделей.";
 "Show model controls in the chat window" = "Показувати елементи керування моделлю у вікні чату";
 "Show more" = "Показати ще";
 "Show only overrides" = "Лише перевизначені";
