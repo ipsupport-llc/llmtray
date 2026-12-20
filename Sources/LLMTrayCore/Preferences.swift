@@ -72,6 +72,9 @@ public enum Pref {
     public static let openChatTabs = PrefKey<[String]>("llmtray.openChatTabs", default: [])
     /// A new chat's first answer gets the model to name the chat.
     public static let autoTitleChats = PrefKey("llmtray.autoTitleChats", default: true)
+    /// A new temporary chat starts with no tools at all (its wrench menu
+    /// turns them back on for that chat).
+    public static let temporaryChatsWithoutTools = PrefKey("llmtray.temporaryChatsWithoutTools", default: false)
 
     /// The download queue (DownloadQueueState as JSON): what the first-run
     /// wizard chose that is still to download or failed, kept across a

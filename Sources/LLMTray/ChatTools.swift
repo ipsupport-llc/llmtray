@@ -282,6 +282,7 @@ final class ChatToolbox {
     /// read again mid-turn may have switched one off), else what may run
     /// now.
     func definitions(for settings: ChatSettings) -> [[String: Any]] {
+        guard !settings.toolsOff else { return [] }
         guard let kept = keptDeclarations else { return currentDefinitions(for: settings) }
         return TurnDeclarations.repeated(kept, offered: Set(tools.filter { $0.isOffered(settings) }.map(\.name)))
     }
@@ -301,6 +302,7 @@ final class ChatToolbox {
     /// model otherwise calls one again after its result, in a loop, until
     /// the round limit), nothing guarded after file text, and so on.
     func currentDefinitions(for settings: ChatSettings) -> [[String: Any]] {
+        guard !settings.toolsOff else { return [] }
         var spent: Set<String> = []
         if imageGeneration.imagesThisTurn >= imageGeneration.maxImagesPerTurn {
             spent.formUnion([ImageToolRunner.toolName, EditImageTool.toolName])
@@ -476,6 +478,10 @@ final class ChatToolbox {
         func finish(_ result: ToolResult, _ outcome: ToolCallStats.Outcome? = nil) -> ToolResult {
             stats.record(tool: tool.name, known: true, repairs: repairs, outcome: outcome ?? Self.outcome(of: result))
             return result
+        }
+        // Tools turned off in this temporary chat: a model that calls one anyway.
+        if context.settings.toolsOff {
+            return finish(.text("No tools are available in this chat. Answer without them."), .error("unavailable"))
         }
         let arguments = entry?.arguments ?? ParsedToolArguments(values: [:], repairs: [], problems: [])
         // A tool of an on-demand group the chat hasn't loaded (a model that

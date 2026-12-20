@@ -309,6 +309,8 @@ final class ChatClient: ObservableObject {
     /// landing in the new chat (adr/0003), and cancelling the transport
     /// drops the abandoned stream's late callbacks.
     private func resetConversationState() {
+        // A temporary chat's own tools go with it.
+        temporaryToolsChoice = nil
         // Left: what it said goes to memory now (adr/0024).
         queueForMemory()
         memoryIdleWork?.cancel()
@@ -955,7 +957,7 @@ final class ChatClient: ObservableObject {
         if messages.contains(where: { $0.role == "user" && !$0.shared.isEmpty }) {
             toolbox.noteSharedText()
         }
-        let base = withProject(settings)
+        let base = withTemporaryTools(withProject(settings))
         guard let project = base.project, ProjectIndexer.shared.isEnabled else {
             return startAssistantResponse(port: port, modelAlias: modelAlias, settings: base, server: server)
         }
@@ -1567,7 +1569,35 @@ final class ChatClient: ObservableObject {
         // As loaded now: a group load_tools just loaded applies.
         now.loadedToolGroups = loadedToolGroups
         now.mcpChat = start.mcpChat
-        return now
+        // As the wrench menu has them now: turned off mid-turn, stops at once.
+        return withTemporaryTools(now)
+    }
+
+    // MARK: - A temporary chat's tools
+
+    /// What the wrench menu chose in this temporary chat; nil: as a new one
+    /// starts (Settings › General). Only in memory, gone with the chat.
+    @Published private(set) var temporaryToolsChoice: TemporaryChatTools?
+
+    /// This chat's own tools while it's temporary; nil for a saved chat
+    /// (its profile's tools).
+    var temporaryTools: TemporaryChatTools? {
+        guard currentSessionID == nil else { return nil }
+        return temporaryToolsChoice ?? .start(withoutTools: UserDefaults.standard[Pref.temporaryChatsWithoutTools])
+    }
+
+    func setTemporaryTools(_ tools: TemporaryChatTools) {
+        guard currentSessionID == nil else { return }
+        temporaryToolsChoice = tools
+    }
+
+    /// `settings` with this temporary chat's tools (a saved chat's as they are).
+    private func withTemporaryTools(_ settings: ChatSettings) -> ChatSettings {
+        guard let tools = temporaryTools else { return settings }
+        var settings = settings
+        settings.toolsOff = tools.off
+        settings.enabledTools = tools.enabledTools(profile: settings.enabledTools)
+        return settings
     }
 
     private func streamDidComplete(_ completion: ChatTransport.Completion) {

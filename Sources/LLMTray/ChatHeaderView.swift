@@ -1,3 +1,4 @@
+import AppKit
 import LLMTrayCore
 import SwiftUI
 
@@ -350,8 +351,18 @@ struct ChatHeaderView: View {
         ModelSelection.assignProfile(id, to: selectedModelID, server: server, benchmark: benchmark)
     }
 
-    /// Quick on/off for the model's chat tools; edits its profile.
+    /// Quick on/off for the model's chat tools; edits its profile -- or,
+    /// in a temporary chat, that chat's own tools (TemporaryChatTools).
+    @ViewBuilder
     private var toolsMenu: some View {
+        if let temporary = chat.temporaryTools {
+            temporaryToolsMenu(temporary)
+        } else {
+            profileToolsMenu
+        }
+    }
+
+    private var profileToolsMenu: some View {
         let enabled = Set(profiles.value(\.tools.enabledTools, for: selectedModelID))
         return Menu {
             ForEach(ToolCatalog.entries) { tool in
@@ -375,6 +386,61 @@ struct ChatHeaderView: View {
         .help(Text(String(format: NSLocalizedString("Chat tools of the profile \u{201C}%@\u{201D} (%lld on) -- applies to every model using it", comment: "wrench menu tooltip"), profiles.profile(for: selectedModelID).name, enabled.count)))
         .accessibilityLabel(Text("Chat tools"))
     }
+
+    /// A temporary chat's wrench: its own tools, from its profile's; the
+    /// profile stays as it is. "No tools" declares none at all.
+    private func temporaryToolsMenu(_ tools: TemporaryChatTools) -> some View {
+        let profile = Set(profiles.value(\.tools.enabledTools, for: selectedModelID))
+        let enabled = tools.enabledTools(profile: profile)
+        return Menu {
+            Toggle("No Tools in This Chat", isOn: Binding(
+                get: { tools.off },
+                set: { off in
+                    var changed = tools
+                    changed.off = off
+                    chat.setTemporaryTools(changed)
+                }
+            ))
+            Divider()
+            ForEach(ToolCatalog.entries) { tool in
+                Toggle(tool.usesNetwork ? "\(tool.title) 🌐" : tool.title, isOn: Binding(
+                    get: { enabled.contains(tool.name) },
+                    set: { chat.setTemporaryTools(tools.setting(tool.name, on: $0, profile: profile)) }
+                ))
+                .disabled(tools.off)
+            }
+            Divider()
+            Button("Tool Settings…") { openSettings(.profiles, profileID: profiles.profileID(for: selectedModelID)) }
+        } label: {
+            // Dimmed, with a no-entry badge: this chat runs without tools.
+            // One image: a menu's label takes no overlays.
+            if tools.off { Image(nsImage: Self.toolsOffImage) } else { Image(systemName: "wrench.and.screwdriver") }
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .disabled(selectedModelID == nil)
+        .help(Text(tools.off
+            ? NSLocalizedString("No tools in this temporary chat -- the profile is unchanged", comment: "wrench menu tooltip, temporary chat, tools off")
+            : String(format: NSLocalizedString("Tools of this temporary chat (%lld on) -- the profile is unchanged", comment: "wrench menu tooltip, temporary chat"), enabled.count)))
+        .accessibilityLabel(Text(tools.off ? "Chat tools, off in this chat" : "Chat tools"))
+    }
+
+    /// The wrench dimmed, a red no-entry sign in its corner.
+    private static let toolsOffImage: NSImage = {
+        let config = NSImage.SymbolConfiguration(pointSize: 13, weight: .regular)
+        let wrench = NSImage(systemSymbolName: "wrench.and.screwdriver", accessibilityDescription: nil)?
+            .withSymbolConfiguration(config.applying(.init(paletteColors: [.secondaryLabelColor]))) ?? NSImage()
+        let sign = NSImage(systemSymbolName: "nosign", accessibilityDescription: nil)?
+            .withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 8, weight: .bold).applying(.init(paletteColors: [.systemRed]))) ?? NSImage()
+        let size = NSSize(width: wrench.size.width + 3, height: wrench.size.height + 2)
+        let image = NSImage(size: size, flipped: false) { _ in
+            wrench.draw(at: NSPoint(x: 0, y: 2), from: .zero, operation: .sourceOver, fraction: 0.6)
+            sign.draw(at: NSPoint(x: size.width - sign.size.width, y: 0), from: .zero, operation: .sourceOver, fraction: 1)
+            return true
+        }
+        image.isTemplate = false
+        return image
+    }()
 
     /// The one sampling knob kept in the popover; edits the model's profile.
     private var temperatureRow: some View {
