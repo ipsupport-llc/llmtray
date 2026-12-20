@@ -406,6 +406,8 @@ final class HFModelBrowser: NSObject, ObservableObject, URLSessionDownloadDelega
         currentDestRoot = nil
         isPaused = false
         downloadProgress = 0
+        // The last download's size isn't this one's (the popover shows it).
+        totalBytesExpected = 0
         downloadError = nil
         downloadStatusText = NSLocalizedString("Fetching file list…", comment: "")
         onAllDone = completion
@@ -887,11 +889,13 @@ final class HFModelBrowser: NSObject, ObservableObject, URLSessionDownloadDelega
     /// Every file in place: the marker, and the download is over.
     private func finishIfComplete() {
         guard !downloadFailed, !files.isEmpty, files.values.allSatisfy(\.isDone), downloadingID != nil else { return }
-        if let destRoot = currentDestRoot {
-            FileManager.default.createFile(atPath: destRoot.appendingPathComponent(Self.completionMarkerName).path, contents: nil)
-        }
+        let marked = currentDestRoot.map {
+            FileManager.default.createFile(atPath: $0.appendingPathComponent(Self.completionMarkerName).path, contents: nil)
+        } ?? true
         downloadingID = nil
-        downloadEnded.send((currentModelID, nil))
+        // Unmarked, a relaunch won't count it as downloaded (DownloadQueue says so too).
+        downloadEnded.send((currentModelID, marked ? nil
+            : NSLocalizedString("The model downloaded, but its folder couldn't be marked complete.", comment: "")))
         if let destRoot = currentDestRoot { onModelDownloaded?(destRoot.path) }
         UsageTelemetry.shared.record(.modelDownload)   // a count: not which model
         downloadStatusText = NSLocalizedString("Done", comment: "")

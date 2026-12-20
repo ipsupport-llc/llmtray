@@ -304,10 +304,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         downloadQueue.onFinished = { [weak self] in self?.downloadFinished($0) }
         // A download ending with its window closed: a notification.
         DownloadNotifier.shared.watch(hfBrowser)
+        // A chat model's ending shows in the browser; an image or music
+        // model's only where it was started, which may be closed: always told.
         DownloadNotifier.shared.isShownInFront = { [weak self] kind in
-            guard let key = NSApp.keyWindow else { return false }
-            if key === self?.hfWindow { return true }
-            return kind == .media && key.windowController is SettingsWindowController
+            kind == .chatModel && NSApp.keyWindow != nil && NSApp.keyWindow === self?.hfWindow
         }
         ReviewPrompter.shared.recordLaunch()
         // Project files (adr/0012): nothing unless turned on in Settings.

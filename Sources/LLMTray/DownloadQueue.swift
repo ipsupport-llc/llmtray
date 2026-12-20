@@ -26,8 +26,9 @@ final class DownloadQueue: ObservableObject {
     /// The running chat-model download's end, resumed once.
     private var chatDownload: CheckedContinuation<String?, Never>?
     /// The browser's download is this queue's (not one the user started
-    /// in the Hugging Face window): only then may cancel stop it.
-    private var ownsBrowserDownload = false
+    /// in the Hugging Face window): only then may cancel stop it, and only
+    /// then does the queue's row show it.
+    private(set) var ownsBrowserDownload = false
     /// What save() last wrote.
     private var lastSaved: DownloadQueueState?
     /// The chat model's Hub lookup, stopped by a cancel (a stalled request

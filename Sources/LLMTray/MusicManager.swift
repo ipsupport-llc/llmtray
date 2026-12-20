@@ -153,12 +153,16 @@ final class MusicManager: ObservableObject {
         }
         isBusy = true
         defer { isBusy = false; statusText = "" }
-        try await ensurePackagesInstalled()
         let entries = [MediaModels.entry(model)] + (model.usesPlanner ? [MediaModels.musicPlanner] : [])
-        guard !entries.allSatisfy(MediaModels.isInstalled) else { return MediaModels.didDownload() }
-        // Listed in the menu bar while it runs (MediaDownloads).
+        guard !entries.allSatisfy(MediaModels.isInstalled) else {
+            try await ensurePackagesInstalled()
+            return MediaModels.didDownload()
+        }
+        // Listed in the menu bar while it runs, the packages' setup included
+        // (MediaDownloads).
         try await MediaDownloads.shared.track(name: model.displayName, entries: entries,
                                               total: FeatureSetup.downloadBytes(model)) {
+            try await ensurePackagesInstalled()
             try await fetchModel(model)
         }
     }

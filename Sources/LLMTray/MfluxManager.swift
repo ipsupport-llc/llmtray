@@ -264,11 +264,13 @@ final class MfluxManager: ObservableObject {
         }
         isBusy = true
         defer { isBusy = false }
-        try await ensurePackageInstalled()
-        if model.isDownloaded { return }
-        // Listed in the menu bar while it runs (MediaDownloads).
+        guard !model.isDownloaded else { return try await ensurePackageInstalled() }
+        // Listed in the menu bar while it runs, the runtime's setup included
+        // (MediaDownloads).
         try await MediaDownloads.shared.track(name: model.displayName, entries: [MediaModels.entry(model)],
                                               total: FeatureSetup.downloadBytes(model)) {
+            try await ensurePackageInstalled()
+            if model.isDownloaded { return }
             try await fetchModel(model)
         }
     }
