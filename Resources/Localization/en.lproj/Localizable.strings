@@ -14,6 +14,7 @@
 "%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from.";
 "%1$@ items, %2$@" = "%1$@ items, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ wasn't installed: %2$@.";
+"%1$@: %2$@" = "%1$@: %2$@";
 "%1$@: the command %2$@ wasn't found." = "%1$@: the command %2$@ wasn't found.";
 "%1$lld copies couldn't be compared with their originals, so they're unticked: %2$@" = "%1$lld copies couldn't be compared with their originals, so they're unticked: %2$@";
 "%1$lld copies differ from their originals, so they aren't duplicates: %2$@" = "%1$lld copies differ from their originals, so they aren't duplicates: %2$@";
@@ -33,6 +34,7 @@
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ is a link to a folder that isn't available: connect its disk, or remove the link.";
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ is on in this chat: you'll be asked before each call.";
+"%@ is ready to use." = "%@ is ready to use.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ isn't LLMTray's link, so it was left as it is.";
 "%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ isn't downloaded yet -- re-enable image generation in Settings.";
@@ -448,6 +450,7 @@
 "Download (%@)" = "Download (%@)";
 "Download LLMTray-Full" = "Download LLMTray-Full";
 "Download and Enable" = "Download and Enable";
+"Download failed" = "Download failed";
 "Download for %@, into the models folder" = "Download for %@, into the models folder";
 "Download from" = "Download from";
 "Download into the models folder" = "Download into the models folder";
@@ -728,6 +731,7 @@
 "LLMTray isn't allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone." = "LLMTray isn't allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone.";
 "LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone." = "LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone.";
 "LLMTray restarts now to load them." = "LLMTray restarts now to load them.";
+"LLMTray status, downloading a model" = "LLMTray status, downloading a model";
 "LLMTray status, indexing project files" = "LLMTray status, indexing project files";
 "LLMTray — Chat" = "LLMTray — Chat";
 "LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them." = "LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them.";
@@ -811,6 +815,7 @@
 "Model" = "Model";
 "Model actions" = "Model actions";
 "Model card" = "Model card";
+"Model downloaded" = "Model downloaded";
 "Model switching" = "Model switching";
 "Model's own" = "Model's own";
 "Models" = "Models";
@@ -1238,6 +1243,7 @@
 "Show What Chats Get…" = "Show What Chats Get…";
 "Show a Window…" = "Show a Window…";
 "Show in Finder" = "Show in Finder";
+"Show in the model browser" = "Show in the model browser";
 "Show model controls in the chat window" = "Show model controls in the chat window";
 "Show more" = "Show more";
 "Show only overrides" = "Show only overrides";
