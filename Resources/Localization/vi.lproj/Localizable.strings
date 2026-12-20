@@ -16,6 +16,7 @@
 "%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@ có lệnh hoặc mã ẩn trong mẫu trò chuyện của nó, phần văn bản mà môi trường chạy của mô hình bọc quanh mỗi tin nhắn. Những mẫu như thế này đã được đưa lên Hugging Face để khiến tác nhân lập trình tải xuống và chạy phần mềm độc hại.\n\nPhát hiện:\n%2$@\n\nChỉ tải nếu bạn tin tưởng nguồn gốc của nó.";
 "%1$@ items, %2$@" = "%1$@ mục, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ chưa được cài đặt: %2$@.";
+"%1$@: %2$@" = "%1$@: %2$@";
 "%1$@: the command %2$@ wasn't found." = "%1$@: không tìm thấy lệnh %2$@.";
 "%1$lld copies couldn't be compared with their originals, so they're unticked: %2$@" = "%1$lld bản sao không thể so sánh với bản gốc, nên đã bỏ chọn: %2$@";
 "%1$lld copies differ from their originals, so they aren't duplicates: %2$@" = "%1$lld bản sao khác với bản gốc, nên không phải trùng lặp: %2$@";
@@ -35,6 +36,7 @@
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ là một liên kết đến một thư mục không khả dụng: kết nối đĩa của thư mục đó hoặc xóa liên kết.";
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ bị giới hạn quyền truy cập: hãy chấp nhận giấy phép tại huggingface.co/%@, rồi thêm Token Hugging Face trong Cài đặt → Mô hình.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ đang bật trong cuộc trò chuyện này: bạn sẽ được hỏi trước mỗi lần gọi.";
+"%@ is ready to use." = "%@ đã sẵn sàng để sử dụng.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ không phải là liên kết của LLMTray, nên để nguyên.";
 "%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ không phải là mô hình trò chuyện mà LLMTray có thể chạy (không có config.json). Các mô hình ảnh, nhạc và giọng nói lấy từ danh sách riêng của LLMTray trong Cài đặt.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ chưa được tải xuống — bật lại tạo ảnh trong Cài đặt.";
@@ -450,6 +452,7 @@
 "Download (%@)" = "Tải về (%@)";
 "Download LLMTray-Full" = "Tải LLMTray-Full";
 "Download and Enable" = "Tải về và bật";
+"Download failed" = "Tải về thất bại";
 "Download for %@, into the models folder" = "Tải về cho %@, vào thư mục models";
 "Download from" = "Tải về từ";
 "Download into the models folder" = "Tải về vào thư mục models";
@@ -730,6 +733,7 @@
 "LLMTray isn't allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone." = "LLMTray không được phép sử dụng micrô. Cho phép trong Cài đặt Hệ thống › Quyền riêng tư & Bảo mật › Micrô.";
 "LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone." = "LLMTray không được phép dùng micrô: Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Micrô.";
 "LLMTray restarts now to load them." = "LLMTray sẽ khởi động lại ngay để nạp chúng.";
+"LLMTray status, downloading a model" = "Trạng thái LLMTray, đang tải về một mô hình";
 "LLMTray status, indexing project files" = "Trạng thái LLMTray, đang lập chỉ mục tệp dự án";
 "LLMTray — Chat" = "LLMTray — Trò chuyện";
 "LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them." = "Các mô hình riêng của LLMTray có bản sao trên Kaggle với cùng các tệp. Khi không thể truy cập Hugging Face (mạng chặn dịch vụ này), chúng sẽ được lấy từ Kaggle; “Ưu tiên Kaggle” thì luôn lấy từ đó. Các mô hình khác được lấy từ nơi bạn tìm thấy chúng.";
@@ -813,6 +817,7 @@
 "Model" = "Mô hình";
 "Model actions" = "Tác vụ mô hình";
 "Model card" = "Thẻ mô hình";
+"Model downloaded" = "Đã tải về mô hình";
 "Model switching" = "Chuyển mô hình";
 "Model's own" = "Mô hình dùng sẵn";
 "Models" = "Mô hình";
@@ -1240,6 +1245,7 @@
 "Show What Chats Get…" = "Hiển thị Nội dung Trò chuyện nhận…";
 "Show a Window…" = "Hiển thị cửa sổ…";
 "Show in Finder" = "Hiện trong Finder";
+"Show in the model browser" = "Hiển thị trong trình duyệt mô hình";
 "Show model controls in the chat window" = "Hiện điều khiển mô hình trong cửa sổ trò chuyện";
 "Show more" = "Hiện thêm";
 "Show only overrides" = "Chỉ hiển thị mục ghi đè";

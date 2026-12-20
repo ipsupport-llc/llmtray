@@ -16,6 +16,7 @@
 "%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@’in sohbet şablonunda, model çalışma zamanının her iletinin etrafına sardığı metinde, komutlar veya gizli kod var. Bunun gibi şablonlar, kodlama ajanlarının kötü amaçlı yazılım indirip çalıştırmasını sağlamak için Hugging Face’e yüklendi.\n\nBulunan:\n%2$@\n\nYalnızca geldiği kaynağa güveniyorsanız yükleyin.";
 "%1$@ items, %2$@" = "%1$@ öğe, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@ yüklenmedi: %2$@.";
+"%1$@: %2$@" = "%1$@: %2$@";
 "%1$@: the command %2$@ wasn't found." = "%1$@: %2$@ komutu bulunamadı.";
 "%1$lld copies couldn't be compared with their originals, so they're unticked: %2$@" = "Orijinalleriyle karşılaştırılamayan %1$lld kopya işaretsiz bırakıldı: %2$@";
 "%1$lld copies differ from their originals, so they aren't duplicates: %2$@" = "Orijinallerinden farklı olan %1$lld kopya yinelenen sayılmaz: %2$@";
@@ -35,6 +36,7 @@
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@, erişilemeyen bir klasöre bağlantı: diskini bağlayın ya da bağlantıyı kaldırın.";
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ erişim kısıtlı: huggingface.co/%@ üzerinde lisansını kabul edin, ardından Ayarlar > Modeller’de bir Hugging Face tokenı ekleyin.";
 "%@ is on in this chat: you'll be asked before each call." = "%@ bu sohbette açık: her çağrıdan önce size sorulacak.";
+"%@ is ready to use." = "%@ kullanıma hazır.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ LLMTray'in bağlantısı değil, bu yüzden olduğu gibi bırakıldı.";
 "%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@, LLMTray'in çalıştırabileceği bir sohbet modeli değil (config.json yok). Görüntü, müzik ve ses modelleri, Ayarlar'daki LLMTray listesinden gelir.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ henüz indirilmiyor — Görüntü oluşturmayı Ayarlar'dan tekrar etkinleştirin.";
@@ -450,6 +452,7 @@
 "Download (%@)" = "İndir (%@)";
 "Download LLMTray-Full" = "LLMTray‑Full indir";
 "Download and Enable" = "İndir ve Etkinleştir";
+"Download failed" = "İndirme başarısız oldu";
 "Download for %@, into the models folder" = "%@ için indir, models klasörüne";
 "Download from" = "İndirme kaynağı";
 "Download into the models folder" = "Modeller klasörüne indir";
@@ -730,6 +733,7 @@
 "LLMTray isn't allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone." = "LLMTray’in mikrofonu kullanmasına izin verilmiyor. Sistem Ayarları › Gizlilik ve Güvenlik › Mikrofon’da izin verin.";
 "LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone." = "LLMTray’ın mikrofonu kullanmasına izin verilmiyor: Sistem Ayarları > Gizlilik ve Güvenlik > Mikrofon.";
 "LLMTray restarts now to load them." = "LLMTray şimdi bunları yüklemek için yeniden başlıyor.";
+"LLMTray status, downloading a model" = "LLMTray durumu, model indiriliyor";
 "LLMTray status, indexing project files" = "LLMTray durumu, proje dosyaları dizine alınıyor";
 "LLMTray — Chat" = "LLMTray — Sohbet";
 "LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them." = "LLMTray’ın kendi modellerinin Kaggle’da aynı dosyalara sahip kopyaları bulunur. Hugging Face’e erişilemediğinde (onu engelleyen bir ağda), bunlar Kaggle’dan gelir; “Önce Kaggle” bunları her zaman oradan alır. Diğer modeller, onları bulduğunuz yerden gelir.";
@@ -813,6 +817,7 @@
 "Model" = "Model";
 "Model actions" = "Model eylemleri";
 "Model card" = "Model kartı";
+"Model downloaded" = "Model indirildi";
 "Model switching" = "Model değiştirme";
 "Model's own" = "Modelin kendi değeri";
 "Models" = "Modeller";
@@ -1240,6 +1245,7 @@
 "Show What Chats Get…" = "Sohbetlere Gidenleri Göster…";
 "Show a Window…" = "Pencere Göster…";
 "Show in Finder" = "Finder’da Göster";
+"Show in the model browser" = "Model tarayıcısında göster";
 "Show model controls in the chat window" = "Sohbet penceresinde model denetimlerini göster";
 "Show more" = "Daha fazla göster";
 "Show only overrides" = "Yalnızca geçersiz kılınanları göster";

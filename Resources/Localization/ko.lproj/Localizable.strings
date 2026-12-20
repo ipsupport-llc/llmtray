@@ -16,6 +16,7 @@
 "%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@의 채팅 템플릿에는 명령어 또는 숨겨진 코드가 있습니다. 채팅 템플릿은 모델의 런타임이 각 메시지 앞뒤에 덧붙이는 텍스트입니다. 이런 템플릿은 코딩 에이전트가 악성코드를 다운로드하고 실행하게 하려고 Hugging Face에 올라온 적이 있습니다.\n\n발견된 항목:\n%2$@\n\n출처를 신뢰할 수 있는 경우에만 로드하세요.";
 "%1$@ items, %2$@" = "%1$@개 항목, %2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@이(가) 설치되지 않았습니다: %2$@.";
+"%1$@: %2$@" = "%1$@: %2$@";
 "%1$@: the command %2$@ wasn't found." = "%1$@: 명령 %2$@을(를) 찾을 수 없습니다.";
 "%1$lld copies couldn't be compared with their originals, so they're unticked: %2$@" = "%1$lld개의 복사본을 원본과 비교할 수 없어 선택 해제됨: %2$@";
 "%1$lld copies differ from their originals, so they aren't duplicates: %2$@" = "%1$lld개의 복사본이 원본과 다름(중복 아님): %2$@";
@@ -35,6 +36,7 @@
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@는 사용할 수 없는 폴더로 가는 링크입니다: 해당 디스크를 연결하거나 링크를 제거하세요.";
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@은(는) gated 모델입니다. huggingface.co/%@에서 라이선스에 동의한 다음, 설정 → 모델에서 Hugging Face 토큰을 추가하세요.";
 "%@ is on in this chat: you'll be asked before each call." = "이 채팅에서 %@이(가) 켜져 있습니다. 각 호출 전에 확인을 요청합니다.";
+"%@ is ready to use." = "%@을(를) 사용할 수 있습니다.";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@은(는) LLMTray의 링크가 아니므로 그대로 두었습니다.";
 "%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@은(는) LLMTray에서 실행할 수 있는 채팅 모델이 아닙니다(config.json이 없음). 이미지, 음악 및 음성 모델은 설정의 LLMTray 자체 목록에서 가져옵니다.";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@이(가) 아직 다운로드되지 않았습니다 — 설정에서 이미지 생성을 다시 활성화하세요.";
@@ -450,6 +452,7 @@
 "Download (%@)" = "다운로드 (%@)";
 "Download LLMTray-Full" = "LLMTray-Full 다운로드";
 "Download and Enable" = "다운로드하고 활성화";
+"Download failed" = "다운로드 실패";
 "Download for %@, into the models folder" = "%@용으로 models 폴더에 다운로드";
 "Download from" = "다운로드 위치";
 "Download into the models folder" = "models 폴더에 다운로드합니다";
@@ -730,6 +733,7 @@
 "LLMTray isn't allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone." = "LLMTray에 마이크 사용이 허용되어 있지 않습니다. 시스템 설정 › 개인정보 보호 및 보안 › 마이크에서 허용하십시오.";
 "LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone." = "LLMTray에 마이크 사용이 허용되지 않음: 시스템 설정 > 개인정보 보호 및 보안 > 마이크.";
 "LLMTray restarts now to load them." = "LLMTray를 재시작하여 해당 항목을 불러옵니다.";
+"LLMTray status, downloading a model" = "LLMTray 상태, 모델 다운로드 중";
 "LLMTray status, indexing project files" = "LLMTray 상태, 프로젝트 파일 인덱스 중";
 "LLMTray — Chat" = "LLMTray — 채팅";
 "LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them." = "LLMTray 자체 모델은 같은 파일의 복사본이 Kaggle에도 있습니다. Hugging Face에 연결할 수 없을 때(네트워크에서 차단된 경우) 그 모델은 Kaggle에서 가져옵니다. “Kaggle 우선”을 사용하면 항상 거기서 가져옵니다. 다른 모델은 사용자가 찾은 곳에서 가져옵니다.";
@@ -813,6 +817,7 @@
 "Model" = "모델";
 "Model actions" = "모델 동작";
 "Model card" = "모델 카드";
+"Model downloaded" = "모델 다운로드 완료";
 "Model switching" = "모델 전환";
 "Model's own" = "모델 자체 값";
 "Models" = "모델";
@@ -1240,6 +1245,7 @@
 "Show What Chats Get…" = "채팅이 받는 내용 보기…";
 "Show a Window…" = "윈도우 보기…";
 "Show in Finder" = "Finder에서 보기";
+"Show in the model browser" = "모델 브라우저에서 봅니다.";
 "Show model controls in the chat window" = "채팅 창에 모델 제어기 표시";
 "Show more" = "더 보기";
 "Show only overrides" = "재정의 항목만 보기";

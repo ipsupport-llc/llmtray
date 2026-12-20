@@ -16,6 +16,7 @@
 "%1$@ has commands or hidden code in its chat template, the text the model's runtime wraps around every message. Templates like this were put on Hugging Face to make coding agents download and run malware.\n\nFound:\n%2$@\n\nLoad it only if you trust where it came from." = "%1$@ のチャットテンプレートには、モデルのランタイムが各メッセージの前後に付けるテキストの中に、コマンドまたは隠されたコードが含まれています。このようなテンプレートは、コーディングエージェントにマルウェアをダウンロードして実行させるために Hugging Face に公開されていました。\n\n検出された項目:\n%2$@\n\n提供元を信頼できる場合にのみ読み込んでください。";
 "%1$@ items, %2$@" = "%1$@ 個、%2$@";
 "%1$@ wasn't installed: %2$@." = "%1$@はインストールされませんでした: %2$@。";
+"%1$@: %2$@" = "%1$@: %2$@";
 "%1$@: the command %2$@ wasn't found." = "%1$@：コマンド %2$@ が見つかりませんでした。";
 "%1$lld copies couldn't be compared with their originals, so they're unticked: %2$@" = "元のファイルと比較できなかったものが %1$lld 個あるため、選択解除されました: %2$@";
 "%1$lld copies differ from their originals, so they aren't duplicates: %2$@" = "元と異なるコピーが %1$lld 個あるため、重複として扱われません: %2$@";
@@ -35,6 +36,7 @@
 "%@ is a link to a folder that isn't available: connect its disk, or remove the link." = "%@ は利用できないフォルダへのリンクです。ディスクを接続するか、リンクを削除してください。";
 "%@ is gated: accept its license on huggingface.co/%@, then add a Hugging Face token in Settings → Models." = "%@ は制限付きです。huggingface.co/%@ でライセンスに同意してから、「設定 › モデル」で Hugging Face トークンを追加してください。";
 "%@ is on in this chat: you'll be asked before each call." = "%@ はこのチャットでオンです。各呼び出しの前に確認があります。";
+"%@ is ready to use." = "%@を使用できます。";
 "%@ isn't LLMTray's link, so it was left as it is." = "%@ は LLMTray のリンクではないため、そのままにしてあります。";
 "%@ isn't a chat model LLMTray can run (it has no config.json). Image, music and voice models come from LLMTray's own list in Settings." = "%@ は、LLMTray で実行できるチャット用モデルではありません（config.json がありません）。画像・音楽・音声のモデルは、「設定」にある LLMTray 独自のリストから提供されます。";
 "%@ isn't downloaded yet -- re-enable image generation in Settings." = "%@ はまだダウンロードされていません — 設定で画像生成を再度有効にしてください。";
@@ -450,6 +452,7 @@
 "Download (%@)" = "ダウンロード（%@）";
 "Download LLMTray-Full" = "LLMTray-Full をダウンロード";
 "Download and Enable" = "ダウンロードして有効にする";
+"Download failed" = "ダウンロードに失敗しました";
 "Download for %@, into the models folder" = "モデルフォルダへ %@ をダウンロード";
 "Download from" = "ダウンロード元";
 "Download into the models folder" = "models フォルダにダウンロードします";
@@ -730,6 +733,7 @@
 "LLMTray isn't allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone." = "LLMTrayにはマイクの使用が許可されていません。「システム設定」＞「プライバシーとセキュリティ」＞「マイク」で許可してください。";
 "LLMTray isn't allowed to use the microphone: System Settings > Privacy & Security > Microphone." = "LLMTrayにマイクの使用が許可されていません：システム設定 > プライバシーとセキュリティ > マイク。";
 "LLMTray restarts now to load them." = "LLMTray を再起動して読み込みます。";
+"LLMTray status, downloading a model" = "LLMTrayの状況：モデルをダウンロード中";
 "LLMTray status, indexing project files" = "LLMTray の状態 — プロジェクトファイルをインデックス化中";
 "LLMTray — Chat" = "LLMTray — チャット";
 "LLMTray's own models have copies on Kaggle with the same files. When Hugging Face can't be reached (a network that blocks it), they come from Kaggle; “Kaggle first” always takes them from there. Other models come from where you found them." = "LLMTray 独自のモデルには、同じファイルのコピーが Kaggle にあります。Hugging Face に接続できない場合（ブロックするネットワーク）には Kaggle から取得され、「Kaggle first」では常にそこから取得されます。その他のモデルは、見つけた場所から取得されます。";
@@ -813,6 +817,7 @@
 "Model" = "モデル";
 "Model actions" = "モデルのアクション";
 "Model card" = "モデルカード";
+"Model downloaded" = "モデルをダウンロードしました";
 "Model switching" = "モデル切り替え";
 "Model's own" = "モデル固有";
 "Models" = "モデル";
@@ -1240,6 +1245,7 @@
 "Show What Chats Get…" = "チャットに送信される内容を表示…";
 "Show a Window…" = "ウインドウを表示…";
 "Show in Finder" = "Finder で表示";
+"Show in the model browser" = "モデルブラウザに表示";
 "Show model controls in the chat window" = "チャットウインドウにモデルコントロールを表示";
 "Show more" = "詳細を表示";
 "Show only overrides" = "上書きのみ表示";
