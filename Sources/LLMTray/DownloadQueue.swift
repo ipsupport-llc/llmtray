@@ -29,6 +29,9 @@ final class DownloadQueue: ObservableObject {
     /// in the Hugging Face window): only then may cancel stop it, and only
     /// then does the queue's row show it.
     private(set) var ownsBrowserDownload = false
+    /// An image or music download running is this queue's (not a Settings
+    /// one it waits for): only then does the queue's row show it.
+    private(set) var ownsMediaDownload = false
     /// What save() last wrote.
     private var lastSaved: DownloadQueueState?
     /// The chat model's Hub lookup, stopped by a cancel (a stalled request
@@ -229,6 +232,8 @@ final class DownloadQueue: ObservableObject {
             guard let model = ImageGenModel(rawValue: item.target) else { return String(format: NSLocalizedString("Unknown image model %@", comment: "download queue"), item.target) }
             // A Settings download first; it may take the space this needs.
             guard await waitForSettingsDownload(item) else { return nil }
+            ownsMediaDownload = true
+            defer { ownsMediaDownload = false }
             // Downloaded into the models folder (MediaModels): its volume's space.
             if !model.isDownloaded, let refusal = spaceRefusal(item, at: ModelDiscovery.currentModelsRoot()) { return refusal }
             watch(setup.media.$mfluxStatusText)
@@ -247,6 +252,8 @@ final class DownloadQueue: ObservableObject {
         case .musicModel:
             guard let model = MusicModel(rawValue: item.target) else { return String(format: NSLocalizedString("Unknown music model %@", comment: "download queue"), item.target) }
             guard await waitForSettingsDownload(item) else { return nil }
+            ownsMediaDownload = true
+            defer { ownsMediaDownload = false }
             if !setup.isMusicModelReady(model) {
                 if let refusal = spaceRefusal(item, at: ModelDiscovery.currentModelsRoot()) { return refusal }
                 watch(setup.media.$musicStatusText)

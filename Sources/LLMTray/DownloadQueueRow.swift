@@ -18,8 +18,8 @@ struct DownloadQueueRow: View {
             // waits for, started in the browser, is not).
             BrowserDownloadRow(browser: queue.browser,
                                queueChatModel: queue.ownsBrowserDownload ? current.flatMap { $0.kind == .chatModel ? $0.target : nil } : nil)
-            // As is an image or music model the queue downloads.
-            MediaDownloadRows(downloads: .shared, queueItem: current.map(DownloadQueue.name(of:)))
+            // As is an image or music model the queue downloads itself.
+            MediaDownloadRows(downloads: .shared, queueItem: queue.ownsMediaDownload ? current.map(DownloadQueue.name(of:)) : nil)
         }
     }
 
