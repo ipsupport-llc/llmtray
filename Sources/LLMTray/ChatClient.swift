@@ -1910,10 +1910,14 @@ final class ChatClient: ObservableObject {
             guard stillCurrent() else { break }
             guard i < maxToolCallsPerRound else {
                 toolbox.recordRefusal(call)
-                messages.append(ChatMessage(
+                var note = ChatMessage(
                     role: "tool", content: "Not run: at most \(maxToolCallsPerRound) tool calls per response.",
                     toolCallID: call.id
-                ))
+                )
+                // With tools off it's refused like the others in the round,
+                // and pruned with them once tools are back.
+                note.isRefusal = settings.toolsOff
+                messages.append(note)
                 continue
             }
             if skipped.contains(call.id) {
