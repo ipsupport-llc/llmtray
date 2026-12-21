@@ -29,6 +29,10 @@ final class DownloadQueue: ObservableObject {
     /// in the Hugging Face window): only then may cancel stop it, and only
     /// then does the queue's row show it.
     private(set) var ownsBrowserDownload = false
+    /// The running chat model's download got as far as the browser, which
+    /// tells its end itself (DownloadNotifier); a failure before that is
+    /// told by the queue.
+    private var browserTellsEnd = false
     /// An image or music download running is this queue's (not a Settings
     /// one it waits for): only then does the queue's row show it.
     private(set) var ownsMediaDownload = false
@@ -215,6 +219,10 @@ final class DownloadQueue: ObservableObject {
             Self.fetchingChatModel = nil
             guard let self else { return }
             self.state.finish(item.id, error: error)
+            if let error, item.kind == .chatModel, !self.browserTellsEnd {
+                DownloadNotifier.shared.ended(name: item.target, kind: .chatModel, error: error)
+            }
+            self.browserTellsEnd = false
             self.detail = ""
             if let finished = self.state.item(item.id) { self.onFinished?(finished) }
             self.watches.removeAll()
@@ -383,6 +391,7 @@ final class DownloadQueue: ObservableObject {
                 return
             }
             ownsBrowserDownload = true
+            browserTellsEnd = true
             browser.$downloadProgress.receive(on: DispatchQueue.main)
                 .sink { [weak self] in self?.state.setProgress(item.id, $0) }
                 .store(in: &watches)

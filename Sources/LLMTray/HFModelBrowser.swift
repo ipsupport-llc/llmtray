@@ -893,12 +893,18 @@ final class HFModelBrowser: NSObject, ObservableObject, URLSessionDownloadDelega
             FileManager.default.createFile(atPath: $0.appendingPathComponent(Self.completionMarkerName).path, contents: nil)
         } ?? true
         downloadingID = nil
-        // Unmarked, a relaunch won't count it as downloaded (DownloadQueue says so too).
-        downloadEnded.send((currentModelID, marked ? nil
-            : NSLocalizedString("The model downloaded, but its folder couldn't be marked complete.", comment: "")))
-        if let destRoot = currentDestRoot { onModelDownloaded?(destRoot.path) }
-        UsageTelemetry.shared.record(.modelDownload)   // a count: not which model
-        downloadStatusText = NSLocalizedString("Done", comment: "")
+        // Unmarked, a relaunch won't count it as downloaded (DownloadQueue
+        // says so too): a failure here as well, and no drafter for it.
+        let unmarked = marked ? nil : NSLocalizedString("The model downloaded, but its folder couldn't be marked complete.", comment: "")
+        downloadEnded.send((currentModelID, unmarked))
+        if let unmarked {
+            downloadError = unmarked
+            downloadStatusText = ""
+        } else {
+            if let destRoot = currentDestRoot { onModelDownloaded?(destRoot.path) }
+            UsageTelemetry.shared.record(.modelDownload)   // a count: not which model
+            downloadStatusText = NSLocalizedString("Done", comment: "")
+        }
         downloadSpeedBytesPerSec = 0
         downloadETASeconds = nil
         onAllDone?()

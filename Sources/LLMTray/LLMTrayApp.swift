@@ -306,8 +306,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DownloadNotifier.shared.watch(hfBrowser)
         // A chat model's ending shows in the browser; an image or music
         // model's only where it was started, which may be closed: always told.
+        // The popover shows every download's row.
         DownloadNotifier.shared.isShownInFront = { [weak self] kind in
-            kind == .chatModel && NSApp.keyWindow != nil && NSApp.keyWindow === self?.hfWindow
+            if self?.popover.isShown == true { return true }
+            return kind == .chatModel && NSApp.keyWindow != nil && NSApp.keyWindow === self?.hfWindow
         }
         ReviewPrompter.shared.recordLaunch()
         // Project files (adr/0012): nothing unless turned on in Settings.
@@ -1013,7 +1015,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .store(in: &cancellables)
         // A model downloading -- the browser's, the queue's, an image or
         // music model's: a badge on the icon, seen with every window closed.
-        hfBrowser.$downloadingID.map { $0 != nil }
+        // A paused browser download isn't downloading.
+        hfBrowser.$downloadingID.combineLatest(hfBrowser.$isPaused).map { $0 != nil && !$1 }
             .combineLatest(downloadQueue.$state.map { $0.current != nil },
                            MediaDownloads.shared.$items.map { !$0.isEmpty })
             .map { $0 || $1 || $2 }
