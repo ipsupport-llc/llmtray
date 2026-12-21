@@ -118,10 +118,14 @@ final class SpokenAnswers: ObservableObject {
     /// reading stops and the answer is read from the next delta on.
     func restartStream(client: ObjectIdentifier, messageID: UUID) {
         guard streamClient == client, streamMessage == messageID else { return }
-        system?.stop()
-        chatterbox?.stop()
-        active = nil
-        speakingMessage = nil
+        // Only the draft's own reading stops: an earlier message of the turn
+        // (before a tool call) still being read goes on.
+        if speakingMessage == messageID {
+            system?.stop()
+            chatterbox?.stop()
+            active = nil
+            speakingMessage = nil
+        }
         stream = SentenceStream(codeBlock: Self.codeBlockPhrase, eagerFirst: voiceMode)
     }
 

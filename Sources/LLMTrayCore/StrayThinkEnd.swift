@@ -20,6 +20,11 @@ public enum StrayThinkEnd {
         guard let close = delta.range(of: tag) else { return nil }
         let draft = sofar + delta[..<close.lowerBound]
         guard draft.count <= maxDraftCharacters, !draft.contains("<think>") else { return nil }
+        // The quirk's draft is a finished reply ("Hello! How can I help?");
+        // text running into the tag ("The closing tag is </think>", "`</think>`")
+        // is an answer about it.
+        let trimmed = draft.trimmingCharacters(in: .whitespaces)
+        guard trimmed.isEmpty || trimmed.hasSuffix("\n") || ".!?…。！？".contains(trimmed.last!) else { return nil }
         return (draft.trimmingCharacters(in: .whitespacesAndNewlines),
                 String(delta[close.upperBound...].drop(while: { $0.isWhitespace })))
     }

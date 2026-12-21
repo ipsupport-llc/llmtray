@@ -16,6 +16,9 @@ final class StrayThinkEndTests: XCTestCase {
         XCTAssertNil(StrayThinkEnd.split(sofar: "Plain", delta: " answer."))
         // Text about the tags themselves.
         XCTAssertNil(StrayThinkEnd.split(sofar: "Models wrap thinking in <think> and ", delta: "</think>"))
+        // An answer about the tag runs into it.
+        XCTAssertNil(StrayThinkEnd.split(sofar: "The closing tag is ", delta: "</think>"))
+        XCTAssertNil(StrayThinkEnd.split(sofar: "Use `", delta: "</think>`."))
         // A long answer that mentions it later is an answer.
         XCTAssertNil(StrayThinkEnd.split(sofar: String(repeating: "word ", count: 300), delta: "</think>"))
     }

@@ -1393,9 +1393,10 @@ final class ChatClient: ObservableObject {
         pendingRequestContext = RequestContext(port: port, modelAlias: modelAlias, settings: settings, server: server)
         messages.append(ChatMessage(role: "assistant"))
         assistantMessageIndex = messages.count - 1
-        strayThinkEndPossible = settings.thinkingStyle == .budget && settings.effectiveThinkingEffort == .off
 
         settings.voiceMode = voiceMode
+        // After voiceMode: a voice conversation turns thinking off too.
+        strayThinkEndPossible = settings.thinkingStyle == .budget && settings.effectiveThinkingEffort == .off
         let body = ChatRequestBuilder.streamingBody(
             modelAlias: modelAlias, settings: settings,
             history: Array(messages.dropLast(1)),
