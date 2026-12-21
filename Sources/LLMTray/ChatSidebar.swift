@@ -286,7 +286,7 @@ struct ChatSidebar: View {
                         .buttonStyle(SidebarRowStyle(isSelected: false))
                         .font(.caption).foregroundColor(.secondary)
                         .padding(.leading, 18)
-                    } else if (projectChatsShown[project.id] ?? 0) > Self.projectChatsFirst {
+                    } else if (projectChatsShown[project.id] ?? 0) > Self.projectChatsFirst, chats.count > Self.projectChatsFirst {
                         Button("Show less") { projectChatsShown[project.id] = nil }
                             .buttonStyle(SidebarRowStyle(isSelected: false))
                             .font(.caption).foregroundColor(.secondary)
@@ -298,8 +298,9 @@ struct ChatSidebar: View {
         .onAppear { revealOpenChat() }
         .onChange(of: chat.currentSessionID) { _, _ in revealOpenChat() }
         .onChange(of: store.isLoaded) { _, _ in revealOpenChat() }
-        // Pinned, unpinned or moved: where the open chat is now.
-        .onChange(of: store.revision) { _, _ in revealOpenChat() }
+        // Pinned, unpinned or moved: where the open chat is now (the
+        // publisher fires before the change lands).
+        .onReceive(store.$library.dropFirst()) { _ in DispatchQueue.main.async { revealOpenChat() } }
     }
 
     // MARK: - Projects open and closed
@@ -323,6 +324,7 @@ struct ChatSidebar: View {
             } else {
                 expandedProjects.remove(project)
                 projectChatsShown[project] = nil
+                if let moved = movedChat, store.library.projectOfChat[moved] == project { movedChat = nil }
                 if revealedProject == project {
                     revealedProject = nil
                     Self.revealDismissedFor = chat.currentSessionID
@@ -463,6 +465,8 @@ struct ChatSidebar: View {
             ForEach(store.library.projects) { project in
                 Button(project.name) {
                     store.move(summary.id, to: project.id)
+                    // Unpinned, as a drop does: a pinned chat shows under Pinned only.
+                    store.setPinned(summary.id, false)
                     moved(summary.id, into: project.id)
                 }
                     .disabled(store.library.projectOfChat[summary.id] == project.id)
@@ -471,6 +475,7 @@ struct ChatSidebar: View {
             Button("New Project…") {
                 if let project = newProject() {
                     store.move(summary.id, to: project.id)
+                    store.setPinned(summary.id, false)
                     moved(summary.id, into: project.id)
                 }
             }
