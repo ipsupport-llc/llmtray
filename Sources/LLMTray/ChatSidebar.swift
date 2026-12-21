@@ -40,7 +40,11 @@ struct ChatSidebar: View {
     /// The project of the open chat, shown open for it until another chat
     /// opens -- not remembered; closing it by hand holds until then.
     @State private var revealedProject: UUID?
-    @State private var revealDismissedFor: UUID?
+    /// The chat whose project was closed by hand: for the app, not this
+    /// sidebar (hidden and shown again, it's made anew).
+    private static var revealDismissedFor: UUID?
+    /// A chat just moved into a project: shown there, past the first five.
+    @State private var movedChat: UUID?
     /// How many of an open project's chats show (five, then ten more at a
     /// time); back to five when it closes.
     @State private var projectChatsShown: [UUID: Int] = [:]
@@ -282,7 +286,7 @@ struct ChatSidebar: View {
                         .buttonStyle(SidebarRowStyle(isSelected: false))
                         .font(.caption).foregroundColor(.secondary)
                         .padding(.leading, 18)
-                    } else if shown > Self.projectChatsFirst, chats.count > Self.projectChatsFirst {
+                    } else if (projectChatsShown[project.id] ?? 0) > Self.projectChatsFirst {
                         Button("Show less") { projectChatsShown[project.id] = nil }
                             .buttonStyle(SidebarRowStyle(isSelected: false))
                             .font(.caption).foregroundColor(.secondary)
@@ -294,6 +298,8 @@ struct ChatSidebar: View {
         .onAppear { revealOpenChat() }
         .onChange(of: chat.currentSessionID) { _, _ in revealOpenChat() }
         .onChange(of: store.isLoaded) { _, _ in revealOpenChat() }
+        // Pinned, unpinned or moved: where the open chat is now.
+        .onChange(of: store.revision) { _, _ in revealOpenChat() }
     }
 
     // MARK: - Projects open and closed
@@ -306,8 +312,8 @@ struct ChatSidebar: View {
     /// as the open chat, which mustn't hide in its own open project.
     private func shownCount(_ project: UUID, in chats: [ChatSummary]) -> Int {
         let asked = projectChatsShown[project] ?? Self.projectChatsFirst
-        guard let current = chat.currentSessionID, let index = chats.firstIndex(where: { $0.id == current }) else { return asked }
-        return max(asked, index + 1)
+        let kept = [chat.currentSessionID, movedChat].compactMap { id in id.flatMap { id in chats.firstIndex { $0.id == id } } }
+        return max(asked, (kept.max() ?? -1) + 1)
     }
 
     private func setOpen(_ project: UUID, _ open: Bool) {
@@ -319,26 +325,39 @@ struct ChatSidebar: View {
                 projectChatsShown[project] = nil
                 if revealedProject == project {
                     revealedProject = nil
-                    revealDismissedFor = chat.currentSessionID
+                    Self.revealDismissedFor = chat.currentSessionID
                 }
             }
         }
-        // Projects deleted since are left out.
-        let known = Set(store.library.projects.map(\.id))
-        UserDefaults.standard[Pref.expandedProjects] = expandedProjects.filter(known.contains).map(\.uuidString).sorted()
+        // Projects deleted since are left out -- not against a library that
+        // didn't load (read-only, empty): that would drop them all.
+        if store.isLoaded, !store.isReadOnly {
+            let known = Set(store.library.projects.map(\.id))
+            expandedProjects = expandedProjects.filter(known.contains)
+        }
+        UserDefaults.standard[Pref.expandedProjects] = expandedProjects.map(\.uuidString).sorted()
     }
 
     /// The open chat's project shown open (a pinned chat shows under
     /// Pinned instead), unless it was closed by hand for this chat.
     private func revealOpenChat() {
-        guard let current = chat.currentSessionID, !store.library.isPinned(current),
-              let project = store.library.projectOfChat[current] else {
-            revealedProject = nil
-            return
+        // Another chat opened: a project closed for the last one may open again.
+        if let dismissed = Self.revealDismissedFor, dismissed != chat.currentSessionID { Self.revealDismissedFor = nil }
+        var project: UUID?
+        if let current = chat.currentSessionID, !store.library.isPinned(current), Self.revealDismissedFor != current {
+            project = store.library.projectOfChat[current]
         }
-        guard revealDismissedFor != current else { return }
-        revealDismissedFor = nil
+        guard project != revealedProject else { return }
+        // One shown open only for the chat closes back to five.
+        if let old = revealedProject, !expandedProjects.contains(old) { projectChatsShown[old] = nil }
         revealedProject = project
+    }
+
+    /// A chat moved into `project` from the sidebar: it opens, with the chat
+    /// in view.
+    private func moved(_ id: UUID, into project: UUID) {
+        movedChat = id
+        setOpen(project, true)
     }
 
     @ViewBuilder
@@ -442,12 +461,18 @@ struct ChatSidebar: View {
         }
         Menu("Move to Project") {
             ForEach(store.library.projects) { project in
-                Button(project.name) { store.move(summary.id, to: project.id) }
+                Button(project.name) {
+                    store.move(summary.id, to: project.id)
+                    moved(summary.id, into: project.id)
+                }
                     .disabled(store.library.projectOfChat[summary.id] == project.id)
             }
             if !store.library.projects.isEmpty { Divider() }
             Button("New Project…") {
-                if let project = newProject() { store.move(summary.id, to: project.id) }
+                if let project = newProject() {
+                    store.move(summary.id, to: project.id)
+                    moved(summary.id, into: project.id)
+                }
             }
             if store.library.projectOfChat[summary.id] != nil {
                 Button("Remove from Project") { store.move(summary.id, to: nil) }
@@ -500,9 +525,11 @@ struct ChatSidebar: View {
                     Spacer(minLength: 0)
                     // Its chats; on hover, New Chat and the menu take the place.
                     let count = store.chats(inProject: project.id).count
-                    if count > 0 {
+                    if hovered {
+                        // The + and … go here: the name stops short of them.
+                        Color.clear.frame(width: 38, height: 1)
+                    } else if count > 0 {
                         Text(verbatim: "\(count)").font(.caption).monospacedDigit().foregroundColor(.secondary)
-                            .opacity(hovered ? 0 : 1)
                     }
                 }
             }
@@ -559,7 +586,7 @@ struct ChatSidebar: View {
                         store.move(id, to: project.id)
                         store.setPinned(id, false)
                         // Open, so the chat doesn't seem to vanish.
-                        setOpen(project.id, true)
+                        moved(id, into: project.id)
                     }
                 }))
             .accessibilityHint(indexer.isEnabled ? Text("Drop chats or files here to add them to the project") : Text("Drop chats here to move them to the project"))
@@ -593,6 +620,7 @@ struct ChatSidebar: View {
         }
         Button("Instructions…") { ProjectInstructionsWindow.show(project.id) }
         Button("Rename…") {
+            hoveredProject = nil
             renameHadFocus = false
             renaming = nil
             projectDraft = project.name
