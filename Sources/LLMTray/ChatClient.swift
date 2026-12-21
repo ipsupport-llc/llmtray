@@ -222,6 +222,9 @@ final class ChatClient: ObservableObject {
     private var lastSentTools: [[String: Any]] = []
     private var lastSentToolsEpoch = 0
     private var assistantMessageIndex: Int?
+    /// This response may close a stray thinking block (StrayThinkEnd): its
+    /// request turned thinking off in a template that thinks in <think>.
+    private var strayThinkEndPossible = false
 
     private struct RequestContext {
         var port: Int
@@ -1392,6 +1395,8 @@ final class ChatClient: ObservableObject {
         assistantMessageIndex = messages.count - 1
 
         settings.voiceMode = voiceMode
+        // After voiceMode: a voice conversation turns thinking off too.
+        strayThinkEndPossible = settings.thinkingStyle == .budget && settings.effectiveThinkingEffort == .off
         let body = ChatRequestBuilder.streamingBody(
             modelAlias: modelAlias, settings: settings,
             history: Array(messages.dropLast(1)),
@@ -2263,6 +2268,19 @@ final class ChatClient: ObservableObject {
 
     private func appendToAssistant(content: String) {
         guard let idx = assistantMessageIndex, idx < messages.count else { return }
+        // A short draft before a stray </think> (StrayThinkEnd), once per
+        // answer and only with thinking off: into the thought process; the
+        // answer is what follows, and reading aloud starts over with it. The
+        // tag is one token, so it comes whole in a delta.
+        if strayThinkEndPossible, messages[idx].reasoning.isEmpty,
+           let split = StrayThinkEnd.split(sofar: messages[idx].content, delta: content) {
+            strayThinkEndPossible = false
+            messages[idx].reasoning = split.draft
+            messages[idx].content = split.answer
+            SpokenAnswers.shared.restartStream(client: ObjectIdentifier(self), messageID: messages[idx].id)
+            SpokenAnswers.shared.streamed(client: ObjectIdentifier(self), messageID: messages[idx].id, delta: split.answer)
+            return
+        }
         messages[idx].content += content
         SpokenAnswers.shared.streamed(client: ObjectIdentifier(self), messageID: messages[idx].id, delta: content)
     }
