@@ -136,6 +136,8 @@ final class RuntimeManager: ObservableObject {
                         return
                     }
                 }
+                // The channel switched while this ran: its answer isn't this one's.
+                guard checkedBeta == UserDefaults.standard[Pref.betaUpdates] else { checkState = .idle; return }
                 checkState = anyTip ? .upToDate(current) : .failed("unexpected GitHub API response")
             } catch {
                 checkState = .failed(error.localizedDescription)
@@ -173,12 +175,15 @@ final class RuntimeManager: ObservableObject {
     /// silently leaving the venv on a half-installed commit; the venv is
     /// left on whatever the failed pip run got to either way -- rerunning
     /// this action will retry the install against the same target commit.
-    func applyUpdate(to commit: String) {
+    /// `stillIdle`: asked once the installer's lock is held -- a model
+    /// started while the update waited for it mustn't have its runtime
+    /// reinstalled under it.
+    func applyUpdate(to commit: String, stillIdle: @escaping @MainActor () -> Bool = { true }) {
         justFailed = false
         checkState = .updating
         Task {
             do {
-                try await install(commit)
+                try await install(commit, stillIdle: stillIdle)
                 finished(commit)
             } catch {
                 checkState = .failed("update failed: \(error.localizedDescription)")
@@ -190,7 +195,7 @@ final class RuntimeManager: ObservableObject {
     /// pip's step while an update installs here (the popover shows it).
     @Published private(set) var updateDetail: String?
 
-    private func install(_ commit: String) async throws {
+    private func install(_ commit: String, stillIdle: @escaping @MainActor () -> Bool = { true }) async throws {
         defer { updateDetail = nil }
         // After a setup that's running (the setup wizard's), and a Start
         // meanwhile waits for this one.
@@ -198,6 +203,10 @@ final class RuntimeManager: ObservableObject {
             // A start that got here first installed it already (its model
             // may be running on it now): nothing to reinstall under it.
             if Self.installedVersion == commit { return try writePinnedVersion(commit) }
+            guard stillIdle() else {
+                throw NSError(domain: "RuntimeManager", code: 1, userInfo: [NSLocalizedDescriptionKey:
+                    NSLocalizedString("A model started meanwhile: update with it stopped, or with Restart to Update.", comment: "runtime update: refused")])
+            }
             let archive = RuntimePin.archiveURL(RuntimePin.Pin(repo: Self.repo, ref: commit))
             try await PipProgress.install(venvPython, ["--force-reinstall", archive]) { [weak self] in self?.updateDetail = $0 }
             try writePinnedVersion(commit)

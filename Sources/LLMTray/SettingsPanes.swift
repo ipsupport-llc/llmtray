@@ -1884,7 +1884,11 @@ struct UpdatesPane: View {
             HStack {
                 Text("\(shortRef(current)) → \(shortRef(latest)) available")
                 Spacer()
-                Button("Update") { runtime.applyUpdate(to: latest) }.disabled(isRunning)
+                Button("Update") {
+                    runtime.applyUpdate(to: latest) { [server, benchmark] in
+                        OperationAvailability(server: server, benchmark: benchmark).canChangeRuntime
+                    }
+                }.disabled(isRunning)
             }
         case .failed(let message):
             HStack { Text(message).foregroundStyle(.red).lineLimit(2); Spacer(); Button("Retry") { runtime.checkForUpdate() } }

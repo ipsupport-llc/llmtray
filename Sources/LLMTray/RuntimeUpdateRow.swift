@@ -78,7 +78,10 @@ struct RuntimeUpdateRow: View {
                 let action = action
                 Button(action == .restart ? "Restart to Update" : "Update") {
                     switch action {
-                    case .update: runtime.applyUpdate(to: latest)
+                    case .update:
+                        runtime.applyUpdate(to: latest) { [server, benchmark] in
+                            OperationAvailability(server: server, benchmark: benchmark).canChangeRuntime
+                        }
                     case .restart: runtime.updateWithRestart(to: latest, server: server)
                     case .wait: break
                     }
