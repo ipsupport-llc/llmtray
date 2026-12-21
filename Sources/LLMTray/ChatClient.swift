@@ -2264,6 +2264,18 @@ final class ChatClient: ObservableObject {
     private func appendToAssistant(content: String) {
         guard let idx = assistantMessageIndex, idx < messages.count else { return }
         messages[idx].content += content
+        // A draft before a stray </think> (StrayThinkEnd): into the thought
+        // process, the answer after it stays. The tag is one token, so it
+        // comes whole in a delta.
+        if content.contains(StrayThinkEnd.tag), let split = StrayThinkEnd.split(messages[idx].content) {
+            if !split.draft.isEmpty {
+                messages[idx].reasoning += (messages[idx].reasoning.isEmpty ? "" : "\n\n") + split.draft
+            }
+            messages[idx].content = split.answer
+            let tail = content.components(separatedBy: StrayThinkEnd.tag).last ?? ""
+            SpokenAnswers.shared.streamed(client: ObjectIdentifier(self), messageID: messages[idx].id, delta: tail)
+            return
+        }
         SpokenAnswers.shared.streamed(client: ObjectIdentifier(self), messageID: messages[idx].id, delta: content)
     }
 
