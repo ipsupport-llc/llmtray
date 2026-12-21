@@ -588,7 +588,13 @@ final class ProjectIndexer: ObservableObject {
     static func pinLimit(for settings: ChatSettings) -> PinLimit {
         let kvBits: Int
         if let path = settings.modelPath, !facts(path).disallowsQuantizedKV {
-            kvBits = ProfileManager.shared.resolved(for: path).kvBits
+            let profile = ProfileManager.shared.resolved(for: path)
+            // A launch with a DFlash drafter keeps the cache unquantized
+            // (ServerLaunch.Context.blockDrafter).
+            let drafter = ModelDiscovery.mtpDrafterRepo(forModelPath: path)
+                .flatMap { MLXRuntimeInstaller.supportsDrafter($0) ? HFHubCache.localSnapshot(repo: $0) : nil }
+            let blockDrafter = ServerLaunch.drafter(for: profile, available: drafter).map(Drafters.isBlockDrafter(folder:)) ?? false
+            kvBits = blockDrafter ? 0 : profile.kvBits
         } else {
             kvBits = 0
         }
