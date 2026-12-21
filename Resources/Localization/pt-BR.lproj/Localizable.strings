@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "Mix mais cheio e com sensação mais finalizada; as letras ficam menos nítidas. Cerca de 20 s para 30 s de música.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "Um modelo mixture-of-experts (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) que não cabe na memória livre ao iniciar mantém só parte dos especialistas na memória e lê os outros do SSD conforme precisa deles; o LLMTray verifica a memória livre por conta própria quando o modelo inicia e enquanto está em execução, para você não precisar fechar apps antes. Cerca de 2 a 3 vezes mais lento do que quando cabe. Um modelo de outro tipo que é maior que a memória da GPU lê algumas das camadas do SSD a cada palavra: ele funciona, mas lentamente (menos de uma palavra por segundo em um modelo 30B). Entra em vigor na próxima inicialização de um modelo.";
 "A model is a tool, not an authority" = "Um modelo é uma ferramenta, não uma autoridade";
+"A model started meanwhile: update with it stopped, or with Restart to Update." = "Nesse meio-tempo, um modelo foi iniciado: atualize com ele parado ou com Reiniciar para Atualizar.";
 "A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "Uma nova conversa temporária não declara ferramentas ao modelo: nada vai para a web nem acessa seus arquivos. O menu da chave inglesa as reativa para essa conversa; o perfil não é alterado.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "Uma nota passa a valer metade depois desse tempo sem ser confirmada e expira após cerca de três vezes esse período. Notas fixadas nunca expiram.";
 "A package: moved as one item." = "Um pacote: movido como um item único.";
@@ -556,6 +557,7 @@
 "First token" = "Primeiro token";
 "First-run setup" = "Primeira execução — configuração";
 "Fits comfortably" = "Cabe confortavelmente";
+"Fixes and model support in LLMTray's mlx-lm." = "Correções e suporte a modelos no mlx-lm do LLMTray.";
 "Folder" = "Pasta";
 "Folder access" = "Acesso à pasta";
 "Folder access is off in Settings." = "Acesso a pastas desativado em Ajustes.";
@@ -688,6 +690,7 @@
 "Installing mlx-audio failed: %@" = "Falha ao instalar mlx-audio: %@";
 "Installing mlx-audio…" = "Instalando mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "Instala o comando llmtray em ~/.local/bin: iniciar e parar o servidor, listar e baixar modelos, conversar e gerar imagens a partir do terminal ou de um script. Execute llmtray help para ver os comandos.";
+"Installs the update now (a minute or two); the next model start uses it." = "Instala a atualização agora (em um ou dois minutos); a próxima inicialização do modelo a usará.";
 "Instructions for %@" = "Instruções para %@";
 "Instructions for temporary chats" = "Instruções para chats temporários";
 "Instructions…" = "Instruções…";
@@ -821,6 +824,8 @@
 "Model actions" = "Ações do modelo";
 "Model card" = "Cartão do modelo";
 "Model downloaded" = "Modelo baixado";
+"Model runtime update" = "Atualização do runtime do Modelo";
+"Model runtime updated" = "Runtime do Modelo atualizado";
 "Model switching" = "Troca de modelo";
 "Model's own" = "Do próprio Modelo";
 "Models" = "Modelos";
@@ -935,6 +940,8 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Espaço em disco insuficiente: %@ precisa de cerca de %@, %@ disponíveis.";
 "Not identical to %@: not a duplicate." = "Não idêntico a %@: não é duplicata.";
 "Not indexed" = "Não indexado";
+"Not now: offered again with the next update. Settings › Updates has it meanwhile." = "Agora não: será oferecido de novo na próxima atualização. Enquanto isso, ela fica em Ajustes › Atualizações.";
+"Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "Agora não: o modelo está iniciando ou foi descarregado por inatividade, ou há um benchmark em execução. Pare o modelo para atualizar.";
 "Not sent any more. Bring one back, or it's deleted later." = "Não é mais enviada. Restaure uma, ou ela será apagada depois.";
 "Not sent yet: waits for another chat to show it, or your approval." = "Ainda não enviada: espera outro chat mostrar isso, ou sua aprovação.";
 "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif)." = "Ainda não compatível: %@. Esta versão indexa texto, Markdown, código, PDF, Word (docx, doc), ODT, RTF, HTML e planilhas (xlsx, ods), e mantém imagens (png, jpg, heic, webp, tiff, gif).";
@@ -1156,6 +1163,7 @@
 "Restart LLMTray to change the language?" = "Reiniciar o LLMTray para alterar o idioma?";
 "Restart Now" = "Reiniciar Agora";
 "Restart Server" = "Reiniciar Servidor";
+"Restart to Update" = "Reiniciar para Atualizar";
 "Restarts the model process after this many stalled requests in a row, instead of leaving it wedged, and when its generation thread dies (e.g. out of GPU memory; at most 3 times in 10 minutes). 0 turns it off." = "Reinicia o processo do modelo após este número de solicitações travadas consecutivas, em vez de deixá‑lo preso, e quando sua thread de geração morre (por exemplo, falta de memória da GPU; no máximo 3 vezes em 10 minutos). 0 desativa.";
 "Restarts the model process with the new settings (a few seconds to reload)." = "Reinicia o processo do modelo com os novos ajustes (leva alguns segundos para recarregar).";
 "Restore" = "Restaurar";
@@ -1225,6 +1233,7 @@
 "Set Up LLMTray…" = "Set Up LLMTray…";
 "Setting up image generation (first time only)…" = "Configurando geração de imagem (apenas na primeira vez)…";
 "Setting up the audio runtime (first time only)…" = "Configurando o runtime de áudio (apenas na primeira vez)…";
+"Setting up the model runtime…" = "Configurando o runtime do modelo…";
 "Setting up the runtime (mlx-lm). This takes a few minutes the first time." = "Configurando o runtime (mlx-lm). Leva alguns minutos na primeira vez.";
 "Settings" = "Ajustes";
 "Settings (⌘,)" = "Abre os Ajustes (⌘,).";
@@ -1323,6 +1332,7 @@
 "Stopped: %@" = "Parou: %@";
 "Stopped: the model kept calling tools (%lld rounds in one turn)." = "Parado: o modelo continuou chamando ferramentas (%lld rodadas em uma única vez).";
 "Stops the chat model while an image or music generates, and reloads it after. Both at once can exceed this Mac's memory." = "Para o modelo de conversa enquanto uma imagem ou música é gerada e recarrega depois. Ambos ao mesmo tempo podem exceder a memória deste Mac.";
+"Stops the model, installs the update and starts the model again (a minute or two)." = "Para o modelo, instala a atualização e inicia o modelo de novo (em um ou dois minutos).";
 "Sunrise & sunset" = "Nascer e pôr do sol";
 "Support" = "Suporte";
 "Support LLMTray" = "Apoiar LLMTray";
@@ -1585,6 +1595,7 @@
 "Update failed: %@" = "Atualização falhou: %@";
 "Update to %@" = "Atualizar para %@";
 "Updates" = "Atualizações";
+"Updating the model runtime…" = "Atualizando o runtime do modelo…";
 "Usage" = "Uso";
 "Usage statistics" = "Estatísticas de uso";
 "Usage statistics are off" = "As estatísticas de uso estão desativadas";

@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "Mezcla más completa y acabada; las letras se oyen menos claras. Unos 20 s para 30 s de música.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "Un modelo mixture-of-experts (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) que no cabe en la memoria libre al iniciarse mantiene solo parte de sus experts en memoria y lee los demás desde el SSD cuando los necesita; LLMTray comprueba por sí mismo la memoria libre al iniciarse el modelo y mientras se ejecuta, para que no tengas que cerrar apps antes. Va unas 2-3 veces más lento que cuando cabe. Un modelo de otro tipo que sea mayor que la memoria GPU lee algunas de sus capas desde el SSD para cada palabra: funciona, pero despacio (menos de una palabra por segundo en un modelo de 30B). Se aplica la próxima vez que se inicie un modelo.";
 "A model is a tool, not an authority" = "Un modelo es una herramienta, no una autoridad";
+"A model started meanwhile: update with it stopped, or with Restart to Update." = "Mientras tanto, se inició un modelo: actualiza con él detenido o con «Reiniciar para actualizar».";
 "A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "Un nuevo chat temporal no declara herramientas al modelo: nada va a la web ni toca tus archivos. Su menú de llave inglesa las vuelve a activar para ese chat; el perfil no cambia.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "Una nota cuenta la mitad después de este tiempo sin confirmarse y caduca tras aproximadamente el triple. Las notas fijadas nunca caducan.";
 "A package: moved as one item." = "Un paquete: movido como un solo elemento.";
@@ -556,6 +557,7 @@
 "First token" = "Primer token";
 "First-run setup" = "Configuración inicial";
 "Fits comfortably" = "Cabe holgadamente";
+"Fixes and model support in LLMTray's mlx-lm." = "Correcciones y compatibilidad con modelos en el mlx-lm de LLMTray.";
 "Folder" = "Carpeta";
 "Folder access" = "Acceso a carpeta";
 "Folder access is off in Settings." = "El acceso a carpetas está desactivado en Ajustes.";
@@ -688,6 +690,7 @@
 "Installing mlx-audio failed: %@" = "Fallo al instalar mlx-audio: %@";
 "Installing mlx-audio…" = "Instalando mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "Instala el comando llmtray en ~/.local/bin: iniciar y detener el servidor, listar y descargar modelos, chatear y generar imágenes desde un terminal o un script. Ejecuta llmtray help para ver los comandos.";
+"Installs the update now (a minute or two); the next model start uses it." = "Instala la actualización ahora (uno o dos minutos); el siguiente inicio del modelo la usará.";
 "Instructions for %@" = "Instrucciones para %@";
 "Instructions for temporary chats" = "Instrucciones para los chats temporales";
 "Instructions…" = "Instrucciones…";
@@ -821,6 +824,8 @@
 "Model actions" = "Acciones del modelo";
 "Model card" = "Ficha del modelo";
 "Model downloaded" = "Modelo descargado";
+"Model runtime update" = "Actualización del entorno de ejecución del modelo";
+"Model runtime updated" = "Entorno de ejecución del modelo actualizado";
 "Model switching" = "Cambio de modelo";
 "Model's own" = "Propio del modelo";
 "Models" = "Modelos";
@@ -935,6 +940,8 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Espacio en disco insuficiente: %@ necesita aproximadamente %@, hay %@ libres.";
 "Not identical to %@: not a duplicate." = "No es idéntico a %@: no es un duplicado.";
 "Not indexed" = "Sin indexar";
+"Not now: offered again with the next update. Settings › Updates has it meanwhile." = "Ahora no: se volverá a ofrecer con la próxima actualización. Mientras tanto, está en «Ajustes › Actualizaciones».";
+"Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "Ahora no: el modelo se está iniciando o se descargó por inactividad, o se está ejecutando una prueba de rendimiento. Detén el modelo para actualizar.";
 "Not sent any more. Bring one back, or it's deleted later." = "Ya no se envía. Recupera una o se eliminará más tarde.";
 "Not sent yet: waits for another chat to show it, or your approval." = "Aún no se ha enviado: espera a que otro Chat lo muestre o a que lo apruebes.";
 "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif)." = "No soportado todavía: %@. Esta versión indexa texto, Markdown, código, PDF, Word (docx, doc), ODT, RTF, HTML y hojas de cálculo (xlsx, ods), y conserva imágenes (png, jpg, heic, webp, tiff, gif).";
@@ -1156,6 +1163,7 @@
 "Restart LLMTray to change the language?" = "¿Reiniciar LLMTray para cambiar el idioma?";
 "Restart Now" = "Reiniciar ahora";
 "Restart Server" = "Reiniciar servidor";
+"Restart to Update" = "Reiniciar para actualizar";
 "Restarts the model process after this many stalled requests in a row, instead of leaving it wedged, and when its generation thread dies (e.g. out of GPU memory; at most 3 times in 10 minutes). 0 turns it off." = "Reinicia el proceso del modelo tras este número de solicitudes bloqueadas consecutivas, en lugar de dejarlo atascado, y también cuando su hilo de generación muere (p. ej., por falta de memoria GPU; como máximo 3 veces en 10 minutos). 0 lo desactiva.";
 "Restarts the model process with the new settings (a few seconds to reload)." = "Reinicia el proceso del modelo con los nuevos ajustes (unos segundos de recarga).";
 "Restore" = "Restaurar";
@@ -1225,6 +1233,7 @@
 "Set Up LLMTray…" = "Configurar LLMTray…";
 "Setting up image generation (first time only)…" = "Configurando la generación de imagen (solo la primera vez)…";
 "Setting up the audio runtime (first time only)…" = "Configurando el entorno de audio (solo la primera vez)…";
+"Setting up the model runtime…" = "Configurando el entorno de ejecución del modelo…";
 "Setting up the runtime (mlx-lm). This takes a few minutes the first time." = "Configurando el runtime (mlx-lm). Esto tarda unos minutos la primera vez.";
 "Settings" = "Ajustes";
 "Settings (⌘,)" = "Ajustes (⌘,)";
@@ -1323,6 +1332,7 @@
 "Stopped: %@" = "Detenido: %@";
 "Stopped: the model kept calling tools (%lld rounds in one turn)." = "Detenido: el modelo siguió llamando a herramientas (%lld rondas en una sola iteración).";
 "Stops the chat model while an image or music generates, and reloads it after. Both at once can exceed this Mac's memory." = "Detiene el modelo de chat mientras se genera una imagen o música y lo recarga después. Hacer ambos a la vez puede sobrepasar la memoria de este Mac.";
+"Stops the model, installs the update and starts the model again (a minute or two)." = "Detiene el modelo, instala la actualización y vuelve a iniciar el modelo (uno o dos minutos).";
 "Sunrise & sunset" = "Amanecer y atardecer";
 "Support" = "Soporte";
 "Support LLMTray" = "Apoya LLMTray";
@@ -1585,6 +1595,7 @@
 "Update failed: %@" = "Actualización fallida: %@";
 "Update to %@" = "Actualizar a %@";
 "Updates" = "Actualizaciones";
+"Updating the model runtime…" = "Actualizando el entorno de ejecución del modelo…";
 "Usage" = "Uso";
 "Usage statistics" = "Estadísticas de uso";
 "Usage statistics are off" = "Las estadísticas de uso están desactivadas";

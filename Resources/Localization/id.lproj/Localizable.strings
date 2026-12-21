@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "Mix yang lebih penuh dan terdengar matang; lirik kurang jelas. Sekitar 20 s untuk 30 s musik.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "Model mixture-of-experts (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) yang tidak muat dalam memori kosong saat mulai hanya menyimpan sebagian expert di memori dan membaca sisanya dari SSD saat diperlukan; LLMTray memeriksa sendiri memori kosong saat model mulai dan selama model berjalan, jadi Anda tidak perlu menutup app terlebih dahulu. Sekitar 2–3 kali lebih lambat daripada saat model muat sepenuhnya. Model jenis lain yang lebih besar daripada memori GPU akan membaca sebagian lapisannya dari SSD untuk setiap kata: model tetap berjalan, tetapi lambat (kurang dari satu kata per detik untuk model 30B). Berlaku saat model berikutnya dijalankan.";
 "A model is a tool, not an authority" = "Model adalah alat, bukan otoritas";
+"A model started meanwhile: update with it stopped, or with Restart to Update." = "Sementara itu model mulai berjalan: perbarui saat model dihentikan, atau dengan Mulai Ulang untuk Perbarui.";
 "A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "Chat sementara baru tidak menyatakan alat apa pun ke model: tidak ada yang dikirim ke web atau mengakses file Anda. Menu kuncinya menyalakannya kembali untuk chat itu; profil tidak diubah.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "Catatan bernilai setengah setelah selama ini tanpa dikonfirmasi, dan kedaluwarsa setelah kira-kira tiga kali lebih lama. Catatan Tersemat tidak pernah kedaluwarsa.";
 "A package: moved as one item." = "Sebuah paket: dipindahkan sebagai satu item.";
@@ -556,6 +557,7 @@
 "First token" = "Token pertama";
 "First-run setup" = "Pengaturan pertama kali";
 "Fits comfortably" = "Muatan pas";
+"Fixes and model support in LLMTray's mlx-lm." = "Perbaikan dan dukungan model di mlx-lm milik LLMTray.";
 "Folder" = "Folder";
 "Folder access" = "Akses folder";
 "Folder access is off in Settings." = "Akses folder dimatikan di Settings.";
@@ -688,6 +690,7 @@
 "Installing mlx-audio failed: %@" = "Pemasangan mlx-audio gagal: %@";
 "Installing mlx-audio…" = "Menginstal mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "Memasang perintah llmtray di ~/.local/bin: mulai dan hentikan server, daftar dan unduh model, obrolan, serta buat gambar dari terminal atau skrip. Jalankan llmtray help untuk daftar perintah.";
+"Installs the update now (a minute or two); the next model start uses it." = "Instal pembaruan sekarang (sekitar satu atau dua menit); saat model dimulai berikutnya, pembaruan ini akan digunakan.";
 "Instructions for %@" = "Instruksi untuk %@";
 "Instructions for temporary chats" = "Instruksi untuk chat sementara";
 "Instructions…" = "Instruksi…";
@@ -821,6 +824,8 @@
 "Model actions" = "Tindakan model";
 "Model card" = "Kartu model";
 "Model downloaded" = "Model diunduh";
+"Model runtime update" = "Pembaruan runtime Model";
+"Model runtime updated" = "Runtime Model diperbarui";
 "Model switching" = "Beralih model";
 "Model's own" = "Bawaan Model";
 "Models" = "Model";
@@ -935,6 +940,8 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Ruang disk tidak cukup: %@ memerlukan sekitar %@, tersedia %@.";
 "Not identical to %@: not a duplicate." = "Tidak identik dengan %@: bukan duplikat.";
 "Not indexed" = "Belum diindeks";
+"Not now: offered again with the next update. Settings › Updates has it meanwhile." = "Jangan sekarang: akan ditawarkan lagi pada pembaruan berikutnya. Sementara itu, opsi ini ada di Pengaturan › Pembaruan.";
+"Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "Jangan sekarang: model sedang dimulai atau dibongkar karena tidak aktif, atau benchmark sedang berjalan. Hentikan model untuk memperbarui.";
 "Not sent any more. Bring one back, or it's deleted later." = "Tidak dikirim lagi. Kembalikan salah satu, atau akan dihapus nanti.";
 "Not sent yet: waits for another chat to show it, or your approval." = "Belum dikirim: menunggu obrolan lain menunjukkannya, atau persetujuan Anda.";
 "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif)." = "Belum didukung: %@. Versi ini mengindeks teks, Markdown, kode, PDF, Word (docx, doc), ODT, RTF, HTML dan spreadsheet (xlsx, ods), serta menyimpan gambar (png, jpg, heic, webp, tiff, gif).";
@@ -1156,6 +1163,7 @@
 "Restart LLMTray to change the language?" = "Mulai ulang LLMTray untuk mengubah bahasa?";
 "Restart Now" = "Mulai Ulang Sekarang";
 "Restart Server" = "Mulai Ulang Server";
+"Restart to Update" = "Mulai Ulang untuk Perbarui";
 "Restarts the model process after this many stalled requests in a row, instead of leaving it wedged, and when its generation thread dies (e.g. out of GPU memory; at most 3 times in 10 minutes). 0 turns it off." = "Memulai ulang proses model setelah sejumlah permintaan berturut-turut macet, daripada membiarkannya tersangkut, dan ketika thread generasinya mati (mis. kehabisan memori GPU; maksimal 3 kali dalam 10 menit). 0 mematikan fitur ini.";
 "Restarts the model process with the new settings (a few seconds to reload)." = "Memulai ulang proses model dengan pengaturan baru (perlu beberapa detik untuk memuat ulang).";
 "Restore" = "Pulihkan";
@@ -1225,6 +1233,7 @@
 "Set Up LLMTray…" = "Set Up LLMTray…";
 "Setting up image generation (first time only)…" = "Menyiapkan pembuatan gambar (hanya pertama kali)…";
 "Setting up the audio runtime (first time only)…" = "Menyiapkan runtime audio (hanya pertama kali)…";
+"Setting up the model runtime…" = "Menyiapkan runtime model…";
 "Setting up the runtime (mlx-lm). This takes a few minutes the first time." = "Menyiapkan runtime (mlx-lm). Ini memakan beberapa menit pertama kali.";
 "Settings" = "Pengaturan";
 "Settings (⌘,)" = "Pengaturan (⌘,)";
@@ -1323,6 +1332,7 @@
 "Stopped: %@" = "Terhenti: %@";
 "Stopped: the model kept calling tools (%lld rounds in one turn)." = "Dihentikan: model terus memanggil alat (%lld putaran dalam satu giliran).";
 "Stops the chat model while an image or music generates, and reloads it after. Both at once can exceed this Mac's memory." = "Menghentikan model obrolan saat gambar atau musik sedang dibuat, lalu memuat ulang setelahnya. Menjalankan keduanya sekaligus bisa melebihi memori Mac ini.";
+"Stops the model, installs the update and starts the model again (a minute or two)." = "Menghentikan model, menginstal pembaruan, lalu memulai model lagi (sekitar satu atau dua menit).";
 "Sunrise & sunset" = "Matahari terbit & terbenam";
 "Support" = "Dukungan";
 "Support LLMTray" = "Dukung LLMTray";
@@ -1585,6 +1595,7 @@
 "Update failed: %@" = "Pembaruan gagal: %@";
 "Update to %@" = "Perbarui ke %@";
 "Updates" = "Pembaruan";
+"Updating the model runtime…" = "Memperbarui runtime model…";
 "Usage" = "Penggunaan";
 "Usage statistics" = "Statistik penggunaan";
 "Usage statistics are off" = "Statistik penggunaan dimatikan";

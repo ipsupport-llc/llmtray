@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "Более плотный, готовый звук; слова слышны менее отчётливо. Примерно 20 с на 30 с музыки.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "Модель mixture-of-experts (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…), которая не помещается в свободную на момент запуска память, держит в памяти только часть своих experts, а остальные по мере необходимости читает с SSD; LLMTray сама проверяет свободную память при запуске модели и во время её работы, поэтому вам не нужно заранее закрывать приложения. Примерно в 2–3 раза медленнее, чем когда модель помещается в память. Модель другого типа, которая больше объёма памяти GPU, для каждого слова читает часть своих слоёв с SSD: она работает, но медленно (для модели 30B — меньше одного слова в секунду). Изменение вступит в силу при следующем запуске модели.";
 "A model is a tool, not an authority" = "Модель — инструмент, а не авторитет";
+"A model started meanwhile: update with it stopped, or with Restart to Update." = "Тем временем была запущена модель: обновите, когда она остановлена, или через «Перезапустить, чтобы обновить».";
 "A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "В новом временном чате модели не объявляются инструменты: ничего не уходит в интернет и не обращается к вашим файлам. В меню с гаечным ключом их можно снова включить для этого чата; профиль не изменяется.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "Если заметка не подтверждалась так долго, её вес уменьшается вдвое; примерно через втрое больший срок она устаревает. Закреплённые заметки не устаревают.";
 "A package: moved as one item." = "Пакет: перемещается как один элемент.";
@@ -556,6 +557,7 @@
 "First token" = "Первый токен";
 "First-run setup" = "Первоначальная настройка";
 "Fits comfortably" = "Помещается с запасом";
+"Fixes and model support in LLMTray's mlx-lm." = "Исправления и поддержка моделей в mlx-lm для LLMTray.";
 "Folder" = "Папка";
 "Folder access" = "Доступ к папкам";
 "Folder access is off in Settings." = "Доступ к папкам отключён в Настройках.";
@@ -688,6 +690,7 @@
 "Installing mlx-audio failed: %@" = "Установка mlx-audio не удалась: %@";
 "Installing mlx-audio…" = "Установка mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "Устанавливает команду llmtray в ~/.local/bin: запуск и остановка сервера, список и загрузка моделей, чат и генерация изображений из терминала или скрипта. Выполните llmtray help для списка команд.";
+"Installs the update now (a minute or two); the next model start uses it." = "Устанавливает обновление сейчас (это займёт минуту или две); оно будет использоваться при следующем запуске модели.";
 "Instructions for %@" = "Инструкции для %@";
 "Instructions for temporary chats" = "Инструкции для временных чатов";
 "Instructions…" = "Инструкции…";
@@ -821,6 +824,8 @@
 "Model actions" = "Действия с моделью";
 "Model card" = "Карточка модели";
 "Model downloaded" = "Модель загружена";
+"Model runtime update" = "Обновление среды выполнения модели";
+"Model runtime updated" = "Среда выполнения модели обновлена";
 "Model switching" = "Переключение модели";
 "Model's own" = "Как у модели";
 "Models" = "Модели";
@@ -935,6 +940,8 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Недостаточно свободного места: %@ требует примерно %@, свободно %@.";
 "Not identical to %@: not a duplicate." = "Не совпадает с %@ — не дубликат.";
 "Not indexed" = "Не проиндексировано";
+"Not now: offered again with the next update. Settings › Updates has it meanwhile." = "Не сейчас: будет предложено снова при следующем обновлении. Тем временем оно доступно в разделе «Настройки › Обновления».";
+"Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "Не сейчас: модель запускается или выгружена из-за бездействия либо выполняется тест производительности. Остановите модель, чтобы обновить.";
 "Not sent any more. Bring one back, or it's deleted later." = "Больше не отправляются. Верните нужные, иначе они будут удалены позже.";
 "Not sent yet: waits for another chat to show it, or your approval." = "Пока не отправлено: ждёт, пока другой чат это покажет, или вашего одобрения.";
 "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif)." = "Пока не поддерживается: %@. Эта версия индексирует текст, Markdown, код, PDF, Word (docx, doc), ODT, RTF, HTML и таблицы (xlsx, ods) и сохраняет изображения (png, jpg, heic, webp, tiff, gif).";
@@ -1156,6 +1163,7 @@
 "Restart LLMTray to change the language?" = "Перезапустить LLMTray, чтобы сменить язык?";
 "Restart Now" = "Перезапустить";
 "Restart Server" = "Перезапустить сервер";
+"Restart to Update" = "Перезапустить, чтобы обновить";
 "Restarts the model process after this many stalled requests in a row, instead of leaving it wedged, and when its generation thread dies (e.g. out of GPU memory; at most 3 times in 10 minutes). 0 turns it off." = "Перезапускает процесс модели после такого числа подряд застрявших запросов, вместо того чтобы оставлять его заблокированным, а также при падении потока генерации (например, из‑за недостатка GPU‑памяти; не чаще 3 раз за 10 минут). 0 отключает функцию.";
 "Restarts the model process with the new settings (a few seconds to reload)." = "Перезапускает процесс модели с новыми настройками (загрузка займёт несколько секунд).";
 "Restore" = "Восстановить";
@@ -1225,6 +1233,7 @@
 "Set Up LLMTray…" = "Настроить LLMTray…";
 "Setting up image generation (first time only)…" = "Настройка генерации изображений (только первый запуск)…";
 "Setting up the audio runtime (first time only)…" = "Настройка аудио‑окружения (только при первом запуске)…";
+"Setting up the model runtime…" = "Настройка среды выполнения модели…";
 "Setting up the runtime (mlx-lm). This takes a few minutes the first time." = "Настройка runtime (mlx-lm). Впервые это займёт несколько минут.";
 "Settings" = "Настройки";
 "Settings (⌘,)" = "Настройки (⌘,)";
@@ -1323,6 +1332,7 @@
 "Stopped: %@" = "Остановлено: %@";
 "Stopped: the model kept calling tools (%lld rounds in one turn)." = "Остановлено: модель постоянно вызывала инструменты (%lld раундов в одном ходе).";
 "Stops the chat model while an image or music generates, and reloads it after. Both at once can exceed this Mac's memory." = "Останавливает чат‑модель во время генерации изображения или музыки и перезагружает её после. Одновременные задачи могут превысить память этого Mac.";
+"Stops the model, installs the update and starts the model again (a minute or two)." = "Останавливает модель, устанавливает обновление и снова запускает модель (это займёт минуту или две).";
 "Sunrise & sunset" = "Восход и закат";
 "Support" = "Поддержка";
 "Support LLMTray" = "Поддержать LLMTray";
@@ -1585,6 +1595,7 @@
 "Update failed: %@" = "Обновление не удалось: %@";
 "Update to %@" = "Обновить до %@";
 "Updates" = "Обновления";
+"Updating the model runtime…" = "Обновление среды выполнения модели…";
 "Usage" = "Использование";
 "Usage statistics" = "Статистика использования";
 "Usage statistics are off" = "Статистика использования выключена";
