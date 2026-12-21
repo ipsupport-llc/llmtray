@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "Daha dolu, daha tamamlanmış bir miks; sözler daha az net duyulur. 30 sn’lik müzik için yaklaşık 20 sn sürer.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "Başlarken kullanılabilir boş belleğe sığmayan bir mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…), uzmanlarının yalnızca bir bölümünü bellekte tutar ve gerek oldukça diğerlerini SSD’den okur; LLMTray, modeli başlatırken ve çalışırken boş belleği kendisi denetler, bu yüzden önce uygulamaları kapatmanız gerekmez. Sığdığı duruma göre yaklaşık 2-3 kat daha yavaştır. GPU belleğinden büyük başka türde bir model ise her sözcük için katmanlarının bir bölümünü SSD’den okur: çalışır, ama yavaştır (30B bir modelde saniyede bir sözcükten az). Bir modelin bir sonraki başlatılışında etkili olur.";
 "A model is a tool, not an authority" = "Model bir araçtır, otorite değil";
+"A model started meanwhile: update with it stopped, or with Restart to Update." = "Bu arada bir model başlatıldı: güncellemek için onu durdurun ya da Restart ile Güncelle’yi kullanın.";
 "A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "Yeni bir geçici sohbet, modele hiçbir araç bildirmez: hiçbir şey web’e gitmez ve dosyalarınıza dokunmaz. İngiliz anahtarı menüsünden bunları o sohbet için yeniden açabilirsiniz; profil değiştirilmez.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "Bir not bu süre boyunca doğrulanmazsa yarı ağırlıkta sayılır ve yaklaşık üç katı süre sonra geçerliliğini yitirir. Sabitlenen notların süresi hiçbir zaman dolmaz.";
 "A package: moved as one item." = "Bir paket: tek öge olarak taşındı.";
@@ -556,6 +557,7 @@
 "First token" = "İlk token";
 "First-run setup" = "İlk çalıştırma kurulumu";
 "Fits comfortably" = "Rahat sığar";
+"Fixes and model support in LLMTray's mlx-lm." = "LLMTray’nin mlx-lm bileşeninde düzeltmeler ve model desteği.";
 "Folder" = "Klasör";
 "Folder access" = "Klasör erişimi";
 "Folder access is off in Settings." = "Klasör erişimi Ayarlar'da kapalı.";
@@ -688,6 +690,7 @@
 "Installing mlx-audio failed: %@" = "mlx-audio kurulamadı: %@";
 "Installing mlx-audio…" = "mlx-audio yükleniyor…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "llmtray komutunu ~/.local/bin içine kurar: sunucuyu başlatma/durdurma, modelleri listeleme/indirme, sohbet ve terminalden veya betikten görsel oluşturma. Komutlar için llmtray help çalıştırın.";
+"Installs the update now (a minute or two); the next model start uses it." = "Güncellemeyi şimdi yükler (bir iki dakika sürer); sonraki model başlatılışında kullanılır.";
 "Instructions for %@" = "%@ için talimatlar";
 "Instructions for temporary chats" = "Geçici sohbetler için yönergeler";
 "Instructions…" = "Talimatlar…";
@@ -821,6 +824,8 @@
 "Model actions" = "Model eylemleri";
 "Model card" = "Model kartı";
 "Model downloaded" = "Model indirildi";
+"Model runtime update" = "Model çalışma zamanı güncellemesi";
+"Model runtime updated" = "Model çalışma zamanı güncellendi";
 "Model switching" = "Model değiştirme";
 "Model's own" = "Modelin kendi değeri";
 "Models" = "Modeller";
@@ -935,6 +940,8 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Yeterli boş disk alanı yok: %@ yaklaşık %@ gerektiriyor, %@ boş.";
 "Not identical to %@: not a duplicate." = "%@ ile aynı değil: yinelenen değil.";
 "Not indexed" = "Dizine eklenmedi";
+"Not now: offered again with the next update. Settings › Updates has it meanwhile." = "Şimdi değil: sonraki güncellemede yeniden sunulur. Bu arada Ayarlar › Güncellemeler bölümünde bulunur.";
+"Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "Şimdi değil: model başlatılıyor ya da boşta olduğu için yüklenmemiş veya bir karşılaştırma testi çalışıyor. Güncellemek için modeli durdurun.";
 "Not sent any more. Bring one back, or it's deleted later." = "Artık gönderilmez. Birini geri getirin; yoksa daha sonra silinir.";
 "Not sent yet: waits for another chat to show it, or your approval." = "Henüz gönderilmedi: başka bir sohbetin bunu göstermesini veya sizin onayınızı bekler.";
 "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif)." = "Henüz desteklenmiyor: %@. Bu sürüm metin, Markdown, kod, PDF, Word (docx, doc), ODT, RTF, HTML ve elektronik tabloları (xlsx, ods) dizinler ve resimleri (png, jpg, heic, webp, tiff, gif) saklar.";
@@ -1156,6 +1163,7 @@
 "Restart LLMTray to change the language?" = "Dili değiştirmek için LLMTray yeniden başlatılsın mı?";
 "Restart Now" = "Şimdi Yeniden Başlat";
 "Restart Server" = "Sunucuyu Yeniden Başlat";
+"Restart to Update" = "Restart ile Güncelle";
 "Restarts the model process after this many stalled requests in a row, instead of leaving it wedged, and when its generation thread dies (e.g. out of GPU memory; at most 3 times in 10 minutes). 0 turns it off." = "Modelin üretim iş parçacığı öldüğünde (ör. GPU belleği bittiğinde) veya art arda bu kadar başarısız istekten sonra takılı kalmasını önlemek için model sürecini yeniden başlatır (10 dakikada en fazla 3 kez). 0 kapatır.";
 "Restarts the model process with the new settings (a few seconds to reload)." = "Model sürecini yeni ayarlarla yeniden başlatır (yeniden yükleme birkaç saniye sürer).";
 "Restore" = "Geri Yükle";
@@ -1225,6 +1233,7 @@
 "Set Up LLMTray…" = "LLMTray'ı Kur…";
 "Setting up image generation (first time only)…" = "Görüntü oluşturma ayarlanıyor (sadece ilk sefer)…";
 "Setting up the audio runtime (first time only)…" = "Ses çalışma zamanı kuruluyor (sadece ilk kez)…";
+"Setting up the model runtime…" = "Model çalışma zamanı ayarlanıyor…";
 "Setting up the runtime (mlx-lm). This takes a few minutes the first time." = "Runtime (mlx-lm) kuruluyor. İlk seferde birkaç dakika sürer.";
 "Settings" = "Ayarlar";
 "Settings (⌘,)" = "Ayarlar (⌘,)";
@@ -1323,6 +1332,7 @@
 "Stopped: %@" = "Durduruldu: %@";
 "Stopped: the model kept calling tools (%lld rounds in one turn)." = "Durduruldu: model araçları çağırmaya devam etti (%lld tur bir çevrimde).";
 "Stops the chat model while an image or music generates, and reloads it after. Both at once can exceed this Mac's memory." = "Görsel veya müzik üretilirken sohbet modelini durdurur ve sonra yeniden yükler. Aynı anda ikisi de bu Mac'in belleğini aşabilir.";
+"Stops the model, installs the update and starts the model again (a minute or two)." = "Modeli durdurur, güncellemeyi yükler ve modeli yeniden başlatır (bir iki dakika sürer).";
 "Sunrise & sunset" = "Gün doğumu ve batımı";
 "Support" = "Yardım";
 "Support LLMTray" = "LLMTray'ı Destekle";
@@ -1585,6 +1595,7 @@
 "Update failed: %@" = "Güncelleme başarısız: %@";
 "Update to %@" = "%@ sürümüne güncelle";
 "Updates" = "Güncellemeler";
+"Updating the model runtime…" = "Model çalışma zamanı güncelleniyor…";
 "Usage" = "Kullanım";
 "Usage statistics" = "Kullanım istatistikleri";
 "Usage statistics are off" = "Kullanım istatistikleri kapalı";

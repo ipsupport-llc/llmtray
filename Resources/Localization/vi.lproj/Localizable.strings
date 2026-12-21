@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "Giai điệu phong phú hơn, nghe như bản hoàn chỉnh; lời hát ít rõ hơn. Khoảng 20 giây cho 30 giây nhạc.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "Mô hình mixture-of-experts (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) không vừa với lượng bộ nhớ trống khi khởi động sẽ chỉ giữ một phần các expert trong bộ nhớ và đọc các expert còn lại từ SSD khi cần; LLMTray tự kiểm tra lượng bộ nhớ trống khi mô hình khởi động và trong lúc chạy, nên bạn không phải đóng ứng dụng trước. Chậm hơn khoảng 2–3 lần so với khi mô hình vừa trong bộ nhớ. Mô hình loại khác lớn hơn bộ nhớ GPU sẽ đọc một số lớp của nó từ SSD cho mỗi từ: vẫn chạy được, nhưng chậm (dưới một từ mỗi giây với mô hình 30B). Có hiệu lực khi khởi động mô hình lần tiếp theo.";
 "A model is a tool, not an authority" = "Mô hình là công cụ, không phải nguồn có thẩm quyền";
+"A model started meanwhile: update with it stopped, or with Restart to Update." = "Trong lúc đó, một mô hình đã khởi động: hãy cập nhật khi mô hình đã dừng, hoặc dùng Restart để Cập nhật.";
 "A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "Trò chuyện tạm mới không khai báo công cụ nào với mô hình: không có gì truy cập web hoặc đụng tới tệp của bạn. Menu cờ lê của chat đó có thể bật lại các công cụ cho chat đó; hồ sơ không thay đổi.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "Sau khoảng thời gian này nếu chưa được xác nhận, ghi chú chỉ còn được tính một nửa và sẽ hết hạn sau khoảng gấp ba lần thời gian đó. Ghi chú Đã ghim không bao giờ hết hạn.";
 "A package: moved as one item." = "Một gói: di chuyển như một mục duy nhất.";
@@ -556,6 +557,7 @@
 "First token" = "Token đầu tiên";
 "First-run setup" = "Cài đặt lần đầu";
 "Fits comfortably" = "Vừa vặn";
+"Fixes and model support in LLMTray's mlx-lm." = "Bản sửa lỗi và hỗ trợ mô hình trong mlx-lm của LLMTray.";
 "Folder" = "Thư mục";
 "Folder access" = "Truy cập thư mục";
 "Folder access is off in Settings." = "Truy cập thư mục đang tắt trong Settings.";
@@ -688,6 +690,7 @@
 "Installing mlx-audio failed: %@" = "Cài mlx-audio thất bại: %@";
 "Installing mlx-audio…" = "Đang cài mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "Cài lệnh llmtray vào ~/.local/bin: khởi/ dừng server, liệt kê và tải mô hình, chat và tạo ảnh từ terminal hoặc script. Chạy llmtray help để xem lệnh.";
+"Installs the update now (a minute or two); the next model start uses it." = "Cài đặt bản cập nhật ngay bây giờ (mất một hoặc hai phút); lần khởi động mô hình tiếp theo sẽ dùng bản này.";
 "Instructions for %@" = "Hướng dẫn cho %@";
 "Instructions for temporary chats" = "Hướng dẫn cho trò chuyện tạm";
 "Instructions…" = "Hướng dẫn…";
@@ -821,6 +824,8 @@
 "Model actions" = "Tác vụ mô hình";
 "Model card" = "Thẻ mô hình";
 "Model downloaded" = "Đã tải về mô hình";
+"Model runtime update" = "Cập nhật bộ chạy mô hình";
+"Model runtime updated" = "Đã cập nhật bộ chạy mô hình";
 "Model switching" = "Chuyển mô hình";
 "Model's own" = "Mô hình dùng sẵn";
 "Models" = "Mô hình";
@@ -935,6 +940,8 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Không đủ dung lượng đĩa trống: %@ cần khoảng %@, hiện có %@.";
 "Not identical to %@: not a duplicate." = "Không giống %@: không phải bản trùng lặp.";
 "Not indexed" = "Chưa lập chỉ mục";
+"Not now: offered again with the next update. Settings › Updates has it meanwhile." = "Không phải bây giờ: sẽ được đề nghị lại cùng bản cập nhật tiếp theo. Trong lúc đó, mục Cài đặt › Bản cập nhật vẫn có mục này.";
+"Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "Không phải bây giờ: mô hình đang khởi động hoặc đã được dỡ vì không hoạt động, hoặc đang chạy benchmark. Hãy dừng mô hình để cập nhật.";
 "Not sent any more. Bring one back, or it's deleted later." = "Không được gửi nữa. Khôi phục ghi chú, nếu không ghi chú sẽ bị xóa sau.";
 "Not sent yet: waits for another chat to show it, or your approval." = "Chưa gửi: chờ một Trò chuyện khác cho thấy điều đó, hoặc chờ bạn phê duyệt.";
 "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif)." = "Chưa hỗ trợ: %@. Phiên bản này lập chỉ mục văn bản, Markdown, mã nguồn, PDF, Word (docx, doc), ODT, RTF, HTML và bảng tính (xlsx, ods), và giữ ảnh (png, jpg, heic, webp, tiff, gif).";
@@ -1156,6 +1163,7 @@
 "Restart LLMTray to change the language?" = "Khởi động lại LLMTray để đổi ngôn ngữ?";
 "Restart Now" = "Khởi động lại bây giờ";
 "Restart Server" = "Khởi động lại máy chủ";
+"Restart to Update" = "Restart để Cập nhật";
 "Restarts the model process after this many stalled requests in a row, instead of leaving it wedged, and when its generation thread dies (e.g. out of GPU memory; at most 3 times in 10 minutes). 0 turns it off." = "Khởi động lại tiến trình mô hình sau khi có nhiều yêu cầu bị treo liên tiếp như vậy, thay vì để nó kẹt, và khi luồng sinh văn bản của nó chết (ví dụ: hết bộ nhớ GPU; tối đa 3 lần trong 10 phút). 0 để tắt.";
 "Restarts the model process with the new settings (a few seconds to reload)." = "Khởi động lại tiến trình mô hình với cài đặt mới (mất vài giây để tải lại).";
 "Restore" = "Khôi phục";
@@ -1225,6 +1233,7 @@
 "Set Up LLMTray…" = "Set Up LLMTray…";
 "Setting up image generation (first time only)…" = "Đang thiết lập tạo ảnh (chỉ lần đầu)…";
 "Setting up the audio runtime (first time only)…" = "Đang thiết lập runtime âm thanh (chỉ lần đầu)…";
+"Setting up the model runtime…" = "Đang thiết lập bộ chạy mô hình…";
 "Setting up the runtime (mlx-lm). This takes a few minutes the first time." = "Đang thiết lập runtime (mlx-lm). Lần đầu sẽ mất vài phút.";
 "Settings" = "Cài đặt";
 "Settings (⌘,)" = "Cài đặt (⌘,)";
@@ -1323,6 +1332,7 @@
 "Stopped: %@" = "Dừng: %@";
 "Stopped: the model kept calling tools (%lld rounds in one turn)." = "Đã dừng: mô hình liên tục gọi công cụ (%lld vòng trong một lượt).";
 "Stops the chat model while an image or music generates, and reloads it after. Both at once can exceed this Mac's memory." = "Tạm dừng mô hình chat khi đang tạo ảnh hoặc nhạc, rồi tải lại sau. Thực hiện cùng lúc cả hai có thể vượt quá bộ nhớ của Mac này.";
+"Stops the model, installs the update and starts the model again (a minute or two)." = "Dừng mô hình, cài đặt bản cập nhật rồi khởi động lại mô hình (mất một hoặc hai phút).";
 "Sunrise & sunset" = "Mặt trời mọc & lặn";
 "Support" = "Hỗ trợ";
 "Support LLMTray" = "Ủng hộ LLMTray";
@@ -1585,6 +1595,7 @@
 "Update failed: %@" = "Cập nhật thất bại: %@";
 "Update to %@" = "Cập nhật lên %@";
 "Updates" = "Bản cập nhật";
+"Updating the model runtime…" = "Đang cập nhật bộ chạy mô hình…";
 "Usage" = "Mức sử dụng";
 "Usage statistics" = "Thống kê sử dụng";
 "Usage statistics are off" = "Đã tắt thống kê sử dụng";

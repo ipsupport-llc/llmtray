@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "مكس أكثر امتلاءً ومظهرًا مكتملًا؛ كلمات الأغنية تبدو أقل وضوحًا. حوالي 20 s لمقطع موسيقي مدته 30 s.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "النموذج من نوع mixture-of-experts ‏(Qwen MoE وGemma 4 26B-A4B وNemotron 30B-A3B…) إذا لم يتّسع للذاكرة المتاحة عند بدء التشغيل، يحتفظ بجزء فقط من الخبراء في الذاكرة ويقرأ الباقي من SSD عند الحاجة؛ ويتحقق LLMTray بنفسه من الذاكرة المتاحة عند بدء النموذج وأثناء تشغيله، لذلك لا تحتاج إلى إغلاق التطبيقات أولًا. يكون أبطأ بنحو 2-3 مرات مقارنةً بحال اتساعه للذاكرة. أما النموذج من نوع آخر إذا كان أكبر من ذاكرة GPU، فيقرأ بعض طبقاته من SSD لكل كلمة: يعمل، ولكن ببطء (أقل من كلمة واحدة في الثانية لنموذج 30B). يسري هذا عند بدء نموذج في المرة التالية.";
 "A model is a tool, not an authority" = "النموذج أداة، وليس سلطةً";
+"A model started meanwhile: update with it stopped, or with Restart to Update." = "بدأ نموذج في هذه الأثناء: حدِّث بعد إيقافه، أو باستخدام «إعادة التشغيل للتحديث».";
 "A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "لا تُعرِّف «دردشة مؤقتة جديدة» أي أدوات إلى النموذج: فلا يُرسَل شيء إلى الويب ولا يلمس ملفاتك. ويمكن إعادة تشغيلها لتلك الدردشة من قائمة المفتاح الإنجليزي؛ من دون تغيير الملف الشخصي.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "تُحسب الملاحظة بنصف أهميتها بعد هذه المدة من دون تأكيدها، وتنتهي صلاحيتها بعد نحو ثلاثة أضعاف هذه المدة. لا تنتهي صلاحية الملاحظات المثبّتة أبدًا.";
 "A package: moved as one item." = "حزمة: نُقلت كعنصر واحد.";
@@ -556,6 +557,7 @@
 "First token" = "أول رمز";
 "First-run setup" = "إعداد التشغيل الأولي";
 "Fits comfortably" = "يناسب بشكل مريح";
+"Fixes and model support in LLMTray's mlx-lm." = "إصلاحات ودعم للنماذج في mlx-lm الخاص بـ LLMTray.";
 "Folder" = "المجلد";
 "Folder access" = "وصول المجلد";
 "Folder access is off in Settings." = "وصول المجلد معطل في الإعدادات.";
@@ -688,6 +690,7 @@
 "Installing mlx-audio failed: %@" = "فشل تثبيت mlx-audio: %@";
 "Installing mlx-audio…" = "جارٍ تثبيت mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "يثبّت الأمر llmtray في ~/.local/bin: بدء وإيقاف الخادم، عرض وتنزيل النماذج، الدردشة، وتوليد الصور من الطرفية أو سكربت. شغّل llmtray help للاطّلاع على الأوامر.";
+"Installs the update now (a minute or two); the next model start uses it." = "يثبّت التحديث الآن (دقيقة أو دقيقتان)؛ وسيستخدمه بدء النموذج التالي.";
 "Instructions for %@" = "تعليمات لـ %@";
 "Instructions for temporary chats" = "تعليمات الدردشات المؤقتة";
 "Instructions…" = "تعليمات…";
@@ -821,6 +824,8 @@
 "Model actions" = "إجراءات النموذج";
 "Model card" = "بطاقة النموذج";
 "Model downloaded" = "تم تنزيل النموذج";
+"Model runtime update" = "تحديث وقت تشغيل النموذج";
+"Model runtime updated" = "تم تحديث وقت تشغيل النموذج";
 "Model switching" = "تبديل النموذج";
 "Model's own" = "إعداد النموذج نفسه";
 "Models" = "النماذج";
@@ -935,6 +940,8 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "لم يتبقَّ مساحة كافية على القرص: %@ يحتاج نحو %@، و%@ متاح.";
 "Not identical to %@: not a duplicate." = "ليس مطابقًا لـ %@: ليس مكررًا.";
 "Not indexed" = "غير مفهرَس";
+"Not now: offered again with the next update. Settings › Updates has it meanwhile." = "ليس الآن: سيُعرَض مرة أخرى مع التحديث التالي. وهو متاح حاليًا في «الإعدادات › التحديثات».";
+"Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "ليس الآن: النموذج قيد البدء أو أُفرغ لعدم النشاط، أو هناك اختبار أداء قيد التشغيل. أوقِف النموذج للتحديث.";
 "Not sent any more. Bring one back, or it's deleted later." = "لم تعد تُرسل. أعد واحدة، وإلا فستُحذف لاحقًا.";
 "Not sent yet: waits for another chat to show it, or your approval." = "لم تُرسل بعد: تنتظر أن تُظهرها دردشة أخرى، أو موافقتك.";
 "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif)." = "غير مدعوم بعد: %@. هذه النسخة تفهرس النص، Markdown، الكود، PDF، Word (docx, doc)، ODT، RTF، HTML والجداول (xlsx, ods)، وتحتفظ بالصور (png, jpg, heic, webp, tiff, gif).";
@@ -1156,6 +1163,7 @@
 "Restart LLMTray to change the language?" = "هل تريد إعادة تشغيل LLMTray لتغيير اللغة؟";
 "Restart Now" = "إعادة التشغيل الآن";
 "Restart Server" = "إعادة تشغيل الخادم";
+"Restart to Update" = "إعادة التشغيل للتحديث";
 "Restarts the model process after this many stalled requests in a row, instead of leaving it wedged, and when its generation thread dies (e.g. out of GPU memory; at most 3 times in 10 minutes). 0 turns it off." = "إعادة تشغيل عملية النموذج بعد هذا العدد من الطلبات المعلقة متتاليةً، بدلاً من تركها عالقة، وكذلك عند توقف خيط التوليد (مثلاً نفاد ذاكرة GPU؛ كحد أقصى 3 مرات خلال 10 دقائق). القيمة 0 تعطّل هذا الخيار.";
 "Restarts the model process with the new settings (a few seconds to reload)." = "يعيد تشغيل عملية النموذج بالإعدادات الجديدة (بضع ثوانٍ لإعادة التحميل).";
 "Restore" = "استعادة";
@@ -1225,6 +1233,7 @@
 "Set Up LLMTray…" = "إعداد LLMTray…";
 "Setting up image generation (first time only)…" = "جارٍ إعداد توليد الصور (لأول مرة فقط)…";
 "Setting up the audio runtime (first time only)…" = "جاري إعداد بيئة تشغيل الصوت (للمرة الأولى فقط)…";
+"Setting up the model runtime…" = "جارٍ إعداد وقت تشغيل النموذج…";
 "Setting up the runtime (mlx-lm). This takes a few minutes the first time." = "جارٍ إعداد الـ runtime (mlx-lm). يستغرق هذا بضع دقائق في المرة الأولى.";
 "Settings" = "الإعدادات";
 "Settings (⌘,)" = "افتح الإعدادات (⌘,).";
@@ -1323,6 +1332,7 @@
 "Stopped: %@" = "توقف: %@";
 "Stopped: the model kept calling tools (%lld rounds in one turn)." = "توقف: استمر النموذج في استدعاء الأدوات (%lld دورة في دور واحد).";
 "Stops the chat model while an image or music generates, and reloads it after. Both at once can exceed this Mac's memory." = "يوقف نموذج الدردشة أثناء توليد صورة أو موسيقى ويعيد تحميله بعد ذلك. القيام بالأمرين معًا قد يتجاوز ذاكرة هذا الـ Mac.";
+"Stops the model, installs the update and starts the model again (a minute or two)." = "يوقِف النموذج، ويثبّت التحديث، ثم يبدأ النموذج مرة أخرى (دقيقة أو دقيقتان).";
 "Sunrise & sunset" = "شروق وغروب الشمس";
 "Support" = "الدعم";
 "Support LLMTray" = "ادعم LLMTray";
@@ -1585,6 +1595,7 @@
 "Update failed: %@" = "فشل التحديث: %@";
 "Update to %@" = "تحديث إلى %@";
 "Updates" = "التحديثات";
+"Updating the model runtime…" = "جارٍ تحديث وقت تشغيل النموذج…";
 "Usage" = "الاستخدام";
 "Usage statistics" = "إحصاءات الاستخدام";
 "Usage statistics are off" = "إحصاءات الاستخدام متوقفة";

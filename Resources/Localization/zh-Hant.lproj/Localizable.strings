@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "音色更豐滿、聽起來更完成；歌詞較不突出。生成約需 30 秒音樂的 20 秒。";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "無法完全放入啟動時可用記憶體的混合專家模型（Qwen MoE、Gemma 4 26B-A4B、Nemotron 30B-A3B…），只會將部分專家保留在記憶體中，並在需要時從 SSD 讀取其他專家；LLMTray 會在模型啟動時和執行期間自行檢查可用記憶體，因此你不必先關閉應用程式。速度約比可完全放入時慢 2 到 3 倍。其他類型中，大於 GPU 記憶體的模型會在每生成一個詞時從 SSD 讀取部分層：仍可執行，但速度很慢（30B 模型每秒不到一個詞）。於下次啟動模型時生效。";
 "A model is a tool, not an authority" = "模型是工具，不是權威";
+"A model started meanwhile: update with it stopped, or with Restart to Update." = "期間有模型已啟動：請在其停止時更新，或使用「重新啟動以更新」。";
 "A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "新的臨時對話不會向該模型宣告任何工具：不會連到網頁，也不會存取你的檔案。可在該對話的扳手選單中重新開啟；設定檔不會變更。";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "附註這麼久未確認後，權重會減半；約三倍時間後會過期。已釘選的附註永不過期。";
 "A package: moved as one item." = "封裝：以單一項目移動。";
@@ -556,6 +557,7 @@
 "First token" = "首個標記";
 "First-run setup" = "初次設定";
 "Fits comfortably" = "可輕鬆容納";
+"Fixes and model support in LLMTray's mlx-lm." = "LLMTray 的 mlx-lm 中的修正與模型支援。";
 "Folder" = "資料夾";
 "Folder access" = "資料夾存取";
 "Folder access is off in Settings." = "「設定」中的資料夾存取已關閉。";
@@ -688,6 +690,7 @@
 "Installing mlx-audio failed: %@" = "安裝 mlx-audio 失敗：%@";
 "Installing mlx-audio…" = "正在安裝 mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "在 ~/.local/bin 安裝 llmtray 指令：可從終端或腳本啟動或停止伺服器、列出與下載模型、聊天及產生影像。執行 llmtray help 查看指令。";
+"Installs the update now (a minute or two); the next model start uses it." = "立即安裝更新（約一到兩分鐘）；下次啟動模型時會使用它。";
 "Instructions for %@" = "%@ 的指示";
 "Instructions for temporary chats" = "臨時對話的指示";
 "Instructions…" = "指示…";
@@ -821,6 +824,8 @@
 "Model actions" = "模型動作";
 "Model card" = "模型卡";
 "Model downloaded" = "模型已下載";
+"Model runtime update" = "模型執行階段更新";
+"Model runtime updated" = "模型執行階段已更新";
 "Model switching" = "模型切換";
 "Model's own" = "模型自有值";
 "Models" = "模型";
@@ -935,6 +940,8 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "磁碟空間不足：%@ 大約需要 %@，目前可用 %@。";
 "Not identical to %@: not a duplicate." = "與 %@ 不相同：非重複項。";
 "Not indexed" = "未建立索引";
+"Not now: offered again with the next update. Settings › Updates has it meanwhile." = "現在不要：下次有更新時會再次提供。在此期間，可於「設定」›「更新」中找到。";
+"Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "現在不要：模型正在啟動、因閒置而卸載，或正在執行基準測試。請先停止該模型再更新。";
 "Not sent any more. Bring one back, or it's deleted later." = "不會再送出。請復原其中一則，否則稍後會被刪除。";
 "Not sent yet: waits for another chat to show it, or your approval." = "尚未傳送：等待另一個聊天顯示相同內容，或等你核准。";
 "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif)." = "尚不支援：%@。此版本會為文字、Markdown、程式碼、PDF、Word（docx、doc）、ODT、RTF、HTML 及試算表（xlsx、ods）建立索引，並保留圖片（png、jpg、heic、webp、tiff、gif）。";
@@ -1156,6 +1163,7 @@
 "Restart LLMTray to change the language?" = "要重新啟動 LLMTray 以更改語言嗎？";
 "Restart Now" = "立即重新啟動";
 "Restart Server" = "重新啟動伺服器";
+"Restart to Update" = "重新啟動以更新";
 "Restarts the model process after this many stalled requests in a row, instead of leaving it wedged, and when its generation thread dies (e.g. out of GPU memory; at most 3 times in 10 minutes). 0 turns it off." = "在連續發生這麼多次停滯請求後會重啟模型程序，以免維持卡住狀態；當其產生執行緒終止時也會重啟（例如 GPU 記憶體不足；最多每 10 分鐘重啟 3 次）。填 0 表示關閉此功能。";
 "Restarts the model process with the new settings (a few seconds to reload)." = "使用新設定重新啟動模型程序（重新載入需要幾秒鐘）。";
 "Restore" = "復原";
@@ -1225,6 +1233,7 @@
 "Set Up LLMTray…" = "設定 LLMTray…";
 "Setting up image generation (first time only)…" = "正在設定影像生成功能（僅首次）…";
 "Setting up the audio runtime (first time only)…" = "正在設定音訊執行環境（僅首次）…";
+"Setting up the model runtime…" = "正在設定模型執行階段…";
 "Setting up the runtime (mlx-lm). This takes a few minutes the first time." = "正在設定執行環境（mlx-lm）。首次設定需花費數分鐘。";
 "Settings" = "設定";
 "Settings (⌘,)" = "設定 (⌘,)";
@@ -1323,6 +1332,7 @@
 "Stopped: %@" = "已停止：%@";
 "Stopped: the model kept calling tools (%lld rounds in one turn)." = "已停止：模型持續呼叫工具（單回合 %lld 次）。";
 "Stops the chat model while an image or music generates, and reloads it after. Both at once can exceed this Mac's memory." = "在產生影像或音樂時暫停聊天模型，完成後再重新載入。若同時處理可能超出此 Mac 的記憶體。";
+"Stops the model, installs the update and starts the model again (a minute or two)." = "停止該模型、安裝更新，然後再次啟動模型（約一到兩分鐘）。";
 "Sunrise & sunset" = "日出與日落";
 "Support" = "支援";
 "Support LLMTray" = "支持 LLMTray";
@@ -1585,6 +1595,7 @@
 "Update failed: %@" = "更新失敗：%@";
 "Update to %@" = "更新至 %@";
 "Updates" = "更新";
+"Updating the model runtime…" = "正在更新模型執行階段…";
 "Usage" = "使用";
 "Usage statistics" = "使用統計";
 "Usage statistics are off" = "已關閉使用統計";

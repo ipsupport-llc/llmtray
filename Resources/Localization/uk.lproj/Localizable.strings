@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "Більш насичена, завершеніша мікс‑версія; слова менше виділяються. Приблизно 20 с для 30 с музики.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "Модель mixture-of-experts (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…), яка під час запуску не вміщується у вільну пам’ять, тримає в пам’яті лише частину своїх експертів, а решту за потреби зчитує з SSD; LLMTray сам перевіряє обсяг вільної пам’яті під час запуску моделі та її роботи, тож вам не потрібно спершу закривати програми. Працює приблизно у 2–3 рази повільніше, ніж коли вміщується. Модель іншого типу, яка перевищує обсяг пам’яті GPU, для кожного слова зчитує частину своїх шарів із SSD: вона працює, але повільно (для моделі 30B — менш як одне слово за секунду). Зміни набудуть чинності після наступного запуску моделі.";
 "A model is a tool, not an authority" = "Модель — інструмент, а не авторитет";
+"A model started meanwhile: update with it stopped, or with Restart to Update." = "Тим часом запущено модель: оновіть, коли її зупинено, або за допомогою «Restart to Update».";
 "A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "У новому тимчасовому чаті для моделі не оголошено жодних інструментів: нічого не надсилається в інтернет і не торкається ваших файлів. У меню з гайковим ключем їх можна знову ввімкнути для цього чату; профіль не змінюється.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "Нотатка має вдвічі меншу вагу, якщо її не підтверджено протягом цього часу, і спливає приблизно за втричі довший час. Закріплені нотатки ніколи не спливають.";
 "A package: moved as one item." = "Пакунок: переміщається як один елемент.";
@@ -556,6 +557,7 @@
 "First token" = "Перший токен";
 "First-run setup" = "Початкове налаштування";
 "Fits comfortably" = "Впевнено вміщується";
+"Fixes and model support in LLMTray's mlx-lm." = "Виправлення та підтримка моделей у mlx-lm від LLMTray.";
 "Folder" = "Папка";
 "Folder access" = "Доступ до папок";
 "Folder access is off in Settings." = "Доступ до папок вимкнено в Settings.";
@@ -688,6 +690,7 @@
 "Installing mlx-audio failed: %@" = "Не вдалося встановити mlx-audio: %@";
 "Installing mlx-audio…" = "Встановлюється mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "Встановлює команду llmtray у ~/.local/bin: запуск і зупинка сервера, перелік і завантаження моделей, чат і генерація зображень із терміналу або скрипта. Виконайте llmtray help для списку команд.";
+"Installs the update now (a minute or two); the next model start uses it." = "Установлює оновлення зараз (хвилину-дві); його буде використано під час наступного запуску моделі.";
 "Instructions for %@" = "Інструкції для %@";
 "Instructions for temporary chats" = "Інструкції для тимчасових чатів";
 "Instructions…" = "Інструкції…";
@@ -821,6 +824,8 @@
 "Model actions" = "Дії з моделлю";
 "Model card" = "Картка моделі";
 "Model downloaded" = "Модель завантажено";
+"Model runtime update" = "Оновлення середовища моделі";
+"Model runtime updated" = "Середовище моделі оновлено";
 "Model switching" = "Переключення моделі";
 "Model's own" = "Власне значення моделі";
 "Models" = "Моделі";
@@ -935,6 +940,8 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Недостатньо вільного місця на диску: %@ потребує приблизно %@, вільно %@.";
 "Not identical to %@: not a duplicate." = "Не ідентично %@: не дублюється.";
 "Not indexed" = "Не проіндексовано";
+"Not now: offered again with the next update. Settings › Updates has it meanwhile." = "Не зараз: буде запропоновано знову з наступним оновленням. Тим часом воно доступне в розділі «Налаштування › Оновлення».";
+"Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "Не зараз: модель запускається або вивантажена через бездіяльність, або триває тестування швидкодії. Щоб оновити, зупиніть модель.";
 "Not sent any more. Bring one back, or it's deleted later." = "Більше не надсилається. Відновіть нотатку, інакше її буде видалено пізніше.";
 "Not sent yet: waits for another chat to show it, or your approval." = "Ще не надіслано: очікує, доки це з’явиться в іншому чаті або ви схвалите.";
 "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif)." = "Поки не підтримується: %@. Ця версія індексує текст, Markdown, код, PDF, Word (docx, doc), ODT, RTF, HTML та таблиці (xlsx, ods) і зберігає зображення (png, jpg, heic, webp, tiff, gif).";
@@ -1156,6 +1163,7 @@
 "Restart LLMTray to change the language?" = "Перезапустити LLMTray, щоб змінити мову?";
 "Restart Now" = "Перезапустити";
 "Restart Server" = "Перезапустити сервер";
+"Restart to Update" = "Restart to Update";
 "Restarts the model process after this many stalled requests in a row, instead of leaving it wedged, and when its generation thread dies (e.g. out of GPU memory; at most 3 times in 10 minutes). 0 turns it off." = "Перезапускає процес моделі після такої кількості поспіль завислих запитів, щоб він не застрягав, а також коли помирає потік генерації (наприклад, через брак GPU‑пам’яті; не більше 3 разів за 10 хвилин). 0 вимикає цю опцію.";
 "Restarts the model process with the new settings (a few seconds to reload)." = "Перезапускає процес моделі з новими налаштуваннями (завантаження займе кілька секунд).";
 "Restore" = "Відновити";
@@ -1225,6 +1233,7 @@
 "Set Up LLMTray…" = "Налаштувати LLMTray…";
 "Setting up image generation (first time only)…" = "Налаштування генерації зображень (тільки вперше)…";
 "Setting up the audio runtime (first time only)…" = "Налаштування аудіо середовища (тільки при першому запуску)…";
+"Setting up the model runtime…" = "Налаштування середовища моделі…";
 "Setting up the runtime (mlx-lm). This takes a few minutes the first time." = "Налаштування runtime (mlx-lm). Це займає кілька хвилин уперше.";
 "Settings" = "Налаштування";
 "Settings (⌘,)" = "Налаштування (⌘,)";
@@ -1323,6 +1332,7 @@
 "Stopped: %@" = "Зупинено: %@";
 "Stopped: the model kept calling tools (%lld rounds in one turn)." = "Зупинено: модель постійно викликала інструменти (%lld раундів в одному ході).";
 "Stops the chat model while an image or music generates, and reloads it after. Both at once can exceed this Mac's memory." = "Зупиняє чат-модель під час створення зображення або музики та перезавантажує її після. Одночасна робота може перевантажити пам’ять цього Mac.";
+"Stops the model, installs the update and starts the model again (a minute or two)." = "Зупиняє модель, установлює оновлення й знову запускає модель (хвилину-дві).";
 "Sunrise & sunset" = "Схід і захід сонця";
 "Support" = "Підтримка";
 "Support LLMTray" = "Підтримати LLMTray";
@@ -1585,6 +1595,7 @@
 "Update failed: %@" = "Оновлення не вдалося: %@";
 "Update to %@" = "Оновити до %@";
 "Updates" = "Оновлення";
+"Updating the model runtime…" = "Оновлення середовища моделі…";
 "Usage" = "Використання";
 "Usage statistics" = "Статистика використання";
 "Usage statistics are off" = "Статистику використання вимкнено";

@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "より豊かで完成度の高いミックス。歌詞はやや聞き取りにくくなります。30秒の音楽に約20秒かかります。";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "起動時の空きメモリに収まらない mixture-of-experts モデル（Qwen MoE、Gemma 4 26B-A4B、Nemotron 30B-A3B…）は、一部の expert だけをメモリに保持し、残りは必要に応じて SSD から読み込みます。LLMTray はモデルの起動時と実行中に空きメモリを自動で確認するため、事前にアプリを閉じる必要はありません。収まる場合より約 2～3 倍遅くなります。別の種類のモデルで GPU メモリより大きいものは、単語ごとに一部の layer を SSD から読み込みます。実行はできますが、低速です（30B モデルでは 1 秒に 1 単語未満）。次回モデルを起動したときに有効になります。";
 "A model is a tool, not an authority" = "モデルはツールであり、権威ではありません";
+"A model started meanwhile: update with it stopped, or with Restart to Update." = "その間にモデルが起動しました。停止した状態でアップデートするか、「Restartしてアップデート」を使ってください。";
 "A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "新しい一時チャットでは、モデルにツールなしとして伝えられます。Web には送信されず、「あなたのファイル」にもアクセスしません。レンチメニューでそのチャットのツールを再び有効にできますが、プロファイルは変更されません。";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "ノートは、この期間確認されないと重要度が半分になり、その約3倍の期間で期限切れになります。ピン留め済みのノートは期限切れになりません。";
 "A package: moved as one item." = "パッケージ：1 件の項目として移動されます。";
@@ -556,6 +557,7 @@
 "First token" = "最初のトークン";
 "First-run setup" = "初回設定";
 "Fits comfortably" = "余裕あり";
+"Fixes and model support in LLMTray's mlx-lm." = "LLMTrayのmlx-lmでの修正とモデル対応。";
 "Folder" = "フォルダ";
 "Folder access" = "フォルダアクセス";
 "Folder access is off in Settings." = "設定でフォルダアクセスがオフになっています。";
@@ -688,6 +690,7 @@
 "Installing mlx-audio failed: %@" = "mlx-audio のインストールに失敗しました：%@";
 "Installing mlx-audio…" = "mlx-audio をインストール中…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "llmtray コマンドを ~/.local/bin にインストールします：サーバーの起動・停止、モデルの一覧とダウンロード、チャット、画像生成をターミナルやスクリプトから実行できます。コマンドは llmtray help を実行してください。";
+"Installs the update now (a minute or two); the next model start uses it." = "今すぐアップデートをインストールします（1〜2分）。次回モデルを起動したときに使われます。";
 "Instructions for %@" = "%@ の指示";
 "Instructions for temporary chats" = "一時チャットの指示";
 "Instructions…" = "指示…";
@@ -821,6 +824,8 @@
 "Model actions" = "モデルのアクション";
 "Model card" = "モデルカード";
 "Model downloaded" = "モデルをダウンロードしました";
+"Model runtime update" = "モデルランタイムのアップデート";
+"Model runtime updated" = "モデルランタイムをアップデートしました";
 "Model switching" = "モデル切り替え";
 "Model's own" = "モデル固有";
 "Models" = "モデル";
@@ -935,6 +940,8 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "空きディスク容量が不足しています：%@ は約 %@ が必要で、%@ の空きがあります。";
 "Not identical to %@: not a duplicate." = "%@ と同一ではないため、重複ではありません。";
 "Not indexed" = "未インデックス";
+"Not now: offered again with the next update. Settings › Updates has it meanwhile." = "今はしない：次回のアップデート時に再度表示されます。その間は「設定 › アップデート」にあります。";
+"Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "今はしない：モデルの起動中、アイドル状態のため未読み込み、またはベンチマークの実行中です。アップデートするにはモデルを停止してください。";
 "Not sent any more. Bring one back, or it's deleted later." = "もう送信されません。戻さない場合、後で削除されます。";
 "Not sent yet: waits for another chat to show it, or your approval." = "まだ送信されていません。別のチャットにも現れるか、あなたが承認するまで待機します。";
 "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif)." = "未対応: %@。このバージョンはテキスト、Markdown、コード、PDF、Word (docx, doc)、ODT、RTF、HTML、スプレッドシート (xlsx, ods) をインデックス化し、画像 (png, jpg, heic, webp, tiff, gif) は保存します。";
@@ -1156,6 +1163,7 @@
 "Restart LLMTray to change the language?" = "言語を変更するには LLMTray を再起動しますか？";
 "Restart Now" = "今すぐ再起動";
 "Restart Server" = "サーバを再起動";
+"Restart to Update" = "Restartしてアップデート";
 "Restarts the model process after this many stalled requests in a row, instead of leaving it wedged, and when its generation thread dies (e.g. out of GPU memory; at most 3 times in 10 minutes). 0 turns it off." = "連続してこの回数だけリクエストが停止した場合、または生成スレッドが停止したとき（例：GPUメモリ不足）、プロセスを再起動します（10分間に最大3回）。0にすると無効になります。";
 "Restarts the model process with the new settings (a few seconds to reload)." = "新しい設定でモデルプロセスを再起動します（再読み込みに数秒かかります）。";
 "Restore" = "復元";
@@ -1225,6 +1233,7 @@
 "Set Up LLMTray…" = "Set Up LLMTray…";
 "Setting up image generation (first time only)…" = "画像生成を設定しています（初回のみ）…";
 "Setting up the audio runtime (first time only)…" = "オーディオランタイムを設定中（初回のみ）…";
+"Setting up the model runtime…" = "モデルランタイムを設定中…";
 "Setting up the runtime (mlx-lm). This takes a few minutes the first time." = "ランタイム（mlx-lm）をセットアップしています。初回は数分かかります。";
 "Settings" = "設定";
 "Settings (⌘,)" = "設定を開きます（⌘,）。";
@@ -1323,6 +1332,7 @@
 "Stopped: %@" = "停止：%@";
 "Stopped: the model kept calling tools (%lld rounds in one turn)." = "停止: モデルがツールを呼び続けました（1ターンで %lld 回）。";
 "Stops the chat model while an image or music generates, and reloads it after. Both at once can exceed this Mac's memory." = "画像や音楽を生成する間、チャットモデルを停止して生成後に再読み込みします。両方同時に行うとこの Mac のメモリを超えることがあります。";
+"Stops the model, installs the update and starts the model again (a minute or two)." = "モデルを停止し、アップデートをインストールしてから、モデルを再度起動します（1〜2分）。";
 "Sunrise & sunset" = "日の出と日の入り";
 "Support" = "サポート";
 "Support LLMTray" = "LLMTrayを支援";
@@ -1585,6 +1595,7 @@
 "Update failed: %@" = "更新に失敗しました：%@";
 "Update to %@" = "%@にアップデート";
 "Updates" = "アップデート";
+"Updating the model runtime…" = "モデルランタイムをアップデート中…";
 "Usage" = "使用状況";
 "Usage statistics" = "使用統計";
 "Usage statistics are off" = "使用統計はオフです";

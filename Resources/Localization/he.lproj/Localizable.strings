@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "מיקס מלא ומעובד יותר; המילים נשמעות פחות בבירור. כ‑20 שנ׳ להכנת 30 שנ׳ מוזיקה.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "מודל mixture-of-experts ‏(Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) שלא נכנס לזיכרון הפנוי בעת ההפעלה שומר בזיכרון רק חלק מהמומחים שלו, וקורא את האחרים מה-SSD לפי הצורך;‏ LLMTray בודק בעצמו את הזיכרון הפנוי כשהמודל מתחיל לפעול ובזמן שהוא פועל, כך שאין צורך לסגור יישומים מראש. איטי בערך פי 2–3 לעומת מצב שבו הוא נכנס כולו. מודל מסוג אחר שגדול מזיכרון ה-GPU קורא חלק מהשכבות שלו מה-SSD עבור כל מילה: הוא פועל, אבל לאט (פחות ממילה אחת בשנייה במודל 30B). השינוי ייכנס לתוקף בהפעלה הבאה של מודל.";
 "A model is a tool, not an authority" = "מודל הוא כלי, לא סמכות";
+"A model started meanwhile: update with it stopped, or with Restart to Update." = "בינתיים הופעל מודל: עדכנו כשהוא מופסק, או באמצעות „Restart כדי לעדכן“.";
 "A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "בצ'אט זמני חדש לא מוגדרים למודל כלים: שום דבר לא נשלח לאינטרנט ולא נוגע בקבצים שלך. תפריט המפתח שלו מפעיל אותם שוב עבור הצ'אט הזה; הפרופיל לא משתנה.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "החשיבות של הערה יורדת לחצי אחרי פרק זמן כזה בלי שאושרה, והיא פגה אחרי בערך פי שלושה מזה. הערות נעוצות אף פעם לא פגות.";
 "A package: moved as one item." = "חבילה: הועברה כפריט יחיד.";
@@ -556,6 +557,7 @@
 "First token" = "טוקן ראשון";
 "First-run setup" = "הגדרה ראשונית";
 "Fits comfortably" = "מתאים בנוחות";
+"Fixes and model support in LLMTray's mlx-lm." = "תיקונים ותמיכה במודלים ב־mlx-lm של LLMTray.";
 "Folder" = "תיקייה";
 "Folder access" = "גישה לתיקייה";
 "Folder access is off in Settings." = "גישה לתיקיות כבויה ב־Settings.";
@@ -688,6 +690,7 @@
 "Installing mlx-audio failed: %@" = "התקנת mlx-audio נכשלה: %@";
 "Installing mlx-audio…" = "מתקין mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "מתקין את הפקודה llmtray בתיקייה ~/.local/bin: הפעלה/עצירת השרת, רשימת והורדת מודלים, שיחה ויצירת תמונות מטווח הטרמינל או מתוך סקריפט. הרץ llmtray help לקבלת הפקודות.";
+"Installs the update now (a minute or two); the next model start uses it." = "מתקין עכשיו את העדכון (דקה או שתיים); ההפעלה הבאה של המודל תשתמש בו.";
 "Instructions for %@" = "הוראות עבור %@";
 "Instructions for temporary chats" = "הוראות לצ'אטים זמניים";
 "Instructions…" = "הוראות…";
@@ -821,6 +824,8 @@
 "Model actions" = "פעולות מודל";
 "Model card" = "כרטיס המודל";
 "Model downloaded" = "המודל הורד";
+"Model runtime update" = "עדכון סביבת הריצה של המודל";
+"Model runtime updated" = "סביבת הריצה של המודל עודכנה";
 "Model switching" = "החלפת מודלים";
 "Model's own" = "של המודל";
 "Models" = "מודלים";
@@ -935,6 +940,8 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "אין מספיק מקום פנוי בדיסק: %@ זקוק/ה לכ־%@, זמינים %@.";
 "Not identical to %@: not a duplicate." = "לא זהה ל־%@: לא עותק כפול.";
 "Not indexed" = "לא מנוקד";
+"Not now: offered again with the next update. Settings › Updates has it meanwhile." = "לא עכשיו: יוצע שוב עם העדכון הבא. בינתיים הוא זמין ב״הגדרות › עדכונים״.";
+"Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "לא עכשיו: המודל מתחיל או נפרק עקב חוסר פעילות, או שמדד ביצועים רץ. עצרו את המודל כדי לעדכן.";
 "Not sent any more. Bring one back, or it's deleted later." = "כבר לא נשלחת. אפשר להחזיר הערה, אחרת היא תימחק בהמשך.";
 "Not sent yet: waits for another chat to show it, or your approval." = "עדיין לא נשלח: ממתין שצ׳אט נוסף יראה אותו, או לאישור שלך.";
 "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif)." = "עדיין לא נתמך: %@. גרסה זו מאנדקסת טקסט, Markdown, קוד, PDF, Word (docx, doc), ODT, RTF, HTML וגיליונות (xlsx, ods), ומשאירה תמונות (png, jpg, heic, webp, tiff, gif).";
@@ -1156,6 +1163,7 @@
 "Restart LLMTray to change the language?" = "להפעיל מחדש את LLMTray כדי לשנות את השפה?";
 "Restart Now" = "הפעל מחדש כעת";
 "Restart Server" = "הפעל את השרת מחדש";
+"Restart to Update" = "Restart כדי לעדכן";
 "Restarts the model process after this many stalled requests in a row, instead of leaving it wedged, and when its generation thread dies (e.g. out of GPU memory; at most 3 times in 10 minutes). 0 turns it off." = "מאתחל מחדש את תהליך המודל לאחר מספר הבקשות התקועות הרצופות הזה, במקום להשאירו תקוע, וכאשר תהליך ההפקה שלו מתפוגג (למשל גמר זיכרון GPU; עד 3 פעמים בתוך 10 דקות). 0 מבטל את האפשרות.";
 "Restarts the model process with the new settings (a few seconds to reload)." = "מפעיל מחדש את תהליך המודל עם ההגדרות החדשות (כמה שניות לטעינה מחדש).";
 "Restore" = "שחזר";
@@ -1225,6 +1233,7 @@
 "Set Up LLMTray…" = "הגדר את LLMTray…";
 "Setting up image generation (first time only)…" = "מגדיר/ה יצירת תמונות (הפעם הראשונה בלבד)…";
 "Setting up the audio runtime (first time only)…" = "מגדיר את סביבת ההרצה של האודיו (פעם ראשונה בלבד)…";
+"Setting up the model runtime…" = "מגדיר את סביבת הריצה של המודל…";
 "Setting up the runtime (mlx-lm). This takes a few minutes the first time." = "מּכין את ה‑runtime (mlx-lm). לוקח כמה דקות בפעם הראשונה.";
 "Settings" = "הגדרות";
 "Settings (⌘,)" = "הגדרות (⌘,)";
@@ -1323,6 +1332,7 @@
 "Stopped: %@" = "הופסק: %@";
 "Stopped: the model kept calling tools (%lld rounds in one turn)." = "נעצר: המודל המשיך לקרוא לכלים (%lld סבבים במהלך תור אחד).";
 "Stops the chat model while an image or music generates, and reloads it after. Both at once can exceed this Mac's memory." = "עוצר את מודל הצ׳אט בזמן יצירת תמונה או מוזיקה וטוען אותו מחדש אחר כך. שניהם יחד עלולים לעבור את זיכרון ה‑Mac הזה.";
+"Stops the model, installs the update and starts the model again (a minute or two)." = "עוצר את המודל, מתקין את העדכון ומפעיל את המודל שוב (דקה או שתיים).";
 "Sunrise & sunset" = "שקיעה וזריחה";
 "Support" = "תמיכה";
 "Support LLMTray" = "תמכו ב‑LLMTray";
@@ -1585,6 +1595,7 @@
 "Update failed: %@" = "העדכון נכשל: %@";
 "Update to %@" = "עדכן ל־%@";
 "Updates" = "עדכונים";
+"Updating the model runtime…" = "מעדכן את סביבת הריצה של המודל…";
 "Usage" = "שימוש";
 "Usage statistics" = "סטטיסטיקות שימוש";
 "Usage statistics are off" = "סטטיסטיקות שימוש כבויות";
