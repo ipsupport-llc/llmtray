@@ -23,8 +23,10 @@ public enum StrayThinkEnd {
         // The quirk's draft is a finished reply ("Hello! How can I help?");
         // text running into the tag ("The closing tag is </think>", "`</think>`")
         // is an answer about it.
+        // Closing emphasis, quotes and brackets don't count ("**Hello!**").
         let trimmed = draft.trimmingCharacters(in: .whitespaces)
-        guard trimmed.isEmpty || trimmed.hasSuffix("\n") || ".!?…。！？".contains(trimmed.last!) else { return nil }
+        let bare = String(trimmed.reversed().drop(while: { "*_\"'»”’)]".contains($0) }).reversed())
+        guard trimmed.isEmpty || trimmed.hasSuffix("\n") || bare.last.map({ ".!?…。！？".contains($0) }) == true else { return nil }
         return (draft.trimmingCharacters(in: .whitespacesAndNewlines),
                 String(delta[close.upperBound...].drop(while: { $0.isWhitespace })))
     }

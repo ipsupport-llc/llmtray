@@ -10,6 +10,7 @@ final class StrayThinkEndTests: XCTestCase {
         let joined = try XCTUnwrap(StrayThinkEnd.split(sofar: "Hi", delta: "!</think> Hello!"))
         XCTAssertEqual(joined.draft, "Hi!")
         XCTAssertEqual(joined.answer, "Hello!")
+        XCTAssertEqual(StrayThinkEnd.split(sofar: "**Hello!**", delta: "</think>Hi!")?.answer, "Hi!")
     }
 
     func testNothingToSplit() {
