@@ -24,6 +24,46 @@ final class RuntimeManager: ObservableObject {
     }
 
     @Published private(set) var checkState: CheckState = .idle
+    /// What the offered update brings: its merged pull requests' titles,
+    /// newest first.
+    @Published private(set) var changes: [String] = []
+    /// The commit just installed, for a moment ("Model runtime updated").
+    @Published private(set) var justUpdated: String?
+    /// The offered update the user put off ("Later").
+    @Published private(set) var dismissed = UserDefaults.standard[Pref.runtimeUpdateDismissed]
+
+    /// The update to offer in the popover: available, not put off.
+    var offered: String? {
+        if case .updateAvailable(_, let latest) = checkState, latest != dismissed { return latest }
+        return nil
+    }
+
+    func dismiss(_ commit: String) {
+        dismissed = commit
+        UserDefaults.standard[Pref.runtimeUpdateDismissed] = commit
+    }
+
+    private var automaticChecks: Timer?
+
+    /// With automatic update checks on (Settings > Updates): a check soon
+    /// after launch and once a day, so an update shows in the popover
+    /// without opening Settings.
+    func startAutomaticChecks() {
+        guard automaticChecks == nil else { return }
+        let check = { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, UserDefaults.standard[Pref.automaticUpdateChecks] else { return }
+                switch self.checkState {
+                case .checking, .updating: return
+                default: self.checkForUpdate()
+                }
+            }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 30, execute: check)
+        let timer = Timer(timeInterval: 24 * 3600, repeats: true) { _ in check() }
+        RunLoop.main.add(timer, forMode: .common)
+        automaticChecks = timer
+    }
 
     private static let repo = "ipsupport-llc/mlx-lm"
     private static let stableBranch = "main"
@@ -62,6 +102,7 @@ final class RuntimeManager: ObservableObject {
                     guard let tip = try await Self.tipCommit(of: branch) else { continue }
                     anyTip = true
                     if tip != current, try await GitHubCommits.isNewer(tip, than: current, in: Self.repo) {
+                        changes = (try? await Self.mergedPullRequests(from: current, to: tip)) ?? []
                         checkState = .updateAvailable(current: current, latest: tip)
                         return
                     }
@@ -71,6 +112,19 @@ final class RuntimeManager: ObservableObject {
                 checkState = .failed(error.localizedDescription)
             }
         }
+    }
+
+    /// The titles of the pull requests merged between two commits, newest
+    /// first: a merge commit's message is "Merge pull request #N from …",
+    /// a blank line, then the pull request's title.
+    private static func mergedPullRequests(from base: String, to head: String) async throws -> [String] {
+        let url = URL(string: "https://api.github.com/repos/\(repo)/compare/\(base)...\(head)")!
+        var request = URLRequest(url: url)
+        request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        let (data, _) = try await URLSession.shared.data(for: request)
+        let obj = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        let messages = (obj?["commits"] as? [[String: Any]] ?? []).compactMap { ($0["commit"] as? [String: Any])?["message"] as? String }
+        return RuntimeChanges.titles(fromCommitMessages: messages)
     }
 
     /// The branch tip's commit SHA, nil if the branch doesn't exist (404).
@@ -100,10 +154,35 @@ final class RuntimeManager: ObservableObject {
                     try await ProcessRunner.run(venvPython, ["-m", "pip", "install", "--quiet", "--force-reinstall", archive])
                     try writePinnedVersion(commit)
                 }
-                checkState = .upToDate(commit)
+                finished(commit)
             } catch {
                 checkState = .failed("update failed: \(error.localizedDescription)")
             }
+        }
+    }
+
+    /// Installed at the model's restart (ServerManager.restartToUpdateRuntime):
+    /// the pin moves now, the running model's restart installs it, and
+    /// `finish` says how that went.
+    func updateWithRestart(to commit: String, restart: @escaping @MainActor () async throws -> Void) {
+        checkState = .updating
+        Task {
+            do {
+                try RuntimePin.setOverride(commit)
+                try await restart()
+                finished(commit)
+            } catch {
+                checkState = .failed("update failed: \(error.localizedDescription)")
+            }
+        }
+    }
+
+    private func finished(_ commit: String) {
+        checkState = .upToDate(commit)
+        changes = []
+        justUpdated = commit
+        DispatchQueue.main.asyncAfter(deadline: .now() + 8) { [weak self] in
+            MainActor.assumeIsolated { if self?.justUpdated == commit { self?.justUpdated = nil } }
         }
     }
 

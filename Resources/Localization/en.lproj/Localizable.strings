@@ -554,6 +554,7 @@
 "First token" = "First token";
 "First-run setup" = "First-run setup";
 "Fits comfortably" = "Fits comfortably";
+"Fixes and model support in LLMTray's mlx-lm." = "Fixes and model support in LLMTray's mlx-lm.";
 "Folder" = "Folder";
 "Folder access" = "Folder access";
 "Folder access is off in Settings." = "Folder access is off in Settings.";
@@ -686,6 +687,7 @@
 "Installing mlx-audio failed: %@" = "Installing mlx-audio failed: %@";
 "Installing mlx-audio…" = "Installing mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands.";
+"Installs the update now (a minute or two); the next model start uses it." = "Installs the update now (a minute or two); the next model start uses it.";
 "Instructions for %@" = "Instructions for %@";
 "Instructions for temporary chats" = "Instructions for temporary chats";
 "Instructions…" = "Instructions…";
@@ -819,6 +821,8 @@
 "Model actions" = "Model actions";
 "Model card" = "Model card";
 "Model downloaded" = "Model downloaded";
+"Model runtime update" = "Model runtime update";
+"Model runtime updated" = "Model runtime updated";
 "Model switching" = "Model switching";
 "Model's own" = "Model's own";
 "Models" = "Models";
@@ -933,6 +937,7 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Not enough free disk space: %@ needs about %@, %@ is free.";
 "Not identical to %@: not a duplicate." = "Not identical to %@: not a duplicate.";
 "Not indexed" = "Not indexed";
+"Not now: offered again with the next update. Settings › Updates has it meanwhile." = "Not now: offered again with the next update. Settings › Updates has it meanwhile.";
 "Not sent any more. Bring one back, or it's deleted later." = "Not sent any more. Bring one back, or it's deleted later.";
 "Not sent yet: waits for another chat to show it, or your approval." = "Not sent yet: waits for another chat to show it, or your approval.";
 "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif)." = "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif).";
@@ -1154,6 +1159,7 @@
 "Restart LLMTray to change the language?" = "Restart LLMTray to change the language?";
 "Restart Now" = "Restart Now";
 "Restart Server" = "Restart Server";
+"Restart to Update" = "Restart to Update";
 "Restarts the model process after this many stalled requests in a row, instead of leaving it wedged, and when its generation thread dies (e.g. out of GPU memory; at most 3 times in 10 minutes). 0 turns it off." = "Restarts the model process after this many stalled requests in a row, instead of leaving it wedged, and when its generation thread dies (e.g. out of GPU memory; at most 3 times in 10 minutes). 0 turns it off.";
 "Restarts the model process with the new settings (a few seconds to reload)." = "Restarts the model process with the new settings (a few seconds to reload).";
 "Restore" = "Restore";
@@ -1223,6 +1229,7 @@
 "Set Up LLMTray…" = "Set Up LLMTray…";
 "Setting up image generation (first time only)…" = "Setting up image generation (first time only)…";
 "Setting up the audio runtime (first time only)…" = "Setting up the audio runtime (first time only)…";
+"Setting up the model runtime…" = "Setting up the model runtime…";
 "Setting up the runtime (mlx-lm). This takes a few minutes the first time." = "Setting up the runtime (mlx-lm). This takes a few minutes the first time.";
 "Settings" = "Settings";
 "Settings (⌘,)" = "Settings (⌘,)";
@@ -1321,6 +1328,7 @@
 "Stopped: %@" = "Stopped: %@";
 "Stopped: the model kept calling tools (%lld rounds in one turn)." = "Stopped: the model kept calling tools (%lld rounds in one turn).";
 "Stops the chat model while an image or music generates, and reloads it after. Both at once can exceed this Mac's memory." = "Stops the chat model while an image or music generates, and reloads it after. Both at once can exceed this Mac's memory.";
+"Stops the model, installs the update and starts the model again (a minute or two)." = "Stops the model, installs the update and starts the model again (a minute or two).";
 "Sunrise & sunset" = "Sunrise & sunset";
 "Support" = "Support";
 "Support LLMTray" = "Support LLMTray";
@@ -1583,6 +1591,7 @@
 "Update failed: %@" = "Update failed: %@";
 "Update to %@" = "Update to %@";
 "Updates" = "Updates";
+"Updating the model runtime…" = "Updating the model runtime…";
 "Usage" = "Usage";
 "Usage statistics" = "Usage statistics";
 "Usage statistics are off" = "Usage statistics are off";

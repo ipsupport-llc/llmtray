@@ -63,7 +63,14 @@ final class ServerManager: ObservableObject {
     /// way out) are recognized by identity and don't touch state.
     private var process: ServerProcess?
     private lazy var proxy = ModelProxyServer(server: self)
-    private lazy var installer = MLXRuntimeInstaller(log: { [weak self] in self?.appendLog($0) })
+    private lazy var installer: MLXRuntimeInstaller = {
+        let installer = MLXRuntimeInstaller(log: { [weak self] in self?.appendLog($0) })
+        installer.status = { [weak self] in self?.runtimeSetupText = $0 }
+        return installer
+    }()
+    /// The runtime setting up or updating before a start (the status line
+    /// says so instead of a bare "Starting…").
+    @Published private(set) var runtimeSetupText: String?
 
     // Last time a request actually started -- checked by the idle-stop
     // timer below (Advanced setting, 0 disables it). Only needs updating
@@ -537,6 +544,30 @@ final class ServerManager: ObservableObject {
                 throw NSError(domain: "ServerManager", code: 5, userInfo: [NSLocalizedDescriptionKey: "server isn't running"])
             }
             try await self.restartSameModel(epoch: epoch)
+        }
+    }
+
+    /// The model restarted on a runtime update (RuntimeManager's pending
+    /// pin): stopped, the runtime installed -- its progress on the status
+    /// line -- and started again. Not running: the update installs at the
+    /// next start.
+    func restartToUpdateRuntime() async throws {
+        let epoch = stopEpoch
+        try await serialized(epoch: epoch) {
+            guard let modelPath = self.currentModelPath, case .running = self.state else { return }
+            await self.waitForForwardsToDrain()
+            try self.checkNotStopped(epoch)
+            await self.terminateAndWaitForExit()
+            try self.checkNotStopped(epoch)
+            self.state = .starting
+            do {
+                if modelPath != AppleSystemModel.id { try await self.installer.ensureReady() }
+            } catch {
+                if case .starting = self.state { self.state = .failed("runtime update failed: \(error.localizedDescription)") }
+                throw error
+            }
+            try self.checkNotStopped(epoch)
+            try await self.launchAndWaitReady(modelPath: modelPath, alias: self.currentAlias, epoch: epoch)
         }
     }
 

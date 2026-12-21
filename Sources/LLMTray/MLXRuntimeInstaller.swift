@@ -57,6 +57,10 @@ final class MLXRuntimeInstaller {
         self.log = log
     }
 
+    /// What a setup or update is doing, for the server's status line (nil
+    /// when it's done): "Updating the model runtime…" and pip's step.
+    var status: (@MainActor (String?) -> Void)?
+
     /// Lives outside the app bundle (see RuntimePaths.externalRuntimeDir) so
     /// it survives Sparkle replacing Contents/ wholesale on every
     /// auto-update. Talking to the binary directly (instead of shelling out
@@ -332,6 +336,11 @@ final class MLXRuntimeInstaller {
         try FileManager.default.createDirectory(
             atPath: RuntimePaths.externalRuntimeDir, withIntermediateDirectories: true
         )
+        let title = installedVersion == nil
+            ? NSLocalizedString("Setting up the model runtime…", comment: "server status while the mlx-lm runtime installs")
+            : NSLocalizedString("Updating the model runtime…", comment: "server status while the mlx-lm runtime updates")
+        status?(title)
+        defer { status?(nil) }
 
         // Full build: the bundle's venv (built for this exact pin by the
         // same build_full_app.sh run) is copied out -- local, no network,
@@ -370,7 +379,12 @@ final class MLXRuntimeInstaller {
         }
         // --force-reinstall: pip won't otherwise treat a git URL as newer
         // than an already-satisfied "mlx-lm" (e.g. picking up a bumped pin).
-        try await ProcessRunner.run(Self.venvPython, ["-m", "pip", "install", "--quiet", "--force-reinstall", pinnedRuntimeGitURL], log: log)
+        // With pip's step on the status line: a fork download and a
+        // reinstall of its dependencies take a minute or two.
+        log("--- installing mlx-lm \(pinnedRef.prefix(7)) ---\n")
+        try await PipProgress.install(Self.venvPython, ["--force-reinstall", pinnedRuntimeGitURL]) { [status] detail in
+            status?(title + " " + detail)
+        }
         try targetVersion.write(toFile: Self.versionMarkerPath, atomically: true, encoding: .utf8)
         log("--- runtime ready ---\n")
     }
