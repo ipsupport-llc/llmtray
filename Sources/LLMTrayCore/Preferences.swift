@@ -74,6 +74,9 @@ public enum Pref {
     public static let autoTitleChats = PrefKey("llmtray.autoTitleChats", default: true)
     /// A new temporary chat starts with no tools at all (its wrench menu
     /// turns them back on for that chat).
+    /// The runtime update the user put off ("Later" in the popover): its
+    /// commit, not offered again until a newer one.
+    public static let runtimeUpdateDismissed = PrefKey("llmtray.runtimeUpdate.dismissed", default: "")
     public static let temporaryChatsWithoutTools = PrefKey("llmtray.temporaryChatsWithoutTools", default: false)
     /// A temporary chat's system prompt in place of its profile's; empty:
     /// the profile's.

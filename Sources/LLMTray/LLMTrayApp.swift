@@ -304,6 +304,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         downloadQueue.onFinished = { [weak self] in self?.downloadFinished($0) }
         // A download ending with its window closed: a notification.
         DownloadNotifier.shared.watch(hfBrowser)
+        // A model runtime update shows in the popover (RuntimeUpdateRow).
+        #if !APP_STORE
+        runtime.startAutomaticChecks()
+        #endif
         // A chat model's ending shows in the browser; an image or music
         // model's only where it was started, which may be closed: always told.
         // The popover shows every running download's row (a success needs
@@ -445,6 +449,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .environmentObject(server)
             .environmentObject(benchmark)
             .environmentObject(downloadQueue)
+            .environmentObject(runtime)
             .environmentObject(chatPresentation)))
     }
 
@@ -454,6 +459,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .environmentObject(server)
             .environmentObject(benchmark)
             .environmentObject(downloadQueue)
+            .environmentObject(runtime)
             .environmentObject(chatPresentation)))
         hosting.sizingOptions = [.preferredContentSize]
         return hosting

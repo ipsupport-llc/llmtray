@@ -103,6 +103,7 @@ struct ContentView: View {
             }
             Divider()
             DownloadQueueRow()
+            RuntimeUpdateRow()
             ReviewPromptRow()
             if let id = chat.currentSessionID { ProjectChatFilesRow(sessionID: id) }
             conversation
@@ -152,6 +153,7 @@ struct ContentView: View {
                     Divider()
                 }
                 DownloadQueueRow()
+                RuntimeUpdateRow()
                 ReviewPromptRow()
                 if let id = chat.currentSessionID { ProjectChatFilesRow(sessionID: id) }
                 conversation

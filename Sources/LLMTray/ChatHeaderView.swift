@@ -509,7 +509,7 @@ enum ServerStatusText {
                 ? NSLocalizedString("Idle -- the model reloads on the next message", comment: "server status")
                 : NSLocalizedString("Stopped", comment: "server status")
         case .starting:
-            return NSLocalizedString("Starting…", comment: "server status")
+            return server.runtimeSetupText ?? NSLocalizedString("Starting…", comment: "server status")
         case .running(let port, let model):
             return String(format: NSLocalizedString("Running — %@ on :%lld", comment: "server status: model name, port"), model, port)
         case .failed(let msg):
@@ -583,6 +583,7 @@ struct TrayControlsView: View {
         VStack(spacing: 0) {
             ChatHeaderView(selectedModelID: $selectedModelID)
             DownloadQueueRow()
+            RuntimeUpdateRow()
         }
         .frame(width: 420)
             // Models added in Finder / LM Studio since the last look, as the
