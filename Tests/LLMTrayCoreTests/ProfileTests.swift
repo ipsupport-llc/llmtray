@@ -306,6 +306,31 @@ final class ServerLaunchTests: XCTestCase {
         XCTAssertFalse(args.contains("--kv-bits"))
     }
 
+    func testBlockDrafterLeavesKVUnquantized() {
+        // The runtime drafts with a DFlash drafter only over an unquantized
+        // KV cache: with --kv-bits it loaded the drafter and never drafted.
+        var c = ctx
+        c.drafterRepo = "/drafter"
+        c.blockDrafter = true
+        let p = resolved { $0.launch.kvBits = 8 }
+        XCTAssertFalse(ServerLaunch.arguments(p, c).contains("--kv-bits"))
+        XCTAssertEqual(value(ServerLaunch.arguments(p, c), "--draft-model"), "/drafter")
+        // The profile turning the drafter off brings the quantized cache back.
+        c.drafterRepo = nil
+        XCTAssertEqual(value(ServerLaunch.arguments(p, c), "--kv-bits"), "8")
+        // Another drafter (Gemma 4's MTP assistant) keeps it.
+        c.drafterRepo = "/assistant"
+        c.blockDrafter = false
+        XCTAssertEqual(value(ServerLaunch.arguments(p, c), "--kv-bits"), "8")
+    }
+
+    func testOurDFlashDrafterIsABlockDrafter() throws {
+        let hub = NSHomeDirectory() + "/.cache/huggingface/hub/models--roman220220--Muse-Glimmer-1.5-30B-DFlash2-mlx/snapshots"
+        guard let rev = try? FileManager.default.contentsOfDirectory(atPath: hub).first else { throw XCTSkip("not downloaded") }
+        XCTAssertTrue(Drafters.isBlockDrafter(folder: hub + "/" + rev))
+        XCTAssertFalse(Drafters.isBlockDrafter(folder: "/nonexistent"))
+    }
+
     func testMTPHeadDraftCount() {
         var c = ctx
         // No head: no flag (the server's default).

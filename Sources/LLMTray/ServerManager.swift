@@ -776,7 +776,7 @@ final class ServerManager: ObservableObject {
         let drafter = drafterRepo.map { ModelWeights.bytes(inFolder: $0) } ?? 0
         let memory = Self.memoryFacts(forModelPath: modelPath, lowMemoryWeights: lowMemoryWeights, withMTPHead: head,
                                       drafterBytes: drafter)
-        return ServerLaunch.Context(
+        var context = ServerLaunch.Context(
             modelPath: modelPath,
             internalPort: internalPort,
             alias: alias,
@@ -795,6 +795,8 @@ final class ServerManager: ObservableObject {
             layersOnDiskAuto: memory.layersOnDiskAuto,
             modelLoops: MLXRuntimeInstaller.serverSupportsFlag("--recurrent-loops") ? ModelDiscovery.recurrentLoops(modelPath: modelPath) : nil
         )
+        context.blockDrafter = drafterRepo.map(Drafters.isBlockDrafter(folder:)) ?? false
+        return context
     }
 
     /// What the launch sizes by the GPU memory the model leaves.

@@ -34,6 +34,14 @@ public enum Drafters {
         repo == glimmer15DFlash ? ("models/cache.py", "def can_rollback_cache(") : nil
     }
 
+    /// A drafter folder holds a DFlash block drafter (its config has a
+    /// `dflash_config`), which drafts only over an unquantized KV cache.
+    public static func isBlockDrafter(folder: String) -> Bool {
+        guard let data = FileManager.default.contents(atPath: folder + "/config.json"),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return false }
+        return obj["dflash_config"] != nil
+    }
+
     /// About what a drafter takes on disk and in memory.
     public static func bytes(_ repo: String) -> Int64 {
         switch repo {
@@ -56,7 +64,8 @@ public enum Drafters {
         // Muse Glimmer 1.5 30B: 6656 hidden, 52 layers -- as 1.0, whose
         // weights the drafter doesn't fit; 1.5's vision tower reads its
         // positions row-major (use_ij_pos_encoding), 1.0's doesn't.
-        if modelType == "muse_glimmer" || modelType == "muse_glimmer_text",
+        // (A text-only export has no vision tower to tell it by: none.)
+        if modelType == "muse_glimmer",
            text["hidden_size"] as? Int == 6656, text["num_hidden_layers"] as? Int == 52,
            (obj["vision_config"] as? [String: Any])?["use_ij_pos_encoding"] as? Bool == true {
             return glimmer15DFlash

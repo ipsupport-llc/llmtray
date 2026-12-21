@@ -17,6 +17,11 @@ public enum ServerLaunch {
         /// `--draft-model` value, already decided by the caller (profile's
         /// `mtpDrafter`, a known drafter for this model, runtime support).
         public var drafterRepo: String?
+        /// The available drafter is a DFlash block drafter: the runtime drafts
+        /// with one only over a KV cache it doesn't quantize, so a launch
+        /// with it leaves --kv-bits out (with --kv-bits it loads the
+        /// drafter and never drafts).
+        public var blockDrafter: Bool = false
         /// The model folder has its own MTP head (`model-mtp.safetensors`,
         /// Qwen 3.5) and the runtime uses it: the server drafts with it
         /// unless the profile turns `mtpDrafter` off.
@@ -271,7 +276,7 @@ public enum ServerLaunch {
         if p.topK > 0 {
             args += ["--top-k", String(p.topK)]
         }
-        let kvBits = c.disallowQuantizedKV ? 0 : p.kvBits
+        let kvBits = c.disallowQuantizedKV || (c.drafterRepo != nil && c.blockDrafter) ? 0 : p.kvBits
         if kvBits > 0 {
             args += ["--kv-bits", String(kvBits), "--kv-group-size", String(p.kvGroupSize),
                      "--quantized-kv-start", String(p.quantizedKVStart)]
