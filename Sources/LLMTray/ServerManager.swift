@@ -659,7 +659,7 @@ final class ServerManager: ObservableObject {
         let repo = ModelDiscovery.mtpDrafterRepo(forModelPath: modelPath)
         return ServerLaunch.drafterPlan(
             for: profile, knownRepo: repo,
-            runtimeSupports: repo.map { MLXRuntimeInstaller.supportsModelType(Drafters.runtimeType($0)) } ?? false,
+            runtimeSupports: repo.map(MLXRuntimeInstaller.supportsDrafter) ?? false,
             localSnapshot: repo.flatMap { HFHubCache.localSnapshot(repo: $0) }
         )
     }
@@ -671,7 +671,7 @@ final class ServerManager: ObservableObject {
     /// offline).
     private func availableDrafter(forModelPath modelPath: String) -> String? {
         guard let repo = ModelDiscovery.mtpDrafterRepo(forModelPath: modelPath),
-              MLXRuntimeInstaller.supportsModelType(Drafters.runtimeType(repo)) else { return nil }
+              MLXRuntimeInstaller.supportsDrafter(repo) else { return nil }
         return HFHubCache.localSnapshot(repo: repo)
     }
 
