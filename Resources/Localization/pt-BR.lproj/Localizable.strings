@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "Mix mais cheio e com sensação mais finalizada; as letras ficam menos nítidas. Cerca de 20 s para 30 s de música.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "Um modelo mixture-of-experts (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) que não cabe na memória livre ao iniciar mantém só parte dos especialistas na memória e lê os outros do SSD conforme precisa deles; o LLMTray verifica a memória livre por conta própria quando o modelo inicia e enquanto está em execução, para você não precisar fechar apps antes. Cerca de 2 a 3 vezes mais lento do que quando cabe. Um modelo de outro tipo que é maior que a memória da GPU lê algumas das camadas do SSD a cada palavra: ele funciona, mas lentamente (menos de uma palavra por segundo em um modelo 30B). Entra em vigor na próxima inicialização de um modelo.";
 "A model is a tool, not an authority" = "Um modelo é uma ferramenta, não uma autoridade";
+"A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "Uma nova conversa temporária não declara ferramentas ao modelo: nada vai para a web nem acessa seus arquivos. O menu da chave inglesa as reativa para essa conversa; o perfil não é alterado.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "Uma nota passa a valer metade depois desse tempo sem ser confirmada e expira após cerca de três vezes esse período. Notas fixadas nunca expiram.";
 "A package: moved as one item." = "Um pacote: movido como um item único.";
 "A per-layer embedding table (Gemma 4 E2B, E4B) is read from disk as needed, and image and audio parts (Gemma 4, Qwen 3.5) load the first time they're used. Up to about 2 GB less memory, for Macs with 8 GB; with the table on disk, generation is about 10% slower. Same answers." = "Uma tabela de embeddings por camada (Gemma 4 E2B, E4B) é lida do disco quando necessário, e as partes de imagem e áudio (Gemma 4, Qwen 3.5) são carregadas na primeira vez que são usadas. Até cerca de 2 GB a menos de memória em Macs com 8 GB; com a tabela no disco, a geração fica ~10% mais lenta. Mesmas respostas.";
@@ -292,6 +293,7 @@
 "Chat name" = "Nome do chat";
 "Chat tools" = "Ferramentas de conversa";
 "Chat tools of the profile “%@” (%lld on) -- applies to every model using it" = "Ferramentas de chat do perfil “%@” (%lld ativas) — aplica-se a todos os modelos que o utilizam";
+"Chat tools, off in this chat" = "Ferramentas de conversa, desativadas nesta conversa";
 "Chat with language models that run on this Mac." = "Converse com modelos de linguagem que rodam neste Mac.";
 "Chat with the files of a project" = "Converse com os arquivos do projeto";
 "Chats" = "Conversas";
@@ -687,6 +689,7 @@
 "Installing mlx-audio…" = "Instalando mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "Instala o comando llmtray em ~/.local/bin: iniciar e parar o servidor, listar e baixar modelos, conversar e gerar imagens a partir do terminal ou de um script. Execute llmtray help para ver os comandos.";
 "Instructions for %@" = "Instruções para %@";
+"Instructions for temporary chats" = "Instruções para chats temporários";
 "Instructions…" = "Instruções…";
 "It can be wrong and make things up: check anything that matters. It is not a doctor, lawyer, psychologist or friend. You use its answers at your own risk." = "Ele pode errar e inventar coisas: verifique tudo o que importa. Ele não é médico, advogado, psicólogo nem amigo. Você usa as respostas dele por sua conta e risco.";
 "It goes on in the background: you can continue." = "Continua em segundo plano: você pode prosseguir.";
@@ -886,6 +889,7 @@
 "No Python 3.10 or newer was found." = "Nenhum Python 3.10 ou mais recente foi encontrado.";
 "No Python 3.10+ found. Install one from python.org or via Homebrew (https://brew.sh)." = "Nenhum Python 3.10+ encontrado. Instale em python.org ou via Homebrew (https://brew.sh).";
 "No README.md in this repo." = "Sem README.md neste repositório.";
+"No Tools in This Chat" = "Sem ferramentas nesta conversa";
 "No access" = "Sem acesso";
 "No auto-tune run yet." = "Nenhuma execução de ajuste automático ainda.";
 "No automatic update checks" = "Sem verificação automática de atualizações";
@@ -918,6 +922,7 @@
 "No text was found in it, and this model can't see images: pick a vision model to show it as a picture." = "Nenhum texto foi encontrado nele, e este modelo não consegue ver imagens: escolha um modelo com visão para mostrá-lo como imagem.";
 "No thanks" = "Não, obrigado";
 "No tool calls yet in this version." = "Nenhuma chamada de ferramenta nesta versão ainda.";
+"No tools in this temporary chat -- the profile is unchanged" = "Sem ferramentas neste chat temporário — o perfil não é alterado";
 "No update check at launch" = "Sem verificação de atualização ao abrir";
 "No usage statistics" = "Sem estatísticas de uso";
 "Non-commercial license: read it on the model card before using the model." = "Licença não comercial: leia-a no cartão do modelo antes de usar o modelo.";
@@ -1209,6 +1214,7 @@
 "Send my voice to models that hear" = "Enviar minha voz para modelos que ouvem";
 "Sending…" = "Enviando…";
 "Sends anonymous usage statistics" = "Envia estatísticas anônimas de uso";
+"Sent first in a temporary chat in place of the profile's system prompt. Empty: the profile's. Temporary chats never have memory, a project or documents." = "Enviado primeiro em um chat temporário no lugar do prompt do sistema do perfil. Se estiver vazio: o do perfil. Chats temporários nunca têm memória, um projeto nem documentos.";
 "Sent first in every in-app chat request. Default comes with a short starting prompt -- extend it or replace it. Not applied to external API clients." = "É enviado primeiro em cada solicitação de chat no app. O Default vem com um prompt inicial curto -- amplie-o ou substitua-o. Não se aplica a clientes de API externos.";
 "Sent to ipsupport.us; no account, no device identifiers. Reviews are published on the LLMTray website after moderation." = "Enviado para ipsupport.us; sem conta, sem identificadores de dispositivo. As avaliações são publicadas no site do LLMTray após moderação.";
 "Server" = "Servidor";
@@ -1340,6 +1346,7 @@
 "Temperature" = "Temperatura";
 "Temporary chat" = "Chat temporário";
 "Temporary chats can only look in folders, for that chat only." = "Chats temporários só podem examinar pastas, apenas para esse chat.";
+"Temporary chats start without tools" = "Chats temporários começam sem ferramentas";
 "Temporary — not saved" = "Temporário — não salvo";
 "Text · %@" = "Texto · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "Arquivos de texto, Markdown, código, PDF, Word (docx, doc), ODT, RTF, HTML e planilhas (xlsx, ods) são indexados; imagens são mantidas para documentos.";
@@ -1532,6 +1539,7 @@
 "Tool server update" = "Atualização do servidor de Ferramenta";
 "Tool-use rule" = "Regra de uso de ferramentas";
 "Tools" = "Ferramentas";
+"Tools of this temporary chat (%lld on) -- the profile is unchanged" = "Ferramentas deste chat temporário (%lld ativadas) — o perfil não é alterado";
 "Tools the model may call in the in-app chat (needs a tool-calling model). Web tools send the model's query to that public service (DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo); local ones never leave the Mac." = "Ferramentas que o modelo pode chamar no chat do app (requer modelo com chamada de ferramenta). Ferramentas web enviam a consulta do modelo ao serviço público correspondente (DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo); ferramentas locais nunca saem do Mac.";
 "Top-k" = "Top-k";
 "Top-p" = "Top-p";

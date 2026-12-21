@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "更饱满、更成品感的混音；歌词听得不那么清晰。制作约需 30 秒音乐的 20 秒。";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "如果混合专家模型（Qwen MoE、Gemma 4 26B-A4B、Nemotron 30B-A3B…）在启动时无法装入可用内存，它会只将部分专家保留在内存中，并按需从 SSD 读取其余专家；LLMTray 会在模型启动时和运行期间自行检查可用内存，因此你无需先关闭其他 App。速度大约比能完全装入内存时慢 2–3 倍。其他类型的模型如果大于 GPU 内存，则会为生成的每个词都从 SSD 读取部分层：可以运行，但会很慢（30B 模型每秒不到 1 个词）。在模型下次启动时生效。";
 "A model is a tool, not an authority" = "模型是工具，不是权威";
+"A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "新建临时对话时，不会向模型声明任何工具：不会访问网页，也不会触及你的文件。可在其扳手菜单中为该对话重新开启；不会更改配置。";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "笔记在这么久未被确认后权重减半，并在约三倍时长后过期。已固定的笔记永不过期。";
 "A package: moved as one item." = "一个包：作为单个项目移动。";
 "A per-layer embedding table (Gemma 4 E2B, E4B) is read from disk as needed, and image and audio parts (Gemma 4, Qwen 3.5) load the first time they're used. Up to about 2 GB less memory, for Macs with 8 GB; with the table on disk, generation is about 10% slower. Same answers." = "按需从磁盘读取每层嵌入表（Gemma 4 E2B、E4B），图像和音频部分（Gemma 4、Qwen 3.5）在首次使用时加载。对于 8 GB 内存的 Mac，最多可节省约 2 GB；将表放在磁盘上会使生成速度约慢 10%。回答一致。";
@@ -292,6 +293,7 @@
 "Chat name" = "对话名称";
 "Chat tools" = "聊天工具";
 "Chat tools of the profile “%@” (%lld on) -- applies to every model using it" = "配置文件“%@”的聊天工具（%lld 个已启用）——适用于使用该配置文件的所有模型";
+"Chat tools, off in this chat" = "聊天工具，在此对话中已关闭";
 "Chat with language models that run on this Mac." = "与在此 Mac 上运行的语言模型聊天。";
 "Chat with the files of a project" = "与项目文件聊天";
 "Chats" = "对话";
@@ -687,6 +689,7 @@
 "Installing mlx-audio…" = "正在安装 mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "在 ~/.local/bin 中安装 llmtray 命令：可从终端或脚本启动/停止服务器、列出并下载模型、聊天及生成图像。运行 llmtray help 查看命令说明。";
 "Instructions for %@" = "为 %@ 提供的指令";
+"Instructions for temporary chats" = "临时对话的说明";
 "Instructions…" = "指令…";
 "It can be wrong and make things up: check anything that matters. It is not a doctor, lawyer, psychologist or friend. You use its answers at your own risk." = "它可能出错，也可能编造内容：重要的事情请务必核实。它不是医生、律师、心理咨询师，也不是朋友。使用其回答的风险由您自行承担。";
 "It goes on in the background: you can continue." = "将在后台进行：你可以继续操作。";
@@ -886,6 +889,7 @@
 "No Python 3.10 or newer was found." = "未检测到 Python 3.10 或更高版本。";
 "No Python 3.10+ found. Install one from python.org or via Homebrew (https://brew.sh)." = "未检测到 Python 3.10+。请从 python.org 或使用 Homebrew (https://brew.sh) 安装。";
 "No README.md in this repo." = "此仓库中没有 README.md。";
+"No Tools in This Chat" = "此对话中无工具";
 "No access" = "无访问权限";
 "No auto-tune run yet." = "尚未运行自动调优。";
 "No automatic update checks" = "不自动检查更新";
@@ -918,6 +922,7 @@
 "No text was found in it, and this model can't see images: pick a vision model to show it as a picture." = "其中未找到文本，且此模型无法查看图像：请选择视觉模型，将其作为图片显示。";
 "No thanks" = "不用了";
 "No tool calls yet in this version." = "此版本中还没有工具调用。";
+"No tools in this temporary chat -- the profile is unchanged" = "此临时对话中无工具——配置未更改";
 "No update check at launch" = "启动时不检查更新";
 "No usage statistics" = "不发送使用统计";
 "Non-commercial license: read it on the model card before using the model." = "非商业许可：使用前请在模型卡上阅读。";
@@ -1209,6 +1214,7 @@
 "Send my voice to models that hear" = "将我的语音发送给可听音频的模型";
 "Sending…" = "发送中…";
 "Sends anonymous usage statistics" = "发送匿名使用统计";
+"Sent first in a temporary chat in place of the profile's system prompt. Empty: the profile's. Temporary chats never have memory, a project or documents." = "在临时对话中会最先发送，用来替代配置的系统提示词。留空：使用配置的系统提示词。临时对话从不包含记忆、项目或文档。";
 "Sent first in every in-app chat request. Default comes with a short starting prompt -- extend it or replace it. Not applied to external API clients." = "在每个应用内聊天请求中最先发送。Default 附带一段简短的起始提示词——可扩展或替换。不适用于外部 API 客户端。";
 "Sent to ipsupport.us; no account, no device identifiers. Reviews are published on the LLMTray website after moderation." = "已发送到 ipsupport.us；无需账户，不包含设备标识。审核后会在 LLMTray 网站上发布。";
 "Server" = "服务器";
@@ -1340,6 +1346,7 @@
 "Temperature" = "温度";
 "Temporary chat" = "临时对话";
 "Temporary chats can only look in folders, for that chat only." = "临时聊天只能查看文件夹，且仅限该聊天。";
+"Temporary chats start without tools" = "临时对话开始时不带工具";
 "Temporary — not saved" = "临时——未保存";
 "Text · %@" = "文本 · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "会索引文本、Markdown、代码、PDF、Word（docx、doc）、ODT、RTF、HTML 及电子表格（xlsx、ods）；图片保留供文档使用。";
@@ -1532,6 +1539,7 @@
 "Tool server update" = "工具服务器更新";
 "Tool-use rule" = "工具使用规则";
 "Tools" = "工具";
+"Tools of this temporary chat (%lld on) -- the profile is unchanged" = "此临时对话的工具（已开启 %lld 个）——配置未更改";
 "Tools the model may call in the in-app chat (needs a tool-calling model). Web tools send the model's query to that public service (DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo); local ones never leave the Mac." = "模型可在应用内聊天中调用的工具（需支持调用工具的模型）。网页版工具会将模型的查询发送到相应的公共服务（DuckDuckGo、Google News、Wikipedia/Wikidata、Hacker News、date.nager.at、open.er-api.com、Open-Meteo）；本地工具的数据不会离开这台 Mac。";
 "Top-k" = "Top-k";
 "Top-p" = "Top-p";

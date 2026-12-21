@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "より豊かで完成度の高いミックス。歌詞はやや聞き取りにくくなります。30秒の音楽に約20秒かかります。";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "起動時の空きメモリに収まらない mixture-of-experts モデル（Qwen MoE、Gemma 4 26B-A4B、Nemotron 30B-A3B…）は、一部の expert だけをメモリに保持し、残りは必要に応じて SSD から読み込みます。LLMTray はモデルの起動時と実行中に空きメモリを自動で確認するため、事前にアプリを閉じる必要はありません。収まる場合より約 2～3 倍遅くなります。別の種類のモデルで GPU メモリより大きいものは、単語ごとに一部の layer を SSD から読み込みます。実行はできますが、低速です（30B モデルでは 1 秒に 1 単語未満）。次回モデルを起動したときに有効になります。";
 "A model is a tool, not an authority" = "モデルはツールであり、権威ではありません";
+"A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "新しい一時チャットでは、モデルにツールなしとして伝えられます。Web には送信されず、「あなたのファイル」にもアクセスしません。レンチメニューでそのチャットのツールを再び有効にできますが、プロファイルは変更されません。";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "ノートは、この期間確認されないと重要度が半分になり、その約3倍の期間で期限切れになります。ピン留め済みのノートは期限切れになりません。";
 "A package: moved as one item." = "パッケージ：1 件の項目として移動されます。";
 "A per-layer embedding table (Gemma 4 E2B, E4B) is read from disk as needed, and image and audio parts (Gemma 4, Qwen 3.5) load the first time they're used. Up to about 2 GB less memory, for Macs with 8 GB; with the table on disk, generation is about 10% slower. Same answers." = "各レイヤーの埋め込みテーブル（Gemma 4 E2B、E4B）は必要に応じてディスクから読み込まれ、画像・音声部分（Gemma 4、Qwen 3.5）は初回使用時に読み込まれます。8 GB の Mac では最大で約 2 GB のメモリ節約になります。テーブルをディスク上に置くと生成は約 10% 遅くなります。出力の内容は変わりません。";
@@ -292,6 +293,7 @@
 "Chat name" = "チャット名";
 "Chat tools" = "チャットツール";
 "Chat tools of the profile “%@” (%lld on) -- applies to every model using it" = "プロファイル「%@」のチャットツール（%lld 件オン）— これを使用する全てのモデルに適用されます";
+"Chat tools, off in this chat" = "チャットツール、このチャットではオフ";
 "Chat with language models that run on this Mac." = "この Mac 上で動作する言語モデルとチャットします。";
 "Chat with the files of a project" = "プロジェクトのファイルとチャットする";
 "Chats" = "チャット";
@@ -687,6 +689,7 @@
 "Installing mlx-audio…" = "mlx-audio をインストール中…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "llmtray コマンドを ~/.local/bin にインストールします：サーバーの起動・停止、モデルの一覧とダウンロード、チャット、画像生成をターミナルやスクリプトから実行できます。コマンドは llmtray help を実行してください。";
 "Instructions for %@" = "%@ の指示";
+"Instructions for temporary chats" = "一時チャットの指示";
 "Instructions…" = "指示…";
 "It can be wrong and make things up: check anything that matters. It is not a doctor, lawyer, psychologist or friend. You use its answers at your own risk." = "間違えたり、事実でないことを作り出したりすることがあります。重要なことは必ず確認してください。医師、弁護士、心理士、友人の代わりにはなりません。回答の利用はご自身の責任で行ってください。";
 "It goes on in the background: you can continue." = "バックグラウンドで進行します。続けて操作できます。";
@@ -886,6 +889,7 @@
 "No Python 3.10 or newer was found." = "Python 3.10 以上が見つかりません。";
 "No Python 3.10+ found. Install one from python.org or via Homebrew (https://brew.sh)." = "Python 3.10+ が見つかりません。python.org から、または Homebrew (https://brew.sh) を使ってインストールしてください。";
 "No README.md in this repo." = "このリポジトリに README.md がありません。";
+"No Tools in This Chat" = "このチャットではツールなし";
 "No access" = "アクセス不可";
 "No auto-tune run yet." = "自動調整はまだ実行されていません。";
 "No automatic update checks" = "自動アップデート確認なし";
@@ -918,6 +922,7 @@
 "No text was found in it, and this model can't see images: pick a vision model to show it as a picture." = "その中にテキストは見つからず、このモデルは画像を見られません。画像として表示するには、ビジョンモデルを選択してください。";
 "No thanks" = "結構です";
 "No tool calls yet in this version." = "このバージョンではまだツール呼び出しはありません。";
+"No tools in this temporary chat -- the profile is unchanged" = "この一時チャットではツールなし — プロファイルは変更されません";
 "No update check at launch" = "起動時に更新を確認しない";
 "No usage statistics" = "使用状況の統計を送信しない";
 "Non-commercial license: read it on the model card before using the model." = "非商用ライセンス: モデルを使用する前にモデルカードで確認してください。";
@@ -1209,6 +1214,7 @@
 "Send my voice to models that hear" = "聞けるモデルに自分の音声を送信";
 "Sending…" = "送信中…";
 "Sends anonymous usage statistics" = "匿名の使用状況統計を送信";
+"Sent first in a temporary chat in place of the profile's system prompt. Empty: the profile's. Temporary chats never have memory, a project or documents." = "一時チャットで、プロファイルのシステムプロンプトの代わりに最初に送信されます。空の場合はプロファイルのものが使われます。一時チャットでは、メモリ、プロジェクト、ドキュメントは常に使用されません。";
 "Sent first in every in-app chat request. Default comes with a short starting prompt -- extend it or replace it. Not applied to external API clients." = "アプリ内チャットの各リクエストで最初に送信されます。Default には短い開始プロンプトが含まれています。追加するか、置き換えてください。外部 API クライアントには適用されません。";
 "Sent to ipsupport.us; no account, no device identifiers. Reviews are published on the LLMTray website after moderation." = "ipsupport.usに送信されました。アカウントやデバイス識別子は送信されません。レビューは審査後にLLMTrayのウェブサイトで公開されます。";
 "Server" = "サーバ";
@@ -1340,6 +1346,7 @@
 "Temperature" = "温度";
 "Temporary chat" = "一時チャット";
 "Temporary chats can only look in folders, for that chat only." = "一時的なチャットは、そのチャットのみでフォルダを参照できます。";
+"Temporary chats start without tools" = "一時チャットはツールなしで開始";
 "Temporary — not saved" = "一時的 — 保存されません";
 "Text · %@" = "テキスト · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "テキスト、Markdown、コード、PDF、Word (docx, doc)、ODT、RTF、HTML、スプレッドシート (xlsx, ods) はインデックス化され、画像は文書用に保存されます。";
@@ -1532,6 +1539,7 @@
 "Tool server update" = "ツールサーバのアップデート";
 "Tool-use rule" = "ツール使用ルール";
 "Tools" = "ツール";
+"Tools of this temporary chat (%lld on) -- the profile is unchanged" = "この一時チャットのツール（%lld 個オン）— プロファイルは変更されません";
 "Tools the model may call in the in-app chat (needs a tool-calling model). Web tools send the model's query to that public service (DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo); local ones never leave the Mac." = "モデルがアプリ内チャットで呼び出せるツール（ツール呼び出し対応モデルが必要）です。Webツールはモデルの問い合わせを該当の公開サービス（DuckDuckGo、Google News、Wikipedia/Wikidata、Hacker News、date.nager.at、open.er-api.com、Open-Meteo）に送信します。ローカルのツールはMac外に出ません。";
 "Top-k" = "Top-k";
 "Top-p" = "Top-p";
