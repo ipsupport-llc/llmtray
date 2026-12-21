@@ -346,6 +346,7 @@
 "Clients using the current key get 401 until they're given the new one." = "現在のキーを使っているクライアントは、新しいキーを渡されるまで 401 になります。";
 "Close" = "閉じる";
 "Close Tab" = "タブを閉じる";
+"Closed" = "閉じています";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "このウインドウを閉じます。設定 › 一般 › Set Up LLMTray… で再度開けます。";
 "Code in the chat." = "チャット内のコードです。";
 "Code outside the template" = "テンプレート外のコード";
@@ -500,7 +501,6 @@
 "Enable Project files in Settings › Files first: then the LLMTray guide is added here, and answers cite it." = "まず「設定」›「ファイル」でプロジェクトファイルを有効にすると、ここに LLMTray ガイドが追加され、回答で参照されます。";
 "Enable Project files to add files" = "ファイルを追加するにはプロジェクトファイルを有効にしてください";
 "Enable Project files to add files to a project and let its chats search them. Nothing is indexed or downloaded until then." = "プロジェクトにファイルを追加してチャットで検索できるようにするには、プロジェクトファイルを有効にしてください。その時点までは何もインデックス化やダウンロードされません。";
-"Enable Project files to add files to the project" = "プロジェクトにファイルを追加するには「プロジェクトファイル」を有効にしてください";
 "Enable Without It" = "それなしで有効化";
 "Enable image editing?" = "画像編集を有効にしますか？";
 "Enable image generation" = "画像生成を有効にする";
@@ -540,6 +540,7 @@
 "Featured" = "おすすめ";
 "Fetching file list…" = "ファイル一覧を取得しています…";
 "Files" = "ファイル";
+"Files (%lld)…" = "ファイル（%lld）…";
 "Files Settings…" = "Files 設定…";
 "Files added here are copied into the project and indexed on this Mac; every chat of the project can search them. Pictures are kept for documents." = "ここに追加されたファイルはプロジェクトにコピーされ、このMacでインデックス化されます。プロジェクト内のすべてのチャットが検索できます。画像は文書用に保存されます。";
 "Files added to a project are indexed on this Mac, so its chats can search them. Search by meaning uses an embedding model; without it, files are searched by their words." = "プロジェクトに追加されたファイルはこのMac上で索引化され、チャットから検索できます。意味による検索には埋め込みモデルを使用します。モデルがない場合は、ファイルは単語ベースで検索されます。";
@@ -548,7 +549,6 @@
 "Files in %@" = "%@ のファイル";
 "Files live in projects: every chat of a project can search them. This chat moves into the project with them.\n\n%@" = "ファイルはプロジェクト内に保存されます：プロジェクト内のすべてのチャットが検索できます。このチャットもファイルとともにプロジェクトに移動します。\n\n%@";
 "Files you add to a project are indexed on this Mac, so its chats can search them." = "プロジェクトに追加したファイルはこの Mac 上でインデックス化され、チャットで検索できます。";
-"Files · off" = "ファイル · オフ";
 "Files…" = "ファイル…";
 "Fillers on pauses" = "間のつなぎ音声";
 "Finish" = "完了";
@@ -1055,6 +1055,7 @@
 "Problems %@" = "問題 %@";
 "Profile" = "プロファイル";
 "Profiles" = "プロファイル";
+"Project actions" = "プロジェクトの操作を表示します。";
 "Project files" = "プロジェクトファイル";
 "Project files are off" = "プロジェクトのファイルはオフです";
 "Project files are turned off" = "プロジェクトファイルはオフです";
@@ -1246,6 +1247,7 @@
 "Shared by all chats" = "すべてのチャットで共有";
 "Share…" = "共有…";
 "Show" = "表示";
+"Show %lld more" = "さらに%lld件を表示";
 "Show All" = "すべてを表示";
 "Show All %lld Lines" = "全%lld行を表示";
 "Show All Files…" = "すべてのファイルを表示…";
@@ -1261,6 +1263,7 @@
 "Show a Window…" = "ウインドウを表示…";
 "Show in Finder" = "Finder で表示";
 "Show in the model browser" = "モデルブラウザに表示";
+"Show less" = "簡易表示";
 "Show model controls in the chat window" = "チャットウインドウにモデルコントロールを表示";
 "Show more" = "詳細を表示";
 "Show only overrides" = "上書きのみ表示";
@@ -1268,7 +1271,6 @@
 "Show the Screen…" = "画面を表示…";
 "Show the profile files in Finder" = "プロファイルファイルを Finder に表示";
 "Show the profile files in Finder -- plain JSON, editable by hand, copyable to another Mac" = "プロファイルファイルを Finder に表示します。プレーン JSON で、手動編集や別の Mac へのコピーができます。";
-"Show the project's files" = "プロジェクトのファイルを表示";
 "Show the reasoning" = "推論を表示";
 "Show tool calls" = "ツール呼び出しを表示";
 "Shows Pause, Stop and the project's files" = "一時停止、停止、プロジェクトのファイルを表示します";

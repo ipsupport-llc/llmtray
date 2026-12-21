@@ -346,6 +346,7 @@
 "Clients using the current key get 401 until they're given the new one." = "जो clients मौजूदा key का उपयोग कर रहे हैं, उन्हें नई key दिए जाने तक 401 मिलेगा।";
 "Close" = "बंद करें";
 "Close Tab" = "टैब बंद करें";
+"Closed" = "बंद";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "यह विंडो बंद करता है। सेटिंग्स › सामान्य › LLMTray सेट अप करें… इसे फिर से खोलता है।";
 "Code in the chat." = "कोड चैट में।";
 "Code outside the template" = "टेम्पलेट के बाहर का कोड";
@@ -500,7 +501,6 @@
 "Enable Project files in Settings › Files first: then the LLMTray guide is added here, and answers cite it." = "पहले सेटिंग्स › फ़ाइलें में प्रोजेक्ट फ़ाइलें चालू करें: फिर LLMTray मार्गदर्शिका यहाँ जोड़ी जाएगी और उत्तर इसका हवाला देंगे।";
 "Enable Project files to add files" = "फ़ाइलें जोड़ने के लिए प्रोजेक्ट फ़ाइलें चालू करें";
 "Enable Project files to add files to a project and let its chats search them. Nothing is indexed or downloaded until then." = "किसी प्रोजेक्ट में फ़ाइलें जोड़ने और उसकी चैट्स को उन्हें खोजने देने के लिए प्रोजेक्ट फ़ाइलें चालू करें। तब तक कुछ भी इंडेक्स या डाउनलोड नहीं होगा।";
-"Enable Project files to add files to the project" = "प्रोजेक्ट में फ़ाइलें जोड़ने के लिए प्रोजेक्ट फ़ाइलें सक्षम करें";
 "Enable Without It" = "बिना इसके सक्षम करें";
 "Enable image editing?" = "छवि संपादन सक्षम करें?";
 "Enable image generation" = "इमेज जनरेशन सक्षम करें";
@@ -540,6 +540,7 @@
 "Featured" = "खास";
 "Fetching file list…" = "फ़ाइल सूची ले जा रही है…";
 "Files" = "फ़ाइलें";
+"Files (%lld)…" = "फ़ाइलें (%lld)…";
 "Files Settings…" = "Files Settings…";
 "Files added here are copied into the project and indexed on this Mac; every chat of the project can search them. Pictures are kept for documents." = "यहाँ जो फ़ाइलें जोड़ी जाती हैं वे प्रोजेक्ट में कॉपी की जाती हैं और इस Mac पर इंडेक्स होती हैं; प्रोजेक्ट की हर चैट इन्हें खोज सकती है। चित्र दस्तावेज़ों के लिए रखे जाते हैं।";
 "Files added to a project are indexed on this Mac, so its chats can search them. Search by meaning uses an embedding model; without it, files are searched by their words." = "प्रोजेक्ट में जो फ़ाइलें जोड़ी जाती हैं वे इस Mac पर इंडेक्स की जाती हैं, ताकि इसकी चैट उन्हें खोज सकें। अर्थ के आधार पर खोज के लिए एम्बेडिंग मॉडल का उपयोग होता है; बिना इसके फ़ाइलें उनके शब्दों के आधार पर ही खोजी जाती हैं।";
@@ -548,7 +549,6 @@
 "Files in %@" = "%@ में फाइलें";
 "Files live in projects: every chat of a project can search them. This chat moves into the project with them.\n\n%@" = "फ़ाइलें प्रोजेक्ट में रहती हैं: किसी प्रोजेक्ट की हर चैट उन्हें खोज सकती है। यह चैट उनके साथ प्रोजेक्ट में चली जाएगी।\n\n%@";
 "Files you add to a project are indexed on this Mac, so its chats can search them." = "प्रोजेक्ट में जो फाइलें आप जोड़ते हैं वे इस Mac पर इंडेक्स होती हैं, ताकि उसकी चैट उन्हें खोज सके।";
-"Files · off" = "फ़ाइलें · बंद";
 "Files…" = "फाइलें…";
 "Fillers on pauses" = "ठहराव पर भराव शब्द";
 "Finish" = "समाप्त";
@@ -1055,6 +1055,7 @@
 "Problems %@" = "समस्याएँ %@";
 "Profile" = "प्रोफ़ाइल";
 "Profiles" = "प्रोफ़ाइलें";
+"Project actions" = "प्रोजेक्ट की कार्रवाइयाँ।";
 "Project files" = "प्रोजेक्ट फ़ाइलें";
 "Project files are off" = "परियोजना फ़ाइलें बंद हैं";
 "Project files are turned off" = "Project files बंद हैं";
@@ -1246,6 +1247,7 @@
 "Shared by all chats" = "सभी चैट द्वारा शेयर किया गया";
 "Share…" = "साझा करें…";
 "Show" = "दिखाएँ";
+"Show %lld more" = "और %lld दिखाएँ";
 "Show All" = "सभी दिखाएँ";
 "Show All %lld Lines" = "सभी %lld पंक्तियाँ दिखाएँ";
 "Show All Files…" = "सभी फ़ाइलें दिखाएँ…";
@@ -1261,6 +1263,7 @@
 "Show a Window…" = "विंडो दिखाएँ…";
 "Show in Finder" = "Finder में दिखाएं";
 "Show in the model browser" = "मॉडल ब्राउज़र में दिखाएँ";
+"Show less" = "कम दिखाएँ";
 "Show model controls in the chat window" = "चैट विंडो में मॉडल नियंत्रण दिखाएँ";
 "Show more" = "अधिक दिखाएँ";
 "Show only overrides" = "केवल ओवरराइड दिखाएँ";
@@ -1268,7 +1271,6 @@
 "Show the Screen…" = "स्क्रीन दिखाएँ…";
 "Show the profile files in Finder" = "प्रोफ़ाइल फ़ाइलें Finder में दिखाएँ";
 "Show the profile files in Finder -- plain JSON, editable by hand, copyable to another Mac" = "प्रोफ़ाइल फ़ाइलें Finder में दिखाएँ — सादा JSON, हाथ से संपादित करने योग्य, और दूसरे Mac पर कॉपी करने योग्य।";
-"Show the project's files" = "प्रोजेक्ट की फाइलें दिखाएँ";
 "Show the reasoning" = "तर्क दिखाएँ";
 "Show tool calls" = "टूल कॉल दिखाएँ";
 "Shows Pause, Stop and the project's files" = "Pause, Stop और प्रोजेक्ट की फाइलें दिखाता है";

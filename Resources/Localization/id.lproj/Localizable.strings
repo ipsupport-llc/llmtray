@@ -346,6 +346,7 @@
 "Clients using the current key get 401 until they're given the new one." = "Klien yang menggunakan kunci saat ini akan mendapat 401 sampai diberi kunci baru.";
 "Close" = "Tutup";
 "Close Tab" = "Tutup Tab";
+"Closed" = "Ditutup";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "Menutup jendela ini. Pengaturan › Umum › Set Up LLMTray… akan membukanya lagi.";
 "Code in the chat." = "Kode di Obrolan.";
 "Code outside the template" = "Kode di luar template";
@@ -500,7 +501,6 @@
 "Enable Project files in Settings › Files first: then the LLMTray guide is added here, and answers cite it." = "Aktifkan Berkas proyek di Pengaturan › File terlebih dahulu: panduan LLMTray akan ditambahkan di sini, dan jawaban akan mengutipnya.";
 "Enable Project files to add files" = "Nyalakan Berkas proyek untuk menambahkan file";
 "Enable Project files to add files to a project and let its chats search them. Nothing is indexed or downloaded until then." = "Nyalakan Berkas proyek untuk menambahkan file ke proyek dan memungkinkan obrolannya mencarinya. Tidak ada yang diindeks atau diunduh sampai saat itu.";
-"Enable Project files to add files to the project" = "Aktifkan Berkas Proyek untuk menambahkan berkas ke proyek";
 "Enable Without It" = "Aktifkan Tanpa Model";
 "Enable image editing?" = "Aktifkan pengeditan gambar?";
 "Enable image generation" = "Aktifkan pembuatan gambar";
@@ -540,6 +540,7 @@
 "Featured" = "Unggulan";
 "Fetching file list…" = "Mengambil daftar berkas…";
 "Files" = "File";
+"Files (%lld)…" = "File (%lld)…";
 "Files Settings…" = "Pengaturan Files…";
 "Files added here are copied into the project and indexed on this Mac; every chat of the project can search them. Pictures are kept for documents." = "File yang ditambahkan di sini disalin ke proyek dan diindeks di Mac ini; setiap obrolan dalam proyek dapat mencarinya. Gambar disimpan untuk dokumen.";
 "Files added to a project are indexed on this Mac, so its chats can search them. Search by meaning uses an embedding model; without it, files are searched by their words." = "Berkas yang ditambahkan ke proyek diindeks di Mac ini sehingga obrolannya bisa mencari. Pencarian berdasarkan makna menggunakan model embedding; tanpa itu, berkas dicari berdasarkan kata-katanya.";
@@ -548,7 +549,6 @@
 "Files in %@" = "Berkas di %@";
 "Files live in projects: every chat of a project can search them. This chat moves into the project with them.\n\n%@" = "Berkas berada di proyek: setiap obrolan dalam proyek dapat mencarinya. Obrolan ini dipindahkan ke proyek bersama berkas tersebut.\n\n%@";
 "Files you add to a project are indexed on this Mac, so its chats can search them." = "File yang Anda tambahkan ke proyek diindeks di Mac ini, sehingga obrolannya dapat mencarinya.";
-"Files · off" = "Berkas · mati";
 "Files…" = "Berkas…";
 "Fillers on pauses" = "Sisipan saat jeda";
 "Finish" = "Selesai";
@@ -1055,6 +1055,7 @@
 "Problems %@" = "Masalah %@";
 "Profile" = "Profil";
 "Profiles" = "Profil";
+"Project actions" = "Tindakan proyek.";
 "Project files" = "Berkas proyek";
 "Project files are off" = "File proyek dimatikan";
 "Project files are turned off" = "Berkas proyek dimatikan";
@@ -1246,6 +1247,7 @@
 "Shared by all chats" = "Dibagikan oleh semua obrolan";
 "Share…" = "Bagikan…";
 "Show" = "Tampilkan";
+"Show %lld more" = "Tampilkan %lld lainnya";
 "Show All" = "Tampilkan Semua";
 "Show All %lld Lines" = "Tampilkan Semua %lld Baris";
 "Show All Files…" = "Tampilkan Semua Berkas…";
@@ -1261,6 +1263,7 @@
 "Show a Window…" = "Tampilkan Jendela…";
 "Show in Finder" = "Tampilkan di Finder";
 "Show in the model browser" = "Tampilkan di browser model";
+"Show less" = "Tampilkan Lebih Sedikit";
 "Show model controls in the chat window" = "Tampilkan kontrol model di jendela obrolan";
 "Show more" = "Tampilkan lebih banyak";
 "Show only overrides" = "Tampilkan hanya yang ditimpa";
@@ -1268,7 +1271,6 @@
 "Show the Screen…" = "Tampilkan Layar…";
 "Show the profile files in Finder" = "Tampilkan file profil di Finder";
 "Show the profile files in Finder -- plain JSON, editable by hand, copyable to another Mac" = "Tampilkan file profil di Finder — JSON polos, dapat diedit manual, dan dapat disalin ke Mac lain.";
-"Show the project's files" = "Tampilkan berkas proyek";
 "Show the reasoning" = "Tampilkan alasan";
 "Show tool calls" = "Tampilkan pemanggilan alat";
 "Shows Pause, Stop and the project's files" = "Menampilkan Jeda, Hentikan, dan berkas proyek";

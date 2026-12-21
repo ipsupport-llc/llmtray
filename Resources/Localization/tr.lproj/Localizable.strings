@@ -346,6 +346,7 @@
 "Clients using the current key get 401 until they're given the new one." = "Geçerli anahtarı kullanan istemciler, yeni anahtar verilene kadar 401 alır.";
 "Close" = "Kapat";
 "Close Tab" = "Sekmeyi Kapat";
+"Closed" = "Kapalı";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "Bu pencereyi kapatır. Ayarlar › Genel › LLMTray'ı Kur… öğesi yeniden açar.";
 "Code in the chat." = "Sohbet içinde kod var.";
 "Code outside the template" = "Şablon dışındaki kod";
@@ -500,7 +501,6 @@
 "Enable Project files in Settings › Files first: then the LLMTray guide is added here, and answers cite it." = "Önce Ayarlar › Dosyalar’da Proje dosyalarını etkinleştirin: ardından LLMTray kılavuzu buraya eklenir ve yanıtlar bunu referans gösterir.";
 "Enable Project files to add files" = "Dosya eklemek için Proje Dosyalarını açın";
 "Enable Project files to add files to a project and let its chats search them. Nothing is indexed or downloaded until then." = "Bir projeye dosya eklemek ve sohbetlerin bunları aramasına izin vermek için Proje Dosyalarını açın. O zamana kadar hiçbir şey dizinlenmez veya indirilmez.";
-"Enable Project files to add files to the project" = "Dosyaları projeye eklemek için Proje dosyalarını etkinleştir";
 "Enable Without It" = "Etkinleştir (Olmadan)";
 "Enable image editing?" = "Resim düzenlemeyi etkinleştirilsin mi?";
 "Enable image generation" = "Görüntü oluşturmayı etkinleştir";
@@ -540,6 +540,7 @@
 "Featured" = "Öne Çıkanlar";
 "Fetching file list…" = "Dosya listesi alınıyor…";
 "Files" = "Dosyalar";
+"Files (%lld)…" = "Dosyalar (%lld)…";
 "Files Settings…" = "Files Ayarları…";
 "Files added here are copied into the project and indexed on this Mac; every chat of the project can search them. Pictures are kept for documents." = "Buraya eklenen dosyalar projeye kopyalanır ve bu Mac'te dizinlenir; projenin her sohbeti bunlarda arama yapabilir. Resimler belgeler için saklanır.";
 "Files added to a project are indexed on this Mac, so its chats can search them. Search by meaning uses an embedding model; without it, files are searched by their words." = "Bir projeye eklenen dosyalar bu Mac’te indekslenir, böylece sohbetler bunlarda arama yapabilir. Anlamsal arama bir gömü modeli kullanır; olmadan dosyalar yalnızca kelimelerine göre aranır.";
@@ -548,7 +549,6 @@
 "Files in %@" = "%@ içindeki dosyalar";
 "Files live in projects: every chat of a project can search them. This chat moves into the project with them.\n\n%@" = "Dosyalar projelerde saklanır: bir projenin her sohbeti bunlarda arama yapabilir. Bu sohbet de onlar ile birlikte projeye taşınır.\n\n%@";
 "Files you add to a project are indexed on this Mac, so its chats can search them." = "Projeye eklediğiniz dosyalar bu Mac'te dizinlenir; böylece sohbetler bunlarda arama yapabilir.";
-"Files · off" = "Dosyalar · kapalı";
 "Files…" = "Dosyalar…";
 "Fillers on pauses" = "Duraklamalarda doldurma sözleri";
 "Finish" = "Bitir";
@@ -1055,6 +1055,7 @@
 "Problems %@" = "Sorunlar %@";
 "Profile" = "Profil";
 "Profiles" = "Profiller";
+"Project actions" = "Proje işlemlerini gösterir.";
 "Project files" = "Proje dosyaları";
 "Project files are off" = "Proje dosyaları kapalı";
 "Project files are turned off" = "Proje dosyaları kapalı";
@@ -1246,6 +1247,7 @@
 "Shared by all chats" = "Tüm sohbetler tarafından paylaşılır";
 "Share…" = "Paylaş…";
 "Show" = "Göster";
+"Show %lld more" = "%lld tane daha göster";
 "Show All" = "Tümünü Göster";
 "Show All %lld Lines" = "%lld Satırın Tümünü Göster";
 "Show All Files…" = "Tüm Dosyaları Göster…";
@@ -1261,6 +1263,7 @@
 "Show a Window…" = "Pencere Göster…";
 "Show in Finder" = "Finder’da Göster";
 "Show in the model browser" = "Model tarayıcısında göster";
+"Show less" = "Daha Az Göster";
 "Show model controls in the chat window" = "Sohbet penceresinde model denetimlerini göster";
 "Show more" = "Daha fazla göster";
 "Show only overrides" = "Yalnızca geçersiz kılınanları göster";
@@ -1268,7 +1271,6 @@
 "Show the Screen…" = "Ekranı Göster…";
 "Show the profile files in Finder" = "Profil dosyalarını Finder’da göster";
 "Show the profile files in Finder -- plain JSON, editable by hand, copyable to another Mac" = "Profil dosyalarını Finder’da gösterir — düz JSON, elle düzenlenebilir ve başka bir Mac’e kopyalanabilir.";
-"Show the project's files" = "Projenin dosyalarını göster";
 "Show the reasoning" = "Sebebi göster";
 "Show tool calls" = "Araç çağrılarını göster";
 "Shows Pause, Stop and the project's files" = "Duraklat, Durdur ve projenin dosyalarını gösterir";

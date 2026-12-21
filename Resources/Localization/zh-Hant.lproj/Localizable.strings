@@ -346,6 +346,7 @@
 "Clients using the current key get 401 until they're given the new one." = "使用目前金鑰的用戶端會收到 401，直到取得新金鑰為止。";
 "Close" = "關閉";
 "Close Tab" = "關閉分頁";
+"Closed" = "已關閉";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "關閉此視窗。設定 › 一般 › 設定 LLMTray… 可再次開啟。";
 "Code in the chat." = "在聊天中輸入程式碼。";
 "Code outside the template" = "範本外的程式碼";
@@ -500,7 +501,6 @@
 "Enable Project files in Settings › Files first: then the LLMTray guide is added here, and answers cite it." = "請先在「設定 › 檔案」啟用專案檔案：之後 LLMTray 指南會加入此處，回覆將引用它。";
 "Enable Project files to add files" = "開啟專案檔案以新增檔案";
 "Enable Project files to add files to a project and let its chats search them. Nothing is indexed or downloaded until then." = "開啟專案檔案以新增檔案到專案並讓對話可搜尋它們。完成前不會進行索引或下載。";
-"Enable Project files to add files to the project" = "啟用「專案檔案」以將檔案加入專案";
 "Enable Without It" = "無此仍可啟用";
 "Enable image editing?" = "啟用圖片編輯？";
 "Enable image generation" = "啟用影像生成";
@@ -540,6 +540,7 @@
 "Featured" = "精選";
 "Fetching file list…" = "正在擷取檔案清單…";
 "Files" = "檔案";
+"Files (%lld)…" = "檔案（%lld）…";
 "Files Settings…" = "檔案設定…";
 "Files added here are copied into the project and indexed on this Mac; every chat of the project can search them. Pictures are kept for documents." = "加入此處的檔案會複製到專案並於此 Mac 建立索引；專案中的每個對話都能搜尋它們。圖片會保留作文件用。";
 "Files added to a project are indexed on this Mac, so its chats can search them. Search by meaning uses an embedding model; without it, files are searched by their words." = "新增至專案的檔案會在此台 Mac 建立索引，讓該專案的對話可搜尋它們。以語意搜尋需要嵌入模型；若無則以檔案文字搜尋。";
@@ -548,7 +549,6 @@
 "Files in %@" = "%@ 中的檔案";
 "Files live in projects: every chat of a project can search them. This chat moves into the project with them.\n\n%@" = "檔案儲存在專案中：專案內的所有對話都能搜尋這些檔案。本對話會隨檔案移入該專案。\n\n%@";
 "Files you add to a project are indexed on this Mac, so its chats can search them." = "你新增到專案的檔案會在此 Mac 建立索引，讓該專案的聊天可以搜尋。";
-"Files · off" = "檔案 · 關閉";
 "Files…" = "檔案…";
 "Fillers on pauses" = "停頓時的填充語";
 "Finish" = "完成";
@@ -1055,6 +1055,7 @@
 "Problems %@" = "問題 %@";
 "Profile" = "設定檔";
 "Profiles" = "設定檔";
+"Project actions" = "顯示專案動作。";
 "Project files" = "專案檔案";
 "Project files are off" = "專案檔案已關閉";
 "Project files are turned off" = "專案檔案已關閉";
@@ -1246,6 +1247,7 @@
 "Shared by all chats" = "由所有聊天共享";
 "Share…" = "分享…";
 "Show" = "顯示";
+"Show %lld more" = "再顯示 %lld 項";
 "Show All" = "顯示全部";
 "Show All %lld Lines" = "顯示全部 %lld 行";
 "Show All Files…" = "顯示所有檔案…";
@@ -1261,6 +1263,7 @@
 "Show a Window…" = "顯示視窗…";
 "Show in Finder" = "在 Finder 中顯示";
 "Show in the model browser" = "在模型瀏覽器中顯示";
+"Show less" = "顯示較少";
 "Show model controls in the chat window" = "在對話視窗顯示模型控制項";
 "Show more" = "顯示更多";
 "Show only overrides" = "只顯示覆寫項目";
@@ -1268,7 +1271,6 @@
 "Show the Screen…" = "顯示螢幕…";
 "Show the profile files in Finder" = "在 Finder 顯示描述檔檔案";
 "Show the profile files in Finder -- plain JSON, editable by hand, copyable to another Mac" = "在 Finder 顯示描述檔檔案；純 JSON，可手動編輯，也可拷貝到另一台 Mac。";
-"Show the project's files" = "顯示專案的檔案";
 "Show the reasoning" = "顯示推理過程";
 "Show tool calls" = "顯示工具呼叫";
 "Shows Pause, Stop and the project's files" = "顯示暫停、停止與專案檔案";
