@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "Daha dolu, daha tamamlanmış bir miks; sözler daha az net duyulur. 30 sn’lik müzik için yaklaşık 20 sn sürer.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "Başlarken kullanılabilir boş belleğe sığmayan bir mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…), uzmanlarının yalnızca bir bölümünü bellekte tutar ve gerek oldukça diğerlerini SSD’den okur; LLMTray, modeli başlatırken ve çalışırken boş belleği kendisi denetler, bu yüzden önce uygulamaları kapatmanız gerekmez. Sığdığı duruma göre yaklaşık 2-3 kat daha yavaştır. GPU belleğinden büyük başka türde bir model ise her sözcük için katmanlarının bir bölümünü SSD’den okur: çalışır, ama yavaştır (30B bir modelde saniyede bir sözcükten az). Bir modelin bir sonraki başlatılışında etkili olur.";
 "A model is a tool, not an authority" = "Model bir araçtır, otorite değil";
+"A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "Yeni bir geçici sohbet, modele hiçbir araç bildirmez: hiçbir şey web’e gitmez ve dosyalarınıza dokunmaz. İngiliz anahtarı menüsünden bunları o sohbet için yeniden açabilirsiniz; profil değiştirilmez.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "Bir not bu süre boyunca doğrulanmazsa yarı ağırlıkta sayılır ve yaklaşık üç katı süre sonra geçerliliğini yitirir. Sabitlenen notların süresi hiçbir zaman dolmaz.";
 "A package: moved as one item." = "Bir paket: tek öge olarak taşındı.";
 "A per-layer embedding table (Gemma 4 E2B, E4B) is read from disk as needed, and image and audio parts (Gemma 4, Qwen 3.5) load the first time they're used. Up to about 2 GB less memory, for Macs with 8 GB; with the table on disk, generation is about 10% slower. Same answers." = "Katman başına gömme tablosu (Gemma 4 E2B, E4B) gerektiğinde diskten okunur; görüntü ve ses parçaları (Gemma 4, Qwen 3.5) ilk kullanımda yüklenir. 8 GB’lı Mac’lerde yaklaşık 2 GB’a kadar daha az bellek kullanımı sağlar; tablo diskteyken üretim yaklaşık %10 daha yavaştır. Yanıtlar aynı kalır.";
@@ -292,6 +293,7 @@
 "Chat name" = "Sohbet adı";
 "Chat tools" = "Sohbet araçları";
 "Chat tools of the profile “%@” (%lld on) -- applies to every model using it" = "“%@” profiline ait sohbet araçları (%lld açık) — bunu kullanan her model için geçerlidir";
+"Chat tools, off in this chat" = "Sohbet araçları, bu sohbette kapalı";
 "Chat with language models that run on this Mac." = "Bu Mac'te çalışan dil modelleriyle sohbet edin.";
 "Chat with the files of a project" = "Proje dosyalarıyla sohbet edin";
 "Chats" = "Sohbetler";
@@ -687,6 +689,7 @@
 "Installing mlx-audio…" = "mlx-audio yükleniyor…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "llmtray komutunu ~/.local/bin içine kurar: sunucuyu başlatma/durdurma, modelleri listeleme/indirme, sohbet ve terminalden veya betikten görsel oluşturma. Komutlar için llmtray help çalıştırın.";
 "Instructions for %@" = "%@ için talimatlar";
+"Instructions for temporary chats" = "Geçici sohbetler için yönergeler";
 "Instructions…" = "Talimatlar…";
 "It can be wrong and make things up: check anything that matters. It is not a doctor, lawyer, psychologist or friend. You use its answers at your own risk." = "Yanılabilir ve uydurabilir: önemli olan her şeyi kontrol edin. Doktor, avukat, psikolog ya da arkadaş değildir. Yanıtlarını kendi sorumluluğunuzda kullanırsınız.";
 "It goes on in the background: you can continue." = "Arka planda devam eder: işlemeye devam edebilirsiniz.";
@@ -886,6 +889,7 @@
 "No Python 3.10 or newer was found." = "Python 3.10 veya daha yeni bulunamadı.";
 "No Python 3.10+ found. Install one from python.org or via Homebrew (https://brew.sh)." = "Python 3.10+ bulunamadı. python.org'dan veya Homebrew (https://brew.sh) ile yükleyin.";
 "No README.md in this repo." = "Bu depoda README.md yok.";
+"No Tools in This Chat" = "Bu sohbette araç yok";
 "No access" = "Erişim yok";
 "No auto-tune run yet." = "Henüz otomatik ayarlama çalıştırılmadı.";
 "No automatic update checks" = "Otomatik güncelleme denetimi yok";
@@ -918,6 +922,7 @@
 "No text was found in it, and this model can't see images: pick a vision model to show it as a picture." = "İçinde metin bulunamadı ve bu model görüntüleri göremiyor: resim olarak göstermek için görsel bir model seçin.";
 "No thanks" = "Hayır, teşekkürler";
 "No tool calls yet in this version." = "Bu sürümde henüz araç çağrısı yok.";
+"No tools in this temporary chat -- the profile is unchanged" = "Bu geçici sohbette araç yok — profil değiştirilmez";
 "No update check at launch" = "Başlangıçta güncelleme denetimi yok";
 "No usage statistics" = "Kullanım istatistiği yok";
 "Non-commercial license: read it on the model card before using the model." = "Ticari olmayan lisans: modeli kullanmadan önce model kartında okuyun.";
@@ -1209,6 +1214,7 @@
 "Send my voice to models that hear" = "Sesimi duyabilen modellere gönder";
 "Sending…" = "Gönderiliyor…";
 "Sends anonymous usage statistics" = "Anonim kullanım istatistikleri gönderir";
+"Sent first in a temporary chat in place of the profile's system prompt. Empty: the profile's. Temporary chats never have memory, a project or documents." = "Geçici sohbette, profilin sistem istemi yerine önce bu gönderilir. Boşsa: profilinki kullanılır. Geçici sohbetlerde hiçbir zaman hafıza, proje veya belge olmaz.";
 "Sent first in every in-app chat request. Default comes with a short starting prompt -- extend it or replace it. Not applied to external API clients." = "Uygulama içindeki her sohbet isteğinde ilk olarak gönderilir. Default, kısa bir başlangıç istemiyle gelir; bunu genişletin veya değiştirin. Harici API istemcilerine uygulanmaz.";
 "Sent to ipsupport.us; no account, no device identifiers. Reviews are published on the LLMTray website after moderation." = "ipsupport.us adresine gönderildi; hesap veya cihaz tanımlayıcıları yok. Değerlendirmeler, LLMTray web sitesinde denetlemeden sonra yayınlanır.";
 "Server" = "Sunucu";
@@ -1340,6 +1346,7 @@
 "Temperature" = "Sıcaklık";
 "Temporary chat" = "Geçici sohbet";
 "Temporary chats can only look in folders, for that chat only." = "Geçici sohbetler yalnızca klasörlere bakabilir, sadece o sohbet için.";
+"Temporary chats start without tools" = "Geçici sohbetler araçlar olmadan başlar";
 "Temporary — not saved" = "Geçici — kaydedilmez";
 "Text · %@" = "Metin · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "Metin, Markdown, kod, PDF, Word (docx, doc), ODT, RTF, HTML ve elektronik tablo (xlsx, ods) dosyaları dizinlenir; resimler belgeler için saklanır.";
@@ -1532,6 +1539,7 @@
 "Tool server update" = "Araç sunucusu güncellemesi";
 "Tool-use rule" = "Araç kullanma kuralı";
 "Tools" = "Araçlar";
+"Tools of this temporary chat (%lld on) -- the profile is unchanged" = "Bu geçici sohbetin araçları (%lld açık) — profil değiştirilmez";
 "Tools the model may call in the in-app chat (needs a tool-calling model). Web tools send the model's query to that public service (DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo); local ones never leave the Mac." = "Modelin uygulama içi sohbette çağırabileceği araçlar (araç çağırabilen bir modele ihtiyaç vardır). Web araçları modelin sorgusunu ilgili kamu hizmetine gönderir (DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo); yerel araçlar asla Mac’ten çıkmaz.";
 "Top-k" = "Top-k";
 "Top-p" = "Top-p";

@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "Mix yang lebih penuh dan terdengar matang; lirik kurang jelas. Sekitar 20 s untuk 30 s musik.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "Model mixture-of-experts (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) yang tidak muat dalam memori kosong saat mulai hanya menyimpan sebagian expert di memori dan membaca sisanya dari SSD saat diperlukan; LLMTray memeriksa sendiri memori kosong saat model mulai dan selama model berjalan, jadi Anda tidak perlu menutup app terlebih dahulu. Sekitar 2–3 kali lebih lambat daripada saat model muat sepenuhnya. Model jenis lain yang lebih besar daripada memori GPU akan membaca sebagian lapisannya dari SSD untuk setiap kata: model tetap berjalan, tetapi lambat (kurang dari satu kata per detik untuk model 30B). Berlaku saat model berikutnya dijalankan.";
 "A model is a tool, not an authority" = "Model adalah alat, bukan otoritas";
+"A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "Chat sementara baru tidak menyatakan alat apa pun ke model: tidak ada yang dikirim ke web atau mengakses file Anda. Menu kuncinya menyalakannya kembali untuk chat itu; profil tidak diubah.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "Catatan bernilai setengah setelah selama ini tanpa dikonfirmasi, dan kedaluwarsa setelah kira-kira tiga kali lebih lama. Catatan Tersemat tidak pernah kedaluwarsa.";
 "A package: moved as one item." = "Sebuah paket: dipindahkan sebagai satu item.";
 "A per-layer embedding table (Gemma 4 E2B, E4B) is read from disk as needed, and image and audio parts (Gemma 4, Qwen 3.5) load the first time they're used. Up to about 2 GB less memory, for Macs with 8 GB; with the table on disk, generation is about 10% slower. Same answers." = "Tabel embedding per‑lapisan (Gemma 4 E2B, E4B) dibaca dari disk sesuai kebutuhan, dan bagian gambar serta audio (Gemma 4, Qwen 3.5) dimuat saat pertama kali digunakan. Hingga sekitar 2 GB penghematan memori pada Mac dengan 8 GB; dengan tabel di disk, proses generasi sekitar 10% lebih lambat. Jawaban tetap sama.";
@@ -292,6 +293,7 @@
 "Chat name" = "Nama chat";
 "Chat tools" = "Alat obrolan";
 "Chat tools of the profile “%@” (%lld on) -- applies to every model using it" = "Alat obrolan untuk profil “%@” (%lld aktif) — berlaku untuk setiap model yang menggunakannya";
+"Chat tools, off in this chat" = "Alat obrolan, nonaktif di chat ini";
 "Chat with language models that run on this Mac." = "Ngobrol dengan model bahasa yang berjalan di Mac ini.";
 "Chat with the files of a project" = "Ngobrol dengan file proyek";
 "Chats" = "Chat";
@@ -687,6 +689,7 @@
 "Installing mlx-audio…" = "Menginstal mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "Memasang perintah llmtray di ~/.local/bin: mulai dan hentikan server, daftar dan unduh model, obrolan, serta buat gambar dari terminal atau skrip. Jalankan llmtray help untuk daftar perintah.";
 "Instructions for %@" = "Instruksi untuk %@";
+"Instructions for temporary chats" = "Instruksi untuk chat sementara";
 "Instructions…" = "Instruksi…";
 "It can be wrong and make things up: check anything that matters. It is not a doctor, lawyer, psychologist or friend. You use its answers at your own risk." = "Model bisa salah dan mengarang: periksa semua hal yang penting. Model bukan dokter, pengacara, psikolog, atau teman. Anda menggunakan jawabannya dengan risiko sendiri.";
 "It goes on in the background: you can continue." = "Berlangsung di latar belakang: Anda bisa melanjutkan.";
@@ -886,6 +889,7 @@
 "No Python 3.10 or newer was found." = "Tidak ditemukan Python 3.10 atau yang lebih baru.";
 "No Python 3.10+ found. Install one from python.org or via Homebrew (https://brew.sh)." = "Tidak ditemukan Python 3.10+. Pasang dari python.org atau lewat Homebrew (https://brew.sh).";
 "No README.md in this repo." = "Tidak ada README.md di repositori ini.";
+"No Tools in This Chat" = "Tanpa Alat di Chat Ini";
 "No access" = "Tidak ada akses";
 "No auto-tune run yet." = "Penalaan otomatis belum pernah dijalankan.";
 "No automatic update checks" = "Tidak ada pemeriksaan pembaruan otomatis";
@@ -918,6 +922,7 @@
 "No text was found in it, and this model can't see images: pick a vision model to show it as a picture." = "Tidak ada teks yang ditemukan di dalamnya, dan model ini tidak dapat melihat gambar: pilih model visi untuk menampilkannya sebagai gambar.";
 "No thanks" = "Tidak, terima kasih";
 "No tool calls yet in this version." = "Belum ada panggilan alat di versi ini.";
+"No tools in this temporary chat -- the profile is unchanged" = "Tidak ada alat di chat sementara ini — profil tidak diubah";
 "No update check at launch" = "Tidak memeriksa pembaruan saat diluncurkan";
 "No usage statistics" = "Tanpa statistik penggunaan";
 "Non-commercial license: read it on the model card before using the model." = "Lisensi non-komersial: baca di model card sebelum menggunakan model.";
@@ -1209,6 +1214,7 @@
 "Send my voice to models that hear" = "Kirim suara saya ke model yang mendengar";
 "Sending…" = "Mengirim…";
 "Sends anonymous usage statistics" = "Kirim statistik penggunaan anonim";
+"Sent first in a temporary chat in place of the profile's system prompt. Empty: the profile's. Temporary chats never have memory, a project or documents." = "Dikirim lebih dulu di chat sementara sebagai pengganti prompt sistem profil. Jika kosong: gunakan milik profil. Chat sementara tidak pernah memiliki memori, proyek, atau dokumen.";
 "Sent first in every in-app chat request. Default comes with a short starting prompt -- extend it or replace it. Not applied to external API clients." = "Dikirim lebih dulu di setiap permintaan chat dalam app. Default disertai prompt awal singkat — perpanjang atau ganti. Tidak diterapkan ke klien API eksternal.";
 "Sent to ipsupport.us; no account, no device identifiers. Reviews are published on the LLMTray website after moderation." = "Dikirim ke ipsupport.us; tanpa akun, tanpa pengenal perangkat. Ulasan diterbitkan di situs LLMTray setelah dimoderasi.";
 "Server" = "Server";
@@ -1340,6 +1346,7 @@
 "Temperature" = "Suhu";
 "Temporary chat" = "Chat sementara";
 "Temporary chats can only look in folders, for that chat only." = "Chat sementara hanya bisa melihat folder, hanya untuk chat itu.";
+"Temporary chats start without tools" = "Chat sementara dimulai tanpa alat";
 "Temporary — not saved" = "Sementara — tidak disimpan";
 "Text · %@" = "Teks · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "File teks, Markdown, kode, PDF, Word (docx, doc), ODT, RTF, HTML dan spreadsheet (xlsx, ods) diindeks; gambar disimpan untuk dokumen.";
@@ -1532,6 +1539,7 @@
 "Tool server update" = "Pembaruan server alat";
 "Tool-use rule" = "Aturan penggunaan alat";
 "Tools" = "Alat";
+"Tools of this temporary chat (%lld on) -- the profile is unchanged" = "Alat chat sementara ini (%lld aktif) — profil tidak diubah";
 "Tools the model may call in the in-app chat (needs a tool-calling model). Web tools send the model's query to that public service (DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo); local ones never leave the Mac." = "Alat yang dapat dipanggil model dalam obrolan aplikasi (membutuhkan model pemanggil alat). Alat web mengirim kueri model ke layanan publik tersebut (DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo); alat lokal tidak pernah meninggalkan Mac.";
 "Top-k" = "Top-k";
 "Top-p" = "Top-p";

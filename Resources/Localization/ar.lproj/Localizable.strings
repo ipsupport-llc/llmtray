@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "مكس أكثر امتلاءً ومظهرًا مكتملًا؛ كلمات الأغنية تبدو أقل وضوحًا. حوالي 20 s لمقطع موسيقي مدته 30 s.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "النموذج من نوع mixture-of-experts ‏(Qwen MoE وGemma 4 26B-A4B وNemotron 30B-A3B…) إذا لم يتّسع للذاكرة المتاحة عند بدء التشغيل، يحتفظ بجزء فقط من الخبراء في الذاكرة ويقرأ الباقي من SSD عند الحاجة؛ ويتحقق LLMTray بنفسه من الذاكرة المتاحة عند بدء النموذج وأثناء تشغيله، لذلك لا تحتاج إلى إغلاق التطبيقات أولًا. يكون أبطأ بنحو 2-3 مرات مقارنةً بحال اتساعه للذاكرة. أما النموذج من نوع آخر إذا كان أكبر من ذاكرة GPU، فيقرأ بعض طبقاته من SSD لكل كلمة: يعمل، ولكن ببطء (أقل من كلمة واحدة في الثانية لنموذج 30B). يسري هذا عند بدء نموذج في المرة التالية.";
 "A model is a tool, not an authority" = "النموذج أداة، وليس سلطةً";
+"A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "لا تُعرِّف «دردشة مؤقتة جديدة» أي أدوات إلى النموذج: فلا يُرسَل شيء إلى الويب ولا يلمس ملفاتك. ويمكن إعادة تشغيلها لتلك الدردشة من قائمة المفتاح الإنجليزي؛ من دون تغيير الملف الشخصي.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "تُحسب الملاحظة بنصف أهميتها بعد هذه المدة من دون تأكيدها، وتنتهي صلاحيتها بعد نحو ثلاثة أضعاف هذه المدة. لا تنتهي صلاحية الملاحظات المثبّتة أبدًا.";
 "A package: moved as one item." = "حزمة: نُقلت كعنصر واحد.";
 "A per-layer embedding table (Gemma 4 E2B, E4B) is read from disk as needed, and image and audio parts (Gemma 4, Qwen 3.5) load the first time they're used. Up to about 2 GB less memory, for Macs with 8 GB; with the table on disk, generation is about 10% slower. Same answers." = "يُحمَّل جدول التضمين لكل طبقة (Gemma 4 E2B, E4B) من القرص عند الحاجة، وأجزاء الصور والصوت (Gemma 4, Qwen 3.5) تُحمَّل عند استخدامها للمرة الأولى. قد توفر حتى نحو 2 GB من الذاكرة على أجهزة Mac بسعة 8 GB؛ مع إبقاء الجدول على القرص، يصبح التوليد أبطأ بحوالي 10%. نفس النتائج.";
@@ -292,6 +293,7 @@
 "Chat name" = "اسم الدردشة";
 "Chat tools" = "أدوات الدردشة";
 "Chat tools of the profile “%@” (%lld on) -- applies to every model using it" = "أدوات الدردشة للملف الشخصي “%@” (مفعّل %lld) — تنطبق على كل نموذج يستخدمه";
+"Chat tools, off in this chat" = "أدوات الدردشة، متوقفة في هذه الدردشة";
 "Chat with language models that run on this Mac." = "دردش مع نماذج اللغة التي تعمل على هذا الـ Mac.";
 "Chat with the files of a project" = "دردش مع ملفات المشروع";
 "Chats" = "الدردشات";
@@ -687,6 +689,7 @@
 "Installing mlx-audio…" = "جارٍ تثبيت mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "يثبّت الأمر llmtray في ~/.local/bin: بدء وإيقاف الخادم، عرض وتنزيل النماذج، الدردشة، وتوليد الصور من الطرفية أو سكربت. شغّل llmtray help للاطّلاع على الأوامر.";
 "Instructions for %@" = "تعليمات لـ %@";
+"Instructions for temporary chats" = "تعليمات الدردشات المؤقتة";
 "Instructions…" = "تعليمات…";
 "It can be wrong and make things up: check anything that matters. It is not a doctor, lawyer, psychologist or friend. You use its answers at your own risk." = "قد يخطئ ويختلق معلومات: تحقّق من كل ما هو مهم. ليس طبيبًا ولا محاميًا ولا طبيبًا نفسيًا ولا صديقًا. أنت تستخدم إجاباته على مسؤوليتك الخاصة.";
 "It goes on in the background: you can continue." = "يستمر في الخلفية: يمكنك المتابعة.";
@@ -886,6 +889,7 @@
 "No Python 3.10 or newer was found." = "لم يتم العثور على Python 3.10 أو أحدث.";
 "No Python 3.10+ found. Install one from python.org or via Homebrew (https://brew.sh)." = "لم يتم العثور على Python 3.10+‎. قم بتثبيته من python.org أو عبر Homebrew (https://brew.sh).";
 "No README.md in this repo." = "لا يوجد README.md في هذا المستودع.";
+"No Tools in This Chat" = "بلا أدوات في هذه الدردشة";
 "No access" = "لا يوجد وصول";
 "No auto-tune run yet." = "لم يتم تشغيل الضبط التلقائي بعد.";
 "No automatic update checks" = "لا فحوص تحديث تلقائية";
@@ -918,6 +922,7 @@
 "No text was found in it, and this model can't see images: pick a vision model to show it as a picture." = "لم يتم العثور على نص فيه، ولا يمكن لهذا النموذج رؤية الصور: اختر نموذج رؤية لعرضه كصورة.";
 "No thanks" = "لا، شكراً";
 "No tool calls yet in this version." = "لا توجد استدعاءات أدوات في هذا الإصدار بعد.";
+"No tools in this temporary chat -- the profile is unchanged" = "لا توجد أدوات في هذه الدردشة المؤقتة — لم يتغير الملف الشخصي";
 "No update check at launch" = "لا تحقق من التحديث عند التشغيل";
 "No usage statistics" = "لا إحصاءات استخدام";
 "Non-commercial license: read it on the model card before using the model." = "ترخيص غير تجاري: اقرأه في بطاقة النموذج قبل استخدامه.";
@@ -1209,6 +1214,7 @@
 "Send my voice to models that hear" = "إرسال صوتي إلى النماذج التي تسمع";
 "Sending…" = "جارٍ الإرسال…";
 "Sends anonymous usage statistics" = "إرسال إحصاءات استخدام مجهولة";
+"Sent first in a temporary chat in place of the profile's system prompt. Empty: the profile's. Temporary chats never have memory, a project or documents." = "يُرسَل أولًا في الدردشة المؤقتة بدلًا من موجه النظام الخاص بالملف الشخصي. إذا كان فارغًا: يُستخدم موجه الملف الشخصي. لا تحتوي الدردشات المؤقتة مطلقًا على ذاكرة أو مشروع أو مستندات.";
 "Sent first in every in-app chat request. Default comes with a short starting prompt -- extend it or replace it. Not applied to external API clients." = "تُرسل أولًا مع كل طلب دردشة داخل التطبيق. يتضمن Default مطالبة بدء قصيرة؛ يمكنك توسيعها أو استبدالها. لا تُطبَّق على عملاء API الخارجيين.";
 "Sent to ipsupport.us; no account, no device identifiers. Reviews are published on the LLMTray website after moderation." = "أُرسِل إلى ipsupport.us؛ لا حساب، ولا معرفات جهاز. تُنشر المراجعات على موقع LLMTray بعد المراجعة.";
 "Server" = "الخادم";
@@ -1340,6 +1346,7 @@
 "Temperature" = "درجة الحرارة";
 "Temporary chat" = "دردشة مؤقتة";
 "Temporary chats can only look in folders, for that chat only." = "الدردشات المؤقتة يمكنها فقط النظر داخل المجلدات، لتلك الدردشة فقط.";
+"Temporary chats start without tools" = "تبدأ الدردشات المؤقتة بلا أدوات";
 "Temporary — not saved" = "مؤقت — غير محفوظ";
 "Text · %@" = "نص · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "يتم فهرسة ملفات النص، Markdown، الكود، PDF، Word (docx, doc)، ODT، RTF، HTML والجداول (xlsx, ods)؛ ويُحتفظ بالصور لاستخدامها في المستندات.";
@@ -1532,6 +1539,7 @@
 "Tool server update" = "تحديث خادم الأداة";
 "Tool-use rule" = "قاعدة استخدام الأدوات";
 "Tools" = "الأدوات";
+"Tools of this temporary chat (%lld on) -- the profile is unchanged" = "أدوات هذه الدردشة المؤقتة (%lld قيد التشغيل) — لم يتغير الملف الشخصي";
 "Tools the model may call in the in-app chat (needs a tool-calling model). Web tools send the model's query to that public service (DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo); local ones never leave the Mac." = "الأدوات التي قد يستدعيها الموديل داخل دردشة التطبيق (تتطلب موديل يدعم استدعاء الأدوات). الأدوات التي تعمل عبر الويب ترسل استعلام الموديل إلى تلك الخدمة العامة (DuckDuckGo، Google News، Wikipedia/Wikidata، Hacker News، date.nager.at، open.er-api.com، Open-Meteo)؛ أما الأدوات المحلية فلا تغادر بياناتها جهاز الـMac.";
 "Top-k" = "Top-k";
 "Top-p" = "Top-p";

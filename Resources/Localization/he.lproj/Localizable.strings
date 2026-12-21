@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "מיקס מלא ומעובד יותר; המילים נשמעות פחות בבירור. כ‑20 שנ׳ להכנת 30 שנ׳ מוזיקה.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "מודל mixture-of-experts ‏(Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) שלא נכנס לזיכרון הפנוי בעת ההפעלה שומר בזיכרון רק חלק מהמומחים שלו, וקורא את האחרים מה-SSD לפי הצורך;‏ LLMTray בודק בעצמו את הזיכרון הפנוי כשהמודל מתחיל לפעול ובזמן שהוא פועל, כך שאין צורך לסגור יישומים מראש. איטי בערך פי 2–3 לעומת מצב שבו הוא נכנס כולו. מודל מסוג אחר שגדול מזיכרון ה-GPU קורא חלק מהשכבות שלו מה-SSD עבור כל מילה: הוא פועל, אבל לאט (פחות ממילה אחת בשנייה במודל 30B). השינוי ייכנס לתוקף בהפעלה הבאה של מודל.";
 "A model is a tool, not an authority" = "מודל הוא כלי, לא סמכות";
+"A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "בצ'אט זמני חדש לא מוגדרים למודל כלים: שום דבר לא נשלח לאינטרנט ולא נוגע בקבצים שלך. תפריט המפתח שלו מפעיל אותם שוב עבור הצ'אט הזה; הפרופיל לא משתנה.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "החשיבות של הערה יורדת לחצי אחרי פרק זמן כזה בלי שאושרה, והיא פגה אחרי בערך פי שלושה מזה. הערות נעוצות אף פעם לא פגות.";
 "A package: moved as one item." = "חבילה: הועברה כפריט יחיד.";
 "A per-layer embedding table (Gemma 4 E2B, E4B) is read from disk as needed, and image and audio parts (Gemma 4, Qwen 3.5) load the first time they're used. Up to about 2 GB less memory, for Macs with 8 GB; with the table on disk, generation is about 10% slower. Same answers." = "טבלת אמבדינג לכל שכבה (Gemma 4 E2B, E4B) נקראת מהדיסק לפי הצורך, וחלקי תמונה ואודיו (Gemma 4, Qwen 3.5) נטענים בפעם הראשונה שמשתמשים בהם. חיסכון של עד כ־2 GB זיכרון במכונות עם 8 GB; עם הטבלה על הדיסק, יצירת התשובות איטית בכ־10%. התוצאות זהות.";
@@ -292,6 +293,7 @@
 "Chat name" = "שם צ'אט";
 "Chat tools" = "כלי שיחה";
 "Chat tools of the profile “%@” (%lld on) -- applies to every model using it" = "כלי שיחה של פרופיל „%@” (הפעלת %lld) — חל על כל מודל המשתמש בו";
+"Chat tools, off in this chat" = "כלי שיחה, כבויים בצ׳אט הזה";
 "Chat with language models that run on this Mac." = "צ'אט עם מודלי שפה שרצים על Mac זה.";
 "Chat with the files of a project" = "שוחח עם קבצי הפרויקט";
 "Chats" = "צ'אטים";
@@ -687,6 +689,7 @@
 "Installing mlx-audio…" = "מתקין mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "מתקין את הפקודה llmtray בתיקייה ~/.local/bin: הפעלה/עצירת השרת, רשימת והורדת מודלים, שיחה ויצירת תמונות מטווח הטרמינל או מתוך סקריפט. הרץ llmtray help לקבלת הפקודות.";
 "Instructions for %@" = "הוראות עבור %@";
+"Instructions for temporary chats" = "הוראות לצ'אטים זמניים";
 "Instructions…" = "הוראות…";
 "It can be wrong and make things up: check anything that matters. It is not a doctor, lawyer, psychologist or friend. You use its answers at your own risk." = "הוא עלול לטעות ולהמציא: בדקו כל דבר חשוב. הוא לא רופא, לא עורך דין, לא פסיכולוג ולא חבר. השימוש בתשובות שלו הוא באחריותכם בלבד.";
 "It goes on in the background: you can continue." = "זה רץ ברקע: אפשר להמשיך.";
@@ -886,6 +889,7 @@
 "No Python 3.10 or newer was found." = "לא נמצא Python 3.10 או חדש יותר.";
 "No Python 3.10+ found. Install one from python.org or via Homebrew (https://brew.sh)." = "לא נמצא Python 3.10+ . התקן/י אחד מ‑python.org או באמצעות Homebrew (https://brew.sh).";
 "No README.md in this repo." = "אין README.md במאגר הזה.";
+"No Tools in This Chat" = "ללא כלים בצ׳אט הזה";
 "No access" = "ללא גישה";
 "No auto-tune run yet." = "עדיין לא בוצעה הרצת כוונון אוטומטי.";
 "No automatic update checks" = "אין בדיקות עדכון אוטומטיות";
@@ -918,6 +922,7 @@
 "No text was found in it, and this model can't see images: pick a vision model to show it as a picture." = "לא נמצא בו טקסט, והמודל הזה לא יכול לראות תמונות: בחר מודל עם ראייה כדי להציג אותו כתמונה.";
 "No thanks" = "לא תודה";
 "No tool calls yet in this version." = "עדיין אין קריאות לכלים בגרסה זו.";
+"No tools in this temporary chat -- the profile is unchanged" = "אין כלים בצ'אט הזמני הזה — הפרופיל לא משתנה";
 "No update check at launch" = "אין בדיקת עדכון בהפעלה";
 "No usage statistics" = "ללא סטטיסטיקות שימוש";
 "Non-commercial license: read it on the model card before using the model." = "רישיון לא‑מסחרי: קרא אותו בכרטיס המודל לפני השימוש.";
@@ -1209,6 +1214,7 @@
 "Send my voice to models that hear" = "שלח את הקול שלי למודלים ששומעים";
 "Sending…" = "שולח…";
 "Sends anonymous usage statistics" = "שולח סטטיסטיקות שימוש אנונימיות";
+"Sent first in a temporary chat in place of the profile's system prompt. Empty: the profile's. Temporary chats never have memory, a project or documents." = "נשלח ראשון בצ'אט זמני במקום הנחיית המערכת של הפרופיל. אם ריק: של הפרופיל. לצ'אטים זמניים לעולם אין זיכרון, פרויקט או מסמכים.";
 "Sent first in every in-app chat request. Default comes with a short starting prompt -- extend it or replace it. Not applied to external API clients." = "נשלח ראשון בכל בקשת צ׳אט בתוך היישום. Default כולל הנחיית פתיחה קצרה -- אפשר להרחיב אותה או להחליף אותה. לא חל על לקוחות API חיצוניים.";
 "Sent to ipsupport.us; no account, no device identifiers. Reviews are published on the LLMTray website after moderation." = "נשלח ל-ipsupport.us; ללא חשבון, ללא מזהי מכשיר. חוות הדעת מפורסמות באתר LLMTray לאחר בדיקה.";
 "Server" = "שרת";
@@ -1340,6 +1346,7 @@
 "Temperature" = "טמפרטורה";
 "Temporary chat" = "צ'אט זמני";
 "Temporary chats can only look in folders, for that chat only." = "שיחות זמניות יכולות רק להסתכל בתיקיות, ורק עבור אותה שיחה.";
+"Temporary chats start without tools" = "צ'אטים זמניים מתחילים ללא כלים";
 "Temporary — not saved" = "זמני — לא נשמר";
 "Text · %@" = "טקסט · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "קבצי טקסט, Markdown, קוד, PDF, Word (docx, doc), ODT, RTF, HTML וגיליונות (xlsx, ods) מאונדקסים; תמונות נשמרות לשימוש במסמכים.";
@@ -1532,6 +1539,7 @@
 "Tool server update" = "עדכון לשרת הכלים";
 "Tool-use rule" = "כלל לשימוש בכלים";
 "Tools" = "כלים";
+"Tools of this temporary chat (%lld on) -- the profile is unchanged" = "הכלים של הצ'אט הזמני הזה (%lld פעילים) — הפרופיל לא משתנה";
 "Tools the model may call in the in-app chat (needs a tool-calling model). Web tools send the model's query to that public service (DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo); local ones never leave the Mac." = "כלים שהמודל יכול לקרוא בשיחה בתוך האפליקציה (דורש מודל התומך בקריאה לכלים). כלים ברשת שולחים את שאילתת המודל לשירות הציבורי המתאים (DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo); כלים מקומיים אינם עוזבים את המאק.";
 "Top-k" = "Top-k";
 "Top-p" = "Top-p";

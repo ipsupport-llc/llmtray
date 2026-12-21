@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "Giai điệu phong phú hơn, nghe như bản hoàn chỉnh; lời hát ít rõ hơn. Khoảng 20 giây cho 30 giây nhạc.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "Mô hình mixture-of-experts (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) không vừa với lượng bộ nhớ trống khi khởi động sẽ chỉ giữ một phần các expert trong bộ nhớ và đọc các expert còn lại từ SSD khi cần; LLMTray tự kiểm tra lượng bộ nhớ trống khi mô hình khởi động và trong lúc chạy, nên bạn không phải đóng ứng dụng trước. Chậm hơn khoảng 2–3 lần so với khi mô hình vừa trong bộ nhớ. Mô hình loại khác lớn hơn bộ nhớ GPU sẽ đọc một số lớp của nó từ SSD cho mỗi từ: vẫn chạy được, nhưng chậm (dưới một từ mỗi giây với mô hình 30B). Có hiệu lực khi khởi động mô hình lần tiếp theo.";
 "A model is a tool, not an authority" = "Mô hình là công cụ, không phải nguồn có thẩm quyền";
+"A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "Trò chuyện tạm mới không khai báo công cụ nào với mô hình: không có gì truy cập web hoặc đụng tới tệp của bạn. Menu cờ lê của chat đó có thể bật lại các công cụ cho chat đó; hồ sơ không thay đổi.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "Sau khoảng thời gian này nếu chưa được xác nhận, ghi chú chỉ còn được tính một nửa và sẽ hết hạn sau khoảng gấp ba lần thời gian đó. Ghi chú Đã ghim không bao giờ hết hạn.";
 "A package: moved as one item." = "Một gói: di chuyển như một mục duy nhất.";
 "A per-layer embedding table (Gemma 4 E2B, E4B) is read from disk as needed, and image and audio parts (Gemma 4, Qwen 3.5) load the first time they're used. Up to about 2 GB less memory, for Macs with 8 GB; with the table on disk, generation is about 10% slower. Same answers." = "Một bảng nhúng theo lớp (Gemma 4 E2B, E4B) được đọc từ đĩa khi cần, và phần ảnh cùng âm thanh (Gemma 4, Qwen 3.5) được tải lần đầu tiên khi sử dụng. Tiết kiệm tới khoảng 2 GB bộ nhớ trên Mac có 8 GB; khi bảng ở trên đĩa, việc sinh trả lời chậm hơn khoảng 10%. Kết quả đầu ra không thay đổi.";
@@ -292,6 +293,7 @@
 "Chat name" = "Tên trò chuyện";
 "Chat tools" = "Công cụ chat";
 "Chat tools of the profile “%@” (%lld on) -- applies to every model using it" = "Công cụ chat của hồ sơ “%@” (bật %lld) — áp dụng cho mọi mô hình dùng hồ sơ này";
+"Chat tools, off in this chat" = "Công cụ chat, đang tắt trong trò chuyện này";
 "Chat with language models that run on this Mac." = "Trò chuyện với các mô hình ngôn ngữ chạy trên Mac này.";
 "Chat with the files of a project" = "Trò chuyện với tệp của dự án";
 "Chats" = "Trò chuyện";
@@ -687,6 +689,7 @@
 "Installing mlx-audio…" = "Đang cài mlx-audio…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "Cài lệnh llmtray vào ~/.local/bin: khởi/ dừng server, liệt kê và tải mô hình, chat và tạo ảnh từ terminal hoặc script. Chạy llmtray help để xem lệnh.";
 "Instructions for %@" = "Hướng dẫn cho %@";
+"Instructions for temporary chats" = "Hướng dẫn cho trò chuyện tạm";
 "Instructions…" = "Hướng dẫn…";
 "It can be wrong and make things up: check anything that matters. It is not a doctor, lawyer, psychologist or friend. You use its answers at your own risk." = "Nó có thể sai và bịa ra thông tin: hãy kiểm tra mọi điều quan trọng. Nó không phải bác sĩ, luật sư, nhà tâm lý hay bạn bè. Bạn tự chịu rủi ro khi dùng câu trả lời của nó.";
 "It goes on in the background: you can continue." = "Nó chạy ở nền: bạn có thể tiếp tục.";
@@ -886,6 +889,7 @@
 "No Python 3.10 or newer was found." = "Không tìm thấy Python 3.10 trở lên.";
 "No Python 3.10+ found. Install one from python.org or via Homebrew (https://brew.sh)." = "Không tìm thấy Python 3.10+. Cài từ python.org hoặc qua Homebrew (https://brew.sh).";
 "No README.md in this repo." = "Không có README.md trong kho này.";
+"No Tools in This Chat" = "Không dùng công cụ trong trò chuyện này";
 "No access" = "Không có quyền truy cập";
 "No auto-tune run yet." = "Chưa có lần tự tinh chỉnh nào.";
 "No automatic update checks" = "Không kiểm tra cập nhật tự động";
@@ -918,6 +922,7 @@
 "No text was found in it, and this model can't see images: pick a vision model to show it as a picture." = "Không tìm thấy văn bản trong đó và mô hình này không thể xem ảnh: hãy chọn mô hình thị giác để hiển thị dưới dạng ảnh.";
 "No thanks" = "Không, cảm ơn";
 "No tool calls yet in this version." = "Chưa có lượt gọi công cụ nào trong phiên bản này.";
+"No tools in this temporary chat -- the profile is unchanged" = "Không có công cụ trong trò chuyện tạm này — hồ sơ không thay đổi";
 "No update check at launch" = "Không kiểm tra cập nhật khi khởi động";
 "No usage statistics" = "Không gửi thống kê sử dụng";
 "Non-commercial license: read it on the model card before using the model." = "Giấy phép phi thương mại: đọc trên model card trước khi sử dụng.";
@@ -1209,6 +1214,7 @@
 "Send my voice to models that hear" = "Gửi giọng nói của tôi đến các mô hình có thể nghe";
 "Sending…" = "Đang gửi…";
 "Sends anonymous usage statistics" = "Gửi thống kê sử dụng ẩn danh";
+"Sent first in a temporary chat in place of the profile's system prompt. Empty: the profile's. Temporary chats never have memory, a project or documents." = "Được gửi đầu tiên trong một trò chuyện tạm, thay cho lời nhắc hệ thống của hồ sơ. Để trống: dùng của hồ sơ. Trò chuyện tạm không bao giờ có bộ nhớ, dự án hoặc tài liệu.";
 "Sent first in every in-app chat request. Default comes with a short starting prompt -- extend it or replace it. Not applied to external API clients." = "Được gửi đầu tiên trong mọi yêu cầu trò chuyện trong ứng dụng. Default có sẵn một lời nhắc mở đầu ngắn — hãy mở rộng hoặc thay thế lời nhắc đó. Không áp dụng cho ứng dụng khách API bên ngoài.";
 "Sent to ipsupport.us; no account, no device identifiers. Reviews are published on the LLMTray website after moderation." = "Đã gửi tới ipsupport.us; không cần tài khoản, không có định danh thiết bị. Đánh giá được đăng trên trang LLMTray sau khi kiểm duyệt.";
 "Server" = "Máy chủ";
@@ -1340,6 +1346,7 @@
 "Temperature" = "Nhiệt độ";
 "Temporary chat" = "Trò chuyện tạm";
 "Temporary chats can only look in folders, for that chat only." = "Cuộc trò chuyện tạm thời chỉ có thể xem trong thư mục, và chỉ cho cuộc trò chuyện đó.";
+"Temporary chats start without tools" = "Trò chuyện tạm bắt đầu mà không có công cụ";
 "Temporary — not saved" = "Tạm thời — không được lưu";
 "Text · %@" = "Văn bản · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "Các tệp Văn bản, Markdown, mã nguồn, PDF, Word (docx, doc), ODT, RTF, HTML và bảng tính (xlsx, ods) được lập chỉ mục; ảnh được giữ cho tài liệu.";
@@ -1532,6 +1539,7 @@
 "Tool server update" = "Cập nhật máy chủ công cụ";
 "Tool-use rule" = "Quy tắc sử dụng công cụ";
 "Tools" = "Công cụ";
+"Tools of this temporary chat (%lld on) -- the profile is unchanged" = "Công cụ của trò chuyện tạm này (%lld đang bật) — hồ sơ không thay đổi";
 "Tools the model may call in the in-app chat (needs a tool-calling model). Web tools send the model's query to that public service (DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo); local ones never leave the Mac." = "Các công cụ mà mô hình có thể gọi trong trò chuyện của ứng dụng (cần mô hình hỗ trợ gọi công cụ). Công cụ web gửi truy vấn của mô hình tới dịch vụ công cộng đó (DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo); công cụ cục bộ không bao giờ rời khỏi Mac.";
 "Top-k" = "Top-k";
 "Top-p" = "Top-p";

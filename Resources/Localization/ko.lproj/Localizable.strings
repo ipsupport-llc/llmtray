@@ -110,6 +110,7 @@
 "A fuller, more finished-sounding mix; the lyrics come through less clearly. About 20 s for 30 s of music." = "더 풍성하고 완성도 높은 믹스입니다. 가사가 덜 선명하게 들립니다. 30초 분량의 음악을 만드는 데 약 20초 소요됩니다.";
 "A mixture-of-experts model (Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…) that doesn't fit the memory free when it starts keeps only part of its experts in memory and reads the others from the SSD as it needs them; LLMTray checks the free memory itself as the model starts and while it runs, so you don't have to close apps first. About 2-3 times slower than when it fits. A model of another kind that is bigger than the GPU memory reads some of its layers from the SSD for every word: it runs, but slowly (under one word a second for a 30B model). Takes effect on the next start of a model." = "mixture-of-experts 모델(Qwen MoE, Gemma 4 26B-A4B, Nemotron 30B-A3B…)이 시작할 때의 여유 메모리에 맞지 않으면, expert 일부만 메모리에 유지하고 나머지는 필요할 때 SSD에서 읽어 옵니다. LLMTray가 모델이 시작할 때와 실행 중에 여유 메모리를 직접 확인하므로, 먼저 앱을 닫을 필요가 없습니다. 모두 메모리에 들어갈 때보다 약 2~3배 느립니다. 다른 종류의 모델이 GPU 메모리보다 크면, 단어마다 일부 레이어를 SSD에서 읽습니다. 실행은 되지만 느립니다(30B 모델은 초당 1단어 미만). 모델을 다음에 시작할 때 적용됩니다.";
 "A model is a tool, not an authority" = "모델은 도구일 뿐, 권위가 아닙니다";
+"A new temporary chat declares no tools to the model: nothing goes to the web or touches your files. Its wrench menu turns them back on for that chat; the profile isn't changed." = "새 임시 채팅에서는 모델에 어떤 도구도 선언되지 않습니다. 웹으로 전송되거나 내 파일에 접근하는 항목이 없습니다. 해당 채팅의 렌치 메뉴에서 다시 켤 수 있으며, 프로필은 변경되지 않습니다.";
 "A note counts for half as much after this long without being confirmed, and expires after about three times as long. Pinned notes never expire." = "메모가 이 기간 동안 확인되지 않으면 가중치가 절반으로 줄고, 약 세 배가 지나면 만료됩니다. 고정됨 메모는 만료되지 않습니다.";
 "A package: moved as one item." = "패키지: 하나의 항목으로 이동됩니다.";
 "A per-layer embedding table (Gemma 4 E2B, E4B) is read from disk as needed, and image and audio parts (Gemma 4, Qwen 3.5) load the first time they're used. Up to about 2 GB less memory, for Macs with 8 GB; with the table on disk, generation is about 10% slower. Same answers." = "레이어별 임베딩 테이블(Gemma 4 E2B, E4B)은 필요할 때 디스크에서 읽어오며, 이미지·오디오 구성요소(Gemma 4, Qwen 3.5)는 처음 사용 시 로드됩니다. 8GB Mac에서는 메모리가 최대 약 2GB 절약됩니다. 테이블이 디스크에 있을 경우 생성 속도는 약 10% 느려집니다. 응답 내용은 동일합니다.";
@@ -292,6 +293,7 @@
 "Chat name" = "채팅 이름";
 "Chat tools" = "채팅 도구";
 "Chat tools of the profile “%@” (%lld on) -- applies to every model using it" = "프로필 “%@”의 채팅 도구(%lld개 활성화) — 이 프로필을 사용하는 모든 모델에 적용";
+"Chat tools, off in this chat" = "채팅 도구, 이 채팅에서 꺼짐";
 "Chat with language models that run on this Mac." = "이 Mac에서 실행되는 언어 모델과 대화하세요.";
 "Chat with the files of a project" = "프로젝트 파일과 대화하기";
 "Chats" = "대화";
@@ -687,6 +689,7 @@
 "Installing mlx-audio…" = "mlx-audio 설치 중…";
 "Installs the llmtray command in ~/.local/bin: start and stop the server, list and download models, chat, and generate images from a terminal or a script. Run llmtray help for the commands." = "llmtray 명령을 ~/.local/bin에 설치합니다: 서버 시작·중지, 모델 목록·다운로드, 채팅, 터미널이나 스크립트에서 이미지 생성 등을 수행할 수 있습니다. 명령어는 llmtray help를 실행하세요.";
 "Instructions for %@" = "%@용 지침";
+"Instructions for temporary chats" = "임시 채팅용 지침";
 "Instructions…" = "지침…";
 "It can be wrong and make things up: check anything that matters. It is not a doctor, lawyer, psychologist or friend. You use its answers at your own risk." = "틀리거나 사실이 아닌 내용을 지어낼 수 있습니다. 중요한 것은 반드시 확인하세요. 의사, 변호사, 심리상담사, 친구가 아닙니다. 답변은 본인 책임하에 사용하세요.";
 "It goes on in the background: you can continue." = "백그라운드에서 진행됩니다: 계속할 수 있습니다.";
@@ -886,6 +889,7 @@
 "No Python 3.10 or newer was found." = "Python 3.10 이상이 발견되지 않았습니다.";
 "No Python 3.10+ found. Install one from python.org or via Homebrew (https://brew.sh)." = "Python 3.10+이(가) 감지되지 않았습니다. python.org에서 설치하거나 Homebrew(https://brew.sh)를 사용하세요.";
 "No README.md in this repo." = "이 리포지토리에 README.md가 없습니다.";
+"No Tools in This Chat" = "이 채팅에서 도구 없음";
 "No access" = "액세스 없음";
 "No auto-tune run yet." = "아직 자동 조정 실행이 없습니다.";
 "No automatic update checks" = "자동 업데이트 확인 안 함";
@@ -918,6 +922,7 @@
 "No text was found in it, and this model can't see images: pick a vision model to show it as a picture." = "그 안에서 텍스트를 찾지 못했고, 이 모델은 이미지를 볼 수 없습니다. 사진으로 보여 주려면 비전 모델을 선택하세요.";
 "No thanks" = "괜찮습니다";
 "No tool calls yet in this version." = "이 버전에서는 아직 도구 호출이 없습니다.";
+"No tools in this temporary chat -- the profile is unchanged" = "이 임시 채팅에서는 도구를 사용하지 않음 — 프로필은 변경되지 않음";
 "No update check at launch" = "실행 시 업데이트 확인 안 함";
 "No usage statistics" = "사용 통계 없음";
 "Non-commercial license: read it on the model card before using the model." = "비상업적 사용 허가: 모델을 사용하기 전에 모델 카드에서 확인하세요.";
@@ -1209,6 +1214,7 @@
 "Send my voice to models that hear" = "듣는 모델에 내 음성 보내기";
 "Sending…" = "전송 중…";
 "Sends anonymous usage statistics" = "익명 사용 통계 전송";
+"Sent first in a temporary chat in place of the profile's system prompt. Empty: the profile's. Temporary chats never have memory, a project or documents." = "임시 채팅에서 프로필의 시스템 프롬프트 대신 먼저 전송됩니다. 비워 두면 프로필의 시스템 프롬프트가 사용됩니다. 임시 채팅에는 메모리, 프로젝트 또는 문서가 없습니다.";
 "Sent first in every in-app chat request. Default comes with a short starting prompt -- extend it or replace it. Not applied to external API clients." = "앱 내 모든 채팅 요청에서 가장 먼저 전송됩니다. Default에는 짧은 시작 프롬프트가 포함되어 있습니다. 이를 확장하거나 대체할 수 있습니다. 외부 API 클라이언트에는 적용되지 않습니다.";
 "Sent to ipsupport.us; no account, no device identifiers. Reviews are published on the LLMTray website after moderation." = "ipsupport.us로 전송됨 — 계정 정보나 기기 식별자 없음. 리뷰는 검토 후 LLMTray 웹사이트에 게시됩니다.";
 "Server" = "서버";
@@ -1340,6 +1346,7 @@
 "Temperature" = "온도";
 "Temporary chat" = "임시 채팅";
 "Temporary chats can only look in folders, for that chat only." = "임시 채팅은 해당 채팅에서만 폴더를 열람할 수 있습니다.";
+"Temporary chats start without tools" = "임시 채팅은 도구 없이 시작";
 "Temporary — not saved" = "임시 — 저장되지 않음";
 "Text · %@" = "텍스트 · %@";
 "Text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheet (xlsx, ods) files are indexed; pictures are kept for documents." = "텍스트, Markdown, 코드, PDF, Word(docx, doc), ODT, RTF, HTML 및 스프레드시트(xlsx, ods) 파일이 인덱싱됩니다. 사진은 문서용으로 보관됩니다.";
@@ -1532,6 +1539,7 @@
 "Tool server update" = "도구 서버 업데이트";
 "Tool-use rule" = "도구 사용 규칙";
 "Tools" = "도구";
+"Tools of this temporary chat (%lld on) -- the profile is unchanged" = "이 임시 채팅의 도구(%lld개 켜짐) — 프로필은 변경되지 않음";
 "Tools the model may call in the in-app chat (needs a tool-calling model). Web tools send the model's query to that public service (DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo); local ones never leave the Mac." = "모델이 앱 내 채팅에서 호출할 수 있는 도구입니다(도구 호출을 지원하는 모델 필요). 웹 도구는 모델의 질의를 해당 공개 서비스(DuckDuckGo, Google News, Wikipedia/Wikidata, Hacker News, date.nager.at, open.er-api.com, Open-Meteo)로 전송하며, 로컬 도구는 Mac을 벗어나지 않습니다.";
 "Top-k" = "Top-k";
 "Top-p" = "Top-p";
