@@ -29,6 +29,13 @@ final class DownloadQueue: ObservableObject {
     /// in the Hugging Face window): only then may cancel stop it, and only
     /// then does the queue's row show it.
     private(set) var ownsBrowserDownload = false
+    /// The running chat model's download got as far as the browser, which
+    /// tells its end itself (DownloadNotifier); a failure before that is
+    /// told by the queue.
+    private var browserTellsEnd = false
+    /// The same for an image or music model handed to its manager, which
+    /// tells it (MediaDownloads).
+    private var mediaTellsEnd = false
     /// An image or music download running is this queue's (not a Settings
     /// one it waits for): only then does the queue's row show it.
     private(set) var ownsMediaDownload = false
@@ -215,6 +222,14 @@ final class DownloadQueue: ObservableObject {
             Self.fetchingChatModel = nil
             guard let self else { return }
             self.state.finish(item.id, error: error)
+            // A failure nothing else told (a refusal before the download
+            // started); a drafter's leaves its model as it is, unsaid.
+            if let error, !self.browserTellsEnd, !self.mediaTellsEnd, item.kind != .mtpDrafter {
+                DownloadNotifier.shared.ended(name: DownloadQueue.name(of: item),
+                                              kind: item.kind == .chatModel ? .chatModel : .media, error: error)
+            }
+            self.browserTellsEnd = false
+            self.mediaTellsEnd = false
             self.detail = ""
             if let finished = self.state.item(item.id) { self.onFinished?(finished) }
             self.watches.removeAll()
@@ -239,6 +254,7 @@ final class DownloadQueue: ObservableObject {
             watch(setup.media.$mfluxStatusText)
             let progress = watchProgress(item, of: [MediaModels.entry(model)])
             defer { progress.cancel() }
+            mediaTellsEnd = true
             if let error = await setup.downloadImageModel(model) { return error.localizedDescription }
             // Cancelled while it ran: downloaded, but not turned on.
             guard isStillWanted(item) else { return nil }
@@ -259,6 +275,7 @@ final class DownloadQueue: ObservableObject {
                 watch(setup.media.$musicStatusText)
                 let progress = watchProgress(item, of: [MediaModels.entry(model)] + (model.usesPlanner ? [MediaModels.musicPlanner] : []))
                 defer { progress.cancel() }
+                mediaTellsEnd = true
                 if let error = await setup.downloadMusicModel(model) { return error.localizedDescription }
             }
             guard isStillWanted(item) else { return nil }
@@ -383,6 +400,7 @@ final class DownloadQueue: ObservableObject {
                 return
             }
             ownsBrowserDownload = true
+            browserTellsEnd = true
             browser.$downloadProgress.receive(on: DispatchQueue.main)
                 .sink { [weak self] in self?.state.setProgress(item.id, $0) }
                 .store(in: &watches)

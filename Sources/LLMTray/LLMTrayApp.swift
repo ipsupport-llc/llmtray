@@ -306,8 +306,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DownloadNotifier.shared.watch(hfBrowser)
         // A chat model's ending shows in the browser; an image or music
         // model's only where it was started, which may be closed: always told.
+        // The popover shows every running download's row (a success needs
+        // no word there; a failure's row goes, so it's always told).
         DownloadNotifier.shared.isShownInFront = { [weak self] kind in
-            kind == .chatModel && NSApp.keyWindow != nil && NSApp.keyWindow === self?.hfWindow
+            if self?.popover.isShown == true { return true }
+            return kind == .chatModel && NSApp.keyWindow != nil && NSApp.keyWindow === self?.hfWindow
         }
         ReviewPrompter.shared.recordLaunch()
         // Project files (adr/0012): nothing unless turned on in Settings.
@@ -1013,10 +1016,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .store(in: &cancellables)
         // A model downloading -- the browser's, the queue's, an image or
         // music model's: a badge on the icon, seen with every window closed.
-        hfBrowser.$downloadingID.map { $0 != nil }
-            .combineLatest(downloadQueue.$state.map { $0.current != nil },
+        // A paused browser download isn't downloading, nor is the queue's
+        // chat model while it is (or waits for) that paused download.
+        hfBrowser.$downloadingID.combineLatest(hfBrowser.$isPaused).map { $0 != nil && $1 ? nil : $0 != nil }
+            .combineLatest(downloadQueue.$state.map { $0.current?.kind },
                            MediaDownloads.shared.$items.map { !$0.isEmpty })
-            .map { $0 || $1 || $2 }
+            .map { browser, queueKind, media in
+                // browser: nil = paused, else whether it downloads.
+                let queue = queueKind != nil && !(queueKind == .chatModel && browser == nil)
+                return browser == true || queue || media
+            }
             .removeDuplicates()
             .receive(on: DispatchQueue.main)
             .sink { [weak self] downloading in

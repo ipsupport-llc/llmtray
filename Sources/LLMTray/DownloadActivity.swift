@@ -52,8 +52,8 @@ final class DownloadNotifier {
 
     static let notificationPrefix = "download-"
 
-    /// The windows that show downloads (the model browser, Settings): a
-    /// download ending while one of them is in front needs no notification.
+    /// Where a running download shows (the popover, the model browser): a
+    /// success while it's in front needs no notification; a failure is told.
     var isShownInFront: (Kind) -> Bool = { _ in false }
 
     private var cancellables: Set<AnyCancellable> = []
@@ -67,7 +67,9 @@ final class DownloadNotifier {
     }
 
     func ended(name: String, kind: Kind, error: String?) {
-        guard ModelSwitchPrompter.canNotify, !(NSApp.isActive && isShownInFront(kind)) else { return }
+        // A failure always: its row goes when it ends, and the window that
+        // started it may show nothing of it (a queue refusal, a closed one).
+        guard ModelSwitchPrompter.canNotify, error != nil || !(NSApp.isActive && isShownInFront(kind)) else { return }
         ModelSwitchPrompter.shared.setUpNotifications()
         let content = UNMutableNotificationContent()
         if let error {

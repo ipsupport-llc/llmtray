@@ -393,10 +393,13 @@ struct ChatHeaderView: View {
         let profile = Set(profiles.value(\.tools.enabledTools, for: selectedModelID))
         let enabled = tools.enabledTools(profile: profile)
         return Menu {
+            // The setters read the chat's tools as they are now: the menu
+            // stays open across toggles, and what it was built with is stale
+            // after the first one.
             Toggle("No Tools in This Chat", isOn: Binding(
                 get: { tools.off },
                 set: { off in
-                    var changed = tools
+                    guard var changed = chat.temporaryTools else { return }
                     changed.off = off
                     chat.setTemporaryTools(changed)
                 }
@@ -405,7 +408,11 @@ struct ChatHeaderView: View {
             ForEach(ToolCatalog.entries) { tool in
                 Toggle(tool.usesNetwork ? "\(tool.title) 🌐" : tool.title, isOn: Binding(
                     get: { enabled.contains(tool.name) },
-                    set: { chat.setTemporaryTools(tools.setting(tool.name, on: $0, profile: profile)) }
+                    set: { on in
+                        guard let now = chat.temporaryTools else { return }
+                        let profile = Set(profiles.value(\.tools.enabledTools, for: selectedModelID))
+                        chat.setTemporaryTools(now.setting(tool.name, on: on, profile: profile))
+                    }
                 ))
                 .disabled(tools.off)
             }
