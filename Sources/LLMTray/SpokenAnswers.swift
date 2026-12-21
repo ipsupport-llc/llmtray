@@ -114,6 +114,17 @@ final class SpokenAnswers: ObservableObject {
         for sentence in sentences { say(sentence) }
     }
 
+    /// What streamed of `messageID` so far was a draft (StrayThinkEnd): its
+    /// reading stops and the answer is read from the next delta on.
+    func restartStream(client: ObjectIdentifier, messageID: UUID) {
+        guard streamClient == client, streamMessage == messageID else { return }
+        system?.stop()
+        chatterbox?.stop()
+        active = nil
+        speakingMessage = nil
+        stream = SentenceStream(codeBlock: Self.codeBlockPhrase, eagerFirst: voiceMode)
+    }
+
     /// The client's stream stopped: the rest of the answer is spoken.
     func streamEnded(client: ObjectIdentifier) {
         guard streamClient == client else { return }

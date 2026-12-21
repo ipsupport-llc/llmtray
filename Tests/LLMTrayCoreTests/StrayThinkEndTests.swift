@@ -3,22 +3,20 @@ import XCTest
 
 final class StrayThinkEndTests: XCTestCase {
     func testDraftAndAnswer() throws {
-        // LFM3 1.7B with thinking off (seen live).
-        let split = try XCTUnwrap(StrayThinkEnd.split("Привет! Чем могу помочь?</think>Привет! 👋 Чем могу помочь?"))
+        // LFM3 1.7B with thinking off (seen live): the tag is one token.
+        let split = try XCTUnwrap(StrayThinkEnd.split(sofar: "Привет! Чем могу помочь?", delta: "</think>"))
         XCTAssertEqual(split.draft, "Привет! Чем могу помочь?")
-        XCTAssertEqual(split.answer, "Привет! 👋 Чем могу помочь?")
+        XCTAssertEqual(split.answer, "")
+        let joined = try XCTUnwrap(StrayThinkEnd.split(sofar: "Hi", delta: "!</think> Hello!"))
+        XCTAssertEqual(joined.draft, "Hi!")
+        XCTAssertEqual(joined.answer, "Hello!")
     }
 
     func testNothingToSplit() {
-        XCTAssertNil(StrayThinkEnd.split("Plain answer."))
+        XCTAssertNil(StrayThinkEnd.split(sofar: "Plain", delta: " answer."))
         // Text about the tags themselves.
-        XCTAssertNil(StrayThinkEnd.split("Models wrap thinking in <think> and </think>."))
-    }
-
-    func testStreamingCloseFirstThenAnswer() throws {
-        // The close arrives before any of the answer.
-        let split = try XCTUnwrap(StrayThinkEnd.split("draft\n</think>\n"))
-        XCTAssertEqual(split.draft, "draft")
-        XCTAssertEqual(split.answer, "")
+        XCTAssertNil(StrayThinkEnd.split(sofar: "Models wrap thinking in <think> and ", delta: "</think>"))
+        // A long answer that mentions it later is an answer.
+        XCTAssertNil(StrayThinkEnd.split(sofar: String(repeating: "word ", count: 300), delta: "</think>"))
     }
 }

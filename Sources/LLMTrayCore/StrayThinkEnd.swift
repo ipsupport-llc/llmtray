@@ -2,21 +2,25 @@ import Foundation
 
 /// A thinking block's close in an answer's text. With thinking off the
 /// template closes the block itself (`<think></think>`), and some small
-/// models (LFM3) still write a draft and then `</think>` before the answer;
-/// the runtime, past the block already, passes it on as text. What comes
-/// before it is the draft -- the template drops it from later turns too --
-/// and what follows is the answer.
+/// models (LFM3) still write a short draft and then `</think>` before the
+/// answer; the runtime, past the block already, passes it on as text. What
+/// comes before it is the draft -- the template drops it from later turns
+/// too -- and what follows is the answer.
+///
+/// Only once per answer, only with thinking off, and only after a short
+/// draft (the caller's part): an answer that later mentions the tag keeps it.
 public enum StrayThinkEnd {
     public static let tag = "</think>"
+    /// A longer "draft" is an answer, not this quirk.
+    public static let maxDraftCharacters = 1000
 
-    /// The draft and the answer, or nil when there's no stray close (none,
-    /// or one the text also opens: text about the tags themselves).
-    public static func split(_ content: String) -> (draft: String, answer: String)? {
-        guard let close = content.range(of: tag) else { return nil }
-        let before = content[..<close.lowerBound]
-        guard !before.contains("<think>") else { return nil }
-        let after = content[close.upperBound...]
-        return (before.trimmingCharacters(in: .whitespacesAndNewlines),
-                String(after.drop(while: { $0.isWhitespace })))
+    /// The draft and the answer when `delta`, arriving after `sofar`, closes
+    /// a stray block; nil otherwise.
+    public static func split(sofar: String, delta: String) -> (draft: String, answer: String)? {
+        guard let close = delta.range(of: tag) else { return nil }
+        let draft = sofar + delta[..<close.lowerBound]
+        guard draft.count <= maxDraftCharacters, !draft.contains("<think>") else { return nil }
+        return (draft.trimmingCharacters(in: .whitespacesAndNewlines),
+                String(delta[close.upperBound...].drop(while: { $0.isWhitespace })))
     }
 }

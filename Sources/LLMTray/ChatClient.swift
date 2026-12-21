@@ -222,6 +222,9 @@ final class ChatClient: ObservableObject {
     private var lastSentTools: [[String: Any]] = []
     private var lastSentToolsEpoch = 0
     private var assistantMessageIndex: Int?
+    /// This response may close a stray thinking block (StrayThinkEnd): its
+    /// request turned thinking off in a template that thinks in <think>.
+    private var strayThinkEndPossible = false
 
     private struct RequestContext {
         var port: Int
@@ -1390,6 +1393,7 @@ final class ChatClient: ObservableObject {
         pendingRequestContext = RequestContext(port: port, modelAlias: modelAlias, settings: settings, server: server)
         messages.append(ChatMessage(role: "assistant"))
         assistantMessageIndex = messages.count - 1
+        strayThinkEndPossible = settings.thinkingStyle == .budget && settings.effectiveThinkingEffort == .off
 
         settings.voiceMode = voiceMode
         let body = ChatRequestBuilder.streamingBody(
@@ -2263,19 +2267,20 @@ final class ChatClient: ObservableObject {
 
     private func appendToAssistant(content: String) {
         guard let idx = assistantMessageIndex, idx < messages.count else { return }
-        messages[idx].content += content
-        // A draft before a stray </think> (StrayThinkEnd): into the thought
-        // process, the answer after it stays. The tag is one token, so it
-        // comes whole in a delta.
-        if content.contains(StrayThinkEnd.tag), let split = StrayThinkEnd.split(messages[idx].content) {
-            if !split.draft.isEmpty {
-                messages[idx].reasoning += (messages[idx].reasoning.isEmpty ? "" : "\n\n") + split.draft
-            }
+        // A short draft before a stray </think> (StrayThinkEnd), once per
+        // answer and only with thinking off: into the thought process; the
+        // answer is what follows, and reading aloud starts over with it. The
+        // tag is one token, so it comes whole in a delta.
+        if strayThinkEndPossible, messages[idx].reasoning.isEmpty,
+           let split = StrayThinkEnd.split(sofar: messages[idx].content, delta: content) {
+            strayThinkEndPossible = false
+            messages[idx].reasoning = split.draft
             messages[idx].content = split.answer
-            let tail = content.components(separatedBy: StrayThinkEnd.tag).last ?? ""
-            SpokenAnswers.shared.streamed(client: ObjectIdentifier(self), messageID: messages[idx].id, delta: tail)
+            SpokenAnswers.shared.restartStream(client: ObjectIdentifier(self), messageID: messages[idx].id)
+            SpokenAnswers.shared.streamed(client: ObjectIdentifier(self), messageID: messages[idx].id, delta: split.answer)
             return
         }
+        messages[idx].content += content
         SpokenAnswers.shared.streamed(client: ObjectIdentifier(self), messageID: messages[idx].id, delta: content)
     }
 
