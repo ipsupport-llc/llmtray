@@ -20,6 +20,31 @@ final class DraftersTests: XCTestCase {
         XCTAssertGreaterThan(Drafters.bytes(Drafters.ornithDFlash), Drafters.bytes(Drafters.gemma426B))
     }
 
+    func testGlimmer15MatchesAndOneDoesNot() {
+        // Muse Glimmer 1.5 and 1.0 have the same text shape; 1.5's vision
+        // tower says use_ij_pos_encoding (our builds' configs, trimmed).
+        let text: [String: Any] = ["hidden_size": 6656, "num_hidden_layers": 52]
+        let v15: [String: Any] = ["model_type": "muse_glimmer", "text_config": text, "vision_config": ["use_ij_pos_encoding": true]]
+        XCTAssertEqual(Drafters.repo(forConfig: v15), Drafters.glimmer15DFlash)
+        XCTAssertEqual(Drafters.runtimeType(Drafters.glimmer15DFlash), "dflash")
+        XCTAssertEqual(Drafters.runtimeMarker(Drafters.glimmer15DFlash)?.file, "models/cache.py")
+        XCTAssertNil(Drafters.runtimeMarker(Drafters.ornithDFlash))
+        let v10: [String: Any] = ["model_type": "muse_glimmer", "text_config": text, "vision_config": ["hidden_size": 1536]]
+        XCTAssertNil(Drafters.repo(forConfig: v10))
+        XCTAssertGreaterThan(Drafters.bytes(Drafters.glimmer15DFlash), Drafters.bytes(Drafters.ornithDFlash))
+    }
+
+    func testOurGlimmerBuildsMatch() throws {
+        let root = NSHomeDirectory() + "/.lmstudio/models/roman220220/"
+        func config(_ name: String) -> [String: Any]? {
+            FileManager.default.contents(atPath: root + name + "/config.json")
+                .flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+        }
+        guard let v15 = config("Muse-Glimmer-1.5-30B-qad-mlx-jang") else { throw XCTSkip("not installed") }
+        XCTAssertEqual(Drafters.repo(forConfig: v15), Drafters.glimmer15DFlash)
+        if let v10 = config("Muse-Glimmer-30B-VL-gptq-mlx-jang") { XCTAssertNil(Drafters.repo(forConfig: v10)) }
+    }
+
     func testOurOrnithBuildMatches() throws {
         // The real config.json, when the model is installed here.
         let path = NSHomeDirectory() + "/.lmstudio/models/roman220220/Ornith-1.5-35B-A3B-gptq-mlx-jang-small/config.json"

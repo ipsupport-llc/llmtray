@@ -588,7 +588,12 @@ final class ProjectIndexer: ObservableObject {
     static func pinLimit(for settings: ChatSettings) -> PinLimit {
         let kvBits: Int
         if let path = settings.modelPath, !facts(path).disallowsQuantizedKV {
-            kvBits = ProfileManager.shared.resolved(for: path).kvBits
+            let profile = ProfileManager.shared.resolved(for: path)
+            // A launch with a DFlash drafter keeps the cache unquantized
+            // (ServerLaunch.Context.blockDrafter).
+            let drafter = blockDrafterFolder(forModelPath: path)
+            let blockDrafter = ServerLaunch.drafter(for: profile, available: drafter) != nil
+            kvBits = blockDrafter ? 0 : profile.kvBits
         } else {
             kvBits = 0
         }
@@ -609,6 +614,22 @@ final class ProjectIndexer: ObservableObject {
 
     /// What a model's config says that the limit needs, read once per path.
     private static var factsCache: [String: (maxContext: Int, disallowsQuantizedKV: Bool)] = [:]
+
+    /// The model's DFlash drafter folder when it's downloaded and the
+    /// runtime drafts with it; read once per drafter folder (the Files
+    /// window asks at every render), a new download or runtime reads again.
+    private static var blockDrafterCache: [String: Bool] = [:]
+
+    private static func blockDrafterFolder(forModelPath path: String) -> String? {
+        guard let repo = ModelDiscovery.mtpDrafterRepo(forModelPath: path),
+              let folder = HFHubCache.localSnapshot(repo: repo) else { return nil }
+        let runtime = MLXRuntimeInstaller.sitePackageDirs.joined(separator: ",")
+        let key = folder + "|" + runtime
+        if let known = blockDrafterCache[key] { return known ? folder : nil }
+        let block = MLXRuntimeInstaller.supportsDrafter(repo) && Drafters.isBlockDrafter(folder: folder)
+        blockDrafterCache[key] = block
+        return block ? folder : nil
+    }
 
     private static func facts(_ path: String) -> (maxContext: Int, disallowsQuantizedKV: Bool) {
         if let known = factsCache[path] { return known }

@@ -152,6 +152,16 @@ final class MLXRuntimeInstaller {
         sitePackageDirs.contains { FileManager.default.fileExists(atPath: "\($0)/mlx_lm/models/\(modelType).py") }
     }
 
+    /// The installed runtime can draft with `repo`: its model type, and
+    /// what else it needs (Drafters.runtimeMarker).
+    static func supportsDrafter(_ repo: String) -> Bool {
+        guard supportsModelType(Drafters.runtimeType(repo)) else { return false }
+        guard let marker = Drafters.runtimeMarker(repo) else { return true }
+        return sitePackageDirs.contains { dir in
+            (try? String(contentsOfFile: "\(dir)/mlx_lm/\(marker.file)", encoding: .utf8))?.contains(marker.contains) == true
+        }
+    }
+
     /// The installed mlx-lm drafts with a model's own MTP head (Qwen 3.5,
     /// model-mtp.safetensors). An older one drops the head's weights on
     /// load, so the file does no harm there, it just isn't used.
