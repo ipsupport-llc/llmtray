@@ -938,6 +938,7 @@
 "Not identical to %@: not a duplicate." = "Not identical to %@: not a duplicate.";
 "Not indexed" = "Not indexed";
 "Not now: offered again with the next update. Settings › Updates has it meanwhile." = "Not now: offered again with the next update. Settings › Updates has it meanwhile.";
+"Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update.";
 "Not sent any more. Bring one back, or it's deleted later." = "Not sent any more. Bring one back, or it's deleted later.";
 "Not sent yet: waits for another chat to show it, or your approval." = "Not sent yet: waits for another chat to show it, or your approval.";
 "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif)." = "Not supported yet: %@. This version indexes text, Markdown, code, PDF, Word (docx, doc), ODT, RTF, HTML and spreadsheets (xlsx, ods), and keeps pictures (png, jpg, heic, webp, tiff, gif).";
@@ -1469,6 +1470,7 @@
 "The runtime" = "The runtime";
 "The runtime couldn't be set up." = "The runtime couldn't be set up.";
 "The runtime is busy." = "The runtime is busy.";
+"The runtime updated, but the model didn't start: %@" = "The runtime updated, but the model didn't start: %@";
 "The server adds the approximate country from the connection. Never sent: prompts, chat content, generated images or audio, file names or paths, model names or repositories, API keys, account or contact details. Temporary chats count nothing." = "The server adds the approximate country from the connection. Never sent: prompts, chat content, generated images or audio, file names or paths, model names or repositories, API keys, account or contact details. Temporary chats count nothing.";
 "The server also notes the approximate country from the connection; LLMTray doesn't send it and can't set it." = "The server also notes the approximate country from the connection; LLMTray doesn't send it and can't set it.";
 "The server is using this model or busy with a request: stop it (or pick another model), or wait until it's idle." = "The server is using this model or busy with a request: stop it (or pick another model), or wait until it's idle.";

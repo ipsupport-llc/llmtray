@@ -382,8 +382,9 @@ final class MLXRuntimeInstaller {
         // With pip's step on the status line: a fork download and a
         // reinstall of its dependencies take a minute or two.
         log("--- installing mlx-lm \(pinnedRef.prefix(7)) ---\n")
-        try await PipProgress.install(Self.venvPython, ["--force-reinstall", pinnedRuntimeGitURL]) { [status] detail in
+        try await PipProgress.install(Self.venvPython, ["--force-reinstall", pinnedRuntimeGitURL]) { [status, log] detail in
             status?(title + " " + detail)
+            log(detail + "\n")   // the setup wizard follows the log
         }
         try targetVersion.write(toFile: Self.versionMarkerPath, atomically: true, encoding: .utf8)
         log("--- runtime ready ---\n")

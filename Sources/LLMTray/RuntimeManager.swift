@@ -29,14 +29,24 @@ final class RuntimeManager: ObservableObject {
     @Published private(set) var changes: [String] = []
     /// The commit just installed, for a moment ("Model runtime updated").
     @Published private(set) var justUpdated: String?
+    /// An update started here failed: the popover says so (a plain check's
+    /// failure stays in Settings).
+    @Published private(set) var justFailed = false
     /// The offered update the user put off ("Later").
     @Published private(set) var dismissed = UserDefaults.standard[Pref.runtimeUpdateDismissed]
 
     /// The update to offer in the popover: available, not put off.
     var offered: String? {
+        // None before the runtime's first setup: that installs the pin.
+        guard FileManager.default.isExecutableFile(atPath: venvPython) else { return nil }
         if case .updateAvailable(_, let latest) = checkState, latest != dismissed { return latest }
         return nil
     }
+
+    /// The update channel the last check went by: switching it (Beta off)
+    /// drops what that check found.
+    private var checkedBeta: Bool?
+    private var channelWatch: NSObjectProtocol?
 
     func dismiss(_ commit: String) {
         dismissed = commit
@@ -50,6 +60,13 @@ final class RuntimeManager: ObservableObject {
     /// without opening Settings.
     func startAutomaticChecks() {
         guard automaticChecks == nil else { return }
+        channelWatch = NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, let checked = self.checkedBeta, checked != UserDefaults.standard[Pref.betaUpdates] else { return }
+                self.checkedBeta = nil
+                if case .updateAvailable = self.checkState { self.checkState = .idle; self.changes = [] }
+            }
+        }
         let check = { [weak self] in
             MainActor.assumeIsolated {
                 guard let self, UserDefaults.standard[Pref.automaticUpdateChecks] else { return }
@@ -89,6 +106,8 @@ final class RuntimeManager: ObservableObject {
             return
         }
         checkState = .checking
+        justFailed = false
+        checkedBeta = UserDefaults.standard[Pref.betaUpdates]
 
         Task {
             do {
@@ -121,7 +140,8 @@ final class RuntimeManager: ObservableObject {
         let url = URL(string: "https://api.github.com/repos/\(repo)/compare/\(base)...\(head)")!
         var request = URLRequest(url: url)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        let (data, _) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { return [] }
         let obj = try JSONSerialization.jsonObject(with: data) as? [String: Any]
         let messages = (obj?["commits"] as? [[String: Any]] ?? []).compactMap { ($0["commit"] as? [String: Any])?["message"] as? String }
         return RuntimeChanges.titles(fromCommitMessages: messages)
@@ -144,35 +164,64 @@ final class RuntimeManager: ObservableObject {
     /// left on whatever the failed pip run got to either way -- rerunning
     /// this action will retry the install against the same target commit.
     func applyUpdate(to commit: String) {
+        justFailed = false
         checkState = .updating
         Task {
             do {
-                // After a setup that's running (the setup wizard's), and a
-                // Start meanwhile waits for this one.
-                try await MLXRuntimeInstaller.exclusively { [self] in
-                    let archive = RuntimePin.archiveURL(RuntimePin.Pin(repo: Self.repo, ref: commit))
-                    try await ProcessRunner.run(venvPython, ["-m", "pip", "install", "--quiet", "--force-reinstall", archive])
-                    try writePinnedVersion(commit)
-                }
+                try await install(commit)
                 finished(commit)
             } catch {
                 checkState = .failed("update failed: \(error.localizedDescription)")
+                justFailed = true
             }
         }
     }
 
-    /// Installed at the model's restart (ServerManager.restartToUpdateRuntime):
-    /// the pin moves now, the running model's restart installs it, and
-    /// `finish` says how that went.
-    func updateWithRestart(to commit: String, restart: @escaping @MainActor () async throws -> Void) {
+    /// pip's step while an update installs here (the popover shows it).
+    @Published private(set) var updateDetail: String?
+
+    private func install(_ commit: String) async throws {
+        defer { updateDetail = nil }
+        // After a setup that's running (the setup wizard's), and a Start
+        // meanwhile waits for this one.
+        try await MLXRuntimeInstaller.exclusively { [self] in
+            let archive = RuntimePin.archiveURL(RuntimePin.Pin(repo: Self.repo, ref: commit))
+            try await PipProgress.install(venvPython, ["--force-reinstall", archive]) { [weak self] in self?.updateDetail = $0 }
+            try writePinnedVersion(commit)
+        }
+    }
+
+    /// What the runtime folder holds now (its version marker).
+    static var installedVersion: String? {
+        (try? String(contentsOfFile: MLXRuntimeInstaller.versionMarkerPath, encoding: .utf8))?
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// With a model running: the pin moves, the model's restart installs it
+    /// (ServerManager.restartToUpdateRuntime, its progress on the status
+    /// line). A model that stopped meanwhile: installed here instead. Not
+    /// installed after all (pip failed, Stop): the pin goes back, so a check
+    /// offers the update again.
+    func updateWithRestart(to commit: String, server: ServerManager) {
+        justFailed = false
         checkState = .updating
+        let previous = RuntimePin.current?.ref
         Task {
             do {
                 try RuntimePin.setOverride(commit)
-                try await restart()
+                do {
+                    try await server.restartToUpdateRuntime()
+                } catch {
+                    if Self.installedVersion != commit, let previous { try? RuntimePin.setOverride(previous) }
+                    throw error
+                }
+                if Self.installedVersion != commit { try await install(commit) }
                 finished(commit)
             } catch {
-                checkState = .failed("update failed: \(error.localizedDescription)")
+                checkState = .failed(Self.installedVersion == commit
+                    ? String(format: NSLocalizedString("The runtime updated, but the model didn't start: %@", comment: "runtime update: error"), error.localizedDescription)
+                    : "update failed: \(error.localizedDescription)")
+                justFailed = true
             }
         }
     }

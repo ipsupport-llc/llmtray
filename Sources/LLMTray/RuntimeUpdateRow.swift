@@ -10,6 +10,7 @@ import SwiftUI
 struct RuntimeUpdateRow: View {
     @EnvironmentObject private var runtime: RuntimeManager
     @EnvironmentObject private var server: ServerManager
+    @EnvironmentObject private var benchmark: BenchmarkRunner
 
     var body: some View {
         #if APP_STORE
@@ -21,9 +22,18 @@ struct RuntimeUpdateRow: View {
             } else if case .updating = runtime.checkState {
                 HStack(spacing: 6) {
                     ProgressView().controlSize(.small)
-                    Text(verbatim: server.runtimeSetupText ?? NSLocalizedString("Updating the model runtime…", comment: "server status while the mlx-lm runtime updates"))
+                    Text(verbatim: updatingText)
                         .font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.tail)
                     Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 12).padding(.vertical, 6)
+                .background(Color.secondary.opacity(0.08))
+            } else if case .failed(let message) = runtime.checkState, runtime.justFailed {
+                HStack(spacing: 6) {
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                    Text(verbatim: message).font(.caption).lineLimit(2)
+                    Spacer()
+                    Button("Retry") { runtime.checkForUpdate() }.controlSize(.small)
                 }
                 .padding(.horizontal, 12).padding(.vertical, 6)
                 .background(Color.secondary.opacity(0.08))
@@ -38,14 +48,21 @@ struct RuntimeUpdateRow: View {
         #endif
     }
 
-    private var modelRunning: Bool {
-        if case .running = server.state { return true }
-        return false
+    private var updatingText: String {
+        let title = NSLocalizedString("Updating the model runtime…", comment: "server status while the mlx-lm runtime updates")
+        if let detail = runtime.updateDetail { return title + " " + detail }
+        return server.runtimeSetupText ?? title
     }
 
-    private var serverBusy: Bool {
-        if case .starting = server.state { return true }
-        return false
+    /// What the button may do now, by the rule Settings > Updates follows
+    /// (OperationAvailability): update with nothing running; restart an MLX
+    /// model that runs, outside a benchmark; else wait.
+    private enum Action { case update, restart, wait }
+
+    private var action: Action {
+        if OperationAvailability(server: server, benchmark: benchmark).canChangeRuntime { return .update }
+        if case .running = server.state, !benchmark.isRunning, server.loadedModelPath != AppleSystemModel.id { return .restart }
+        return .wait
     }
 
     private func offer(_ latest: String) -> some View {
@@ -58,18 +75,20 @@ struct RuntimeUpdateRow: View {
                 Button("Later") { runtime.dismiss(latest) }
                     .buttonStyle(.borderless).controlSize(.small)
                     .help(Text("Not now: offered again with the next update. Settings › Updates has it meanwhile."))
-                Button(modelRunning ? "Restart to Update" : "Update") {
-                    if modelRunning {
-                        runtime.updateWithRestart(to: latest) { try await server.restartToUpdateRuntime() }
-                    } else {
-                        runtime.applyUpdate(to: latest)
+                let action = action
+                Button(action == .restart ? "Restart to Update" : "Update") {
+                    switch action {
+                    case .update: runtime.applyUpdate(to: latest)
+                    case .restart: runtime.updateWithRestart(to: latest, server: server)
+                    case .wait: break
                     }
                 }
                 .controlSize(.small)
-                .disabled(serverBusy)
-                .help(Text(modelRunning
+                .disabled(action == .wait)
+                .help(Text(action == .restart
                     ? "Stops the model, installs the update and starts the model again (a minute or two)."
-                    : "Installs the update now (a minute or two); the next model start uses it."))
+                    : action == .update ? "Installs the update now (a minute or two); the next model start uses it."
+                    : "Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update."))
             }
             if shown.isEmpty {
                 Text("Fixes and model support in LLMTray's mlx-lm.")

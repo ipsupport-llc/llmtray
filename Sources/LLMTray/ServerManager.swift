@@ -554,14 +554,16 @@ final class ServerManager: ObservableObject {
     func restartToUpdateRuntime() async throws {
         let epoch = stopEpoch
         try await serialized(epoch: epoch) {
-            guard let modelPath = self.currentModelPath, case .running = self.state else { return }
+            // Apple's model has no runtime; another that isn't running is
+            // updated by the caller instead.
+            guard let modelPath = self.currentModelPath, modelPath != AppleSystemModel.id, case .running = self.state else { return }
             await self.waitForForwardsToDrain()
             try self.checkNotStopped(epoch)
             await self.terminateAndWaitForExit()
             try self.checkNotStopped(epoch)
             self.state = .starting
             do {
-                if modelPath != AppleSystemModel.id { try await self.installer.ensureReady() }
+                try await self.installer.ensureReady()
             } catch {
                 if case .starting = self.state { self.state = .failed("runtime update failed: \(error.localizedDescription)") }
                 throw error
