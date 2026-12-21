@@ -135,6 +135,10 @@ public enum Pref {
     /// Projects whose indexing the user paused (UUID strings): the pause
     /// survives a relaunch.
     public static let projectIndexPaused = PrefKey<[String]>("llmtray.projectFiles.paused", default: [])
+    /// The sidebar's projects the user opened (the rest stay closed), for
+    /// the window and the popover alike. A UI preference, not the chat
+    /// library's: that file is imported, merged and can be read-only.
+    public static let expandedProjects = PrefKey<[String]>("llmtray.sidebar.expandedProjects", default: [])
     /// Projects whose indexing the user stopped: nothing is queued for them
     /// at launch until Index Now (or a new file).
     public static let projectIndexStopped = PrefKey<[String]>("llmtray.projectFiles.stopped", default: [])

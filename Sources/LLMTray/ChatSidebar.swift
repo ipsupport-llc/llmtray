@@ -35,7 +35,21 @@ struct ChatSidebar: View {
     /// "Remember This Chat" with what was said meanwhile put aside: read it?
     @State private var chatToResume: ChatSummary?
     @State private var projectToDelete: ChatLibrary.Project?
-    @State private var collapsedProjects: Set<UUID> = []
+    /// The projects opened by hand (Pref.expandedProjects); closed by default.
+    @State private var expandedProjects: Set<UUID> = Set(UserDefaults.standard[Pref.expandedProjects].compactMap(UUID.init(uuidString:)))
+    /// The project of the open chat, shown open for it until another chat
+    /// opens -- not remembered; closing it by hand holds until then.
+    @State private var revealedProject: UUID?
+    /// The chat whose project was closed by hand: for the app, not this
+    /// sidebar (hidden and shown again, it's made anew).
+    private static var revealDismissedFor: UUID?
+    /// A chat just moved into a project: shown there, past the first five.
+    @State private var movedChat: UUID?
+    /// How many of an open project's chats show (five, then ten more at a
+    /// time); back to five when it closes.
+    @State private var projectChatsShown: [UUID: Int] = [:]
+    @State private var hoveredProject: UUID?
+    private static let projectChatsFirst = 5
     /// Where a dragged chat would land: a project's id, "pinned" or
     /// "recents-<age>".
     @State private var dropTarget: String?
@@ -256,25 +270,96 @@ struct ChatSidebar: View {
             ForEach(store.library.projects) { project in
                 projectRow(project)
                 projectFileNotes(project.id)
-                if !collapsedProjects.contains(project.id) {
+                if isOpen(project.id) {
                     let chats = store.chats(inProject: project.id)
                     if chats.isEmpty {
                         (indexer.isEnabled ? Text("Drag chats or files here, or use a chat's menu") : Text("Drag chats here, or use a chat's menu"))
                             .font(.caption).foregroundColor(.secondary)
-                            .padding(.leading, 30).padding(.vertical, 3)
+                            .padding(.leading, 34).padding(.vertical, 3)
                     }
-                    Button { open { tabs.newChat(inProject: project.id) } } label: {
-                        Label("New chat", systemImage: "square.and.pencil").font(.caption)
+                    let shown = shownCount(project.id, in: chats)
+                    ForEach(chats.prefix(shown)) { row($0, in: "project").padding(.leading, 18) }
+                    if chats.count > shown {
+                        Button(String(format: NSLocalizedString("Show %lld more", comment: "sidebar: a project's chats not shown"), chats.count - shown)) {
+                            projectChatsShown[project.id] = shown + 10
+                        }
+                        .buttonStyle(SidebarRowStyle(isSelected: false))
+                        .font(.caption).foregroundColor(.secondary)
+                        .padding(.leading, 18)
+                    } else if (projectChatsShown[project.id] ?? 0) > Self.projectChatsFirst, chats.count > Self.projectChatsFirst {
+                        Button("Show less") { projectChatsShown[project.id] = nil }
+                            .buttonStyle(SidebarRowStyle(isSelected: false))
+                            .font(.caption).foregroundColor(.secondary)
+                            .padding(.leading, 18)
                     }
-                    .buttonStyle(SidebarRowStyle(isSelected: false))
-                    .foregroundColor(.secondary)
-                    .padding(.leading, 18)
-                    .help("New chat in this project")
-                    projectFilesRow(project.id)
-                    ForEach(chats) { row($0, in: "project").padding(.leading, 18) }
                 }
             }
         }
+        .onAppear { revealOpenChat() }
+        .onChange(of: chat.currentSessionID) { _, _ in revealOpenChat() }
+        .onChange(of: store.isLoaded) { _, _ in revealOpenChat() }
+        // Pinned, unpinned or moved: where the open chat is now (the
+        // publisher fires before the change lands).
+        .onReceive(store.$library.dropFirst()) { _ in DispatchQueue.main.async { revealOpenChat() } }
+    }
+
+    // MARK: - Projects open and closed
+
+    private func isOpen(_ project: UUID) -> Bool {
+        expandedProjects.contains(project) || revealedProject == project
+    }
+
+    /// Five of an open project's chats, more as asked -- and always as far
+    /// as the open chat, which mustn't hide in its own open project.
+    private func shownCount(_ project: UUID, in chats: [ChatSummary]) -> Int {
+        let asked = projectChatsShown[project] ?? Self.projectChatsFirst
+        let kept = [chat.currentSessionID, movedChat].compactMap { id in id.flatMap { id in chats.firstIndex { $0.id == id } } }
+        return max(asked, (kept.max() ?? -1) + 1)
+    }
+
+    private func setOpen(_ project: UUID, _ open: Bool) {
+        withAnimation(.easeInOut(duration: 0.15)) {
+            if open {
+                expandedProjects.insert(project)
+            } else {
+                expandedProjects.remove(project)
+                projectChatsShown[project] = nil
+                if let moved = movedChat, store.library.projectOfChat[moved] == project { movedChat = nil }
+                if revealedProject == project {
+                    revealedProject = nil
+                    Self.revealDismissedFor = chat.currentSessionID
+                }
+            }
+        }
+        // Projects deleted since are left out -- not against a library that
+        // didn't load (read-only, empty): that would drop them all.
+        if store.isLoaded, !store.isReadOnly {
+            let known = Set(store.library.projects.map(\.id))
+            expandedProjects = expandedProjects.filter(known.contains)
+        }
+        UserDefaults.standard[Pref.expandedProjects] = expandedProjects.map(\.uuidString).sorted()
+    }
+
+    /// The open chat's project shown open (a pinned chat shows under
+    /// Pinned instead), unless it was closed by hand for this chat.
+    private func revealOpenChat() {
+        // Another chat opened: a project closed for the last one may open again.
+        if let dismissed = Self.revealDismissedFor, dismissed != chat.currentSessionID { Self.revealDismissedFor = nil }
+        var project: UUID?
+        if let current = chat.currentSessionID, !store.library.isPinned(current), Self.revealDismissedFor != current {
+            project = store.library.projectOfChat[current]
+        }
+        guard project != revealedProject else { return }
+        // One shown open only for the chat closes back to five.
+        if let old = revealedProject, !expandedProjects.contains(old) { projectChatsShown[old] = nil }
+        revealedProject = project
+    }
+
+    /// A chat moved into `project` from the sidebar: it opens, with the chat
+    /// in view.
+    private func moved(_ id: UUID, into project: UUID) {
+        movedChat = id
+        setOpen(project, true)
     }
 
     @ViewBuilder
@@ -378,12 +463,21 @@ struct ChatSidebar: View {
         }
         Menu("Move to Project") {
             ForEach(store.library.projects) { project in
-                Button(project.name) { store.move(summary.id, to: project.id) }
+                Button(project.name) {
+                    store.move(summary.id, to: project.id)
+                    // Unpinned, as a drop does: a pinned chat shows under Pinned only.
+                    store.setPinned(summary.id, false)
+                    moved(summary.id, into: project.id)
+                }
                     .disabled(store.library.projectOfChat[summary.id] == project.id)
             }
             if !store.library.projects.isEmpty { Divider() }
             Button("New Project…") {
-                if let project = newProject() { store.move(summary.id, to: project.id) }
+                if let project = newProject() {
+                    store.move(summary.id, to: project.id)
+                    store.setPinned(summary.id, false)
+                    moved(summary.id, into: project.id)
+                }
             }
             if store.library.projectOfChat[summary.id] != nil {
                 Button("Remove from Project") { store.move(summary.id, to: nil) }
@@ -421,29 +515,64 @@ struct ChatSidebar: View {
                 .padding(.vertical, 2)
         } else {
             let ring = indexer.ring(for: project.id)
-            let folderOpen = !collapsedProjects.contains(project.id)
-            Button {
-                if collapsedProjects.contains(project.id) {
-                    collapsedProjects.remove(project.id)
-                } else {
-                    collapsedProjects.insert(project.id)
-                }
-            } label: {
+            let folderOpen = isOpen(project.id)
+            let hovered = hoveredProject == project.id
+            Button { setOpen(project.id, !folderOpen) } label: {
                 HStack(spacing: 6) {
+                    Image(systemName: "chevron.right")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundColor(.secondary)
+                        .rotationEffect(.degrees(folderOpen ? 90 : 0))
+                        .frame(width: 10)
                     // The ring is its own button, over this place.
                     ProjectRingIcon(ring: ring, folderOpen: folderOpen).opacity(ring.isShown ? 0 : 1)
-                    Text(project.name).lineLimit(1)
+                    Text(project.name).lineLimit(1).truncationMode(.tail)
                     Spacer(minLength: 0)
+                    // Its chats; on hover, New Chat and the menu take the place.
+                    let count = store.chats(inProject: project.id).count
+                    if hovered {
+                        // The + and … go here: the name stops short of them.
+                        Color.clear.frame(width: 38, height: 1)
+                    } else if count > 0 {
+                        Text(verbatim: "\(count)").font(.caption).monospacedDigit().foregroundColor(.secondary)
+                    }
                 }
             }
             .buttonStyle(SidebarRowStyle(isSelected: false))
+            .onHover { inside in
+                if inside { hoveredProject = project.id } else if hoveredProject == project.id { hoveredProject = nil }
+            }
+            .overlay(alignment: .trailing) {
+                if hovered {
+                    HStack(spacing: 2) {
+                        Button {
+                            setOpen(project.id, true)
+                            open { tabs.newChat(inProject: project.id) }
+                        } label: { Image(systemName: "plus").frame(width: 18, height: 18).contentShape(Rectangle()) }
+                            .buttonStyle(.plain)
+                            .help("New chat in this project")
+                            .accessibilityLabel("New chat in this project")
+                        Menu { projectMenu(project, ring: ring) } label: {
+                            Image(systemName: "ellipsis").frame(width: 18, height: 18).contentShape(Rectangle())
+                        }
+                        .menuStyle(.borderlessButton)
+                        .menuIndicator(.hidden)
+                        .fixedSize()
+                        .help("Project actions")
+                        .accessibilityLabel("Project actions")
+                    }
+                    .foregroundColor(.secondary)
+                    .padding(.trailing, 6)
+                }
+            }
+            .accessibilityValue(folderOpen ? Text("Open") : Text("Closed"))
             .overlay(alignment: .leading) {
                 if ring.isShown {
                     Button { ProjectRingMenu.show(for: project.id) } label: {
                         ProjectRingIcon(ring: ring, folderOpen: folderOpen).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .padding(.leading, 8)
+                    .padding(.leading, 24)
                     .help(indexer.statusText(for: project.id) ?? "")
                     .accessibilityLabel(indexer.statusText(for: project.id) ?? project.name)
                     .accessibilityHint(Text("Shows Pause, Stop and the project's files"))
@@ -461,40 +590,49 @@ struct ChatSidebar: View {
                     acceptChats(providers) { id in
                         store.move(id, to: project.id)
                         store.setPinned(id, false)
+                        // Open, so the chat doesn't seem to vanish.
+                        moved(id, into: project.id)
                     }
                 }))
             .accessibilityHint(indexer.isEnabled ? Text("Drop chats or files here to add them to the project") : Text("Drop chats here to move them to the project"))
-            .contextMenu {
-                // Saved chats only: a temporary chat is never in a project.
-                Button("New Chat in Project") {
-                    collapsedProjects.remove(project.id)
-                    open { tabs.newChat(inProject: project.id) }
-                }
-                Divider()
-                if indexer.isEnabled {
-                    Button("Files…") { ProjectFilesWindow.show(project.id) }
-                    if ring.isActive {
-                        if indexer.isPaused(project.id) {
-                            Button("Resume Indexing") { indexer.resume(project.id) }
-                        } else {
-                            Button("Pause Indexing") { indexer.pause(project.id) }
-                        }
-                        Button("Stop Indexing") { Task { await indexer.stop(project.id) } }
-                    }
-                } else {
-                    Button("Enable Project Files…") { turnOnProjectFiles() }
-                }
-                Button("Instructions…") { ProjectInstructionsWindow.show(project.id) }
-                Button("Rename…") {
-                    renameHadFocus = false
-                    renaming = nil
-                    projectDraft = project.name
-                    renamingProject = project.id
-                }
-                Divider()
-                Button("Delete Project…", role: .destructive) { projectToDelete = project }
-            }
+            .contextMenu { projectMenu(project, ring: ring) }
         }
+    }
+
+    /// A project's actions: its context menu and the row's "…".
+    @ViewBuilder
+    private func projectMenu(_ project: ChatLibrary.Project, ring: ProjectRing) -> some View {
+        // Saved chats only: a temporary chat is never in a project.
+        Button("New Chat in Project") {
+            setOpen(project.id, true)
+            open { tabs.newChat(inProject: project.id) }
+        }
+        Divider()
+        if indexer.isEnabled {
+            let files = ProjectFileTotals(indexer.documents[project.id] ?? []).files
+            Button(files > 0 ? String(format: NSLocalizedString("Files (%lld)…", comment: "project menu: its files, how many"), files)
+                             : NSLocalizedString("Files…", comment: "project menu")) { ProjectFilesWindow.show(project.id) }
+            if ring.isActive {
+                if indexer.isPaused(project.id) {
+                    Button("Resume Indexing") { indexer.resume(project.id) }
+                } else {
+                    Button("Pause Indexing") { indexer.pause(project.id) }
+                }
+                Button("Stop Indexing") { Task { await indexer.stop(project.id) } }
+            }
+        } else {
+            Button("Enable Project Files…") { turnOnProjectFiles() }
+        }
+        Button("Instructions…") { ProjectInstructionsWindow.show(project.id) }
+        Button("Rename…") {
+            hoveredProject = nil
+            renameHadFocus = false
+            renaming = nil
+            projectDraft = project.name
+            renamingProject = project.id
+        }
+        Divider()
+        Button("Delete Project…", role: .destructive) { projectToDelete = project }
     }
 
     /// Under a project's row: the hint to turn Project files on (files
@@ -527,28 +665,6 @@ struct ChatSidebar: View {
             }
             .padding(.leading, 30).padding(.trailing, 8).padding(.vertical, 2)
         }
-    }
-
-    /// "Files  5" under an open project, above its chats: the files were
-    /// only in its context menu. With Project files off, a click turns them
-    /// on.
-    private func projectFilesRow(_ project: UUID) -> some View {
-        let count = ProjectFileTotals(indexer.documents[project] ?? []).files
-        return Button {
-            if indexer.isEnabled { ProjectFilesWindow.show(project) } else { turnOnProjectFiles() }
-        } label: {
-            HStack(spacing: 4) {
-                Label(indexer.isEnabled ? "Files" : "Files · off", systemImage: "doc.on.doc").font(.caption)
-                Spacer(minLength: 0)
-                if indexer.isEnabled, count > 0 {
-                    Text(verbatim: "\(count)").font(.caption2).monospacedDigit()
-                }
-            }
-        }
-        .buttonStyle(SidebarRowStyle(isSelected: false))
-        .foregroundColor(.secondary)
-        .padding(.leading, 18)
-        .help(indexer.isEnabled ? Text("Show the project's files") : Text("Enable Project files to add files to the project"))
     }
 
     private func showFilesOffHint(_ project: UUID) {
@@ -605,7 +721,7 @@ struct ChatSidebar: View {
     @discardableResult
     private func newProject() -> ChatLibrary.Project? {
         guard let project = store.addNewProject() else { return nil }
-        collapsedProjects.remove(project.id)
+        setOpen(project.id, true)
         renameHadFocus = false
         renaming = nil
         projectDraft = project.name
