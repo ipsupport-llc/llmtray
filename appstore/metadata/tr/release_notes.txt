@@ -1,5 +1,6 @@
-- LLMTray bir modeli yüklemeden önce sohbet şablonunu denetler. Şablonda komutlar veya gizli kod varsa LLMTray modeli yüklemeden önce sorar: Bu tür şablonlar, kodlama ajanlarına kötü amaçlı yazılım indirtip çalıştırmak için Hugging Face'e yüklendi.
-- LFM3-VL ve Muse Glimmer modelleri artık görselleri anlıyor.
-- "Bellekten büyük modelleri diskten çalıştır" açıkken LLMTray boş belleği kendisi ölçer: Qwen4 dahil büyük bir MoE modeli SSD'de yalnızca sığmayan kısmı tutar ve artık önceden uygulamaları kapatmanız gerekmez.
-- Ornith 1.5 35B-A3B, DFlash 2 taslak modeliyle daha hızlı yanıt verir.
-- IPSupport'un yayımladığı modeller, model aramasında bir mühürle işaretlenir.
+- Model indirmeleri artık menü çubuğunda görünüyor: menüde ilerleme, simgede bir ok ve indirme bittiğinde ya da başarısız olduğunda bildirim.
+- Geçici sohbetler araçsız başlayabilir ve kendi talimatlarına sahip olabilir (Ayarlar > Genel). İngiliz anahtarı menüsü araçları tek bir geçici sohbet için açıp kapatır.
+- Kenar çubuğundaki projeler kapalı başlar ve bıraktığınız gibi kalır. Açık sohbetin projesi kendiliğinden açılır ve bir proje aynı anda beş sohbet gösterir.
+- Yeni modeller: DFlash 2 drafter ile Muse Glimmer 1.5 ve NVIDIA Dory 2.0 4B.
+- DFlash 2 drafter'ları artık yanıtları gerçekten hızlandırıyor: 0.9.6'da Ornith 1.5'in drafter'ı indiriliyor ama kullanılmıyordu.
+- Düşünme kapalıyken LFM3 artık taslağını yanıta koymuyor.

@@ -1,5 +1,6 @@
-- Avant de charger un modèle, LLMTray vérifie son modèle de chat. S’il contient des commandes ou du code caché, LLMTray demande avant de charger le modèle : de tels modèles ont été publiés sur Hugging Face pour pousser les agents de programmation à télécharger et exécuter des logiciels malveillants.
-- Les modèles LFM3-VL et Muse Glimmer comprennent désormais les images.
-- Avec « Exécuter depuis le disque des modèles plus gros que la mémoire » activé, LLMTray mesure lui-même la mémoire libre : un grand modèle MoE, Qwen4 compris, ne laisse sur le SSD que ce qui ne tient pas, et il n’est plus nécessaire de fermer des apps avant.
-- Ornith 1.5 35B-A3B répond plus vite grâce à un modèle brouillon DFlash 2.
-- Les modèles publiés par IPSupport sont marqués d’un sceau dans la recherche de modèles.
+- Les téléchargements de modèles apparaissent désormais dans la barre des menus : progression dans le menu, une flèche sur l'icône et une notification quand un téléchargement se termine ou échoue.
+- Les discussions temporaires peuvent démarrer sans outils et avoir leurs propres instructions (Réglages > Général). Le menu clé à molette active et désactive les outils pour une seule discussion temporaire.
+- Les projets de la barre latérale sont repliés au départ et restent tels que vous les laissez. Le projet de la discussion ouverte se déplie tout seul, et un projet affiche cinq discussions à la fois.
+- Nouveaux modèles : Muse Glimmer 1.5 avec un drafter DFlash 2, et NVIDIA Dory 2.0 4B.
+- Les drafters DFlash 2 accélèrent enfin vraiment les réponses : dans la 0.9.6, le drafter d'Ornith 1.5 était téléchargé mais pas utilisé.
+- LFM3, réflexion désactivée, ne met plus son brouillon dans la réponse.
