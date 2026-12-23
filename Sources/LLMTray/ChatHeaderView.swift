@@ -184,7 +184,11 @@ struct ChatHeaderView: View {
         } else if case .running = server.state, switchingTo == nil, let loaded = server.loadedModelPath,
                   let selected = catalog.model(id: selectedModelID), loaded != selected.path {
             HStack(spacing: 6) {
-                if let gb = server.diskRefusedFreeGB {
+                // Refused for this model, and the disk is still that full (read
+                // now: space freed since shows the plain row again).
+                if server.diskRefusedModelPath == selected.path, let free = DiskRoom.freeBytes(),
+                   DiskRoom.refusal(freeBytes: free) != nil {
+                    let gb = Double(max(0, free)) / 1_073_741_824
                     // The switch was refused: the disk is nearly full.
                     Image(systemName: "externaldrive.badge.exclamationmark").foregroundColor(.orange)
                     Text(String(format: NSLocalizedString("Not loaded: %@ GB free on the disk", comment: "model switch refused: free disk GB"),

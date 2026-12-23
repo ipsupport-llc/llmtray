@@ -179,23 +179,22 @@ final class ServerManager: ObservableObject {
         throw NSError(domain: "ServerManager", code: Self.unsafeTemplateCode, userInfo: [NSLocalizedDescriptionKey: message])
     }
 
-    /// The free disk (GB) when the last model start was refused for it
-    /// (DiskRoom); nil once a check passes. The chat header says so while
-    /// another model keeps answering.
-    @Published private(set) var diskRefusedFreeGB: Double?
+    /// The model whose start was last refused for disk space (DiskRoom);
+    /// nil once a check passes or Apple's model is switched to. The chat
+    /// header says so while another model keeps answering.
+    @Published private(set) var diskRefusedModelPath: String?
     private var diskRefusalLoggedAt: Date?
 
     /// A nearly full disk: no model starts (DiskRoom). `failState`: no
     /// other model is answering, so the state says why. An idle-unloaded
     /// model stays so: the next request checks again, after space is freed.
     private func checkDiskRoom(modelPath: String, failState: Bool) throws {
-        guard modelPath != AppleSystemModel.id else { return }
-        let free = DiskRoom.freeBytes()
-        guard let message = DiskRoom.refusal(freeBytes: free) else {
-            diskRefusedFreeGB = nil
+        guard modelPath != AppleSystemModel.id,
+              let message = DiskRoom.refusal(freeBytes: DiskRoom.freeBytes()) else {
+            diskRefusedModelPath = nil
             return
         }
-        diskRefusedFreeGB = Double(max(0, free ?? 0)) / 1_073_741_824
+        diskRefusedModelPath = modelPath
         // Background loads (memory) retry every few seconds: once a minute.
         if diskRefusalLoggedAt.map({ Date().timeIntervalSince($0) >= 60 }) ?? true {
             appendLog("--- \(message) ---\n")
