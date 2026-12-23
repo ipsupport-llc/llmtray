@@ -1,5 +1,6 @@
-- Trước khi tải một mô hình, LLMTray kiểm tra mẫu trò chuyện của nó. Nếu mẫu chứa lệnh hoặc mã ẩn, LLMTray sẽ hỏi trước khi tải mô hình: những mẫu như vậy từng được đăng lên Hugging Face để khiến các tác tử lập trình tải về và chạy phần mềm độc hại.
-- Các mô hình LFM3-VL và Muse Glimmer giờ đã hiểu hình ảnh.
-- Khi bật "Chạy mô hình lớn hơn bộ nhớ từ đĩa", LLMTray tự đo bộ nhớ trống: một mô hình MoE lớn, kể cả Qwen4, chỉ để lại trên SSD phần không vừa, và bạn không cần đóng ứng dụng trước nữa.
-- Ornith 1.5 35B-A3B trả lời nhanh hơn nhờ mô hình nháp DFlash 2.
-- Các mô hình do IPSupport phát hành được đánh dấu bằng con dấu trong phần tìm kiếm mô hình.
+- Các lượt tải mô hình giờ hiển thị trên thanh menu: tiến độ trong menu, mũi tên trên biểu tượng và thông báo khi tải xong hoặc thất bại.
+- Cuộc trò chuyện tạm thời có thể bắt đầu không có công cụ và có hướng dẫn riêng (Cài đặt > Chung). Menu cờ lê bật và tắt công cụ cho một cuộc trò chuyện tạm thời.
+- Các dự án ở thanh bên mặc định được thu gọn và giữ nguyên như bạn để lại. Dự án của cuộc trò chuyện đang mở tự mở ra, và mỗi dự án hiển thị năm cuộc trò chuyện một lúc.
+- Mô hình mới: Muse Glimmer 1.5 với drafter DFlash 2, và NVIDIA Dory 2.0 4B.
+- Drafter DFlash 2 giờ thực sự giúp trả lời nhanh hơn: ở bản 0.9.6, drafter của Ornith 1.5 được tải về nhưng không được dùng.
+- LFM3 khi tắt suy nghĩ không còn đưa bản nháp vào câu trả lời.

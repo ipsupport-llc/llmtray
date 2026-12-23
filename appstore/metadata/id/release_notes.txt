@@ -1,5 +1,6 @@
-- Sebelum model dimuat, LLMTray memeriksa template chat-nya. Jika template berisi perintah atau kode tersembunyi, LLMTray bertanya dulu sebelum memuat model: template seperti ini diunggah ke Hugging Face agar agen pemrograman mengunduh dan menjalankan malware.
-- Model LFM3-VL dan Muse Glimmer kini memahami gambar.
-- Dengan "Jalankan model yang lebih besar daripada memori dari disk" aktif, LLMTray mengukur memori kosong sendiri: model MoE besar, termasuk Qwen4, hanya menyimpan bagian yang tidak muat di SSD, dan Anda tidak perlu lagi menutup aplikasi terlebih dahulu.
-- Ornith 1.5 35B-A3B menjawab lebih cepat dengan model draf DFlash 2.
-- Model yang diterbitkan IPSupport ditandai dengan segel di pencarian model.
+- Unduhan model kini tampil di bar menu: progres di menu, panah pada ikon, dan notifikasi saat unduhan selesai atau gagal.
+- Obrolan sementara bisa dimulai tanpa alat dan punya instruksi sendiri (Pengaturan > Umum). Menu kunci pas menyalakan dan mematikan alat untuk satu obrolan sementara.
+- Proyek di bilah samping awalnya tertutup dan tetap seperti yang Anda tinggalkan. Proyek dari obrolan yang terbuka terbuka sendiri, dan sebuah proyek menampilkan lima obrolan sekaligus.
+- Model baru: Muse Glimmer 1.5 dengan drafter DFlash 2, dan NVIDIA Dory 2.0 4B.
+- Drafter DFlash 2 kini benar-benar mempercepat jawaban: di 0.9.6, drafter Ornith 1.5 diunduh tetapi tidak dipakai.
+- LFM3 dengan mode berpikir mati tidak lagi memasukkan drafnya ke dalam jawaban.

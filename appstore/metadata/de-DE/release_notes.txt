@@ -1,5 +1,6 @@
-- Bevor ein Modell geladen wird, prüft LLMTray seine Chatvorlage. Enthält die Vorlage Befehle oder versteckten Code, fragt LLMTray vor dem Laden nach: Solche Vorlagen wurden auf Hugging Face veröffentlicht, um Coding-Agenten Schadsoftware herunterladen und ausführen zu lassen.
-- LFM3-VL- und Muse-Glimmer-Modelle verstehen jetzt Bilder.
-- Ist „Modelle, die größer als der Speicher sind, von der Festplatte ausführen“ aktiviert, misst LLMTray den freien Speicher selbst: Ein großes MoE-Modell, auch Qwen4, lässt nur den Teil auf der SSD, der nicht passt, und Sie müssen vorher keine Apps mehr schließen.
-- Ornith 1.5 35B-A3B antwortet mit einem DFlash-2-Drafter schneller.
-- Von IPSupport veröffentlichte Modelle sind in der Modellsuche mit einem Siegel gekennzeichnet.
+- Modell-Downloads erscheinen jetzt in der Menüleiste: Fortschritt im Menü, ein Pfeil am Symbol und eine Mitteilung, wenn ein Download fertig ist oder fehlschlägt.
+- Temporäre Chats können ohne Werkzeuge starten und eigene Anweisungen haben (Einstellungen > Allgemein). Das Schraubenschlüssel-Menü schaltet Werkzeuge für einen temporären Chat ein und aus.
+- Projekte in der Seitenleiste sind anfangs zugeklappt und bleiben so, wie Sie sie verlassen. Das Projekt des offenen Chats klappt von selbst auf, und ein Projekt zeigt fünf Chats auf einmal.
+- Neue Modelle: Muse Glimmer 1.5 mit einem DFlash-2-Drafter und NVIDIA Dory 2.0 4B.
+- DFlash-2-Drafter beschleunigen Antworten jetzt wirklich: In 0.9.6 wurde der Drafter von Ornith 1.5 heruntergeladen, aber nicht verwendet.
+- LFM3 mit ausgeschaltetem Denken schreibt seinen Entwurf nicht mehr in die Antwort.

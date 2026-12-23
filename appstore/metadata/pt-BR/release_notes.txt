@@ -1,5 +1,6 @@
-- Antes de carregar um modelo, o LLMTray verifica o template de chat dele. Se o template tiver comandos ou código oculto, o LLMTray pergunta antes de carregar o modelo: templates assim foram publicados no Hugging Face para fazer agentes de programação baixarem e executarem malware.
-- Os modelos LFM3-VL e Muse Glimmer agora entendem imagens.
-- Com "Executar modelos maiores que a memória usando o disco" ativado, o LLMTray mede a memória livre sozinho: um modelo MoE grande, incluindo o Qwen4, deixa no SSD só o que não cabe, e não é mais preciso fechar apps antes.
-- O Ornith 1.5 35B-A3B responde mais rápido com um modelo rascunho DFlash 2.
-- Modelos publicados pela IPSupport aparecem com um selo na busca de modelos.
+- Os downloads de modelos agora aparecem na barra de menus: progresso no menu, uma seta no ícone e uma notificação quando um download termina ou falha.
+- Chats temporários podem começar sem ferramentas e ter instruções próprias (Ajustes > Geral). O menu da chave inglesa liga e desliga as ferramentas de um único chat temporário.
+- Os projetos na barra lateral começam fechados e ficam como você os deixar. O projeto do chat aberto se abre sozinho, e um projeto mostra cinco chats por vez.
+- Novos modelos: Muse Glimmer 1.5 com um drafter DFlash 2, e NVIDIA Dory 2.0 4B.
+- Os drafters DFlash 2 agora realmente aceleram as respostas: na 0.9.6, o drafter do Ornith 1.5 era baixado, mas não era usado.
+- O LFM3 com o raciocínio desligado não coloca mais o rascunho na resposta.
