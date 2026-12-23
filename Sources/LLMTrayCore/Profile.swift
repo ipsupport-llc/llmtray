@@ -113,7 +113,7 @@ public struct Profile: Codable, Identifiable, Equatable, Sendable {
         /// first use: up to ~2 GB less memory, decoding ~10% slower.
         public var lowMemoryWeights: Bool?
         /// Looped models (Dory): how many times the recurrent block runs per
-        /// token, 1-4; 0 = the model's own (Dory: 2). More, better answers
+        /// token, 1-4; 0 = the model's own (Dory 1.0: 2, Dory 2.0: 4). More, better answers
         /// and slower.
         public var recurrentLoops: Int?
         public var extraServerArgs: String?

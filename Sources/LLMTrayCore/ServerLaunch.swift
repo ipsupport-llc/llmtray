@@ -66,7 +66,7 @@ public enum ServerLaunch {
         /// bigger than the GPU memory only -- reading layers each token is
         /// far slower than letting macOS make room for one that fits.
         public var layersOnDiskAuto: Bool
-        /// A looped model's own loop count (Dory: 2), on a runtime with
+        /// A looped model's own loop count (Dory 1.0: 2, Dory 2.0: 4), on a runtime with
         /// --recurrent-loops; nil otherwise.
         public var modelLoops: Int?
 
