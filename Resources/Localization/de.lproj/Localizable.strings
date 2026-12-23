@@ -940,6 +940,7 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Nicht genug freier Speicherplatz: %@ benötigt etwa %@, %@ sind frei.";
 "Not identical to %@: not a duplicate." = "Nicht identisch mit %@: kein Duplikat.";
 "Not indexed" = "Nicht indiziert";
+"Not loaded: %@ GB free on the disk" = "Nicht geladen: %@ GB frei auf der Festplatte";
 "Not now: offered again with the next update. Settings › Updates has it meanwhile." = "Nicht jetzt: Wird beim nächsten Update erneut angeboten. In „Einstellungen › Updates“ ist es in der Zwischenzeit verfügbar.";
 "Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "Nicht jetzt: Das Modell wird gerade gestartet oder wegen Inaktivität entladen, oder ein Benchmark läuft. Stoppen Sie das Modell zum Aktualisieren.";
 "Not sent any more. Bring one back, or it's deleted later." = "Wird nicht mehr gesendet. Holen Sie eine zurück, sonst wird sie später gelöscht.";
@@ -1754,6 +1755,7 @@
 "llmtray in the terminal" = "llmtray im Terminal";
 "macOS" = "macOS";
 "macOS can't recognize %@ on this Mac without sending it off the Mac. Pick Parakeet in Settings > Voice." = "macOS kann %@ auf diesem Mac nicht erkennen, ohne es von diesem Mac wegzusenden. Wähle Parakeet in Einstellungen > Sprache.";
+"macOS needs room on the disk to swap while a model runs. Free up at least 5 GB, then load it again." = "macOS benötigt Platz auf der Festplatte für Auslagerungsspeicher, während ein Modell läuft. Gib mindestens 5 GB frei und lade es dann erneut.";
 "make %lld folders" = "%lld Ordner erstellen";
 "mlx-audio runtime" = "mlx-audio‑Laufzeit";
 "mlx-lm runtime" = "mlx-lm-Laufzeit";

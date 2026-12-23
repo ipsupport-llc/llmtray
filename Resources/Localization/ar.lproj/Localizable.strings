@@ -940,6 +940,7 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "لم يتبقَّ مساحة كافية على القرص: %@ يحتاج نحو %@، و%@ متاح.";
 "Not identical to %@: not a duplicate." = "ليس مطابقًا لـ %@: ليس مكررًا.";
 "Not indexed" = "غير مفهرَس";
+"Not loaded: %@ GB free on the disk" = "غير محمّل: %@ غيغابايت متاحة على القرص";
 "Not now: offered again with the next update. Settings › Updates has it meanwhile." = "ليس الآن: سيُعرَض مرة أخرى مع التحديث التالي. وهو متاح حاليًا في «الإعدادات › التحديثات».";
 "Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "ليس الآن: النموذج قيد البدء أو أُفرغ لعدم النشاط، أو هناك اختبار أداء قيد التشغيل. أوقِف النموذج للتحديث.";
 "Not sent any more. Bring one back, or it's deleted later." = "لم تعد تُرسل. أعد واحدة، وإلا فستُحذف لاحقًا.";
@@ -1754,6 +1755,7 @@
 "llmtray in the terminal" = "llmtray في الطرفية";
 "macOS" = "macOS";
 "macOS can't recognize %@ on this Mac without sending it off the Mac. Pick Parakeet in Settings > Voice." = "لا يستطيع macOS التعرّف على %@ على هذا الـ Mac من دون إرسالها خارج الـ Mac. اختر Parakeet في الإعدادات > الصوت.";
+"macOS needs room on the disk to swap while a model runs. Free up at least 5 GB, then load it again." = "يحتاج macOS إلى مساحة على القرص لاستخدام التبديل أثناء تشغيل نموذج. حرّر ما لا يقل عن 5 غيغابايت، ثم حمّله مرة أخرى.";
 "make %lld folders" = "إنشاء %lld مجلدات";
 "mlx-audio runtime" = "زمن تشغيل mlx-audio";
 "mlx-lm runtime" = "بيئة تشغيل mlx-lm";

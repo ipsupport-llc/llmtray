@@ -940,6 +940,7 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "디스크 여유 공간이 부족합니다: %@에 약 %@가 필요하지만 %@만 남아 있습니다.";
 "Not identical to %@: not a duplicate." = "%@와(과) 동일하지 않음: 중복 아님.";
 "Not indexed" = "인덱스되지 않음";
+"Not loaded: %@ GB free on the disk" = "로드되지 않음: 디스크 여유 공간 %@GB";
 "Not now: offered again with the next update. Settings › Updates has it meanwhile." = "지금 안 함: 다음 업데이트 때 다시 제안됩니다. 그동안 설정의 업데이트에서 사용할 수 있습니다.";
 "Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "지금 안 함: 모델이 시작 중이거나 유휴 상태로 인해 언로드되었거나 벤치마크가 실행 중입니다. 업데이트하려면 모델을 중지하세요.";
 "Not sent any more. Bring one back, or it's deleted later." = "더 이상 전송되지 않습니다. 다시 가져오지 않으면 나중에 삭제됩니다.";
@@ -1754,6 +1755,7 @@
 "llmtray in the terminal" = "터미널의 llmtray";
 "macOS" = "macOS";
 "macOS can't recognize %@ on this Mac without sending it off the Mac. Pick Parakeet in Settings > Voice." = "macOS는 %@를 이 Mac 밖으로 보내지 않고는 이 Mac에서 인식할 수 없습니다. 설정 > 음성에서 Parakeet을 선택하세요.";
+"macOS needs room on the disk to swap while a model runs. Free up at least 5 GB, then load it again." = "모델이 실행되는 동안 macOS가 스와프에 사용할 디스크 공간이 필요합니다. 최소 5GB를 확보한 다음 다시 로드하세요.";
 "make %lld folders" = "%lld개 폴더 생성";
 "mlx-audio runtime" = "mlx-audio 런타임";
 "mlx-lm runtime" = "mlx-lm 런타임";

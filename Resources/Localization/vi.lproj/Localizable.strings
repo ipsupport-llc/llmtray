@@ -940,6 +940,7 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Không đủ dung lượng đĩa trống: %@ cần khoảng %@, hiện có %@.";
 "Not identical to %@: not a duplicate." = "Không giống %@: không phải bản trùng lặp.";
 "Not indexed" = "Chưa lập chỉ mục";
+"Not loaded: %@ GB free on the disk" = "Chưa tải: còn trống %@ GB trên đĩa";
 "Not now: offered again with the next update. Settings › Updates has it meanwhile." = "Không phải bây giờ: sẽ được đề nghị lại cùng bản cập nhật tiếp theo. Trong lúc đó, mục Cài đặt › Bản cập nhật vẫn có mục này.";
 "Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "Không phải bây giờ: mô hình đang khởi động hoặc đã được dỡ vì không hoạt động, hoặc đang chạy benchmark. Hãy dừng mô hình để cập nhật.";
 "Not sent any more. Bring one back, or it's deleted later." = "Không được gửi nữa. Khôi phục ghi chú, nếu không ghi chú sẽ bị xóa sau.";
@@ -1754,6 +1755,7 @@
 "llmtray in the terminal" = "llmtray trong Terminal";
 "macOS" = "macOS";
 "macOS can't recognize %@ on this Mac without sending it off the Mac. Pick Parakeet in Settings > Voice." = "macOS không thể nhận ra %@ trên Máy Mac này nếu không gửi dữ liệu ra khỏi máy. Hãy chọn Parakeet trong Cài đặt > Giọng.";
+"macOS needs room on the disk to swap while a model runs. Free up at least 5 GB, then load it again." = "macOS cần dung lượng trống trên đĩa để hoán đổi bộ nhớ khi mô hình chạy. Hãy giải phóng ít nhất 5 GB, rồi tải lại.";
 "make %lld folders" = "tạo %lld thư mục";
 "mlx-audio runtime" = "Thời chạy mlx-audio";
 "mlx-lm runtime" = "Môi trường chạy mlx-lm";
