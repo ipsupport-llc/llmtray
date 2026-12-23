@@ -2,5 +2,6 @@
 - Los chats temporales pueden empezar sin herramientas y tener sus propias instrucciones (Ajustes > General). El menú de la llave inglesa activa y desactiva las herramientas de un solo chat temporal.
 - Los proyectos de la barra lateral empiezan cerrados y se quedan como los dejes. El proyecto del chat abierto se abre solo, y un proyecto muestra cinco chats a la vez.
 - Nuevos modelos: Muse Glimmer 1.5 con un drafter DFlash 2, y NVIDIA Dory 2.0 4B.
+- Con «Ejecutar desde el disco modelos más grandes que la memoria» activado, los modelos NVIDIA Nemotron-H (Cascade-3, Nemotron 3.5) mantienen en memoria solo una parte de sus expertos y van varias veces más rápido. LLMTray ya no inicia un modelo cuando el disco está casi lleno: macOS necesita espacio ahí para el intercambio.
 - Los drafters DFlash 2 ahora sí aceleran las respuestas: en la 0.9.6 el drafter de Ornith 1.5 se descargaba pero no se usaba.
 - LFM3 con el razonamiento desactivado ya no pone su borrador en la respuesta.

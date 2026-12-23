@@ -2,5 +2,6 @@
 - Temporary chats can start without tools and have their own instructions (Settings > General). The wrench menu turns tools on and off for one temporary chat.
 - Projects in the sidebar start closed and stay the way you leave them. The open chat's project opens by itself, and a project shows five chats at a time.
 - New models: Muse Glimmer 1.5 with a DFlash 2 drafter, and NVIDIA Dory 2.0 4B.
+- With "Run models bigger than memory from the disk" on, NVIDIA Nemotron-H models (Cascade-3, Nemotron 3.5) keep only part of their experts in memory and run several times faster. LLMTray no longer starts a model when the disk is nearly full: macOS needs room there to swap.
 - DFlash 2 drafters now really make answers faster: in 0.9.6 the Ornith 1.5 drafter was downloaded but not used.
 - LFM3 with thinking off no longer puts its draft into the answer.

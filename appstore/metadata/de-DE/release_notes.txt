@@ -2,5 +2,6 @@
 - Temporäre Chats können ohne Werkzeuge starten und eigene Anweisungen haben (Einstellungen > Allgemein). Das Schraubenschlüssel-Menü schaltet Werkzeuge für einen temporären Chat ein und aus.
 - Projekte in der Seitenleiste sind anfangs zugeklappt und bleiben so, wie Sie sie verlassen. Das Projekt des offenen Chats klappt von selbst auf, und ein Projekt zeigt fünf Chats auf einmal.
 - Neue Modelle: Muse Glimmer 1.5 mit einem DFlash-2-Drafter und NVIDIA Dory 2.0 4B.
+- Ist „Modelle, die größer als der Speicher sind, von der Festplatte ausführen“ aktiviert, halten NVIDIA-Nemotron-H-Modelle (Cascade-3, Nemotron 3.5) nur einen Teil ihrer Experten im Speicher und laufen um ein Vielfaches schneller. LLMTray startet kein Modell mehr, wenn die Festplatte fast voll ist: macOS braucht dort Platz zum Auslagern.
 - DFlash-2-Drafter beschleunigen Antworten jetzt wirklich: In 0.9.6 wurde der Drafter von Ornith 1.5 heruntergeladen, aber nicht verwendet.
 - LFM3 mit ausgeschaltetem Denken schreibt seinen Entwurf nicht mehr in die Antwort.
