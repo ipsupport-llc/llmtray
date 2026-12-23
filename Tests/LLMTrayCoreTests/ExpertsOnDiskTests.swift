@@ -4,21 +4,30 @@ import XCTest
 final class ExpertsOnDiskTests: XCTestCase {
     func testRoutedExpertBytesFromHeader() {
         let header: [String: Any] = [
+            // A quantized SwitchGLU: counted (3 x 1100).
             "model.layers.0.mlp.switch_mlp.gate_proj.weight": ["shape": [8, 64, 16], "data_offsets": [0, 1000]],
-            "model.layers.0.mlp.switch_mlp.gate_proj.scales": ["shape": [8, 64, 2], "data_offsets": [1000, 1200]],
-            "model.layers.0.mlp.switch_mlp.up_proj.weight": ["shape": [8, 64, 16], "data_offsets": [1200, 2200]],
-            "model.layers.0.mlp.shared_expert.gate_proj.weight": ["shape": [64, 16], "data_offsets": [2200, 2300]],
+            "model.layers.0.mlp.switch_mlp.gate_proj.scales": ["shape": [8, 64, 2], "data_offsets": [1000, 1100]],
+            "model.layers.0.mlp.switch_mlp.up_proj.weight": ["shape": [8, 64, 16], "data_offsets": [1100, 2100]],
+            "model.layers.0.mlp.switch_mlp.up_proj.scales": ["shape": [8, 64, 2], "data_offsets": [2100, 2200]],
+            "model.layers.0.mlp.switch_mlp.down_proj.weight": ["shape": [8, 16, 64], "data_offsets": [2200, 3200]],
+            "model.layers.0.mlp.switch_mlp.down_proj.scales": ["shape": [8, 16, 8], "data_offsets": [3200, 3300]],
+            "model.layers.0.mlp.shared_expert.gate_proj.weight": ["shape": [64, 16], "data_offsets": [3300, 3400]],
             // Not quantized (no scales): loads, not counted.
-            "model.layers.1.experts.switch_glu.up_proj.weight": ["shape": [8, 64, 16], "data_offsets": [2300, 3300]],
-            // Nemotron-H's SwitchMLP (fc1, fc2), quantized: counted.
-            "model.layers.2.mixer.switch_mlp.fc1.weight": ["shape": [8, 64, 16], "data_offsets": [3300, 4300]],
-            "model.layers.2.mixer.switch_mlp.fc1.scales": ["shape": [8, 64, 2], "data_offsets": [4300, 4400]],
-            "model.layers.2.mixer.switch_mlp.fc2.weight": ["shape": [8, 16, 64], "data_offsets": [4400, 4800]],
-            "model.layers.0.mlp.gate.weight": ["shape": [8, 64], "data_offsets": [4800, 4900]],
+            "model.layers.1.experts.switch_glu.up_proj.weight": ["shape": [8, 64, 16], "data_offsets": [3400, 4400]],
+            // Nemotron-H's SwitchMLP (fc1, fc2), quantized: counted (1100 + 500).
+            "model.layers.2.mixer.switch_mlp.fc1.weight": ["shape": [8, 64, 16], "data_offsets": [4400, 5400]],
+            "model.layers.2.mixer.switch_mlp.fc1.scales": ["shape": [8, 64, 2], "data_offsets": [5400, 5500]],
+            "model.layers.2.mixer.switch_mlp.fc2.weight": ["shape": [8, 16, 64], "data_offsets": [5500, 5900]],
+            "model.layers.2.mixer.switch_mlp.fc2.scales": ["shape": [8, 16, 2], "data_offsets": [5900, 6000]],
+            // fc2 not quantized: the runtime keeps the module, not counted.
+            "model.layers.3.mixer.switch_mlp.fc1.weight": ["shape": [8, 64, 16], "data_offsets": [6000, 6100]],
+            "model.layers.3.mixer.switch_mlp.fc1.scales": ["shape": [8, 64, 2], "data_offsets": [6100, 6200]],
+            "model.layers.3.mixer.switch_mlp.fc2.weight": ["shape": [8, 16, 64], "data_offsets": [6200, 6300]],
+            "model.layers.0.mlp.gate.weight": ["shape": [8, 64], "data_offsets": [6300, 6400]],
             "__metadata__": ["format": "mlx"],
         ]
-        XCTAssertEqual(ModelWeights.routedExpertBytes(header: header, dataBytes: 5000, experts: 8), 2200 + 1500)
-        XCTAssertEqual(ModelWeights.routedExpertBytes(header: header, dataBytes: 5000, experts: 16), 0)
+        XCTAssertEqual(ModelWeights.routedExpertBytes(header: header, dataBytes: 7000, experts: 8), 3300 + 1600)
+        XCTAssertEqual(ModelWeights.routedExpertBytes(header: header, dataBytes: 7000, experts: 16), 0)
         // Offsets past the file: nothing trusted.
         XCTAssertEqual(ModelWeights.routedExpertBytes(header: header, dataBytes: 1500, experts: 8), 0)
     }

@@ -16,12 +16,15 @@ public enum DiskRoom {
         return "not loaded: only \(gb) GB free on the disk -- macOS needs room there to swap while a model runs; free up some space and try again"
     }
 
-    /// Free space on the volume of `url` (the home folder: the startup
-    /// disk's data volume, where swap lives too), as macOS counts it for
+    /// Free space where swap goes: the startup disk's VM volume (the
+    /// home folder can be on another disk), as macOS counts it for
     /// something that must be stored (purgeable caches included).
-    public static func freeBytes(at url: URL = FileManager.default.homeDirectoryForCurrentUser) -> Int64? {
-        let values = try? url.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey, .volumeAvailableCapacityKey])
-        if let important = values?.volumeAvailableCapacityForImportantUsage, important > 0 { return important }
-        return values?.volumeAvailableCapacity.map(Int64.init)
+    public static func freeBytes(at url: URL = URL(fileURLWithPath: "/System/Volumes/VM")) -> Int64? {
+        for candidate in [url, URL(fileURLWithPath: "/")] {
+            guard let values = try? candidate.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey, .volumeAvailableCapacityKey]) else { continue }
+            if let important = values.volumeAvailableCapacityForImportantUsage, important > 0 { return important }
+            if let plain = values.volumeAvailableCapacity { return Int64(plain) }
+        }
+        return nil
     }
 }

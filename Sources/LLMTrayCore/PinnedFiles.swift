@@ -459,13 +459,17 @@ public enum ModelWeights {
 
     struct ExpertModule {
         var bytes: Int64 = 0
-        var scales = false
+        var projections: Set<String> = []
+        var quantized: Set<String> = []
+        /// A linear bias or nvfp4 global scales: the runtime keeps these.
         var bias = false
+        var scales: Bool { !projections.isEmpty && quantized == projections }
     }
 
-    /// Only what the runtime leaves on disk: quantized gate/up/down
-    /// projections of a stacked SwitchGLU (scales present, no linear
-    /// bias). Other experts (Nemotron's fc1/fc2, unquantized, biased) load.
+    /// Only what the runtime leaves on disk: the stacked experts of a
+    /// SwitchGLU (gate/up/down) or SwitchMLP (Nemotron-H's fc1/fc2), every
+    /// projection quantized (scales), no linear bias or global scales.
+    /// Other experts (unquantized, biased) load.
     static func routedExpertBytes(header: [String: Any], dataBytes: Int64, experts: Int) -> Int64 {
         var modules: [String: ExpertModule] = [:]
         guard gatherExperts(header: header, dataBytes: dataBytes, experts: experts, into: &modules) else { return 0 }
@@ -490,8 +494,9 @@ public enum ModelWeights {
             let module = String(key[..<key.range(of: ".\(projection).")!.lowerBound])
             var m = modules[module] ?? ExpertModule()
             m.bytes += end - start
-            if key.hasSuffix(".gate_proj.scales") || key.hasSuffix(".fc1.scales") { m.scales = true }
-            if key.hasSuffix(".bias") { m.bias = true }
+            m.projections.insert(projection)
+            if key.hasSuffix(".scales") { m.quantized.insert(projection) }
+            if key.hasSuffix(".bias") || key.hasSuffix(".global_scale") { m.bias = true }
             modules[module] = m
         }
         return true

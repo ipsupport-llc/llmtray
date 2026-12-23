@@ -2,6 +2,6 @@
 - Obrolan sementara bisa dimulai tanpa alat dan punya instruksi sendiri (Pengaturan > Umum). Menu kunci pas menyalakan dan mematikan alat untuk satu obrolan sementara.
 - Proyek di bilah samping awalnya tertutup dan tetap seperti yang Anda tinggalkan. Proyek dari obrolan yang terbuka terbuka sendiri, dan sebuah proyek menampilkan lima obrolan sekaligus.
 - Model baru: Muse Glimmer 1.5 dengan drafter DFlash 2, dan NVIDIA Dory 2.0 4B.
-- Dengan "Jalankan model yang lebih besar daripada memori dari disk" aktif, model NVIDIA Nemotron-H (Cascade-3, Nemotron 3.5) hanya menyimpan sebagian expert-nya di memori dan berjalan beberapa kali lebih cepat. LLMTray tidak lagi memulai model saat disk hampir penuh: macOS butuh ruang di sana untuk swap.
+- Dengan "Jalankan model yang lebih besar daripada memori dari disk" aktif, model NVIDIA Nemotron-H (Cascade-3, Nemotron 3.5) yang tidak muat di memori hanya menyimpan sebagian expert-nya di sana dan berjalan beberapa kali lebih cepat. LLMTray tidak lagi memulai model saat disk hampir penuh: macOS butuh ruang di sana untuk swap.
 - Drafter DFlash 2 kini benar-benar mempercepat jawaban: di 0.9.6, drafter Ornith 1.5 diunduh tetapi tidak dipakai.
 - LFM3 dengan mode berpikir mati tidak lagi memasukkan drafnya ke dalam jawaban.

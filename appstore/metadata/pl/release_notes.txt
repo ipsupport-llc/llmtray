@@ -2,6 +2,6 @@
 - Czaty tymczasowe mogą zaczynać się bez narzędzi i mieć własne instrukcje (Ustawienia > Ogólne). Menu z kluczem włącza i wyłącza narzędzia dla jednego czatu tymczasowego.
 - Projekty na pasku bocznym są domyślnie zwinięte i zostają takie, jak je zostawisz. Projekt otwartego czatu rozwija się sam, a projekt pokazuje pięć czatów naraz.
 - Nowe modele: Muse Glimmer 1.5 z drafterem DFlash 2 oraz NVIDIA Dory 2.0 4B.
-- Gdy włączone jest „Uruchamiaj z dysku modele większe niż pamięć”, modele NVIDIA Nemotron-H (Cascade-3, Nemotron 3.5) trzymają w pamięci tylko część ekspertów i działają kilka razy szybciej. LLMTray nie uruchamia już modelu, gdy dysk jest prawie pełny: macOS potrzebuje tam miejsca na pamięć wymiany.
+- Gdy włączone jest „Uruchamiaj z dysku modele większe niż pamięć”, modele NVIDIA Nemotron-H (Cascade-3, Nemotron 3.5) które nie mieszczą się w pamięci, trzymają w niej tylko część ekspertów i działają kilka razy szybciej. LLMTray nie uruchamia już modelu, gdy dysk jest prawie pełny: macOS potrzebuje tam miejsca na pamięć wymiany.
 - Draftery DFlash 2 naprawdę przyspieszają teraz odpowiedzi: w 0.9.6 drafter Ornith 1.5 był pobierany, ale nieużywany.
 - LFM3 z wyłączonym myśleniem nie wstawia już szkicu do odpowiedzi.

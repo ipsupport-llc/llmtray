@@ -179,12 +179,14 @@ final class ServerManager: ObservableObject {
         throw NSError(domain: "ServerManager", code: Self.unsafeTemplateCode, userInfo: [NSLocalizedDescriptionKey: message])
     }
 
-    /// A nearly full disk: no model starts (DiskRoom).
-    private func checkDiskRoom() throws {
-        guard let message = DiskRoom.refusal(freeBytes: DiskRoom.freeBytes()) else { return }
+    /// A nearly full disk: no model starts (DiskRoom). `failState`: no
+    /// other model is answering, so the state says why. An idle-unloaded
+    /// model stays so: the next request checks again, after space is freed.
+    private func checkDiskRoom(modelPath: String, failState: Bool) throws {
+        guard modelPath != AppleSystemModel.id,
+              let message = DiskRoom.refusal(freeBytes: DiskRoom.freeBytes()) else { return }
         appendLog("--- \(message) ---\n")
-        isIdleUnloaded = false
-        state = .failed(message)
+        if failState { state = .failed(message) }
         throw NSError(domain: "ServerManager", code: Self.diskFullCode, userInfo: [NSLocalizedDescriptionKey: message])
     }
 
@@ -422,6 +424,8 @@ final class ServerManager: ObservableObject {
                 // Before anything changes: a refused template leaves the
                 // loaded model answering.
                 try self.checkTemplate(modelPath: target, alias: alias, byUser: false, failState: !self.hasModelToReplace)
+                // A nearly full disk: likewise, before the loaded model goes.
+                try self.checkDiskRoom(modelPath: target, failState: !self.hasModelToReplace)
                 // From Apple's model the runtime may never have been set up
                 // (a first run that started with it): before anything changes,
                 // so a failed setup leaves Apple's model answering.
@@ -641,7 +645,7 @@ final class ServerManager: ObservableObject {
         try checkNotStopped(epoch)
         // Every other way in (reload after idle unload, restarts).
         try checkTemplate(modelPath: modelPath, alias: alias, byUser: false, failState: true)
-        try checkDiskRoom()
+        try checkDiskRoom(modelPath: modelPath, failState: true)
         await reapOrphans()
         try checkNotStopped(epoch)
         state = .starting

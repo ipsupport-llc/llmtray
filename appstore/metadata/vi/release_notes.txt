@@ -2,6 +2,6 @@
 - Cuộc trò chuyện tạm thời có thể bắt đầu không có công cụ và có hướng dẫn riêng (Cài đặt > Chung). Menu cờ lê bật và tắt công cụ cho một cuộc trò chuyện tạm thời.
 - Các dự án ở thanh bên mặc định được thu gọn và giữ nguyên như bạn để lại. Dự án của cuộc trò chuyện đang mở tự mở ra, và mỗi dự án hiển thị năm cuộc trò chuyện một lúc.
 - Mô hình mới: Muse Glimmer 1.5 với drafter DFlash 2, và NVIDIA Dory 2.0 4B.
-- Khi bật "Chạy mô hình lớn hơn bộ nhớ từ đĩa", các mô hình NVIDIA Nemotron-H (Cascade-3, Nemotron 3.5) chỉ giữ một phần chuyên gia trong bộ nhớ và chạy nhanh hơn nhiều lần. LLMTray không còn khởi chạy mô hình khi ổ đĩa gần đầy: macOS cần chỗ trống ở đó để hoán đổi bộ nhớ.
+- Khi bật "Chạy mô hình lớn hơn bộ nhớ từ đĩa", các mô hình NVIDIA Nemotron-H (Cascade-3, Nemotron 3.5) khi không vừa bộ nhớ chỉ giữ một phần chuyên gia trong bộ nhớ và chạy nhanh hơn nhiều lần. LLMTray không còn khởi chạy mô hình khi ổ đĩa gần đầy: macOS cần chỗ trống ở đó để hoán đổi bộ nhớ.
 - Drafter DFlash 2 giờ thực sự giúp trả lời nhanh hơn: ở bản 0.9.6, drafter của Ornith 1.5 được tải về nhưng không được dùng.
 - LFM3 khi tắt suy nghĩ không còn đưa bản nháp vào câu trả lời.
