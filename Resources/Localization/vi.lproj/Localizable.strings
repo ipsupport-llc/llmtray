@@ -346,6 +346,7 @@
 "Clients using the current key get 401 until they're given the new one." = "Ứng dụng khách đang dùng khóa hiện tại sẽ nhận 401 cho đến khi được cấp khóa mới.";
 "Close" = "Đóng";
 "Close Tab" = "Đóng tab";
+"Closed" = "Đã đóng";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "Đóng cửa sổ này. Cài đặt › Chung › Set Up LLMTray… sẽ mở lại cửa sổ này.";
 "Code in the chat." = "Mã trong cuộc trò chuyện.";
 "Code outside the template" = "Mã bên ngoài mẫu";
@@ -500,7 +501,6 @@
 "Enable Project files in Settings › Files first: then the LLMTray guide is added here, and answers cite it." = "Bật Tệp dự án trong Cài đặt › Tệp trước: hướng dẫn LLMTray sẽ được thêm ở đây và câu trả lời sẽ trích dẫn nó.";
 "Enable Project files to add files" = "Bật Tệp dự án để thêm tệp";
 "Enable Project files to add files to a project and let its chats search them. Nothing is indexed or downloaded until then." = "Bật Tệp dự án để thêm tệp vào dự án và cho phép các cuộc trò chuyện tìm kiếm chúng. Chưa có gì được lập chỉ mục hay tải xuống cho tới khi bật.";
-"Enable Project files to add files to the project" = "Bật Tệp dự án để thêm tệp vào dự án";
 "Enable Without It" = "Bật mà không cần nó";
 "Enable image editing?" = "Bật chỉnh sửa ảnh?";
 "Enable image generation" = "Bật tạo ảnh";
@@ -540,6 +540,7 @@
 "Featured" = "Nổi bật";
 "Fetching file list…" = "Đang lấy danh sách tệp…";
 "Files" = "Tệp";
+"Files (%lld)…" = "Tệp (%lld)…";
 "Files Settings…" = "Cài đặt Files…";
 "Files added here are copied into the project and indexed on this Mac; every chat of the project can search them. Pictures are kept for documents." = "Các tệp thêm ở đây sẽ được sao chép vào dự án và lập chỉ mục trên máy Mac này; mọi cuộc trò chuyện của dự án đều có thể tìm kiếm chúng. Ảnh được giữ cho tài liệu.";
 "Files added to a project are indexed on this Mac, so its chats can search them. Search by meaning uses an embedding model; without it, files are searched by their words." = "Các tệp thêm vào dự án được lập chỉ mục trên Mac này để các trò chuyện có thể tìm kiếm chúng. Tìm kiếm theo ý nghĩa dùng mô hình embedding; nếu không có, tệp sẽ được tìm kiếm theo từ ngữ.";
@@ -548,7 +549,6 @@
 "Files in %@" = "Tệp trong %@";
 "Files live in projects: every chat of a project can search them. This chat moves into the project with them.\n\n%@" = "Tệp nằm trong dự án: mọi cuộc trò chuyện của dự án đều có thể tìm kiếm chúng. Cuộc trò chuyện này sẽ di chuyển vào dự án cùng chúng.\n\n%@";
 "Files you add to a project are indexed on this Mac, so its chats can search them." = "Các tệp bạn thêm vào dự án được lập chỉ mục trên Mac này, để các chat có thể tìm kiếm chúng.";
-"Files · off" = "Tệp · tắt";
 "Files…" = "Tệp…";
 "Fillers on pauses" = "Âm đệm khi ngập ngừng";
 "Finish" = "Finish";
@@ -1055,6 +1055,7 @@
 "Problems %@" = "Sự cố %@";
 "Profile" = "Hồ sơ";
 "Profiles" = "Hồ sơ";
+"Project actions" = "Hiển thị các tác vụ của dự án.";
 "Project files" = "Tệp dự án";
 "Project files are off" = "Tệp dự án đang tắt";
 "Project files are turned off" = "Tệp dự án đã tắt";
@@ -1246,6 +1247,7 @@
 "Shared by all chats" = "Được chia sẻ với Tất cả Trò chuyện";
 "Share…" = "Chia sẻ…";
 "Show" = "Hiển thị";
+"Show %lld more" = "Hiển thị thêm %lld";
 "Show All" = "Hiển thị tất cả";
 "Show All %lld Lines" = "Hiển thị tất cả %lld dòng";
 "Show All Files…" = "Hiển thị Tất cả Tệp…";
@@ -1261,6 +1263,7 @@
 "Show a Window…" = "Hiển thị cửa sổ…";
 "Show in Finder" = "Hiện trong Finder";
 "Show in the model browser" = "Hiển thị trong trình duyệt mô hình";
+"Show less" = "Hiển thị ít hơn";
 "Show model controls in the chat window" = "Hiện điều khiển mô hình trong cửa sổ trò chuyện";
 "Show more" = "Hiện thêm";
 "Show only overrides" = "Chỉ hiển thị mục ghi đè";
@@ -1268,7 +1271,6 @@
 "Show the Screen…" = "Hiển thị màn hình…";
 "Show the profile files in Finder" = "Hiển thị tệp hồ sơ trong Finder";
 "Show the profile files in Finder -- plain JSON, editable by hand, copyable to another Mac" = "Hiển thị các tệp hồ sơ trong Finder — JSON thuần, có thể sửa bằng tay và sao chép sang máy Mac khác.";
-"Show the project's files" = "Hiện tệp của dự án";
 "Show the reasoning" = "Hiện phần lý giải";
 "Show tool calls" = "Hiện lần gọi công cụ";
 "Shows Pause, Stop and the project's files" = "Hiển thị Tạm dừng, Dừng và tệp của dự án";

@@ -346,6 +346,7 @@
 "Clients using the current key get 401 until they're given the new one." = "Клиенты, использующие текущий ключ, будут получать 401, пока им не дадут новый.";
 "Close" = "Закрыть";
 "Close Tab" = "Закрыть вкладку";
+"Closed" = "Закрыто";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "Закрывает это окно. Снова открыть: Настройки › Основные › Настроить LLMTray…";
 "Code in the chat." = "Код в чате.";
 "Code outside the template" = "Код вне шаблона";
@@ -500,7 +501,6 @@
 "Enable Project files in Settings › Files first: then the LLMTray guide is added here, and answers cite it." = "Сначала включите файлы проекта в разделе «Настройки › Файлы»: тогда сюда добавится руководство LLMTray, и ответы будут на него ссылаться.";
 "Enable Project files to add files" = "Включите файлы проекта, чтобы добавлять файлы";
 "Enable Project files to add files to a project and let its chats search them. Nothing is indexed or downloaded until then." = "Включите файлы проекта, чтобы добавлять файлы в проект и искать по ним в его чатах. До этого ничего не индексируется и не скачивается.";
-"Enable Project files to add files to the project" = "Включите файлы проекта, чтобы добавлять файлы в проект";
 "Enable Without It" = "Включить без неё";
 "Enable image editing?" = "Включить редактирование изображений?";
 "Enable image generation" = "Генерация картинок";
@@ -540,6 +540,7 @@
 "Featured" = "Подборка";
 "Fetching file list…" = "Получение списка файлов…";
 "Files" = "Файлы";
+"Files (%lld)…" = "Файлы (%lld)…";
 "Files Settings…" = "Настройки файлов…";
 "Files added here are copied into the project and indexed on this Mac; every chat of the project can search them. Pictures are kept for documents." = "Файлы, добавленные сюда, копируются в проект и индексируются на этом Mac; любой чат проекта может по ним искать. Изображения хранятся для документов.";
 "Files added to a project are indexed on this Mac, so its chats can search them. Search by meaning uses an embedding model; without it, files are searched by their words." = "Файлы, добавленные в проект, индексируются на этом Mac, чтобы их можно было искать в чатах. Поиск по смыслу использует модель эмбеддингов; без неё файлы ищутся по словам.";
@@ -548,7 +549,6 @@
 "Files in %@" = "Файлы в %@";
 "Files live in projects: every chat of a project can search them. This chat moves into the project with them.\n\n%@" = "Файлы хранятся в проектах: любой чат проекта может их искать. Этот чат переместится в проект вместе с ними.\n\n%@";
 "Files you add to a project are indexed on this Mac, so its chats can search them." = "Файлы, добавленные в проект, индексируются на этом Mac, чтобы чаты могли их искать.";
-"Files · off" = "Файлы · выкл.";
 "Files…" = "Файлы…";
 "Fillers on pauses" = "Заполнять паузы";
 "Finish" = "Готово";
@@ -1055,6 +1055,7 @@
 "Problems %@" = "Проблемы %@";
 "Profile" = "Профиль";
 "Profiles" = "Профили";
+"Project actions" = "Действия с проектом.";
 "Project files" = "Файлы проекта";
 "Project files are off" = "Файлы проекта отключены";
 "Project files are turned off" = "Файлы проекта отключены";
@@ -1246,6 +1247,7 @@
 "Shared by all chats" = "Общее для всех чатов";
 "Share…" = "Поделиться…";
 "Show" = "Показать";
+"Show %lld more" = "Показать ещё %lld";
 "Show All" = "Показать все";
 "Show All %lld Lines" = "Показать все строки (%lld)";
 "Show All Files…" = "Показать все файлы…";
@@ -1261,6 +1263,7 @@
 "Show a Window…" = "Показать окно…";
 "Show in Finder" = "Показать в Finder";
 "Show in the model browser" = "Показать в браузере моделей";
+"Show less" = "Показать меньше";
 "Show model controls in the chat window" = "Показывать элементы управления моделью в окне чата";
 "Show more" = "Показать ещё";
 "Show only overrides" = "Только переопределённые";
@@ -1268,7 +1271,6 @@
 "Show the Screen…" = "Показать экран…";
 "Show the profile files in Finder" = "Показать файлы профилей в Finder";
 "Show the profile files in Finder -- plain JSON, editable by hand, copyable to another Mac" = "Показать файлы профилей в Finder — обычный JSON, можно править руками и переносить на другой Mac";
-"Show the project's files" = "Показать файлы проекта";
 "Show the reasoning" = "Показать рассуждения";
 "Show tool calls" = "Показывать вызовы инструментов";
 "Shows Pause, Stop and the project's files" = "Показывает Пауза, Остановить и файлы проекта";

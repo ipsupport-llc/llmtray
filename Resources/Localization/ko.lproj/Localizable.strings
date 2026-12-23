@@ -346,6 +346,7 @@
 "Clients using the current key get 401 until they're given the new one." = "현재 키를 사용하는 클라이언트는 새 키를 받기 전까지 401을 받습니다.";
 "Close" = "닫기";
 "Close Tab" = "탭 닫기";
+"Closed" = "닫힘";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "이 창을 닫습니다. 설정 › 일반 › Set Up LLMTray…에서 다시 엽니다.";
 "Code in the chat." = "채팅에 코드가 있습니다.";
 "Code outside the template" = "템플릿 밖의 코드";
@@ -500,7 +501,6 @@
 "Enable Project files in Settings › Files first: then the LLMTray guide is added here, and answers cite it." = "먼저 설정 › 파일에서 프로젝트 파일을 켜면 여기에 LLMTray 안내서가 추가되고 답변에 인용됩니다.";
 "Enable Project files to add files" = "파일을 추가하려면 프로젝트 파일을 켜세요";
 "Enable Project files to add files to a project and let its chats search them. Nothing is indexed or downloaded until then." = "프로젝트에 파일을 추가하고 해당 채팅이 검색하도록 하려면 프로젝트 파일을 켜세요. 그 전까지는 아무것도 색인되거나 다운로드되지 않습니다.";
-"Enable Project files to add files to the project" = "프로젝트에 파일을 추가하려면 프로젝트 파일을 활성화하세요";
 "Enable Without It" = "없어도 활성화";
 "Enable image editing?" = "이미지 편집을 사용하시겠습니까?";
 "Enable image generation" = "이미지 생성 활성화";
@@ -540,6 +540,7 @@
 "Featured" = "추천";
 "Fetching file list…" = "파일 목록 가져오는 중…";
 "Files" = "파일";
+"Files (%lld)…" = "파일(%lld)…";
 "Files Settings…" = "파일 설정…";
 "Files added here are copied into the project and indexed on this Mac; every chat of the project can search them. Pictures are kept for documents." = "여기에 추가한 파일은 프로젝트로 복사되어 이 Mac에서 인덱싱됩니다. 프로젝트의 모든 채팅에서 검색할 수 있습니다. 사진은 문서용으로 보관됩니다.";
 "Files added to a project are indexed on this Mac, so its chats can search them. Search by meaning uses an embedding model; without it, files are searched by their words." = "프로젝트에 추가된 파일은 이 Mac에서 인덱싱되어 채팅에서 검색할 수 있습니다. 의미 기반 검색은 임베딩 모델을 사용합니다. 임베딩 모델이 없으면 파일은 단어 단위로만 검색됩니다.";
@@ -548,7 +549,6 @@
 "Files in %@" = "%@의 파일";
 "Files live in projects: every chat of a project can search them. This chat moves into the project with them.\n\n%@" = "파일은 프로젝트에 저장됩니다: 프로젝트의 모든 채팅이 검색할 수 있습니다. 이 채팅은 파일들과 함께 해당 프로젝트로 이동됩니다.\n\n%@";
 "Files you add to a project are indexed on this Mac, so its chats can search them." = "프로젝트에 추가한 파일은 이 Mac에서 인덱싱되어 채팅에서 검색할 수 있습니다.";
-"Files · off" = "파일 · 꺼짐";
 "Files…" = "파일…";
 "Fillers on pauses" = "침묵 중 메움말";
 "Finish" = "완료";
@@ -1055,6 +1055,7 @@
 "Problems %@" = "문제 %@";
 "Profile" = "프로필";
 "Profiles" = "프로필";
+"Project actions" = "프로젝트 작업을 표시합니다.";
 "Project files" = "프로젝트 파일";
 "Project files are off" = "프로젝트 파일이 꺼져 있음";
 "Project files are turned off" = "프로젝트 파일이 꺼져 있음";
@@ -1246,6 +1247,7 @@
 "Shared by all chats" = "모든 채팅에서 공유";
 "Share…" = "공유…";
 "Show" = "보기";
+"Show %lld more" = "%lld개 더 보기";
 "Show All" = "모두 보기";
 "Show All %lld Lines" = "전체 %lld줄 보기";
 "Show All Files…" = "모든 파일 보기…";
@@ -1261,6 +1263,7 @@
 "Show a Window…" = "윈도우 보기…";
 "Show in Finder" = "Finder에서 보기";
 "Show in the model browser" = "모델 브라우저에서 봅니다.";
+"Show less" = "적게 보기";
 "Show model controls in the chat window" = "채팅 창에 모델 제어기 표시";
 "Show more" = "더 보기";
 "Show only overrides" = "재정의 항목만 보기";
@@ -1268,7 +1271,6 @@
 "Show the Screen…" = "화면 보기…";
 "Show the profile files in Finder" = "Finder에서 프로필 파일 보기";
 "Show the profile files in Finder -- plain JSON, editable by hand, copyable to another Mac" = "Finder에서 프로필 파일을 표시합니다. 일반 JSON 파일이며 직접 편집하고 다른 Mac으로 복사할 수 있습니다.";
-"Show the project's files" = "프로젝트의 파일 보기";
 "Show the reasoning" = "추론 표시";
 "Show tool calls" = "도구 호출 표시";
 "Shows Pause, Stop and the project's files" = "일시정지, 중지 및 프로젝트 파일 표시";

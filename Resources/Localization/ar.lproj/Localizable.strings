@@ -346,6 +346,7 @@
 "Clients using the current key get 401 until they're given the new one." = "ستحصل العملاء التي تستخدم المفتاح الحالي على 401 إلى أن يُزوَّدوا بالمفتاح الجديد.";
 "Close" = "إغلاق";
 "Close Tab" = "إغلاق التبويب";
+"Closed" = "مغلق";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "يغلق هذه النافذة. الإعدادات › عام › إعداد LLMTray… يفتحها من جديد.";
 "Code in the chat." = "رمز برمجي في الدردشة.";
 "Code outside the template" = "تعليمات برمجية خارج القالب";
@@ -500,7 +501,6 @@
 "Enable Project files in Settings › Files first: then the LLMTray guide is added here, and answers cite it." = "فعّل ملفات المشروع في الإعدادات › الملفات أولاً: عندها يُضاف دليل LLMTray هنا وتستشهد الإجابات به.";
 "Enable Project files to add files" = "شغّل ملفات المشروع لإضافة ملفات";
 "Enable Project files to add files to a project and let its chats search them. Nothing is indexed or downloaded until then." = "شغّل ملفات المشروع لإضافة ملفات إلى المشروع وتمكين محادثاته من البحث فيها. لا تتم فهرسة أو تنزيل أي شيء حتى ذلك الحين.";
-"Enable Project files to add files to the project" = "قم بتمكين ملفات المشروع لإضافة ملفات إلى المشروع";
 "Enable Without It" = "تفعيل بدون ذلك";
 "Enable image editing?" = "تفعيل تحرير الصور؟";
 "Enable image generation" = "تمكين إنشاء الصور";
@@ -540,6 +540,7 @@
 "Featured" = "مميزة";
 "Fetching file list…" = "جارٍ جلب قائمة الملفات…";
 "Files" = "الملفات";
+"Files (%lld)…" = "الملفات (%lld)…";
 "Files Settings…" = "إعدادات Files…";
 "Files added here are copied into the project and indexed on this Mac; every chat of the project can search them. Pictures are kept for documents." = "الملفات المضافة هنا تُنسخ إلى المشروع وتُفهرَس على هذا الـ Mac؛ يمكن لكل محادثة في المشروع البحث فيها. يُحتفظ بالصور لاستخدامها في المستندات.";
 "Files added to a project are indexed on this Mac, so its chats can search them. Search by meaning uses an embedding model; without it, files are searched by their words." = "الملفات المضافة إلى مشروع تُفهرَس على هذا الـMac، حتى تتمكن المحادثات من البحث فيها. البحث بحسب المعنى يستخدم نموذج تضمين؛ بدونه تُبحث الملفات حسب كلماتها.";
@@ -548,7 +549,6 @@
 "Files in %@" = "الملفات في %@";
 "Files live in projects: every chat of a project can search them. This chat moves into the project with them.\n\n%@" = "الملفات تُخزّن ضمن المشاريع: كل محادثة في المشروع يمكنها البحث فيها. ستنتقل هذه المحادثة إلى المشروع مع الملفات.\n\n%@";
 "Files you add to a project are indexed on this Mac, so its chats can search them." = "الملفات التي تضيفها إلى مشروع تُفهرَس على هذا الـ Mac، بحيث يمكن لدردشاته البحث فيها.";
-"Files · off" = "الملفات · إيقاف";
 "Files…" = "الملفات…";
 "Fillers on pauses" = "عبارات أثناء التوقّف";
 "Finish" = "إنهاء";
@@ -1055,6 +1055,7 @@
 "Problems %@" = "المشكلات %@";
 "Profile" = "ملف التعريف";
 "Profiles" = "ملفات التعريف";
+"Project actions" = "إجراءات المشروع.";
 "Project files" = "ملفات المشروع";
 "Project files are off" = "ملفات المشروع متوقفة";
 "Project files are turned off" = "ملفات المشروع متوقفة";
@@ -1246,6 +1247,7 @@
 "Shared by all chats" = "مشترك بين كل الدردشات";
 "Share…" = "مشاركة…";
 "Show" = "إظهار";
+"Show %lld more" = "إظهار %lld أخرى";
 "Show All" = "إظهار الكل";
 "Show All %lld Lines" = "إظهار كل الأسطر الـ %lld";
 "Show All Files…" = "عرض كل الملفات…";
@@ -1261,6 +1263,7 @@
 "Show a Window…" = "إظهار نافذة…";
 "Show in Finder" = "عرض في Finder";
 "Show in the model browser" = "إظهار في متصفح النماذج";
+"Show less" = "إظهار أقل";
 "Show model controls in the chat window" = "إظهار عناصر تحكم النموذج في نافذة الدردشة";
 "Show more" = "إظهار المزيد";
 "Show only overrides" = "إظهار التجاوزات فقط";
@@ -1268,7 +1271,6 @@
 "Show the Screen…" = "إظهار الشاشة…";
 "Show the profile files in Finder" = "إظهار ملفات ملف التعريف في Finder";
 "Show the profile files in Finder -- plain JSON, editable by hand, copyable to another Mac" = "اعرض ملفات ملف التعريف في Finder — بصيغة JSON عادية، قابلة للتحرير يدويًا وللنسخ إلى Mac آخر.";
-"Show the project's files" = "إظهار ملفات المشروع";
 "Show the reasoning" = "عرض التبرير";
 "Show tool calls" = "إظهار استدعاءات الأدوات";
 "Shows Pause, Stop and the project's files" = "يعرض إيقاف مؤقت، إيقاف وملفات المشروع";

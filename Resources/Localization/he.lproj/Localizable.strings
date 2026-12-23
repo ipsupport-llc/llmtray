@@ -346,6 +346,7 @@
 "Clients using the current key get 401 until they're given the new one." = "לקוחות שמשתמשים במפתח הנוכחי יקבלו 401 עד שיקבלו את החדש.";
 "Close" = "סגור";
 "Close Tab" = "סגור כרטיסייה";
+"Closed" = "סגור";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "סוגר את החלון הזה. הגדרות › כללי › הגדר את LLMTray… פותח אותו שוב.";
 "Code in the chat." = "קוד בצ׳אט.";
 "Code outside the template" = "קוד מחוץ לתבנית";
@@ -500,7 +501,6 @@
 "Enable Project files in Settings › Files first: then the LLMTray guide is added here, and answers cite it." = "הפעילו קודם קבצי פרויקט בהגדרות › קבצים: אז מדריך LLMTray יתווסף לכאן והתשובות יצטטו אותו.";
 "Enable Project files to add files" = "הפעילו קבצי פרויקט כדי להוסיף קבצים";
 "Enable Project files to add files to a project and let its chats search them. Nothing is indexed or downloaded until then." = "הפעילו קבצי פרויקט כדי להוסיף קבצים לפרויקט ולהרשות לצ'אטים שלו לחפש בהם. שום דבר לא מאונדקס או מורד עד אז.";
-"Enable Project files to add files to the project" = "הפעל קבצי פרויקט כדי להוסיף קבצים לפרויקט";
 "Enable Without It" = "הפעל בלעדיו";
 "Enable image editing?" = "להפעיל עריכת תמונות?";
 "Enable image generation" = "הפעלת יצירת תמונות";
@@ -540,6 +540,7 @@
 "Featured" = "נבחרים";
 "Fetching file list…" = "מושך/ת את רשימת הקבצים…";
 "Files" = "קבצים";
+"Files (%lld)…" = "קבצים (%lld)…";
 "Files Settings…" = "הגדרות קבצים…";
 "Files added here are copied into the project and indexed on this Mac; every chat of the project can search them. Pictures are kept for documents." = "הקבצים שמתווספים לכאן מועתקים לפרויקט ומאונדקסים במחשב זה; כל שיחה בפרויקט יכולה לחפש בהם. תמונות נשמרות למסמכים.";
 "Files added to a project are indexed on this Mac, so its chats can search them. Search by meaning uses an embedding model; without it, files are searched by their words." = "קבצים שנוספו לפרויקט מאונדקסים במחשב זה, כך שהשיחות יוכלו לחפש בהם. חיפוש לפי משמעות משתמש בדגם הטמעה; בלעדיו מחפשים בקבצים לפי מילים.";
@@ -548,7 +549,6 @@
 "Files in %@" = "קבצים ב־%@";
 "Files live in projects: every chat of a project can search them. This chat moves into the project with them.\n\n%@" = "קבצים שייכים לפרויקטים: כל צ'אט בפרויקט יכול לחפש בהם. צ'אט זה יעבור להיות חלק מהפרויקט יחד איתם.\n\n%@";
 "Files you add to a project are indexed on this Mac, so its chats can search them." = "קבצים שתוסיפו לפרויקט מאונדקסים על Mac זה, כדי שהצ'אטים יוכלו לחפש בהם.";
-"Files · off" = "קבצים · כבוי";
 "Files…" = "קבצים…";
 "Fillers on pauses" = "מילות מילוי בהפסקות";
 "Finish" = "Finish";
@@ -1055,6 +1055,7 @@
 "Problems %@" = "בעיות %@";
 "Profile" = "פרופיל";
 "Profiles" = "פרופילים";
+"Project actions" = "הצגת פעולות של פרויקט.";
 "Project files" = "קבצי פרויקט";
 "Project files are off" = "קבצי הפרויקט מושבתים";
 "Project files are turned off" = "קבצי הפרויקט כבויים";
@@ -1246,6 +1247,7 @@
 "Shared by all chats" = "משותף לכל הצ׳אטים";
 "Share…" = "שיתוף…";
 "Show" = "הצג";
+"Show %lld more" = "הצג עוד %lld";
 "Show All" = "הצג הכול";
 "Show All %lld Lines" = "הצג את כל %lld השורות";
 "Show All Files…" = "הצג את כל הקבצים…";
@@ -1261,6 +1263,7 @@
 "Show a Window…" = "הצג חלון…";
 "Show in Finder" = "הצג ב‑Finder";
 "Show in the model browser" = "הצג בדפדפן המודלים.";
+"Show less" = "הצג פחות";
 "Show model controls in the chat window" = "הצג בקרות מודל בחלון הצ'אט";
 "Show more" = "הצג עוד";
 "Show only overrides" = "הצגת עקיפות בלבד";
@@ -1268,7 +1271,6 @@
 "Show the Screen…" = "הצג את המסך…";
 "Show the profile files in Finder" = "הצג את קובצי הפרופיל ב-Finder";
 "Show the profile files in Finder -- plain JSON, editable by hand, copyable to another Mac" = "מציג את קובצי הפרופיל ב-Finder -- JSON פשוט, ניתן לעריכה ידנית ולהעתקה ל-Mac אחר.";
-"Show the project's files" = "הצג את קבצי הפרויקט";
 "Show the reasoning" = "הצג את נימוקי ההחלטה";
 "Show tool calls" = "הצג קריאות כלים";
 "Shows Pause, Stop and the project's files" = "מציג השהיה, עצירה וקבצי הפרויקט";

@@ -346,6 +346,7 @@
 "Clients using the current key get 401 until they're given the new one." = "Les clients qui utilisent la clé actuelle recevront une erreur 401 tant qu’ils n’auront pas la nouvelle.";
 "Close" = "Fermer";
 "Close Tab" = "Fermer l’onglet";
+"Closed" = "Fermé";
 "Closes this window. Settings › General › Set Up LLMTray… opens it again." = "Ferme cette fenêtre. Réglages › Général › Set Up LLMTray… la rouvre.";
 "Code in the chat." = "Du code dans le Chat.";
 "Code outside the template" = "Code hors du modèle";
@@ -500,7 +501,6 @@
 "Enable Project files in Settings › Files first: then the LLMTray guide is added here, and answers cite it." = "Activer les fichiers de projet dans Réglages › Fichiers d’abord : le guide LLMTray sera alors ajouté ici et les réponses s’y réfèreront.";
 "Enable Project files to add files" = "Activez Fichiers du projet pour ajouter des fichiers";
 "Enable Project files to add files to a project and let its chats search them. Nothing is indexed or downloaded until then." = "Activez Fichiers du projet pour ajouter des fichiers à un projet et permettre à ses discussions de les rechercher. Rien n’est indexé ni téléchargé avant cela.";
-"Enable Project files to add files to the project" = "Activez Fichiers du projet pour ajouter des fichiers au projet";
 "Enable Without It" = "Activer sans lui";
 "Enable image editing?" = "Activer la modification d’images ?";
 "Enable image generation" = "Activer la génération d’images";
@@ -540,6 +540,7 @@
 "Featured" = "À la une";
 "Fetching file list…" = "Récupération de la liste de fichiers…";
 "Files" = "Fichiers";
+"Files (%lld)…" = "Fichiers (%lld)…";
 "Files Settings…" = "Réglages des Fichiers…";
 "Files added here are copied into the project and indexed on this Mac; every chat of the project can search them. Pictures are kept for documents." = "Les fichiers ajoutés ici sont copiés dans le projet et indexés sur ce Mac ; chaque conversation du projet peut les rechercher. Les images sont conservées pour les documents.";
 "Files added to a project are indexed on this Mac, so its chats can search them. Search by meaning uses an embedding model; without it, files are searched by their words." = "Les fichiers ajoutés à un projet sont indexés sur ce Mac afin que ses conversations puissent les rechercher. La recherche par sens utilise un modèle d’encodage ; sans lui, les fichiers sont recherchés par leurs mots.";
@@ -548,7 +549,6 @@
 "Files in %@" = "Fichiers dans %@";
 "Files live in projects: every chat of a project can search them. This chat moves into the project with them.\n\n%@" = "Les fichiers résident dans des projets : chaque conversation d’un projet peut les rechercher. Cette conversation sera déplacée dans le projet avec eux.\n\n%@";
 "Files you add to a project are indexed on this Mac, so its chats can search them." = "Les fichiers ajoutés à un projet sont indexés sur ce Mac, afin que ses conversations puissent les rechercher.";
-"Files · off" = "Fichiers · désactivés";
 "Files…" = "Fichiers…";
 "Fillers on pauses" = "Relances pendant les pauses";
 "Finish" = "Terminer";
@@ -1055,6 +1055,7 @@
 "Problems %@" = "Problèmes %@";
 "Profile" = "Profil";
 "Profiles" = "Profils";
+"Project actions" = "Actions du projet";
 "Project files" = "Fichiers du projet";
 "Project files are off" = "Les fichiers du projet sont désactivés";
 "Project files are turned off" = "Les fichiers du projet sont désactivés";
@@ -1246,6 +1247,7 @@
 "Shared by all chats" = "Partagé par tous les chats";
 "Share…" = "Partager…";
 "Show" = "Afficher";
+"Show %lld more" = "Afficher %lld de plus";
 "Show All" = "Tout afficher";
 "Show All %lld Lines" = "Afficher les %lld lignes";
 "Show All Files…" = "Afficher tous les fichiers…";
@@ -1261,6 +1263,7 @@
 "Show a Window…" = "Afficher une fenêtre…";
 "Show in Finder" = "Afficher dans Finder";
 "Show in the model browser" = "Afficher dans le navigateur de modèles.";
+"Show less" = "Afficher moins";
 "Show model controls in the chat window" = "Afficher les commandes du modèle dans la fenêtre de conversation";
 "Show more" = "Afficher plus";
 "Show only overrides" = "Afficher uniquement les remplacements";
@@ -1268,7 +1271,6 @@
 "Show the Screen…" = "Afficher l’écran…";
 "Show the profile files in Finder" = "Afficher les fichiers du profil dans Finder";
 "Show the profile files in Finder -- plain JSON, editable by hand, copyable to another Mac" = "Afficher les fichiers du profil dans Finder : JSON brut, modifiable à la main et copiable sur un autre Mac.";
-"Show the project's files" = "Afficher les fichiers du projet";
 "Show the reasoning" = "Afficher le raisonnement";
 "Show tool calls" = "Afficher les appels d'outils";
 "Shows Pause, Stop and the project's files" = "Affiche Pause, Arrêter et les fichiers du projet";
