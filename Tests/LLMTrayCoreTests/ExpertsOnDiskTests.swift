@@ -10,12 +10,14 @@ final class ExpertsOnDiskTests: XCTestCase {
             "model.layers.0.mlp.shared_expert.gate_proj.weight": ["shape": [64, 16], "data_offsets": [2200, 2300]],
             // Not quantized (no scales): loads, not counted.
             "model.layers.1.experts.switch_glu.up_proj.weight": ["shape": [8, 64, 16], "data_offsets": [2300, 3300]],
-            // Nemotron-style fc1/fc2: not a SwitchGLU the runtime offloads.
+            // Nemotron-H's SwitchMLP (fc1, fc2), quantized: counted.
             "model.layers.2.mixer.switch_mlp.fc1.weight": ["shape": [8, 64, 16], "data_offsets": [3300, 4300]],
-            "model.layers.0.mlp.gate.weight": ["shape": [8, 64], "data_offsets": [4300, 4400]],
+            "model.layers.2.mixer.switch_mlp.fc1.scales": ["shape": [8, 64, 2], "data_offsets": [4300, 4400]],
+            "model.layers.2.mixer.switch_mlp.fc2.weight": ["shape": [8, 16, 64], "data_offsets": [4400, 4800]],
+            "model.layers.0.mlp.gate.weight": ["shape": [8, 64], "data_offsets": [4800, 4900]],
             "__metadata__": ["format": "mlx"],
         ]
-        XCTAssertEqual(ModelWeights.routedExpertBytes(header: header, dataBytes: 5000, experts: 8), 2200)
+        XCTAssertEqual(ModelWeights.routedExpertBytes(header: header, dataBytes: 5000, experts: 8), 2200 + 1500)
         XCTAssertEqual(ModelWeights.routedExpertBytes(header: header, dataBytes: 5000, experts: 16), 0)
         // Offsets past the file: nothing trusted.
         XCTAssertEqual(ModelWeights.routedExpertBytes(header: header, dataBytes: 1500, experts: 8), 0)

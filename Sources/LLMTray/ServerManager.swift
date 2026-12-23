@@ -114,6 +114,7 @@ final class ServerManager: ObservableObject {
     }
     @Published private(set) var unsafeTemplate: UnsafeTemplate?
     static let unsafeTemplateCode = 11
+    static let diskFullCode = 12
     /// Don't Load: a client's request doesn't ask again until the app
     /// restarts; the user's own Start does.
     private var declinedTemplates: Set<String> = []
@@ -176,6 +177,15 @@ final class ServerManager: ObservableObject {
             state = .failed(message)
         }
         throw NSError(domain: "ServerManager", code: Self.unsafeTemplateCode, userInfo: [NSLocalizedDescriptionKey: message])
+    }
+
+    /// A nearly full disk: no model starts (DiskRoom).
+    private func checkDiskRoom() throws {
+        guard let message = DiskRoom.refusal(freeBytes: DiskRoom.freeBytes()) else { return }
+        appendLog("--- \(message) ---\n")
+        isIdleUnloaded = false
+        state = .failed(message)
+        throw NSError(domain: "ServerManager", code: Self.diskFullCode, userInfo: [NSLocalizedDescriptionKey: message])
     }
 
     // Consecutive endRequestStalled() calls with no successful endRequest()
@@ -631,6 +641,7 @@ final class ServerManager: ObservableObject {
         try checkNotStopped(epoch)
         // Every other way in (reload after idle unload, restarts).
         try checkTemplate(modelPath: modelPath, alias: alias, byUser: false, failState: true)
+        try checkDiskRoom()
         await reapOrphans()
         try checkNotStopped(epoch)
         state = .starting

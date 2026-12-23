@@ -480,7 +480,9 @@ public enum ModelWeights {
     static func gatherExperts(header: [String: Any], dataBytes: Int64, experts: Int, into modules: inout [String: ExpertModule]) -> Bool {
         for (key, value) in header where key != "__metadata__" {
             guard key.contains(".switch_mlp.") || key.contains(".switch_glu."),
-                  let projection = ["gate_proj", "up_proj", "down_proj"].first(where: { key.contains(".\($0).") }),
+                  // SwitchGLU's three projections, or SwitchMLP's two
+                  // (Nemotron-H: fc1, fc2).
+                  let projection = ["gate_proj", "up_proj", "down_proj", "fc1", "fc2"].first(where: { key.contains(".\($0).") }),
                   let info = value as? [String: Any], let shape = info["shape"] as? [NSNumber], shape.first?.intValue == experts,
                   let offsets = info["data_offsets"] as? [NSNumber], offsets.count == 2 else { continue }
             let (start, end) = (offsets[0].int64Value, offsets[1].int64Value)
@@ -488,7 +490,7 @@ public enum ModelWeights {
             let module = String(key[..<key.range(of: ".\(projection).")!.lowerBound])
             var m = modules[module] ?? ExpertModule()
             m.bytes += end - start
-            if key.hasSuffix(".gate_proj.scales") { m.scales = true }
+            if key.hasSuffix(".gate_proj.scales") || key.hasSuffix(".fc1.scales") { m.scales = true }
             if key.hasSuffix(".bias") { m.bias = true }
             modules[module] = m
         }
