@@ -570,7 +570,7 @@
 "For This Chat" = "このチャット用";
 "For an Hour" = "1 時間だけ";
 "For faster answers (speculative decoding)" = "応答を高速化します（推測デコード）";
-"For looped models (NVIDIA Dory): how many times the model runs its middle layers for every word. More loops, better answers, slower; each loop also keeps its own context in memory. Model's own: 2 for Dory. With 1, Dory often thinks without ever getting to the answer. Other models ignore it." = "ループ型モデル（NVIDIA Dory）向け：単語ごとにモデルが中間層を何回実行するかを指定します。ループが多いほど回答は向上しますが、遅くなります。各ループはメモリ内に独自のコンテキストも保持します。モデル固有：Dory では 2。1 では、Dory は考えるだけで回答にたどり着かないことがよくあります。ほかのモデルでは無視されます。";
+"For looped models (NVIDIA Dory): how many times the model runs its middle layers for every word. More loops, better answers, slower; each loop also keeps its own context in memory. Model's own: 2 for Dory 1.0, 4 for Dory 2.0 (NVIDIA suggests 2 for it, a balance of accuracy and speed). With 1, Dory often thinks without ever getting to the answer. Other models ignore it." = "ループ型モデル（NVIDIA Dory）用: モデルが単語ごとに中間層を何回実行するかを指定します。ループ数が多いほど回答は良くなりますが、遅くなります。各ループはそれぞれ独自のコンテキストもメモリに保持します。モデル固有: Dory 1.0 は 2、Dory 2.0 は 4（NVIDIA は、精度と速度のバランスとして 2 を推奨）。1 にすると、Dory は考えるだけで答えにたどり着かないことがよくあります。他のモデルでは無視されます。";
 "For models with a published drafter (Gemma 4 26B) or their own MTP head (our Qwen 3.5 models, downloaded with them): it guesses tokens ahead and the main model checks them in one pass. Same output, faster. A request gets it while it's alone; with several at once they share the batch without it." = "公開された drafter（Gemma 4 26B）や独自の MTP ヘッドを持つモデル（当社の Qwen 3.5 モデルではモデルと一緒にダウンロードされます）では、先読みでトークンを予測し、メインモデルが一度のパスで検証します。出力は同じで高速です。単独のリクエストではこれを使用し、複数のリクエストが同時にある場合はこれを使わずにバッチを共有します。";
 "Forget" = "忘れる";
 "Forget Everything" = "すべて忘れる";

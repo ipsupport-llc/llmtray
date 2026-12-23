@@ -570,7 +570,7 @@
 "For This Chat" = "用於此聊天室";
 "For an Hour" = "一小時內";
 "For faster answers (speculative decoding)" = "可加速回應（推測解碼）";
-"For looped models (NVIDIA Dory): how many times the model runs its middle layers for every word. More loops, better answers, slower; each loop also keeps its own context in memory. Model's own: 2 for Dory. With 1, Dory often thinks without ever getting to the answer. Other models ignore it." = "對於迴圈式模型（NVIDIA Dory）：該模型每生成一個字詞時，其中間層會執行幾次。循環次數越多，答案越好，但速度越慢；每次循環也都會在記憶體中保留各自的內容脈絡。模型自有值：Dory 為 2。設為 1 時，Dory 常會一直思考卻始終無法得出答案。其他模型會忽略此設定。";
+"For looped models (NVIDIA Dory): how many times the model runs its middle layers for every word. More loops, better answers, slower; each loop also keeps its own context in memory. Model's own: 2 for Dory 1.0, 4 for Dory 2.0 (NVIDIA suggests 2 for it, a balance of accuracy and speed). With 1, Dory often thinks without ever getting to the answer. Other models ignore it." = "對於迴圈模型（NVIDIA Dory）：該模型每產生一個詞時，其中間層會執行幾次。迴圈越多，回答越好，但速度越慢；而且每次迴圈也都會在記憶體中保留各自的內容脈絡。模型自有值：Dory 1.0 為 2，Dory 2.0 為 4（NVIDIA 建議該模型設為 2，以平衡準確度與速度）。設為 1 時，Dory 常常只思考，卻始終無法得出答案。其他模型會忽略此設定。";
 "For models with a published drafter (Gemma 4 26B) or their own MTP head (our Qwen 3.5 models, downloaded with them): it guesses tokens ahead and the main model checks them in one pass. Same output, faster. A request gets it while it's alone; with several at once they share the batch without it." = "對於有公開 drafter（Gemma 4 26B）或自帶 MTP head（例如我們隨模型下載的 Qwen 3.5 系列）的模型：它會預先預測 token，主模型在一次處理中驗證它們。輸出相同，但更快。單一請求時會使用此功能；多個請求同時存在時則共享批次，不使用此功能。";
 "Forget" = "忘記";
 "Forget Everything" = "全部忘記";

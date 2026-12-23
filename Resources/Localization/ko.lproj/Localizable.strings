@@ -570,7 +570,7 @@
 "For This Chat" = "이 채팅용";
 "For an Hour" = "1시간 동안";
 "For faster answers (speculative decoding)" = "더 빠른 응답(추측적 디코딩)";
-"For looped models (NVIDIA Dory): how many times the model runs its middle layers for every word. More loops, better answers, slower; each loop also keeps its own context in memory. Model's own: 2 for Dory. With 1, Dory often thinks without ever getting to the answer. Other models ignore it." = "루프형 모델(NVIDIA Dory)용: 모델이 각 단어마다 중간 레이어를 몇 번 실행할지 정합니다. 반복 횟수가 많을수록 답변은 더 좋아지지만 느려지며, 각 반복은 메모리에 자체 컨텍스트도 유지합니다. 모델 자체 값: Dory는 2입니다. 1로 설정하면 Dory는 답에 이르지 못한 채 생각만 하는 경우가 많습니다. 다른 모델에서는 무시됩니다.";
+"For looped models (NVIDIA Dory): how many times the model runs its middle layers for every word. More loops, better answers, slower; each loop also keeps its own context in memory. Model's own: 2 for Dory 1.0, 4 for Dory 2.0 (NVIDIA suggests 2 for it, a balance of accuracy and speed). With 1, Dory often thinks without ever getting to the answer. Other models ignore it." = "루프형 모델(NVIDIA Dory)용: 단어마다 모델이 중간 레이어를 몇 번 실행할지 설정합니다. 루프가 많을수록 답변 품질은 좋아지지만 더 느려지며, 각 루프는 자체 컨텍스트도 메모리에 유지합니다. 모델 자체 값: Dory 1.0은 2, Dory 2.0은 4입니다(NVIDIA는 정확도와 속도의 균형을 위해 2를 권장함). 1로 설정하면 Dory는 답에 도달하지 못한 채 생각만 하는 경우가 많습니다. 다른 모델은 이 설정을 무시합니다.";
 "For models with a published drafter (Gemma 4 26B) or their own MTP head (our Qwen 3.5 models, downloaded with them): it guesses tokens ahead and the main model checks them in one pass. Same output, faster. A request gets it while it's alone; with several at once they share the batch without it." = "공개된 drafter(Gemma 4 26B)나 자체 MTP 헤드(예: 함께 다운로드한 Qwen 3.5 모델)가 있는 모델의 경우: 미리 토큰을 예측하고 메인 모델이 한 번에 확인합니다. 출력은 같고 속도는 빠릅니다. 단독 요청일 때 활성화되며, 여러 요청이 동시에 있으면 drafter 없이 배치를 공유합니다.";
 "Forget" = "잊기";
 "Forget Everything" = "모두 잊기";
