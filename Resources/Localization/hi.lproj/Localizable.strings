@@ -940,6 +940,7 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "डिस्क में पर्याप्त खाली स्थान नहीं: %@ को लगभग %@ चाहिए, %@ खाली है।";
 "Not identical to %@: not a duplicate." = "%@ के समान नहीं: डुप्लिकेट नहीं।";
 "Not indexed" = "अनुक्रमित नहीं";
+"Not loaded: %@ GB free on the disk" = "लोड नहीं किया गया: डिस्क पर %@ GB खाली है";
 "Not now: offered again with the next update. Settings › Updates has it meanwhile." = "अभी नहीं: अगला अपडेट आने पर फिर दिखाया जाएगा। तब तक यह «सेटिंग्स › अपडेट» में है।";
 "Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "अभी नहीं: मॉडल शुरू हो रहा है या निष्क्रिय रहने पर अनलोड हुआ है, या कोई बेंचमार्क चल रहा है। अपडेट करने के लिए मॉडल रोकें।";
 "Not sent any more. Bring one back, or it's deleted later." = "अब नहीं भेजा जाता। किसी एक को वापस लाएँ, नहीं तो वह बाद में हटा दिया जाएगा।";
@@ -1754,6 +1755,7 @@
 "llmtray in the terminal" = "टर्मिनल में llmtray";
 "macOS" = "macOS";
 "macOS can't recognize %@ on this Mac without sending it off the Mac. Pick Parakeet in Settings > Voice." = "macOS %@ को इस Mac पर Mac से बाहर भेजे बिना पहचान नहीं सकता। सेटिंग्स > वॉइस में Parakeet चुनें।";
+"macOS needs room on the disk to swap while a model runs. Free up at least 5 GB, then load it again." = "मॉडल चलने के दौरान swap के लिए macOS को डिस्क पर जगह चाहिए। कम से कम 5 GB खाली करें, फिर इसे दोबारा लोड करें।";
 "make %lld folders" = "%lld फ़ोल्डर बनाएं";
 "mlx-audio runtime" = "mlx-audio रनटाइम";
 "mlx-lm runtime" = "mlx-lm रनटाइम";

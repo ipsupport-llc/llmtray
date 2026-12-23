@@ -940,6 +940,7 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Yeterli boş disk alanı yok: %@ yaklaşık %@ gerektiriyor, %@ boş.";
 "Not identical to %@: not a duplicate." = "%@ ile aynı değil: yinelenen değil.";
 "Not indexed" = "Dizine eklenmedi";
+"Not loaded: %@ GB free on the disk" = "Yüklenmedi: diskte %@ GB boş alan var";
 "Not now: offered again with the next update. Settings › Updates has it meanwhile." = "Şimdi değil: sonraki güncellemede yeniden sunulur. Bu arada Ayarlar › Güncellemeler bölümünde bulunur.";
 "Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "Şimdi değil: model başlatılıyor ya da boşta olduğu için yüklenmemiş veya bir karşılaştırma testi çalışıyor. Güncellemek için modeli durdurun.";
 "Not sent any more. Bring one back, or it's deleted later." = "Artık gönderilmez. Birini geri getirin; yoksa daha sonra silinir.";
@@ -1754,6 +1755,7 @@
 "llmtray in the terminal" = "Terminalde llmtray";
 "macOS" = "macOS";
 "macOS can't recognize %@ on this Mac without sending it off the Mac. Pick Parakeet in Settings > Voice." = "macOS, %@ dilini Bu Mac’te Mac dışına göndermeden tanıyamıyor. Ayarlar > Ses bölümünden Parakeet’i seçin.";
+"macOS needs room on the disk to swap while a model runs. Free up at least 5 GB, then load it again." = "Bir model çalışırken macOS’un takas için diskte alana ihtiyacı vardır. En az 5 GB boşaltın, ardından yeniden yükleyin.";
 "make %lld folders" = "%lld klasör oluştur";
 "mlx-audio runtime" = "mlx-audio çalışma zamanı";
 "mlx-lm runtime" = "mlx-lm çalışma zamanı";

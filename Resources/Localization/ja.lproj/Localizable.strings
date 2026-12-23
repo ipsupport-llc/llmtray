@@ -940,6 +940,7 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "空きディスク容量が不足しています：%@ は約 %@ が必要で、%@ の空きがあります。";
 "Not identical to %@: not a duplicate." = "%@ と同一ではないため、重複ではありません。";
 "Not indexed" = "未インデックス";
+"Not loaded: %@ GB free on the disk" = "未読み込み：ディスクの空き容量が %@ GB";
 "Not now: offered again with the next update. Settings › Updates has it meanwhile." = "今はしない：次回のアップデート時に再度表示されます。その間は「設定 › アップデート」にあります。";
 "Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "今はしない：モデルの起動中、アイドル状態のため未読み込み、またはベンチマークの実行中です。アップデートするにはモデルを停止してください。";
 "Not sent any more. Bring one back, or it's deleted later." = "もう送信されません。戻さない場合、後で削除されます。";
@@ -1754,6 +1755,7 @@
 "llmtray in the terminal" = "ターミナルでの llmtray";
 "macOS" = "macOS";
 "macOS can't recognize %@ on this Mac without sending it off the Mac. Pick Parakeet in Settings > Voice." = "macOSは、このMacから外に送信せずに%@をこのMac上で認識できません。設定 > 音声でParakeetを選択してください。";
+"macOS needs room on the disk to swap while a model runs. Free up at least 5 GB, then load it again." = "モデルの実行中は、macOS がスワップ用にディスクの空き容量を必要とします。少なくとも 5 GB の空き容量を確保してから、もう一度読み込んでください。";
 "make %lld folders" = "%lld 個のフォルダを作成";
 "mlx-audio runtime" = "mlx-audio ランタイム";
 "mlx-lm runtime" = "mlx-lm ランタイム";

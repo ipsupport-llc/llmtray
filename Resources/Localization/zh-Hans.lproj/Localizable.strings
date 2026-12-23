@@ -940,6 +940,7 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "磁盘空间不足：%@ 需要约 %@，当前可用 %@。";
 "Not identical to %@: not a duplicate." = "与 %@ 不相同：不是重复项。";
 "Not indexed" = "未索引";
+"Not loaded: %@ GB free on the disk" = "未加载：磁盘可用空间为 %@ GB";
 "Not now: offered again with the next update. Settings › Updates has it meanwhile." = "暂不更新：下次有更新时会再次提供。同时也可在“设置 > 更新”中找到。";
 "Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "现在无法更新：模型正在启动、因空闲而被卸载，或正在运行基准测试。请先停止模型再更新。";
 "Not sent any more. Bring one back, or it's deleted later." = "不再发送。请恢复其中一条，否则稍后会被删除。";
@@ -1754,6 +1755,7 @@
 "llmtray in the terminal" = "终端中的 llmtray";
 "macOS" = "macOS";
 "macOS can't recognize %@ on this Mac without sending it off the Mac. Pick Parakeet in Settings > Voice." = "若不将 %@ 发送到这台 Mac 之外，macOS 无法在这台 Mac 上识别它。请在设置 > 语音中选择 Parakeet。";
+"macOS needs room on the disk to swap while a model runs. Free up at least 5 GB, then load it again." = "模型运行时，macOS 需要磁盘空间用于交换。请至少释放 5 GB 空间，然后重新加载。";
 "make %lld folders" = "创建 %lld 个文件夹";
 "mlx-audio runtime" = "mlx-audio 运行时";
 "mlx-lm runtime" = "mlx-lm 运行时";

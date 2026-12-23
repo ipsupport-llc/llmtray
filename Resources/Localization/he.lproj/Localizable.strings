@@ -940,6 +940,7 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "אין מספיק מקום פנוי בדיסק: %@ זקוק/ה לכ־%@, זמינים %@.";
 "Not identical to %@: not a duplicate." = "לא זהה ל־%@: לא עותק כפול.";
 "Not indexed" = "לא מנוקד";
+"Not loaded: %@ GB free on the disk" = "לא נטען: %@ GB פנויים בדיסק";
 "Not now: offered again with the next update. Settings › Updates has it meanwhile." = "לא עכשיו: יוצע שוב עם העדכון הבא. בינתיים הוא זמין ב״הגדרות › עדכונים״.";
 "Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "לא עכשיו: המודל מתחיל או נפרק עקב חוסר פעילות, או שמדד ביצועים רץ. עצרו את המודל כדי לעדכן.";
 "Not sent any more. Bring one back, or it's deleted later." = "כבר לא נשלחת. אפשר להחזיר הערה, אחרת היא תימחק בהמשך.";
@@ -1754,6 +1755,7 @@
 "llmtray in the terminal" = "llmtray בטרמינל";
 "macOS" = "macOS";
 "macOS can't recognize %@ on this Mac without sending it off the Mac. Pick Parakeet in Settings > Voice." = "macOS לא יכול לזהות את %@ ב-Mac הזה בלי לשלוח אותו אל מחוץ ל-Mac. בחרו ב-Parakeet בהגדרות > קול.";
+"macOS needs room on the disk to swap while a model runs. Free up at least 5 GB, then load it again." = "macOS זקוק למקום פנוי בדיסק כדי לבצע החלפה בזמן שהמודל פועל. יש לפנות לפחות 5 GB ואז לטעון אותו שוב.";
 "make %lld folders" = "צור %lld תיקיות";
 "mlx-audio runtime" = "זמן ריצה של mlx-audio";
 "mlx-lm runtime" = "זמן ריצה של mlx-lm";

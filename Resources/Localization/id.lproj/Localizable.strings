@@ -940,6 +940,7 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Ruang disk tidak cukup: %@ memerlukan sekitar %@, tersedia %@.";
 "Not identical to %@: not a duplicate." = "Tidak identik dengan %@: bukan duplikat.";
 "Not indexed" = "Belum diindeks";
+"Not loaded: %@ GB free on the disk" = "Tidak dimuat: %@ GB ruang kosong di disk";
 "Not now: offered again with the next update. Settings › Updates has it meanwhile." = "Jangan sekarang: akan ditawarkan lagi pada pembaruan berikutnya. Sementara itu, opsi ini ada di Pengaturan › Pembaruan.";
 "Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "Jangan sekarang: model sedang dimulai atau dibongkar karena tidak aktif, atau benchmark sedang berjalan. Hentikan model untuk memperbarui.";
 "Not sent any more. Bring one back, or it's deleted later." = "Tidak dikirim lagi. Kembalikan salah satu, atau akan dihapus nanti.";
@@ -1754,6 +1755,7 @@
 "llmtray in the terminal" = "llmtray di Terminal";
 "macOS" = "macOS";
 "macOS can't recognize %@ on this Mac without sending it off the Mac. Pick Parakeet in Settings > Voice." = "macOS tidak dapat mengenali %@ di Mac Ini tanpa mengirimkannya keluar dari Mac. Pilih Parakeet di Pengaturan > Suara.";
+"macOS needs room on the disk to swap while a model runs. Free up at least 5 GB, then load it again." = "macOS memerlukan ruang di disk untuk swap saat model berjalan. Kosongkan setidaknya 5 GB, lalu muat lagi.";
 "make %lld folders" = "buat %lld folder";
 "mlx-audio runtime" = "runtime mlx-audio";
 "mlx-lm runtime" = "Runtime mlx-lm";
