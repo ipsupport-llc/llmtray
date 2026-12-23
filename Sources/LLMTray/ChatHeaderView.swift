@@ -184,11 +184,20 @@ struct ChatHeaderView: View {
         } else if case .running = server.state, switchingTo == nil, let loaded = server.loadedModelPath,
                   let selected = catalog.model(id: selectedModelID), loaded != selected.path {
             HStack(spacing: 6) {
-                Image(systemName: "exclamationmark.arrow.triangle.2.circlepath").foregroundColor(.secondary)
-                Text(String(format: NSLocalizedString("Loaded: %1$@ · selected: %2$@", comment: "model mismatch: loaded, selected"),
-                            shortName(loaded), shortName(selected.path)))
-                    .lineLimit(1).truncationMode(.middle)
-                    .foregroundColor(.secondary)
+                if let gb = server.diskRefusedFreeGB {
+                    // The switch was refused: the disk is nearly full.
+                    Image(systemName: "externaldrive.badge.exclamationmark").foregroundColor(.orange)
+                    Text(String(format: NSLocalizedString("Not loaded: %@ GB free on the disk", comment: "model switch refused: free disk GB"),
+                                String(format: "%.1f", gb)))
+                        .lineLimit(1).truncationMode(.tail)
+                        .help("macOS needs room on the disk to swap while a model runs. Free up at least 5 GB, then load it again.")
+                } else {
+                    Image(systemName: "exclamationmark.arrow.triangle.2.circlepath").foregroundColor(.secondary)
+                    Text(String(format: NSLocalizedString("Loaded: %1$@ · selected: %2$@", comment: "model mismatch: loaded, selected"),
+                                shortName(loaded), shortName(selected.path)))
+                        .lineLimit(1).truncationMode(.middle)
+                        .foregroundColor(.secondary)
+                }
                 Spacer(minLength: 4)
                 Button(String(format: NSLocalizedString("Load %@", comment: "load the selected model"), shortName(selected.path))) {
                     loadModel(selected)

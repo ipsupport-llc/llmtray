@@ -938,6 +938,7 @@
 "Not enough free disk space: %@ needs about %@, %@ is free." = "Not enough free disk space: %@ needs about %@, %@ is free.";
 "Not identical to %@: not a duplicate." = "Not identical to %@: not a duplicate.";
 "Not indexed" = "Not indexed";
+"Not loaded: %@ GB free on the disk" = "Not loaded: %@ GB free on the disk";
 "Not now: offered again with the next update. Settings › Updates has it meanwhile." = "Not now: offered again with the next update. Settings › Updates has it meanwhile.";
 "Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update." = "Not now: the model is starting or unloaded for being idle, or a benchmark runs. Stop the model to update.";
 "Not sent any more. Bring one back, or it's deleted later." = "Not sent any more. Bring one back, or it's deleted later.";
@@ -1752,6 +1753,7 @@
 "llmtray in the terminal" = "llmtray in the terminal";
 "macOS" = "macOS";
 "macOS can't recognize %@ on this Mac without sending it off the Mac. Pick Parakeet in Settings > Voice." = "macOS can't recognize %@ on this Mac without sending it off the Mac. Pick Parakeet in Settings > Voice.";
+"macOS needs room on the disk to swap while a model runs. Free up at least 5 GB, then load it again." = "macOS needs room on the disk to swap while a model runs. Free up at least 5 GB, then load it again.";
 "make %lld folders" = "make %lld folders";
 "mlx-audio runtime" = "mlx-audio runtime";
 "mlx-lm runtime" = "mlx-lm runtime";

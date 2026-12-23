@@ -179,13 +179,28 @@ final class ServerManager: ObservableObject {
         throw NSError(domain: "ServerManager", code: Self.unsafeTemplateCode, userInfo: [NSLocalizedDescriptionKey: message])
     }
 
+    /// The free disk (GB) when the last model start was refused for it
+    /// (DiskRoom); nil once a check passes. The chat header says so while
+    /// another model keeps answering.
+    @Published private(set) var diskRefusedFreeGB: Double?
+    private var diskRefusalLoggedAt: Date?
+
     /// A nearly full disk: no model starts (DiskRoom). `failState`: no
     /// other model is answering, so the state says why. An idle-unloaded
     /// model stays so: the next request checks again, after space is freed.
     private func checkDiskRoom(modelPath: String, failState: Bool) throws {
-        guard modelPath != AppleSystemModel.id,
-              let message = DiskRoom.refusal(freeBytes: DiskRoom.freeBytes()) else { return }
-        appendLog("--- \(message) ---\n")
+        guard modelPath != AppleSystemModel.id else { return }
+        let free = DiskRoom.freeBytes()
+        guard let message = DiskRoom.refusal(freeBytes: free) else {
+            diskRefusedFreeGB = nil
+            return
+        }
+        diskRefusedFreeGB = Double(max(0, free ?? 0)) / 1_073_741_824
+        // Background loads (memory) retry every few seconds: once a minute.
+        if diskRefusalLoggedAt.map({ Date().timeIntervalSince($0) >= 60 }) ?? true {
+            appendLog("--- \(message) ---\n")
+            diskRefusalLoggedAt = Date()
+        }
         if failState { state = .failed(message) }
         throw NSError(domain: "ServerManager", code: Self.diskFullCode, userInfo: [NSLocalizedDescriptionKey: message])
     }
@@ -440,6 +455,8 @@ final class ServerManager: ObservableObject {
                 if self.suspendedForImageGeneration, target != AppleSystemModel.id {
                     throw NSError(domain: "ServerManager", code: 7, userInfo: [NSLocalizedDescriptionKey: "a picture or song is being made -- the model loads after it"])
                 }
+                // The disk again, after those waits: before the loaded model goes.
+                try self.checkDiskRoom(modelPath: target, failState: !self.hasModelToReplace)
                 await self.terminateAndWaitForExit()
                 try self.checkNotStopped(epoch)
                 self.currentModelPath = target
