@@ -2,5 +2,6 @@
 - Les discussions temporaires peuvent démarrer sans outils et avoir leurs propres instructions (Réglages > Général). Le menu clé à molette active et désactive les outils pour une seule discussion temporaire.
 - Les projets de la barre latérale sont repliés au départ et restent tels que vous les laissez. Le projet de la discussion ouverte se déplie tout seul, et un projet affiche cinq discussions à la fois.
 - Nouveaux modèles : Muse Glimmer 1.5 avec un drafter DFlash 2, et NVIDIA Dory 2.0 4B.
+- Avec « Exécuter depuis le disque des modèles plus gros que la mémoire » activé, les modèles NVIDIA Nemotron-H (Cascade-3, Nemotron 3.5) qui ne tiennent pas en mémoire n'y gardent qu'une partie de leurs experts et tournent plusieurs fois plus vite. LLMTray ne lance plus de modèle quand le disque est presque plein : macOS a besoin d'y avoir de la place pour le swap.
 - Les drafters DFlash 2 accélèrent enfin vraiment les réponses : dans la 0.9.6, le drafter d'Ornith 1.5 était téléchargé mais pas utilisé.
 - LFM3, réflexion désactivée, ne met plus son brouillon dans la réponse.

@@ -2,5 +2,6 @@
 - Geçici sohbetler araçsız başlayabilir ve kendi talimatlarına sahip olabilir (Ayarlar > Genel). İngiliz anahtarı menüsü araçları tek bir geçici sohbet için açıp kapatır.
 - Kenar çubuğundaki projeler kapalı başlar ve bıraktığınız gibi kalır. Açık sohbetin projesi kendiliğinden açılır ve bir proje aynı anda beş sohbet gösterir.
 - Yeni modeller: DFlash 2 drafter ile Muse Glimmer 1.5 ve NVIDIA Dory 2.0 4B.
+- "Bellekten büyük modelleri diskten çalıştır" açıkken NVIDIA Nemotron-H modelleri (Cascade-3, Nemotron 3.5) belleğe sığmadığında uzmanlarının yalnızca bir kısmını bellekte tutar ve kat kat hızlı çalışır. LLMTray artık disk neredeyse doluyken model başlatmıyor: macOS'un takas için orada yere ihtiyacı var.
 - DFlash 2 drafter'ları artık yanıtları gerçekten hızlandırıyor: 0.9.6'da Ornith 1.5'in drafter'ı indiriliyor ama kullanılmıyordu.
 - Düşünme kapalıyken LFM3 artık taslağını yanıta koymuyor.

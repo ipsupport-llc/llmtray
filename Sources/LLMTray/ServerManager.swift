@@ -114,6 +114,7 @@ final class ServerManager: ObservableObject {
     }
     @Published private(set) var unsafeTemplate: UnsafeTemplate?
     static let unsafeTemplateCode = 11
+    static let diskFullCode = 12
     /// Don't Load: a client's request doesn't ask again until the app
     /// restarts; the user's own Start does.
     private var declinedTemplates: Set<String> = []
@@ -176,6 +177,31 @@ final class ServerManager: ObservableObject {
             state = .failed(message)
         }
         throw NSError(domain: "ServerManager", code: Self.unsafeTemplateCode, userInfo: [NSLocalizedDescriptionKey: message])
+    }
+
+    /// The model whose start was last refused for disk space (DiskRoom);
+    /// nil once a check passes or Apple's model is switched to. The chat
+    /// header says so while another model keeps answering.
+    @Published private(set) var diskRefusedModelPath: String?
+    private var diskRefusalLoggedAt: Date?
+
+    /// A nearly full disk: no model starts (DiskRoom). `failState`: no
+    /// other model is answering, so the state says why. An idle-unloaded
+    /// model stays so: the next request checks again, after space is freed.
+    private func checkDiskRoom(modelPath: String, failState: Bool) throws {
+        guard modelPath != AppleSystemModel.id,
+              let message = DiskRoom.refusal(freeBytes: DiskRoom.freeBytes()) else {
+            diskRefusedModelPath = nil
+            return
+        }
+        diskRefusedModelPath = modelPath
+        // Background loads (memory) retry every few seconds: once a minute.
+        if diskRefusalLoggedAt.map({ Date().timeIntervalSince($0) >= 60 }) ?? true {
+            appendLog("--- \(message) ---\n")
+            diskRefusalLoggedAt = Date()
+        }
+        if failState { state = .failed(message) }
+        throw NSError(domain: "ServerManager", code: Self.diskFullCode, userInfo: [NSLocalizedDescriptionKey: message])
     }
 
     // Consecutive endRequestStalled() calls with no successful endRequest()
@@ -412,6 +438,8 @@ final class ServerManager: ObservableObject {
                 // Before anything changes: a refused template leaves the
                 // loaded model answering.
                 try self.checkTemplate(modelPath: target, alias: alias, byUser: false, failState: !self.hasModelToReplace)
+                // A nearly full disk: likewise, before the loaded model goes.
+                try self.checkDiskRoom(modelPath: target, failState: !self.hasModelToReplace)
                 // From Apple's model the runtime may never have been set up
                 // (a first run that started with it): before anything changes,
                 // so a failed setup leaves Apple's model answering.
@@ -426,6 +454,8 @@ final class ServerManager: ObservableObject {
                 if self.suspendedForImageGeneration, target != AppleSystemModel.id {
                     throw NSError(domain: "ServerManager", code: 7, userInfo: [NSLocalizedDescriptionKey: "a picture or song is being made -- the model loads after it"])
                 }
+                // The disk again, after those waits: before the loaded model goes.
+                try self.checkDiskRoom(modelPath: target, failState: !self.hasModelToReplace)
                 await self.terminateAndWaitForExit()
                 try self.checkNotStopped(epoch)
                 self.currentModelPath = target
@@ -631,6 +661,7 @@ final class ServerManager: ObservableObject {
         try checkNotStopped(epoch)
         // Every other way in (reload after idle unload, restarts).
         try checkTemplate(modelPath: modelPath, alias: alias, byUser: false, failState: true)
+        try checkDiskRoom(modelPath: modelPath, failState: true)
         await reapOrphans()
         try checkNotStopped(epoch)
         state = .starting
